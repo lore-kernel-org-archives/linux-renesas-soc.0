@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795967059;
-	b=tRPuWvuK2INeLyVcRoMWo9XIIV2uMbc0mlDinGiMAiNIHHMaCz9FOmNg4Nkq+2G4KBYo
-	 gPa0gKVwl5y0TlT6svYW4uem3J/m3fEiJo58p57CeJw/D3+Kt9aOgT+KqBHjG1tatW0BV
-	 gKO09d+bp4o00+jAagTFRs3OCoZf4GNWktnkmbaYdnmZt7pWH6qcE+zDxgrXqmZyMoNcX
-	 7/43+9lrYlJHr1/ffZq+mIvqD/t5Q2UOMMn8SAQq7PeJMqOFh3IfWr7kuA+aE/R/v8d4u
-	 hw/rHn6ZUcT46NH55chJp4kkqqGrsADauzOMd4N5TofFIysD7iW5YfoEHwvDyW9LcJw==
+	t=1795972691;
+	b=q+aedr0OYG8CslakSWLXFbDlP0s/qE3beHzI/cNfai9FBgAbEqdH+CuWyFsGlMKFAj9x
+	 T431Wvq3sIVN4NPcd82fOow2V1Wqngx/XW8hjIVV+7CTDMzeEsD0qvq2AUPENebEYXNGh
+	 AGRYke/n+3aPvz0/xY8Xghc+A5uvA33WzPENjeyXxvgC9OPVmS9b1VlAg1PrQp55G4rCz
+	 K5u7MsJMN5TQDNUywWRpa8Xrk0J4QGZdtYqK40sKclIxY1czNFiaR8aca/CnGvQMn12HG
+	 1EO1lNCvtCvEd/+HAL/isku7gOYxMu36EFI15Zjx5Pi4/z7s7Vp0sEmnsAMWv/pqzZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795967059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795972691;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=RIm1nTf41RftqfI6UFSQt8dG3q6WvdvXfSKDSxG2+jg=;
-	b=SKPf8E1v/UMDtTl0hdNiWBvCxc7fjuf87iqH/bMs91qEd0uqpx7P2UpTUKmCpcKgImkm
-	 tLW2OxXYwHGy43acDspcARg90O0b8ZOH7YwUo9InDJYHiSXVt3fpRTIfGcmN3X2m19Dw7
-	 WEXEO23SOh0+KOrac/MiNePe/PeOJKiaEERFQ7lDpa8njwP3PNZaFAvwwtf8MpWt0RSRW
-	 LPd5T1A/4JqfKo4+XBhB9W8ljW2iABgmiEcQu2bFNjK2qge59QkyNeShpiPRrapsceyRB
-	 rFP8FoBuUq7Bv4BOfG66C4zdbpNIsRz1ydGy3U8KXzqpVXacYNgCsiES7M8WrNGTHtA==
+	bh=1pdrYHEBptLwfuehCO3uapJEC5QWyDXbnqdavpSvzvw=;
+	b=c0tLwWsjH1Ldk9R/I8fqgX0+idmsvXgKEEYzmi0eXHkg334f3OBxjIBgPLVqV5j2nM1o
+	 kdD3/Avaaa7GfDf6CX2YFSqzGje0hyiPNPxLfD2W7Gwk//FC86CZcYFnDfc4GOFetkZ5K
+	 0ZS5yhFXBrnaH49NGhLjG3wAP4XfgvcwkK7UaZzrM3TcfF2siMNEPPmoJL0UqbjUpOOMo
+	 Op9A8r73CSXS7w5Tnhf9bUYrUyy3e708vEpjzhWpQGF4RY/aMKjmpwgeNTTsOUmjtdOHn
+	 zowhvprScP84qfuzITeDaEXIOUY9S4tB/ZD7TKDD04CRIxRHjRcH6ZoK9v/SZ2DGmmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=grCFITPC;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=x+qkX9nq;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1720A606A31C;
-	Sun, 29 Nov 2026 15:44:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1720A606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C5A8606A31C;
+	Sun, 29 Nov 2026 17:18:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C5A8606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=grCFITPC
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=x+qkX9nq
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jcrzy5scgz8twZ;
-	Sun, 29 Nov 2026 16:44:14 +0100 (CET)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jcv4G1ZFPzMlrq;
+	Sun, 29 Nov 2026 18:18:06 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1795967054;
+	t=1795972686;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=RIm1nTf41RftqfI6UFSQt8dG3q6WvdvXfSKDSxG2+jg=;
-	b=grCFITPClXkUpm+1qHR9ZWu5boouEXj2fFHzJbWkZrWYy4BUNopqgZsLwqbUBgWY91a5iP
-	h4uVnJXeDoV+aESfOKJHRFpegBtihhwzPVy/OSr1dptKrv/AgRGbC3R5u4p5AzBFy2WhnP
-	CJYaHmVX1mvk5lbpu8N3LQykMwwKn3Eke2U2fcZbdcH/9iY7Ao8i1F4V8I5Q7mgdABNNrO
-	/OisuEfm2s+N80Wcet8lsRMy9k/oKTLJfMWDUyOVfpn8jk1c1vdAnLHBOz0XlXgjuTcmG/
-	jwZLrYZh8OGJd5HVRxIrb6Cpq95gGX/5b4gyRESpCRmzQWUB5ysybZN5ECNtpg==
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1pdrYHEBptLwfuehCO3uapJEC5QWyDXbnqdavpSvzvw=;
+	b=x+qkX9nqalwpfo6sWh8rjOhrKp22VhGZmCoMjxSScRuZBuqkL2vRfHv2VmtiNpslRu4DF/
+	CMtshKYOH82mQggIj5lyftQi31ExcCrZfI6h2jQm/AuablL02sdBc8DEvlRPODu1Irw3nM
+	BSARdhICxFu5biATQJmzkc011qNMRMRJLqEqJQ3HacZzK8JKPn1EG8++/hS3Gw/wEsfa8i
+	ESYRW4zf69NEXm2rvQfjzR9Ol0CHN5A8LFkvbLXuZyU36AUMAMe4x1RhtvTWu40VDdkv/C
+	1vfcRL6nXENj9KN6RZ3q7acMFvJFqWi4dsSJI2MoxAiDBy1sDhzPGYLpasxLvg==
 From: Marek Vasut <marek.vasut+renesas@mailbox.org>
-To: linux-pci@vger.kernel.org
-Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
+To: linux-usb@vger.kernel.org
+Cc: Thanh Quan <thanh.quan.xn@renesas.com>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Koichiro Den <den@valinux.co.jp>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Rob Herring <robh@kernel.org>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	linux-renesas-soc@vger.kernel.org
-Subject: [PATCH] PCI: rcar-gen4: Use maximum link width from driver data
-Date: Sun, 29 Nov 2026 16:43:58 +0100
-Message-ID: <20261129154412.278616-1-marek.vasut+renesas@mailbox.org>
+Subject: [PATCH v8 2/2] usb: dwc3: dwc3-generic-plat: Add Renesas R-Car Gen5 DWC3 xHCI USB controller glue
+Date: Sun, 29 Nov 2026 18:17:56 +0100
+Message-ID: <20261129171800.279922-2-marek.vasut+renesas@mailbox.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261129171800.279922-1-marek.vasut+renesas@mailbox.org>
+References: <20261129171800.279922-1-marek.vasut+renesas@mailbox.org>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -76,118 +79,123 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-MBO-RS-ID: 4ddd707d4aa36af0d29
-X-MBO-RS-META: 6epdgdag5o8jsoptxu36agzjfxcod6qb
+X-MBO-RS-ID: 8a20f70f1427b8eeef1
+X-MBO-RS-META: fn5c5f4qeuf9tcaa5g7drg1zgnznncrg
 
-Stop hard-coding comparison with a magic number, instead use maximum
-link width from newly introduced .max_link_width driver data field.
-Note that it is not possible to invoke dw_pcie_link_get_max_link_width()
-to read out the maximum link width out of the controller registers,
-because the controller is not yet initialized enough for that to pass
-in rcar_gen4_pcie_common_init(), therefore the driver data approach.
-No functional change.
+From: Thanh Quan <thanh.quan.xn@renesas.com>
 
+The Renesas R-Car Gen5 SoC contains multiple instances of DWC3 USB
+controller with glue logic wrapper around them. Extend the generic
+DWC3 platform driver with Renesas R-Car Gen5 glue logic specifics.
+
+Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Signed-off-by: Thanh Quan <thanh.quan.xn@renesas.com>
+Co-developed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 ---
-Cc: "Krzysztof Wilczyński" <kwilczynski@kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>
+Cc: Conor Dooley <conor+dt@kernel.org>
 Cc: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Koichiro Den <den@valinux.co.jp>
-Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
-Cc: Magnus Damm <magnus.damm@gmail.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
 Cc: Rob Herring <robh@kernel.org>
-Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
-Cc: linux-pci@vger.kernel.org
+Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
 Cc: linux-renesas-soc@vger.kernel.org
+Cc: linux-usb@vger.kernel.org
 ---
-DEPENDS: https://lore.kernel.org/linux-pci/20261129154135.277882-1-marek.vasut+renesas@mailbox.org/
-         patch ordering dependency, not functional dependency
+V2: Extend dwc3-generic-plat driver instead
+V3: Handle maximum-speed as optional property, test for USB 3 PHY
+    non-presence to determine whether the controller is USB 2 only,
+    consider optional maximum-speed DT property, but if it is missing
+    then default to maximum controller capabilities based on the
+    presence of PHY phandles.
+V4: No change
+V5: - Drop superfluous code comment
+    - Drop duplicate speed >= USB_SPEED_LOW test
+V6: Reinstate speed >= USB_SPEED_LOW test to avoid triggering on USB_SPEED_UNKNOWN
+V7: Drop wireless USB check
+V8: - Add AB from Thinh
+    - Limit PHY programming to USB 2.0 mode only
 ---
- drivers/pci/controller/dwc/pcie-rcar-gen4.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ drivers/usb/dwc3/dwc3-generic-plat.c | 51 ++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
 
-diff --git a/drivers/pci/controller/dwc/pcie-rcar-gen4.c b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
-index 758f60b68a61a..a2b7bf03fba4b 100644
---- a/drivers/pci/controller/dwc/pcie-rcar-gen4.c
-+++ b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
-@@ -99,6 +99,7 @@ struct rcar_gen4_pcie_drvdata {
- 	int (*ltssm_control)(struct rcar_gen4_pcie *rcar, bool enable);
- 	int (*speed_control)(struct rcar_gen4_pcie *rcar);
- 	enum dw_pcie_device_mode mode;
-+	unsigned int max_link_width;
- 	bool mrrs_256b_limit;
- 	bool sris_mode;
- };
-@@ -263,7 +264,7 @@ static int rcar_gen4_pcie_common_init(struct rcar_gen4_pcie *rcar)
- 		goto err_unprepare;
- 	}
+diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3-generic-plat.c
+index 3e90ddf258091..5a1c7f236b170 100644
+--- a/drivers/usb/dwc3/dwc3-generic-plat.c
++++ b/drivers/usb/dwc3/dwc3-generic-plat.c
+@@ -72,6 +72,51 @@ static int dwc3_eic7700_init(struct dwc3_generic *dwc3g)
+ 	return 0;
+ }
  
--	if (dw->num_lanes < 4)
-+	if (dw->num_lanes < rcar->drvdata->max_link_width)
- 		val |= BIFUR_MOD_SET_ON;
- 
- 	if (rcar->drvdata->sris_mode)
-@@ -311,7 +312,7 @@ static int rcar_gen4_v4h_v4m_pcie_init(struct rcar_gen4_pcie *rcar)
- 	/* R-Car V4H and V4M specific additional initialization. */
- 	val = dw_pcie_readl_dbi(dw, PORT_LANE_SKEW);
- 	val &= ~PORT_LANE_SKEW_INSERT_MASK;
--	if (dw->num_lanes < 4)
-+	if (dw->num_lanes < rcar->drvdata->max_link_width)
- 		val |= BIT(6);
- 	dw_pcie_writel_dbi(dw, PORT_LANE_SKEW, val);
- 
-@@ -342,7 +343,7 @@ static int rcar_gen5_pcie_init(struct rcar_gen4_pcie *rcar)
- 
- 	val = dw_pcie_readl_dbi(dw, PORT_LANE_SKEW);
- 	val &= ~PORT_LANE_SKEW_INSERT_MASK;
--	if (dw->num_lanes < 8)
-+	if (dw->num_lanes < rcar->drvdata->max_link_width)
- 		val |= BIT(6);
- 	dw_pcie_writel_dbi(dw, PORT_LANE_SKEW, val);
- 
-@@ -1142,6 +1143,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_r8a779f0_pcie = {
- 	.ltssm_control = r8a779f0_pcie_ltssm_control,
- 	.speed_control = rcar_gen4_pcie_speed_control,
- 	.mode = DW_PCIE_RC_TYPE,
-+	.max_link_width = 4,
- 	.mrrs_256b_limit = true,
- };
- 
-@@ -1151,6 +1153,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_r8a779f0_pcie_ep = {
- 	.ltssm_control = r8a779f0_pcie_ltssm_control,
- 	.speed_control = rcar_gen4_pcie_speed_control,
- 	.mode = DW_PCIE_EP_TYPE,
-+	.max_link_width = 4,
- 	.mrrs_256b_limit = true,
- };
- 
-@@ -1161,6 +1164,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen4_pcie = {
- 	.speed_control = rcar_gen4_pcie_speed_control,
- 	.mode = DW_PCIE_RC_TYPE,
- 	.mrrs_256b_limit = true,
-+	.max_link_width = 4,
- 	.sris_mode = true,
++static int dwc3_renesas_rcar_gen5_init(struct dwc3_generic *dwc3g)
++{
++	struct device *dev = dwc3g->dev;
++	struct platform_device *pdev = to_platform_device(dev);
++	enum usb_device_speed speed = usb_get_maximum_speed(dev);
++	bool usb2only = false;
++	void __iomem *glue;
++
++	/* No USB 3 PHY in DT means this is surely USB 2 controller */
++	if (device_property_match_string(dev, "phy-names", "usb3-phy") < 0)
++		usb2only = true;
++
++	if (speed >= USB_SPEED_LOW && speed <= USB_SPEED_HIGH)
++		usb2only = true;
++
++	/* USB2 does need additional register programming. */
++	if (!usb2only)
++		return 0;
++
++	glue = devm_platform_ioremap_resource_byname(pdev, "glue");
++	if (IS_ERR(glue))
++		return PTR_ERR(glue);
++
++	/*
++	 * The datasheet describes initialization procedure without full
++	 * information about the registers. Therefore, the source code is
++	 * based on the bare metal code shared by the board team.
++	 */
++	writew(0x201, glue + 0x26);
++
++	writew(0x11, glue + 0x81c);
++	writew(0x0, glue + 0x81a);
++	writew(0x1, glue + 0x802);
++
++	usleep_range(10000, 20000);
++
++	writew(0x0, glue + 0x802);
++	writew(0x1, glue + 0x2a);
++	writew(0x1, glue + 0x81a);
++
++	usleep_range(10000, 20000);
++
++	return 0;
++}
++
+ static int dwc3_spacemit_k1_init(struct dwc3_generic *dwc3g)
+ {
+ 	struct device *dev = dwc3g->dev;
+@@ -232,11 +277,17 @@ static const struct dwc3_generic_config eic7700_dwc3 =  {
+ 	.properties = DWC3_DEFAULT_PROPERTIES,
  };
  
-@@ -1171,6 +1175,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen4_pcie_ep = {
- 	.speed_control = rcar_gen4_pcie_speed_control,
- 	.mode = DW_PCIE_EP_TYPE,
- 	.mrrs_256b_limit = true,
-+	.max_link_width = 4,
- 	.sris_mode = true,
++static const struct dwc3_generic_config renesas_rcar_gen5_dwc3 = {
++	.init = dwc3_renesas_rcar_gen5_init,
++	.properties = DWC3_DEFAULT_PROPERTIES,
++};
++
+ static const struct of_device_id dwc3_generic_of_match[] = {
+ 	{ .compatible = "spacemit,k1-dwc3", &spacemit_k1_dwc3},
+ 	{ .compatible = "spacemit,k3-dwc3", },
+ 	{ .compatible = "fsl,ls1028a-dwc3", &fsl_ls1028_dwc3},
+ 	{ .compatible = "eswin,eic7700-dwc3", &eic7700_dwc3},
++	{ .compatible = "renesas,rcar-gen5-dwc3", &renesas_rcar_gen5_dwc3},
+ 	{ .compatible = "starfive,jhb100-dwc3", },
+ 	{ /* sentinel */ }
  };
- 
-@@ -1180,6 +1185,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen5_pcie = {
- 	.ltssm_control = rcar_gen5_pcie_ltssm_control,
- 	.speed_control = rcar_gen5_pcie_speed_control,
- 	.mode = DW_PCIE_RC_TYPE,
-+	.max_link_width = 8,
- 	.sris_mode = true,
- };
- 
 -- 
 2.53.0
 
