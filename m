@@ -1,60 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796023712;
-	b=m9FCb6j3Gu7mKjNZC28HUqbIMW7Q6ijrBE8MXhfSKwqRwR7KA8PEvyy+ZgQInYJl4prZ
-	 /nc6FUAsIlcmi1HCGZbdkeVeXIpo7jxyEqrunKwxEW34Mg77nbfS7XoE3gUEJ0SvAjVVc
-	 FQiuEZSXWZP9Wd5fcQ5Hv8JJzBkfiwdqPZ5jMsghV2NPshyCP/OvKUckiNerJDagUNkuw
-	 JTF8rkpbPQrROYJJHWYTesRavRB0Q0GaEWjBnLdYzXAKSL+84KJfgeEJklJkvNtGoNMqm
-	 fD6H3BjnZBTxLR1h6e4GxEGW8iZANJ1WtyEZXTuIdhMsOgvsqNOEBQ47r4sORwHPPlQ==
+	t=1796023756;
+	b=NTMkojhdGMmWq1MyJS8SG5UgoU9HvUVmxmkEc0d8gimL19cE9Xrod3jpdkLRRwWyyIfh
+	 t3KvWnqwPwHfDbzQeCDSKTAOZBgtS9R9BWSn//PiUGHdINCv/lSL+MB8udgFAN5Q2nCfJ
+	 5C5fSeaI3zYXZ5WQqnjJxhU95Ax0N0PcjWgTcPZTEShOs3E8C6cNxjrdvpqQ88GWowte2
+	 FO8bYWvSaFfoIJm6PijJ1vcXhmK2kMpgyGk39AJjKpo9kiaoJylZtKF1wACyy4RuP7XDI
+	 +zpgetmwCxXHxIJcPmJcnboUFRzMqjtM3L88JKCZC5WoUSO2LJTldZSmJRgpC5e5fYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796023712;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=BrL0g3iq49QcnBweZbuE0kIvG/PGNu1I9yv6x6jnd38=;
-	b=euP/b7QR/T686NOLsOjZJBNQhU1cN2oLwvyYLsNQE/CdgpwQhenLxdykGVwlP6hloHUi
-	 FymQV4eJH8LLpjrPLvI9+KYCQ/zjlHDzFpvGbwH8T0cR1rAjPMvA4TLWj2ks8+o8vDFxs
-	 hkhlqTIzW17/5gnbzTRyTYy0Gin4clrqDNGeCkJafhdnZECv2DjccZV6Ui6zGtTb1mJgT
-	 wJ8WDnR0RfPHrVOgeUKZREav9jP7eoRTxbuixFxEdxr9Cd6HH+JnjuId37t/lBIrO0RvY
-	 Ud2v1nipS500ZPD+J/PIwEusMKblnY7R6nFs+v909RuHvYsWn7zu3lM8Y+evPIWUCgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796023756;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mqAf1uucjDmr19WUFxaYI5NY7zV1WmyUhgTNLN5kQuc=;
+	b=kIFVBKBzarGqSmqpbFNbv1OcPxAqeV3kjvzlSOEa1yXy737L0h/nmMXloTfu6EfWho92
+	 6TyYVKwohAiOsbnFFcVIslRsfNKUeyRvjEuUek34DadEGYSJUIFKlbOPlfBI5E1TBKFj+
+	 Ci/XwqGteL8iSaqdpVt78sBxIv+BLvPKSPF7P/s7Op1Sa1dwh/Fq6WGEm1t79IQU5mRFW
+	 4q8SgFLAUsbcYBkbKhQnGW02WqCzmTHGh6LRLOUzLQ3oLtchcNmSAyEtdkm+X1NxCruiM
+	 1iBG1+wwKuU340F4DAivpdH3m5m+YcvrmD0lQdlVuWu2kc2+4YhPDqxUelnaG5vT9sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2MC6Abm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=sigma-star.at;
+	spf=pass smtp.mailfrom=sigma-star.at;
+	dkim=pass header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=m1o82adc;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 526C6606A332;
-	Mon, 30 Nov 2026 07:28:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 954B4606A320
+	for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 07:29:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 954B4606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sigma-star.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sigma-star.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2MC6Abm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A783C1F00924;
-	Mon, 30 Nov 2026 07:28:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796023711;
-	bh=BrL0g3iq49QcnBweZbuE0kIvG/PGNu1I9yv6x6jnd38=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=W2MC6Abm1AKNDCnWHMtJBaYpHAuP/tZNZwVq/wQPPocL+YxulPay51owR8QeXv/VT
-	 lfJTa4oakR0QUgMLTQu8bvikSeQcc/f1O4APYLHUQy3wdB7m7eEGNuIwxeDkUsRybz
-	 mGV3C8vKs6C8n3NAcQcEiuJRkDLWGv/j8k3u/Y5OXAr02g4+l6/REjSfzZLxjLMHlA
-	 wHs872zBQ91mG1ZCxaz4MD/mWoAERrr3+Qvovg65Q/83zuwCbAfU7WbeWpGY7QJoo5
-	 F6VT9OIvDGUIoXDUbZ7gwXFA081rsKzjrLWhqBhPWCockIms0YtMLEzuQs6y5CmGS6
-	 JSkPZZ+Ng6RBw==
-Date: Mon, 30 Nov 2026 12:58:22 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Claudiu Beznea <claudiu.beznea@kernel.org>
-Cc: lpieralisi@kernel.org, kwilczynski@kernel.org, robh@kernel.org, 
-	bhelgaas@google.com, p.zabel@pengutronix.de, geert+renesas@glider.be, 
-	magnus.damm@gmail.com, claudiu.beznea@tuxon.dev, linux-pci@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	John Madieu <john.madieu.xa@bp.renesas.com>, Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-Subject: Re: [PATCH v7 13/14] PCI: rzg3s-host: Re-enumerate the bus on PCIe
- link-state changes
-Message-ID: <aw0j5Q5ibW-oacyI@debian>
-References: <20261019065025.2146539-1-claudiu.beznea@kernel.org>
- <20261019065025.2146539-14-claudiu.beznea@kernel.org>
- <179562719476.5580.14610373538848505541.b4-reply@b4>
- <2618cc81-4594-4ecb-8dda-acb3ab7fafaa@kernel.org>
+	dkim=pass (2048-bit key) header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=m1o82adc
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so82572465e9.3
+        for <linux-renesas-soc@vger.kernel.org>; Sun, 29 Nov 2026 23:29:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sigma-star.at; s=google; t=1796023754; x=1796628554; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mqAf1uucjDmr19WUFxaYI5NY7zV1WmyUhgTNLN5kQuc=;
+        b=m1o82adcf05tz23B6PYBFGGi1eSt/jCHPepL5DaKRO7hetvSBCI3gAzAN90dVCvI90
+         PkCYpIXbs2nnZKJ9NPr2aJ/JRE0Uk2qDwqaVfwaffdTPmQlBQnSH2z6qLWF3C1oU4l6C
+         2J5ax75RuXBlDyB5dTinbdU9uY0nplzHCftcgEdGZ7cvj8WXEgkufqpazxySQCEg6hRD
+         7B6zTeUNVKw/o0AM34ihKWNY0W152maHVm+PR+ocQ+0IAAaes/qZAg1/PwZtNPBhSZNH
+         iigXQ/wXJm9PhVlqk1lDQFeKTs3mlNnzlC+AE+mgweM+LpccAaVrdmapik54xo4FbF3j
+         Sd3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796023754; x=1796628554;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mqAf1uucjDmr19WUFxaYI5NY7zV1WmyUhgTNLN5kQuc=;
+        b=smLN0MRXazjdUwZXi94uGn9kIhfOish4Vt/a/aiVrQBjI0SQJmbXqf415fO0HM6ZUZ
+         llGXoq1ErHPYZrnFauaSWQhyZ1IVr1jI0BAMVziV0VnTGBfvgZmWm58d+IjFQ59/0vet
+         MuIWFm97S9zCYpA4QdZONdqhXKWOf0iYIMoVNhLZxwHYwBvmypE7/TRLSIKekTT1aEzk
+         Fp/g1n1FADJEeUsBwHJ1MD/2HTpM1NeTMaBkRYRJjJ1nkPk7QMV3QFMk2TeN7pN4kgbe
+         Hi/8cm2I/ccLXrEP7PMlzOlcWuddWeMShP4iQjRi1zoHjdO1HX3smCuadejTWA0WBPi0
+         xoyA==
+X-Forwarded-Encrypted: i=1; AL+hErEJYUix7FYyF23tLx9R36eS/o+gWK6uBzSHFg7JrJ1uxjsADtOLWCDfcnWbygWw2d/Phj7nVeVzHLFCq5JlUoyYFA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9tTgoIaPxcaQ2cWTvZCDYlnxIXQYE4Eb4wPjJTzvDTVHfPgDba
+	lMHgToFbznZEB5islE2tgKDJpChonlhxTmKYG7QgljSvvv4k78mqxzsoKzybkMyPx3g=
+X-Gm-Gg: AZFdTZeoNJ0PMnLv0hk8+M/Uw43Bx5he3G0j1lK6VRPk+pHbkf3bDBDLMSFZx8/VtBn
+	mXro6scbgh6wUyOUlqfLStYNNHttnsiM8H8qtRVmT8r0XlapfgwGTiLBIAAi1yLq+whNHeX6IMy
+	JCebBbJm0k2oJ6pOWzlAKAVGZ/uFZ/ba9x3d5T9n/9WxRimHeNzlcsHWP1A3KXDfGCALZhRphn7
+	KOGZQfRn0VTuQt3LK2YcUNoIGQCCOhjdRwdkJwh+O9BqVbwKxrDKQKNF5gzTOsoyYjzHPNjSS28
+	eYU9i97knq7tXAiLGwpFh0oHCei01vdIt5j/OFwU4Ceu6sTDa5yPRfZuh3P4CRAs+j0Uhz/+yaS
+	r2jfgaYnilnbKRP2sff0RwXBGPjazJ8WDgKusdd0LE8Gyw3nGuuOucQbsNb1K6upEGaGhizlV2H
+	fKpVWy7EFxGbT0gPNIZDTtryoDfHhdIJ91pK/KCDHuuHyYS/cNQDjjI9Q8uuO9JbYKU1IPJPYot
+	gRG3vLA4noSQZFY4sQGj/z3frpi9/63EAsO8rknKFYdQuyETGt/BuXAEPG8Oovvbfs9QFW7x+Em
+	LGF0We35+P3H31QgJEvCHgecLtxX/+Afij0SeGbuJ4U0IeiJ8XMGX/Ibxp4rxa12QZTa
+X-Received: by 2002:a05:600c:4e8e:b0:4ba:59fa:510e with SMTP id 5b1f17b1804b1-4bb8893014dmr653756435e9.23.1796023753753;
+        Sun, 29 Nov 2026 23:29:13 -0800 (PST)
+Received: from localtoast.corp.sigma-star.at ([82.150.214.1])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a12acsm931224215e9.8.2026.11.29.23.29.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 23:29:13 -0800 (PST)
+From: David Oberhollenzer <david.oberhollenzer@sigma-star.at>
+To: paul@pbarker.dev,
+	niklas.soderlund@ragnatech.se,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	upstream+netdev@sigma-star.at,
+	David Oberhollenzer <david.oberhollenzer@sigma-star.at>
+Subject: [PATCH] net: ravb: Honor the promsicuous mode state on device re-init
+Date: Mon, 30 Nov 2026 08:28:55 +0100
+Message-ID: <20261130072856.16909-1-david.oberhollenzer@sigma-star.at>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -64,127 +103,48 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <2618cc81-4594-4ecb-8dda-acb3ab7fafaa@kernel.org>
 
-On Thu, Nov 26, 2026 at 07:40:41PM +0200, Claudiu Beznea wrote:
-> 
-> 
-> On 11/25/26 19:19, Manivannan Sadhasivam wrote:
-> > On 2026-10-19 09:50 +0300, Claudiu Beznea wrote:
-> > > From: John Madieu <john.madieu.xa@bp.renesas.com>
-> > > 
-> > > The RZ/G3{E, S}, RZ/V2{H(P), N} PCIe controllers do not expose the
-> > > standard PCIe Slot Capability registers, so the generic pciehp driver
-> > > cannot be used. The only link-state signal the hardware provides is the
-> > > DL_UpDown bit in the PEIS0 event status register, which is raised on every
-> > > Data Link layer up/down transition.
-> > > 
-> > > Enable DL_UpDown in PEIE0 and hook up an interrupt handler so the driver
-> > > can react to link-state changes: a device that trains after boot gets
-> > > enumerated, and a device that disappears on link loss is removed. This
-> > > provides hotplug-like behavior without the PCI hotplug core, which is
-> > > unavailable for the reason above.
-> > > 
-> > > On a DL_UpDown event the handler acks the W1C status bit and inspects
-> > > PCSTAT1.DL_DOWN_STS:
-> > > 
-> > > - Link up: re-run max link speed negotiation, wait for the link to settle
-> > >    and rescan the root bus. To cover the case where the device is replaced
-> > >    or removed while the system is suspended add the
-> > >    rzg3s_pcie_device_replaced(). It reads the vendor ID, device ID,
-> > >    revision ID and class code of the device behind the root port and
-> > >    compares them against the values cached in the corresponding
-> > >    struct pci_dev, along with the Device Serial Number cached in
-> > >    struct rzg3s_pcie_host::con_dev_dsn, mirroring pciehp_device_replaced().
-> > >    If the device is detected as replaced (or no longer present),
-> > >    pci_dev_set_disconnected() is called for all the devices on the bus
-> > >    below the root port, so that the teardown of the old devices does not
-> > >    end up accessing the newly connected device, and the devices are then
-> > >    removed. If a link up/down cycle occurred while devices are on the bus
-> > >    (fast link transitions coalesced into a single DL_UpDown event), the
-> > >    devices are removed and re-enumerated even if the connected device did
-> > >    not change.
-> > > - Link down: walk the bus in reverse and pci_stop_and_remove_bus_device()
-> > >    each child.
-> > > 
-> > > Both paths take pci_lock_rescan_remove() to serialize against the PCI
-> > > core.
-> > > 
-> > > Link events are processed only after the controller has been fully
-> > > initialized.
-> > > 
-> > > Add rzg3s_pcie_pm_notifier() to avoid the link event interrupt interfering
-> > > with the suspend/resume of the other PCIe devices in the topology, and to
-> > > avoid deadlocks caused by pci_dev_lock() being taken from the link event
-> > > handler while suspend/resume is in progress. The notifier disables the link
-> > > event interrupt before suspend and enables it and rescans the bus, on
-> > > resume, to pick up devices that may have been plugged or unplugged while
-> > > the system was suspended. struct rzg3s_pcie_host::started was added to
-> > > avoid touching the controller registers in case the resume failed.
-> > > 
-> > > While at it, make probe tolerant of an absent device. Previously, if the
-> > > link failed to come up during rzg3s_pcie_host_setup(), probe tore the
-> > > controller back down and failed. Ignore the timeout returned by
-> > > rzg3s_pcie_wait_for_link_up(), leave the controller and refclk running,
-> > > and let the link-up path enumerate the device once it appears.
-> > > 
-> > 
-> > This patch is doing too much things at once which makes it hard to follow.
-> > I can easily say that you've combined 4-5 patches into one.
-> 
-> If doing otherwise different bits of this functionality will not work as
-> expected. E.g., I you are referring to the code behind
-> rzg3s_pcie_device_replaced() and/or rzg3s_pcie_pm_notifier(): these were
-> pointed out by Sashiko and I tried to address them. W/o these the
-> functionality that the patch tried to cover will not fully work for suspend
-> to RAM. I tried to avoid sets like:
-> 
-> patch 1: add functionality X
-> patch 2: address corner case Y for functionality X
-> 
+When the device is initialized via ravb_emac_init, called from
+the ndo_open implementation, the ECMR register is initialized
+with a configuration that has the promiscuous mode bit cleared.
 
-Why don't you have patches addressing the corner cases in preparation of the
-functionality first?
+While this may be desireable for the default case, this device
+(re-)initialization is also performed e.g. when changing the MTU
+on a running device. An interface that has been set into
+promiscuous mode (e.g because it has previously been attached to a
+bridge), now silently drops out of promiscuous mode, but with the
+IFF_PROMISC flag still set (leaving the bridge to no longer forward
+frames correctly).
 
-> > And even worse, you
-> > add code to remove devices in this patch and add recovery in the next patch.
-> 
-> This split was requested by you in the previous review round:
-> https://lore.kernel.org/all/a7koqtuhya3psx7mmest3io5h775jxscivumouv64kbu23pssv@xkkqondobxui
-> 
+Make sure we honor the state of the IFF_PROMISC flag from the netdev
+when initializing the ECMR.
 
-I'm not complaining about the split, but just the fact that you are removing the
-devices despite recovering the link.
+Signed-off-by: David Oberhollenzer <david.oberhollenzer@sigma-star.at>
+---
+ drivers/net/ethernet/renesas/ravb_main.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-> Please let me know if I misunderstood your request.
-> 
-> > If
-> > you are recovering the link, why do you need to throw the devices away?
-> 
-> The controller don't support native hotplug, but has only IRQ support for
-> link up/down events. The idea behind this work was to treat the IRQ link
-> up/down events as hotplug events.
-> 
-> The .reset_root_port() was added since it was noticed that on RZ/G3S, the
-> NVME connected to PCIE_SLOT don't work after a link down/up sequence w/o it.
-> 
-
-Ideally, I would expect the link to retrain in the event of LDn and bring back
-the devices to working state again. I don't like removing the PCI devices and
-adding them back. If you look at existing drivers supporting reset_root_port()
-callback, none of them do these.
-
-But that being said, there is an inherent race in this approach. Since the
-recovery happens behind the back of the PCI client driver, it doesn't know when
-not to poke the device. So if the driver tries to access the device when
-recovery is being done (or before), then it can result in completion timeouts.
-For addressing this issue, we need a callback that tells the drivers to quiesce,
-but adding such callback is a separate discussion.
-
-- Mani
-
+diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
+index 641ad4054df4..d57230492e04 100644
+--- a/drivers/net/ethernet/renesas/ravb_main.c
++++ b/drivers/net/ethernet/renesas/ravb_main.c
+@@ -533,6 +533,7 @@ static void ravb_emac_init_gbeth(struct net_device *ndev)
+ 
+ 	/* EMAC Mode: PAUSE prohibition; Duplex; TX; RX; CRC Pass Through */
+ 	ravb_write(ndev, ECMR_ZPF | ((priv->duplex > 0) ? ECMR_DM : 0) |
++			 (ndev->flags & IFF_PROMISC ? ECMR_PRM : 0) |
+ 			 ECMR_TE | ECMR_RE | ECMR_RCPT |
+ 			 ECMR_TXF | ECMR_RXF, ECMR);
+ 
+@@ -569,6 +570,7 @@ static void ravb_emac_init_rcar(struct net_device *ndev)
+ 	/* EMAC Mode: PAUSE prohibition; Duplex; RX Checksum; TX; RX */
+ 	ravb_write(ndev, ECMR_ZPF | ECMR_DM |
+ 		   (ndev->features & NETIF_F_RXCSUM ? ECMR_RCSC : 0) |
++		   (ndev->flags & IFF_PROMISC ? ECMR_PRM : 0) |
+ 		   ECMR_TE | ECMR_RE, ECMR);
+ 
+ 	ravb_set_rate_rcar(ndev);
 -- 
-மணிவண்ணன் சதாசிவம்
+2.51.0
+
