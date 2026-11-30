@@ -1,49 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062208;
-	b=Xxh0DVqH+/nc7AX6pMi4ZKUgLJi6k6Ra4NaVjXyd9rNDNVcy5faJbbfPnGzA+Myj2LRn
-	 TyJBZb9f5I+gcsJpfsjWvArchdHFGJRO6uhOxj8asUCmr4ImyBy+xF3vobtgZ7LRq4BB4
-	 xAQvDK50AwY2AGrE8/LgpHVrusOKUJnZCKAhelB0h34OGQIU1actRbHUXrlojE1qEKdMW
-	 Qq5tbFi03uOBRPWVBRJSekaz0gIG5SCIbdPslSMNMIoP2JcbesLyoUIYjQhzhkUcbHRKA
-	 790JOr2ArT1LtlU123tyCDTnP3mG4/AEj154UGbUx9CPXoOHTamXNkov1H/XdhTcIrQ==
+	t=1796068483;
+	b=IbNB/IbhrcJFkblbM5D+3qQ5B1ZkF6kkzv5QNsMt5uN759AnlnyWkZFO81df0fHnGQzg
+	 zkj6BrBRcIJIaDNO12H/SitsogBJsXVWJx6Kmb5IkJ1hEz67VXF24+7xFR7d9DlfhLhBH
+	 pcbjYzqOsmjkJ0ZrwXF/A5G1sTGT2grz6rmTOZzfcmE19a99GTDIauRwba6vlDhMg/O/u
+	 Qb8pRZ27Dg8/R2R9DuZ0FqFEZuBFdGcnNQEYQagqeWCT7cj2F5BVpSGUNZmCOArgT5/7p
+	 pa92SQ+Km5Ih6PJsM7EpcM6w9ltuykKVxVZ0Nw/hH6rPVGX8NtUGIFN8e1Zn/uvi8Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062208;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=w46lpDuZAuHLXSm8UsowN1bbicGuaACCS4e+OntYzLM=;
-	b=Z2PbMpN+XTnknkWu1xKrXs4mg73WlyxKwE6qBy8Zm0bCx0DlGo63dBXRriDrUHv4nIUT
-	 ad2baa9WFhiugeody41cW+aM9dqaAzHo/NSUyLb4FE3O8ck7TqrOz/h++7umvv2FW2a4t
-	 iiT/rN/pgId9o8Q+4n0cwxqVwbb9W7NLb3pFHYFBn7JyFXGGOvIiA0vDIUrsIyMuR1J3U
-	 M01Bbj3wSMsfwX7NjUsem7cAth3YUNg+VP4lQk6ED1l3bI4+LsoSqodMhg32nu/ewp/sR
-	 9IcRx3yeFaI+lIyX53rOPNqxEb7G73esSsR/CGf2p9xvoGH5w1ELrl9+qzMij3XHBzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068483;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Date:X-OQ-MSGID:From:To:Cc:Subject:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=G7mfcMx6Yk7iWefW1fpYW7iH5kPxPKWsGGPTUfZjRxI=;
+	b=W9j/Zq8FvQHtsoa3NtE6Haq916OYTbtv5JeCiqecnclQJiWOrgPyjmFMcDqMPOy7cvWR
+	 Zbb1lYkogyMCj8v1oeTvlaWwLkPHSML92gV7x8ZEqB6xFlkcDF2iOQlI/ynLPtJSGrrrv
+	 VNaeUKNlN3K/WkhC01cJ5I+0OEI2uY56F3ZsjYl+DDTpTEBhbsred9NDOyBd2X/xyk/6x
+	 rUb8ny41MqJG9inW2pPfMwWhghQrHpm8OC6xIkkxZ3U+ECjOp3OZQPoHeMUHIp7WDQTaZ
+	 noO47yeUx578amPxlRTfmIIQKVBnO2eWoobJC14xM9HoDbub7ln05N819EacyfYyJzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=am1ij16d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=bvDkyp4h;
+	arc=none smtp.remote-ip=203.205.221.221
+Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43098606A327;
-	Mon, 30 Nov 2026 18:10:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8A2E606A327;
+	Mon, 30 Nov 2026 19:54:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8A2E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=am1ij16d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 401FA1F000C1;
-	Mon, 30 Nov 2026 18:10:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796062207;
-	bh=w46lpDuZAuHLXSm8UsowN1bbicGuaACCS4e+OntYzLM=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=am1ij16dpNaD6LqheMfDZz82I3WwMUHYR4K1Du/mgkwqqdClIkeajyY6Qe/ZiZFaj
-	 6EzD9u8q1vebAo2zzn87icIVRULOA+jUjtHbbDO9pasodxVUGZbDgEk9wGGp0eZI4h
-	 Op4KkKDj5XItzClB3posbyCKQ4j9kMBbivXVcg5ASKrrIDRDwJ7o9DkEwTloShSoUV
-	 vdGmHmlFcWnFeRjHUsiR5arY4Fm6xYpf5Ra1ASY/ioYCYxut5V/vfxREtHxC73JN3W
-	 cNWFd2M9tYLTf1GWz1cMOcO1rWihSCpwOS6gSp4JbL7/cbOPTIIAvGEidbgo6CEl/+
-	 JcNSukgSW8xIA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3480139E8A66;
-	Mon, 30 Nov 2026 18:10:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=bvDkyp4h
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796068474; bh=G7mfcMx6Yk7iWefW1fpYW7iH5kPxPKWsGGPTUfZjRxI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=bvDkyp4h7KVL9OCJKW/+s7T1lkjQnAa7rLBAvMH9gaEJbNjQeE+0DhevCU6SEUzT+
+	 F0YpQ+X5JHA1P07gU+wSI8MmNARJplsgFklrE5bhbhtZoJrJuXfKaNLEGUEwtm5ACr
+	 pKVmsYt5PJf5GiSvKnPQip9FHJK4HJHIWPjfl1tA=
+Received: from [127.0.1.1] ([5.195.0.150])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id D991AE3E; Tue, 01 Dec 2026 03:54:25 +0800
+X-QQ-mid: xmsmtpt1796068470tqjrgyse6
+Message-ID: <tencent_BB1D4ECB8026BFC39560F5EB4519909FBA08@qq.com>
+X-QQ-XMAILINFO: OQac6g2KrvnWd+qQ2wxvXjpxxhy8DN+WMvG85a38JR1jGgBtou1eOPbpD02edi
+	 C/+ffpEROS2IhVh+WQQFWWnoFFqvQHavM/y9KlEcbBA3Wz8GgcegNMdX05OM6PpRA0DWwKzy/7Gq
+	 xKyUivwQxB2HHMEqVU27xjIaK3BhdZJu5uqCkfW+e6xK0I9PnatLdOJoQzfBhiPPB5tjneAoqhWB
+	 n8UdPRPa3arNzqtaHsw21P1M/0XxsJkSCqYVKt5q3RYo2vrD1sNWH6wS4NAgyW8XPH3R/sEs5tlJ
+	 vMoF6gPeUoK30YYz7/AmepFFW2ycj75aEIeo0mWV3WyfHeqjOUVg3/RtMnHZqXK6YQer8zGu3GxR
+	 JN2jB7mf0M8yXcA6+O/fFRYKJRvTTyg6CCcbqQ3fpIfi/Fz8qAwQpL+jPf4P4a7uqiRv0E/pVAGT
+	 XTWpIfSpm1BC18rZhO78okDWiQTcMsMTo0g1PGyics0JnhwxQsWLKL9lq2Ys2FaF2eZ6i1j4bhUf
+	 U+CmHWKp3YFXJ1TcBRIsp37kR1zunCHTk0ugwQYn5c7GGK8r00RLo0SsR2WwJuB29QsZWpxIVckZ
+	 NLZ4hQf4jNtQ4CTWAV/bDJ+1hvWI7u4Whph7coAwejGgYLnSPK3LjkKcasWfw/l9KOiFO/ZNgZEd
+	 pbcXkJP3SygE3kVEwjcqDGG5dKn5pbovCIlPwqxjV0GWwjzhFBlPiTQcEzaunD9KwbqbIIKvm8AQ
+	 zFxCp220gXiAF4r8Z+fTiaIOSQ+KNe+xU4KR3Lq4+XEdxO8Ig1c1UqSkMYd7MxsTMHLy3WaNbU4X
+	 Vxozbz7yuUxhs2KKR1+xW+306DgrsaXMaC0vRWw9EaKCU6gPzPy6QCZSN+bS3bPPR0VpirCGRkrn
+	 M9VBN/5HJsYgUXIEhOyjNRFlMGyqYwYr9nymvdwpu6BE77R2gQMubOtdrLsGetd6qCQlgLlSnhLx
+	 /IB9MNbpn46XJvPOTQhfqjD1Yeh2B7EP6zpwXnwGT6WHp88o1wox+28MszzoNg1CmtJ6aYJQdc1g
+	 ujkWHXwoolyCx1Kbpu2ABHADfBbnoqHBnFm6uTP7WW36HLmyCNIfgtgP+HhHg=
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+Date: Mon, 30 Nov 2026 19:54:30 +0000
+X-OQ-MSGID: <179606847042.2563946.6740135989708913257@qq.com>
+From: Jiawen Liu <1298662399@qq.com>
+To: "niklas.soderlund" <niklas.soderlund@ragnatech.se>
+Cc: Biju Das <biju.das.jz@bp.renesas.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, Geert Uytterhoeven <geert+renesas@glider.be>, "magnus.damm" <magnus.damm@gmail.com>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] thermal: rcar: handle runtime resume failures during probe
+In-Reply-To: <20261130153801.GP3898744@ragnatech.se>
+References: <tencent_1232B47EAD6812F24557C6090AF0E457A805@qq.com> <TYYPR01MB660309318BFFA01D4A4BA8F6864E2@TYYPR01MB6603.jpnprd01.prod.outlook.com> <20261130153801.GP3898744@ragnatech.se>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -53,54 +79,17 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v6 0/4] net: dsa: Fix various issues in rzn1-a5psw
- driver
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179606220600.3472487.13330786178557653764.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 18:10:06 +0000
-References: <20261123130852.3420491-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-In-Reply-To: 
- <20261123130852.3420491-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-To: Prabhakar <prabhakar.csengg@gmail.com>
-Cc: clement.leger@linux.dev, andrew@lunn.ch, olteanv@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- geert+renesas@glider.be, f.fainelli@gmail.com, ralph.siemsen@linaro.org,
- linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org,
- prabhakar.csengg+renesas@gmail.com, biju.das.jz@bp.renesas.com,
- fabrizio.castro.jz@renesas.com, prabhakar.mahadev-lad.rj@bp.renesas.com
 
-Hello:
+Hi Niklas, Biju and Geert,
 
-This series was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
+I'll use devm_pm_runtime_enable() in v2 and check its return value.
+That lets me drop the explicit pm_runtime_disable(), including the one
+in rcar_thermal_remove(). The pm_runtime_put() there still balances the
+reference acquired by a successful pm_runtime_resume_and_get().
 
-On Mon, 23 Nov 2026 13:08:48 +0000 you wrote:
-> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-> 
-> Hi all,
-> 
-> This series fixes several issues in the RZ/N1 Advanced 5-port Switch
-> driver, including the LK_LEARNCOUNT write mode encoding, VLANTransmitted
-> counter offset, MDIO clock divider calculation, and ensures the driver
-> data is set in the probe function.
-> 
-> [...]
+I'll also reword the commit message to describe what probe would do if
+resume failed. I don't have a report of that failure on R-Car hardware.
 
-Here is the summary with links:
-  - [net,v6,1/4] net: dsa: rzn1-a5psw: Fix LK_LEARNCOUNT write mode encoding
-    https://git.kernel.org/netdev/net-next/c/1c5dd3b4ece4
-  - [net,v6,2/4] net: dsa: rzn1-a5psw: Fix VLANTransmitted counter offset
-    https://git.kernel.org/netdev/net-next/c/15507cfe0dd0
-  - [net,v6,3/4] net: dsa: rzn1-a5psw: Fix MDIO clock divider calculation
-    https://git.kernel.org/netdev/net-next/c/24590745aa4a
-  - [net,v6,4/4] net: dsa: rzn1-a5psw: Set driver data in probe
-    https://git.kernel.org/netdev/net-next/c/808d316d157b
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Thanks,
+Jiawen
 
