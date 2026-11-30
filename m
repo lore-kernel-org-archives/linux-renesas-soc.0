@@ -1,58 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796025010;
-	b=i3sCwPCehy2Z4YGuBCEzeqv6QFPfhiTOVhHcuQx7kWbYKiHZVLzfhNxGzGXs1DDtANGb
-	 Bt/451oiucFRjIrpx2iw06QONjC1HtxiZZ01T5BrzgpOocXsrMQ3eRZ0mN4fjrzCEICgB
-	 xMSaFc7fHlHrNhJlzxPvT8wS5RscK5LpHGkzf/SaPxzw5qRFVxlBFncBdElh6xLjuZyeA
-	 qPcQkvyhI4rC1cA3/0UoG5B4FWCQ3WTU3g9FX/I8N5k4Dd2FwPFDYd46lxTZkvaG2LBbc
-	 +Ww9sGXQ6bczB1Mlx6iKUafA7eejXiZWORW78/3QPCOtcrhtb2wqKnVfPTNw6/3OA9A==
+	t=1796025314;
+	b=C1llcagWqcgEl/cPfxfHnwxE7FIKSftMUFn3rbhObiW5aRvDqLvnFXyEUKCP4OTux7Lq
+	 m+78LJIhqCodY+OrQ/oU1nikmHaAw+Z5wh4yec2Y3QHeDoYLOFxEHF1dnCdSFugqnMdCG
+	 MvbY/0NH29KCqOnrRDqJ8lxS0k62Z6sqRbK0FQbVbqGuXQ9/VxK2J6xiERy0YkmQEm8eH
+	 wXwEYY9FXG10m+zlZF+flQgOGR3FULwaEEDigCx1UAyWLjUj8yWCjAWEj6Dhrg4+9Rv5G
+	 2A5iy9VqUF210M27Qn/C2f2JfheRHr6ELYCBGj01MchHQPlvgNoQLxPNyNVGeVN+axw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025010;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=d/Q0/F4Xw2/Q1PUiDuMU54nUvQ56hzlxuYGI2t87ZEg=;
-	b=rZvSdLwWHCYMMUWpOBpQ+vvyLKikswEQAoRUVUV7QrdldOIj1zwkuiPHDMNxtyOpCKpv
-	 GXvFcTVpHXiDn/ilXKCzv9CAT+mCa+6hQ+w0Y5hKOtDHFCDIyjKUIn/adD2T4eu7JH+T5
-	 om/CQRRtNm0lByw4etnXg3k8uNLsdKhP61vWVwwcCAoHUAAcbzV04XiUnzgTexgTqsBZx
-	 qqwdR/Ywy/vvBeBPoXboRpEWXoEiLxNwgcD9kE217S3b5hxH2PfqO3aSCSl1AdS/g+XqQ
-	 xQiLYP1m0Qpgun6muEpRu7rmtMj59/oQxtapsPq9tyaokOr61o+ZCdzFSbhE65CR9Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025314;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OfI17SllQacIVJYxV+j7ZwXMZsC16PRyEwpCQgFlGSg=;
+	b=WysVoV0olGYidKGN1E1Phz9OSMFlFt2rCvmE5/4Awwzltnyezre3Vof5LipEKuA92GV0
+	 AtnSMtSK+M00LTJ+LwxxvJQ4X56c06aeBs1BqjSzddBsYbPQ3oAEjPZ5t6oQmdWO4djRu
+	 DYKMZDbfpUikwOcYQvxXn+LaaPGQrVBiRIuG4u2C+hIdJfFyNLdEnVw1z7Q8/WoYxHQhg
+	 jTu26TC4CZWhR8O4pm76S3Z7GLhQxVZ1fSmLuFYcbtRlto5KRM+pJaijbyDeApMEuY7he
+	 2vYsAO9ElfMHRexUv2p63h5fCBYpM+9MWDsDaFNz8RcWAFdaVGfyoEiu7rdzezuIzhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ye1HxT9G;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=sigma-star.at;
+	spf=pass smtp.mailfrom=sigma-star.at;
+	dkim=pass header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=G0Mxn2EA;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0753F606A31C;
-	Mon, 30 Nov 2026 07:50:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20D5B606A320
+	for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 07:55:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20D5B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sigma-star.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sigma-star.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ye1HxT9G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877AB1F00898;
-	Mon, 30 Nov 2026 07:50:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796025009;
-	bh=d/Q0/F4Xw2/Q1PUiDuMU54nUvQ56hzlxuYGI2t87ZEg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ye1HxT9GKXqdfA2pTiWiheN3E9idl1sPyBuhOhUDwjVJWBGZ7dVWz5XuMXMXc3Smc
-	 QMsuWRuQvq7Y+p99LyZgA10vCrxzJXLgyKOCiS6Hxfa5pJ9rvVm+tNMhtNdKAGGpoc
-	 ntkyIPKqxhl3ItsVuAQPs3JZyWzij7GvjuWazSHO93dhiLV08WJiWqgOYpRvEp8lWP
-	 eM4DS7EIpL3CkeeVfUh3eyRq14iUJtoWuT0W/4Ac5Qcdz3LoS53b+attsZBtcHP3GN
-	 G5BD+xJY8zrwbRIr2f47RBmGHT9H68SA6pdf8CART/EvKAynJwu/Ad2nsJ2aP2cpFV
-	 /Q8S3F6EHGOSg==
-Date: Mon, 30 Nov 2026 13:20:00 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Claudiu Beznea <claudiu.beznea@kernel.org>
-Cc: lpieralisi@kernel.org, kwilczynski@kernel.org, robh@kernel.org, 
-	bhelgaas@google.com, p.zabel@pengutronix.de, geert+renesas@glider.be, 
-	magnus.damm@gmail.com, claudiu.beznea@tuxon.dev, linux-pci@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, Ovidiu Panait <ovidiu.panait.rb@renesas.com>
-Subject: Re: [PATCH v7 00/14] PCI: rzg3s-host: Add PCIe hotplug support
-Message-ID: <aw0qaQUcLaumUi5i@debian>
-References: <20261019065025.2146539-1-claudiu.beznea@kernel.org>
- <179562868433.5580.1979396952125967073.b4-reply@b4>
- <d125e248-1300-477a-b60d-fc0842103905@kernel.org>
+	dkim=pass (2048-bit key) header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=G0Mxn2EA
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so103991255e9.2
+        for <linux-renesas-soc@vger.kernel.org>; Sun, 29 Nov 2026 23:55:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sigma-star.at; s=google; t=1796025312; x=1796630112; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OfI17SllQacIVJYxV+j7ZwXMZsC16PRyEwpCQgFlGSg=;
+        b=G0Mxn2EAKUCwMcYRXeh/eWMixdSFkFzP5fo+SMNJvf0IROgCqR9owcbU6XZdinn5uE
+         DYO7lqjv6nCzZR/L5dlNFfki4ovhYb7XiU3Y3cYIDpA5PqfFHp6454QfCySrrtXS0QPX
+         Up9WfWBfi0hR5RdiWmP1wq5BC0VutLWBcvEEps7sYguZyjCYsttoHuArpY1U5PMfyDtI
+         yIdm3BEf1GjUZ59aTTALvXm6kGc6wTE+J9sivur6ytNDil/ib8OD9MWY811xnpAM59V3
+         6D33JFZtBfALWMMo61nkYDOt1J8FjrabOgUpm2EaHkRYhNutqcGjoS3PoS4UWr4SHboe
+         dS8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796025312; x=1796630112;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OfI17SllQacIVJYxV+j7ZwXMZsC16PRyEwpCQgFlGSg=;
+        b=K49rakyso0S0Fyy7n8ZopZQ60gH5CipzCVTIpop5JEGB7ikxFWrjny1H+tWe3j09mR
+         /+oCwVd23GEur2uM7fEIXWeDbsezxRDqUw2XJGoVC7xPk23sWQ0gQ1gGJR8sf/lRJRk7
+         z+tKjrj+g3+hnlDwiDgx1tPA2lbLxYzQSOGDrZdAn1uS5+YToJ3cgPW70Aa0BoRc5ViP
+         mgA1OX1lsCZZNYs1aH0djC3ezxOLoXWSI+omU7NdrRh33z/rOioi+or55Bum/XEHcXFy
+         mpk9+j8P9V7V3yaw8eZqg3FAzgWbg5r4rZ8Xh7kXkaqlqXzTiY57wve/LGITGQYvaxem
+         SvEw==
+X-Forwarded-Encrypted: i=1; AL+hErHUn45ycqG3d8Y3FYynFlodnVLXVAb0psI+a/QD95ovqd0Dl6gISxAn/2ZR4pLnlIABzEAJ66NwiaY1KtNYDqhM2g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/SS7PZS0SsXdWNBJuv7mAusjm72fXojzKl9wtLEksWbJ6KpadF
+	efTZ/7gUWUWhNIDpXjOSaQlaA7eZWHISeH/itwF2z+EKM1ayWru1YG4kftYfUcMzdaE=
+X-Gm-Gg: AZFdTZff5/grjUWuwlsOvELtZUoQ/Nkjxc21QBy+c+oVNx9onGPlxihVEvp5d4m4veA
+	iwk60YlvfAgg1sexDUHfyLHey9Pciuwods2GLgoZQABBzirEE4xIGrT8wp+6AM43+0648fc/nEL
+	P7oSajf0Drr41mb5aybqxHgOSgMSMlkNCkWuSVwmCmYXpAWpaIDVl2Q+1OaHFT2BAaQQtBNAUyK
+	xtzUsAgr92U0fpEake3NM6De2wPwgyEeFUSGAUtX1cgCHt74F2+xpvm+fijEr8ADEMxMFH946uu
+	InV1UaX930xLA4zY/GwJ0eifkYcOKQy9fhVOuq28BuF5HEYoKWOwr/tMGm74BMQpo7VnCzvH+2L
+	sUJwv51uSXSvD1tj7D/CfYAu+GrDcoEYT2uQkOHqosN0tD/AnVqnnO14+EYB7TFxO/31efUFmBX
+	YoVwG1y1mEzy9Whue9+6X8ehHW0oL+XpqXGPuRt6JbixOJaRbFPAmmkdSLCObrKFHuL722XR7u7
+	CUqmS7cBwPjbP79nkNyu//byORWiXCNy4AzO0+VV3qcpKEo+ReLray9MKIT8lbeQTjgppouOazo
+	bb7CPPskfO9SUhkLO2DxhEGqwQHaaawTPs2CwKkHN6tbZF3EhFA=
+X-Received: by 2002:a05:600c:4e16:b0:4bb:6f77:1e35 with SMTP id 5b1f17b1804b1-4bb88810991mr691485695e9.21.1796025312485;
+        Sun, 29 Nov 2026 23:55:12 -0800 (PST)
+Received: from [10.115.255.165] ([82.150.214.1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4abbd84e661sm58763585f8f.18.2026.11.29.23.55.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 23:55:12 -0800 (PST)
+Message-ID: <f2916171-019f-4e9d-87d0-52c76f788fff@sigma-star.at>
+Date: Mon, 30 Nov 2026 08:55:11 +0100
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -62,68 +92,51 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <d125e248-1300-477a-b60d-fc0842103905@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] net: ravb: Honor the promsicuous mode state on device
+ re-init
+To: netdev-bot+sinfo@kernel.org
+Cc: paul@pbarker.dev, niklas.soderlund@ragnatech.se, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+ pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ upstream+netdev@sigma-star.at
+References: <20261130072856.16909-1-david.oberhollenzer@sigma-star.at>
+ <179602400313.3305.8034427961133358606@kernel.org>
+Content-Language: en-US
+From: David Oberhollenzer <david.oberhollenzer@sigma-star.at>
+In-Reply-To: <179602400313.3305.8034427961133358606@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Nov 26, 2026 at 08:38:08PM +0200, Claudiu Beznea wrote:
-> Hi, Mani,
+On 11/30/26 8:33 AM, netdev-bot+sinfo@kernel.org wrote:
+> Hi!
 > 
-> On 11/25/26 19:44, Manivannan Sadhasivam wrote:
-> > On 2026-10-19 09:50 +0300, Claudiu Beznea wrote:
-> > > From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-> > > 
-> > > Hi,
-> > > 
-> > > Series adds hotplug support for the rzg3s-host driver. This is a
-> > > continuation of the series John posted initially at [1]. Along with it,
-> > > prerequisites fixes and cleanup patches were added.
-> > > 
-> > > Series was tested on RZ/G3S and RZ/G3E boards by generating consecutive
-> > > link down/up events. The RZ/G3S has an I2C device which, depending on
-> > > the way it is programmed, it controls the state of the PCIe link. The
-> > > board has 3 PCIe interface: PCIE_SLOT, M.2 Key E, M.2 Key B. The
-> > > following script was executed for ~9 hours:
-> > > 
-> > > #!/bin/sh
-> > > 
-> > > echo performance > /sys/module/pcie_aspm/parameters/policy
-> > > 
-> > > while :; do
-> > >          i2cset -y 1 0x18 0xf4 0x8 # Link down
-> > >          i2cset -y 1 0x18 0xf4 0xc # Link up: PCIE_SLOT (NVMe Micron)
-> > >          i2cset -y 1 0x18 0xf4 0x8 # Link down
-> > >          i2cset -y 1 0x18 0xf4 0xd # Link up: M.2 Key B (NVMe Transcend)
-> > >          i2cset -y 1 0x18 0xf4 0x8 # Link down
-> > >          i2cset -y 1 0x18 0xf4 0xb # Link up: M.2 Key E (WiFi AX200)
-> > > done
-> > > 
-> > 
-> > Given that this series is already 14 patches, you should really consider
-> > splitting it into atleast two. Patches 1-12 are mere code cleanups/refactors, so
-> > they can get merged independently and you can post the follow-up series after
-> > incorporating comments for patches 13 and 14.
-> I agree. Yesterday, when I got your review comments, I was in the process of
-> preparing a fixes series (patches 1-6 + [1]). I've added [1] since its
-> becoming necessary for our testing (and Ovidiu proposed it like this).
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
 > 
-> If you consider OK, I can also add the cleanups along with the fixes series, thus:
-> - patches 1-6
-> - patch [1]
-> - patches 7-12
+>   - How the issue was discovered, e.g. hit in production, hit during
+>     development, syzbot report, manual code inspection, LLM or static
+>     analysis tool scan.
 > 
 
+The issue was hit during development of a new revision of an existing,
+production device, where an older SoC has been replaced.
 
-> Or go with 3 series:
-> 1/ fixes (patches 1-2, 4-6, [1])
-> 2/ cleanups (patches 3, 7-12)
-> 3/ link event + reset root port
+Bridging between interfaces worked on the old revision. On the new
+revision, multi-/broadcast frames are forwarded, but unicast frames
+addressed to the device on the respective other side are dropped.
+The silently disabled promiscuous mode was considered to be the root
+cause, the issue no longer appears with this fix applied.
+
+>   - What hardware the change was tested on. For driver fixes please
+>     mention the device (and if relevant firmware version) used for
+>     testing, or say that the change was not tested on real hardware.
 > 
 
-This one looks more cleaner to me.
+This was tested on a proprietary board with a Renesas R9A07G044L2 SoC.
 
-- Mani
+Greetings,
 
--- 
-மணிவண்ணன் சதாசிவம்
+David
+
