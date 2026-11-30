@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024007;
-	b=5ty2Oq0d4Hm1o2ya8GUV/FOJu8lcL/J2AhZcTA8HM8o0pDEDDp93mQq3LXFyJJqX9xVj
-	 rtyK0ZnKGmrOXaqbVYhRfdAIHE2VThvsoFMEhYbrTOjovk8RCi6C6gr3IOKU/ib9BycuE
-	 9Z6wCzcU5ElkUTIpbjl01KN7E4oPwuf/f7tm1EzmWyr8L0d44Dr984HmCQeGvx5IOi4Fo
-	 e3M9DV1HFJ2y60qW+bwwXOXPgRlAIAvnUAxTOkkDyrSPhpV5JXGyJOHuycFKP0/uclLMz
-	 +tSz9k5R1NQvlRkMrQWK+9NbT6E49FlKpUJ63qTvGrk3PzuMcU4DKBURl6GR7XjzuKw==
+	t=1796025010;
+	b=i3sCwPCehy2Z4YGuBCEzeqv6QFPfhiTOVhHcuQx7kWbYKiHZVLzfhNxGzGXs1DDtANGb
+	 Bt/451oiucFRjIrpx2iw06QONjC1HtxiZZ01T5BrzgpOocXsrMQ3eRZ0mN4fjrzCEICgB
+	 xMSaFc7fHlHrNhJlzxPvT8wS5RscK5LpHGkzf/SaPxzw5qRFVxlBFncBdElh6xLjuZyeA
+	 qPcQkvyhI4rC1cA3/0UoG5B4FWCQ3WTU3g9FX/I8N5k4Dd2FwPFDYd46lxTZkvaG2LBbc
+	 +Ww9sGXQ6bczB1Mlx6iKUafA7eejXiZWORW78/3QPCOtcrhtb2wqKnVfPTNw6/3OA9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024007;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=s6znNcl4saDoLlH5lpaMfXDjcWZOe0XRpY6bgQabrLs=;
-	b=AaS8sKYw2Y96ZEeyGrEZIKqpnnPG4jiXIxSEIlTK0e2tgW9r58Hhfdle5xO8wzFEygNU
-	 rvgPxUM83sbZzeWqugwkEX6vxDnrmyN8BQWzqj6GMYN3uT4JXfk3XCx2DusNejHTEH6WR
-	 8Kxd3v5d5CxHZHKKD6J/c7MyjJrBdInwbbLln6MHgy/K7W6byBtNlvwWrx9C8Z/TGRaTe
-	 Ns+3ktomQB/Cy7jWHvId5ZOfcDzbz1BzNzm0+nG8nDjcceCCDAQpLQXDqbMcwUWqA1xh0
-	 kpJ2gWCv4Kl02eG6l+KUKQYl4JoKBZVRTyultu1rHVj2GoP0c56lgByyEds0+qnO56Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025010;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=d/Q0/F4Xw2/Q1PUiDuMU54nUvQ56hzlxuYGI2t87ZEg=;
+	b=rZvSdLwWHCYMMUWpOBpQ+vvyLKikswEQAoRUVUV7QrdldOIj1zwkuiPHDMNxtyOpCKpv
+	 GXvFcTVpHXiDn/ilXKCzv9CAT+mCa+6hQ+w0Y5hKOtDHFCDIyjKUIn/adD2T4eu7JH+T5
+	 om/CQRRtNm0lByw4etnXg3k8uNLsdKhP61vWVwwcCAoHUAAcbzV04XiUnzgTexgTqsBZx
+	 qqwdR/Ywy/vvBeBPoXboRpEWXoEiLxNwgcD9kE217S3b5hxH2PfqO3aSCSl1AdS/g+XqQ
+	 xQiLYP1m0Qpgun6muEpRu7rmtMj59/oQxtapsPq9tyaokOr61o+ZCdzFSbhE65CR9Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=RIphXbPS;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ye1HxT9G;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB9B606A320
-	for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 07:33:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DB9B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0753F606A31C;
+	Mon, 30 Nov 2026 07:50:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=RIphXbPS
-Received: from killaraus.ideasonboard.com (unknown [IPv6:2400:2411:160:2f00:6854:c2c9:122:442c])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id BA6C24B0;
-	Mon, 30 Nov 2026 08:30:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796023847;
-	bh=VQGK+664ZUKiqny4Z3IYa+A7yUpXsk2FRJmWORAQ/rU=;
-	h=From:To:Cc:Subject:Date:From;
-	b=RIphXbPSJoSr3aVYOC2AuOTQe8d2O5lWbXYn2ebL4pnACoormQEg82JGxeFViZuGx
-	 LaRChP+MMoFaX3ZOIu3/1BCu9P2MeCoVeWZp6m3jvpN1zlVLwbWo3DL278nueEK0IG
-	 XQPIbwMFwoWxIy4AAwc/rI1e1MgyI2LYRW/RJO5s=
-From: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
-To: dri-devel@lists.freedesktop.org
-Cc: linux-renesas-soc@vger.kernel.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: [PATCH] MAINTAINERS: Retire Laurent Pinchart from shmobile-lcdc maintainership
-Date: Mon, 30 Nov 2026 16:33:20 +0900
-Message-ID: <20261130073320.64363-1-laurent.pinchart+renesas@ideasonboard.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ye1HxT9G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877AB1F00898;
+	Mon, 30 Nov 2026 07:50:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796025009;
+	bh=d/Q0/F4Xw2/Q1PUiDuMU54nUvQ56hzlxuYGI2t87ZEg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ye1HxT9GKXqdfA2pTiWiheN3E9idl1sPyBuhOhUDwjVJWBGZ7dVWz5XuMXMXc3Smc
+	 QMsuWRuQvq7Y+p99LyZgA10vCrxzJXLgyKOCiS6Hxfa5pJ9rvVm+tNMhtNdKAGGpoc
+	 ntkyIPKqxhl3ItsVuAQPs3JZyWzij7GvjuWazSHO93dhiLV08WJiWqgOYpRvEp8lWP
+	 eM4DS7EIpL3CkeeVfUh3eyRq14iUJtoWuT0W/4Ac5Qcdz3LoS53b+attsZBtcHP3GN
+	 G5BD+xJY8zrwbRIr2f47RBmGHT9H68SA6pdf8CART/EvKAynJwu/Ad2nsJ2aP2cpFV
+	 /Q8S3F6EHGOSg==
+Date: Mon, 30 Nov 2026 13:20:00 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Claudiu Beznea <claudiu.beznea@kernel.org>
+Cc: lpieralisi@kernel.org, kwilczynski@kernel.org, robh@kernel.org, 
+	bhelgaas@google.com, p.zabel@pengutronix.de, geert+renesas@glider.be, 
+	magnus.damm@gmail.com, claudiu.beznea@tuxon.dev, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, Ovidiu Panait <ovidiu.panait.rb@renesas.com>
+Subject: Re: [PATCH v7 00/14] PCI: rzg3s-host: Add PCIe hotplug support
+Message-ID: <aw0qaQUcLaumUi5i@debian>
+References: <20261019065025.2146539-1-claudiu.beznea@kernel.org>
+ <179562868433.5580.1979396952125967073.b4-reply@b4>
+ <d125e248-1300-477a-b60d-fc0842103905@kernel.org>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -59,32 +62,68 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <d125e248-1300-477a-b60d-fc0842103905@kernel.org>
 
-Geert has taken over shmobile-lcdc maintainership and I haven't worked
-on the driver for a while. Update MAINTAINERS to reflect this.
+On Thu, Nov 26, 2026 at 08:38:08PM +0200, Claudiu Beznea wrote:
+> Hi, Mani,
+> 
+> On 11/25/26 19:44, Manivannan Sadhasivam wrote:
+> > On 2026-10-19 09:50 +0300, Claudiu Beznea wrote:
+> > > From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+> > > 
+> > > Hi,
+> > > 
+> > > Series adds hotplug support for the rzg3s-host driver. This is a
+> > > continuation of the series John posted initially at [1]. Along with it,
+> > > prerequisites fixes and cleanup patches were added.
+> > > 
+> > > Series was tested on RZ/G3S and RZ/G3E boards by generating consecutive
+> > > link down/up events. The RZ/G3S has an I2C device which, depending on
+> > > the way it is programmed, it controls the state of the PCIe link. The
+> > > board has 3 PCIe interface: PCIE_SLOT, M.2 Key E, M.2 Key B. The
+> > > following script was executed for ~9 hours:
+> > > 
+> > > #!/bin/sh
+> > > 
+> > > echo performance > /sys/module/pcie_aspm/parameters/policy
+> > > 
+> > > while :; do
+> > >          i2cset -y 1 0x18 0xf4 0x8 # Link down
+> > >          i2cset -y 1 0x18 0xf4 0xc # Link up: PCIE_SLOT (NVMe Micron)
+> > >          i2cset -y 1 0x18 0xf4 0x8 # Link down
+> > >          i2cset -y 1 0x18 0xf4 0xd # Link up: M.2 Key B (NVMe Transcend)
+> > >          i2cset -y 1 0x18 0xf4 0x8 # Link down
+> > >          i2cset -y 1 0x18 0xf4 0xb # Link up: M.2 Key E (WiFi AX200)
+> > > done
+> > > 
+> > 
+> > Given that this series is already 14 patches, you should really consider
+> > splitting it into atleast two. Patches 1-12 are mere code cleanups/refactors, so
+> > they can get merged independently and you can post the follow-up series after
+> > incorporating comments for patches 13 and 14.
+> I agree. Yesterday, when I got your review comments, I was in the process of
+> preparing a fixes series (patches 1-6 + [1]). I've added [1] since its
+> becoming necessary for our testing (and Ovidiu proposed it like this).
+> 
+> If you consider OK, I can also add the cleanups along with the fixes series, thus:
+> - patches 1-6
+> - patch [1]
+> - patches 7-12
+> 
 
-Signed-off-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
----
- MAINTAINERS | 1 -
- 1 file changed, 1 deletion(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 0afa391498d0..d72996b3c0df 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9148,7 +9148,6 @@ F:	Documentation/devicetree/bindings/display/renesas,rzg2l-du.yaml
- F:	drivers/gpu/drm/renesas/rz-du/
- 
- DRM DRIVERS FOR RENESAS SHMOBILE
--M:	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
- M:	Geert Uytterhoeven <geert+renesas@glider.be>
- L:	dri-devel@lists.freedesktop.org
- L:	linux-renesas-soc@vger.kernel.org
+> Or go with 3 series:
+> 1/ fixes (patches 1-2, 4-6, [1])
+> 2/ cleanups (patches 3, 7-12)
+> 3/ link event + reset root port
+> 
 
-base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
+This one looks more cleaner to me.
+
+- Mani
+
 -- 
-Regards,
-
-Laurent Pinchart
-
+மணிவண்ணன் சதாசிவம்
