@@ -1,126 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054366;
-	b=X5REdF2vdqyEKhaQHfCLuDaJO3x07YvqNMcY2NlwKAT6Cfs44UovpsjKkl6m648CRaeE
-	 XO4+NSHMwqEQ8/tFVXUtROYMdsW+Gc+bZu1t7qxD60RfNKCz4DSX5ip80qpqhq8Huh/PR
-	 cDIlrZ+8r6IIm39QM32XlerOnqN0QhwqDDCfSaOD07GgqAO+VF9++bZuNNQtUqZRIwHC6
-	 qFf0QAT0d3BM2u+7Sq8Qip4UCx9+GQiSJFBy1Q7j9rCPZ10ndjFCbbbsZ9EWtX3JS3UYN
-	 xCqwUVGXJ8Bu6EMw+fVWHWzriOMf8Aq2F+vGtd3vSUnsgUhYmPGGc5QN8zgcwoKaHKg==
+	t=1796056175;
+	b=U5wLDZjki6WGbhmkmkKh+KnsZ1ah10Q7QYC1NSpvlY/OpIGHnvZFJ29NAvOKgmwQDmK1
+	 ZTylwrElumGYPlZSWSmIdvSIMeLb/kmY/CT5mUozfk4pRfAkVS+1tetf7KsasgipUKa1Q
+	 plV4j06r1VVObXnAWyu4OKZOn/040xYLuaZgG8fiunYaG1UJdR+/N9mu/NQAUroIrhria
+	 i36Ct5A0O/EW9wNQ4QnOewyHrJIGHsZqDVaQIVqkZJIrTSf/lWH955Q8s4WEfjIPEFFGM
+	 Kkp3G8zgETFDV0uuCKXUO6qJkKw5NBzBsVudz8ZvCwv6gMsriMEXIIn1FaIu/a/ug3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054366;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056175;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
 	 In-Reply-To;
-	bh=vfQo1/sUcGikHPvcypAUitaSqFxpZfcrU54GL0UZr10=;
-	b=pvxxPr5eysuqMMJjhcr+Em6Xzpo4wQwp/BXp5aCfY2PhxgzbpblmV6GXAGb87CWHFH/h
-	 u7y1s+nXSROENEohXYO9+AvSzHbQYl5vb75xgGlsQedwqZQ856kpxHnu4R07rXffKAvUu
-	 Z1MFBKX/ofnBOlTBEPLMMcZ117O4qaSOIPFrd7o+X0WiatAN6RDF/afITwkQcyoGgC7jd
-	 53lcf9isiDaXyEBB+QLmRMHzl3zXpU84C/IND07K1PmcCryolLX6K1ZMd1goaE5VQ5FLB
-	 EXbFJlRxhU4DT34Qr4S3wQMgGtZm1hTjZcyLu9NT152xWB0mvdqE+xLHAQG/Az810YQ==
+	bh=ZFJ4ujY4Ys48BtPj96Tf2Dls2E35AKjMEp/9UK4CuOU=;
+	b=umt8FNJ/vyRZ+8HUfVTDZurIuqf5otTsVRXRtxc83LZzqtiGAUTVrWBnZx7ZsjGiddyO
+	 F9uhN5CoLYBTudIzpaTbIOA0/wlTPj/YLEUy1nASIBdlC36pIpUA1b8Pus+badM+sn/py
+	 TFIVHPYIC2BfNg5lcOCjzUecCKL/oCn/FidjAlwRgFbxsLTKzRY4Dvp7hEjLZOVHYNUon
+	 9sv8f5OS8V/zWOx95iwGQOVZ78PJLW7dEA2SVicUVMVy4Gt7Ge3xflWSH3/e/ndOBI6qm
+	 3N1asaNKtUBZzsr6MZ1zi9L8SIfUswly8rHcdUHOPrTJnOWV5jgEMQEwpaC9tMlCh0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ragnatech.se;
 	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=ouCmhBQK;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="fgCwQj/g";
-	arc=none smtp.remote-ip=103.168.172.150
-Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=ivH6b8Jm;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=YDZ6L2zm;
+	arc=none smtp.remote-ip=103.168.172.158
+Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88AE5606A325
-	for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 15:59:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88AE5606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C956606A31C
+	for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 16:29:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C956606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=ouCmhBQK;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=fgCwQj/g
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id B85D0EC20B5
-	for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 10:59:24 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Mon, 30 Nov 2026 10:59:24 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=ivH6b8Jm;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=YDZ6L2zm
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 4FE7E1400936
+	for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 11:29:34 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-10.internal (MEProxy); Mon, 30 Nov 2026 11:29:34 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
 	cc:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796054364;
-	 x=1796140764; bh=vfQo1/sUcGikHPvcypAUitaSqFxpZfcrU54GL0UZr10=; b=
-	ouCmhBQKSfm6PwVYzhfcQA6mjpTHzZM2c1xtvpFko6NdyHSUDJy8qSjOWQzTH9AG
-	HDP24VZ8lzTebWBCOrzaXa5MjlMSC681iMo0AxgmyVsVjSR4DMQfvyH8PKmYVKd8
-	RBjTQOxpfngm8JT4INjQKLteyPzhm3jrDv2ZA4Hb1d/Yu/yZrWzzOTEHt2CWUGyf
-	vJ/XLlACNuxCa0s9pX5O+2507DTVifrUuyw8lRR4QZl3QdbkLzAPvz9KIswPqh/W
-	JMLTTi1T/M+LQY+gEXgRuoqNVBV+qCZ9xLjTzjIJx+2aROc50H1j3VTpQS/VNGtw
-	cHlkn8BzutefmEAv0ADllQ==
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796056174;
+	 x=1796142574; bh=ZFJ4ujY4Ys48BtPj96Tf2Dls2E35AKjMEp/9UK4CuOU=; b=
+	ivH6b8JmgUX1kcEgZ6QGBI+VbQp4BgK1Qv/tAmdTD+MX5kfyZKQGg9DumaXTwNoN
+	4nNOWYWj1JQTI7wHjXeucToG/jQt6vDtptwydvVUdMEBo9lkwQtFb58v8R0NC/8T
+	BRq7kFX37htlTiK147zts4uYOvZls1Bu+yE08rqbY7wo0BVBPdgBP4cQfrYv793B
+	4ed+zNJMpJnwVSIahzjXc++KwoRE1qvycnM0f9zW9KBLhmfQ6/P88KhH9j7Juojl
+	QSOe4Tt+n1Z700trzC4s9/AWp5l0VK5um2TQ8tVyb78Y+y17ztGPhjTrZ3K0Qf3S
+	SDCb+Zh/N3UMdE2wwGYSKg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796054364; x=
-	1796140764; bh=vfQo1/sUcGikHPvcypAUitaSqFxpZfcrU54GL0UZr10=; b=f
-	gCwQj/gK4B4MGqNcTDXb2F50H5kbnIr10x70Gw3Tg5fXTOeHleCBDiLTCmymMe4l
-	Na4ZKcxdIB70gk6SyAl2vaZjEwl2MWWmRVKnr5pju3lfzEHUYYdJQqBQc8xGjfvJ
-	wgyPqjooc8gknxAt+aE4zDAKd2sEcgip1iuf9WzdiQy0Njpk5fxy4u4plOHztfCf
-	BZVK2AxDAHYSjdeGxewthTg2wnZOXVCt73CQY/MggPsrbhvdjRrsrgd/ppFdIPZS
-	MCBT9CsTRxRBmeyUq/NVZJ+XfihSA5/JNrfBvO0XVxEJ9IjI/BMuZf/yHabjtG0j
-	p5VN0UbLtJ3KrTftUPEJw==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796056174; x=
+	1796142574; bh=ZFJ4ujY4Ys48BtPj96Tf2Dls2E35AKjMEp/9UK4CuOU=; b=Y
+	DZ6L2zmWuhDd/k7wikZs2lD+pXGyteyppGAKYozNXLzzvOEb44K2+BJJRC8BCf2A
+	D5r5HrPa/hh3DrtHcgWHrsFT5eHGVcBzU2GBGeCLtfuiA0uE4kfY786ZefM1yO+h
+	tHxDkxea93KWxo0613lA8W4HK0Tm6wvnEb/A2FOwC3Aqg77AN5DU14v7Ydi3I57F
+	Ul3rUDhMflTBzqZknZfogDjp/l2WEbYxD02tDxVba6RW74+WDd9wp+DDJTnZrGQ6
+	tgsEhGeF3tI+7IY4WOX80pL8EeOPrsYUK+5VkvbAza+xm0L6xg1IVFD6nJ8FFmNp
+	1V+CAUlCMbTth7bKj/WSQ==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796054364; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmQrcmVuZXNhc0ByYWduYXRlY2guc2U+;
+DKIM2-Signature: i=1; m=1; t=1796056174; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
 	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm2:rsa-sha256:dos9aE8uOc5410GQKcTirEDeHsv9T6uQAP3xJZbnnWdMnuH
-	Y1b8nmtwF7pZTcZ5EE35Piasrq5BcGvKAV0MXQPgyyzfudCkrzdSFO+BvwyhdynE
-	0Jm6EsbxNJlh7DWIc/Q4ciu09Frbj+/LHO36GfKL+VlbiUWp+mJu9bIr1nHWahQ3
-	tk4LmkHRIqNV+xewtoN3e8eHhxs0pXP7hpj+cHaQyv+1GVOlBXFRE6tUnePXOBxe
-	THjGLEYlfJfvCsg+8wTypdZVxM5UdH2xLs+pohrsjKt0CGZw6Q1Y4uNBp5Q1zQMk
-	NegVuLh3XZ4YPToFLd0CfCxi7T4rzepDL9PVPng==;
+	s=fm2:rsa-sha256:JV3GYWUt3jwr9irUZIcuisWqml6ylb0PXKbFwckD9STLyCg
+	CJGXEEg8OXyVYXjt1F1n9fm/aYHUTiqpuELaSrCFG60M5LcUZng20K0e07qTFAmY
+	pVYKbY3V5ASVBu70jtnIBAzvVpUwUs5F4yL0o956Ut7nFyig7PqD/h5QAVK7wQdm
+	4Pi41JTAZv52oW3SQyUdMc0ao5h2/ZE1LC+4HILBWg4wiHw6YjnGtuoQNviSJ6Ay
+	Q7fgCVXMhRnCHiOUVYGQyGiafGP8lxvObRjGS1pDXBdX5VQVhDRPkJtX+Teb5C8/
+	x9ZqPngHD7rCjInnWqAsNWaWw+JKKRdIkEJefcw==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=13;
 	hn=cc,content-disposition,content-transfer-encoding,
 	content-type,date,feedback-id,from,in-reply-to,message-id,
 	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:4PC+syQhwyfS+NuD+crWOZi1c3Rh8WI+8X2RJBAIXAI=:kQeaW6+tZFjkdKOqkO8yKNewACrYgWgttgmU/EDdxbc=;
-X-ME-Sender: <xms:XJ0Na0liL8xUV8vudcgosUIIQLdxJ-rkVm2K5IlNZLwuHITj1rY6Aw>
-    <xme:XJ0Na_1sfkx_f4xHNhH3H5I45UJFNOG9OmxSfPmSS4yTB_Ci6bNLOQDmFvQwf7K8l
-    HU3fdJOGNQWU6CZJ6KQod0-ekNzlGLZ5MAwyZkyjjhkICrqCkJVc0IJ>
-X-ME-Received: <xmr:XJ0Na00Gv4koWwfr5ND1duMXJMviiijhLbojib6NASJjL_MATumi1htllYdOh6bWlKZSn66BtmNo7wssA1-BLHmtilWK9kk>
-X-ME-Proxy-Cause: dmFkZTGu8yskZbE1Y/25qykPk4+9/e86tBCx5oNCoNaDuYk9+CoExgp4TXIAq4LnT50u40
-    l7wW1aXpjMS1hyj8RsUAqHSJ/HYnyO2ZI7VkE6/SOwA3HvPytnBZUoeB+R0u+ryi8LSL6D
-    NX5GVST2rO28m2+qRwqGfcXLGIi1ZnDswNnz5E8XlLONs/qq9fRY24AW/IH/+0DtGDyliT
-    EkKcC5TuURUI+sTiMDsqFBlHQHvuPKRCnCCxDGklKvS4RCAH8+1XQlwEwnh3UTelap7isX
-    IQTp4FSRL1J39+FC/A68zgV13zwd8W6Gv/5BdzMoRjDZVFbmD2T6+dXKZPj1B/GBZsSGZ9
-    pKepK3cPcvgJ4tNJp+bidmhaqxtigRiSdQFY1Izlveo4OYRaya9KUVhk/s20zwhHNSjLC0
-    TGCZ4mBcoyU66bShfkbIQL8HdHX+QRAGDEUZkXWdP0XO0jqf832X0rPJLrXyjht5Wbto5f
-    34Wvokhn3dZ1T3355L0qAQRYjKfCpHFzsVxb3eyRo5QYKyWk7LGNQSEUsdgvQ8LNfr5kWY
-    MIz11kRugsXTVOes7z13kj+U7Zsf/fWFvrnOjMcPzCI0u8avPnBns0W52cfO3AcjoBhPzW
-    GAq5erzrVi2VTz12UHRl5R6RraYhg49MEkky1L8jFNnFiTSU08vqR2UPmhjg
-X-ME-Proxy: <xmx:XJ0Naxq9rg3YswMnMtScUm_91fMTvuOpo3le7Q5eox5b0wuUiZHSwA>
-    <xmx:XJ0Nawi1YThNk87mAIrt7vouKHyP-vSkUKAxx3DBYSdjJlQDHcXXUA>
-    <xmx:XJ0Na9_5K6sgoqeXthI47e7brtGgme0-yJBUsZJJy123UVBO8ogk9g>
-    <xmx:XJ0Na8XtS6GuVYVOABgoYeW8dofKx2s3TL8qTX_moPSMnUYUH6yD5g>
-    <xmx:XJ0Na_c6PtCn85LnEeoN8f9pSVTUOsqFMiVgJN12cn3iBRnuaTfrTnmr>
+Message-Instance: m=1; h=sha256:A07fBUsqQUHUEnPja3No6QS1f3jCaSaoSA1U7K7Dh0c=:m6xH5cuccPYlB47oQC07XPwPieiVifABWqJRjdOinS8=;
+X-ME-Sender: <xms:bqQNawGMH1XJ0obNEvBAki6MCj7IG1VZqsKbPY25XP5Qmh-LZnX2VA>
+    <xme:bqQNa15p7_wIRTTohndDesxFJGJSJJKMMoC3ARBCwlDPrqtTMy-XL55nFkUGuwQ9X
+    qXM6ZzsCCIP1tkvCRqaBLLR9oKcjBOq16MLHCMgMrzXeD3-5AQ21ME>
+X-ME-Received: <xmr:bqQNa-mJ6OTeHBxcesTC9uzPRcZg_8LIUD8z5TQF4Cdv8kMiFJqt7oWNRwtgYCKiJg30t5aujV4I3LmCPOg1Q1Ic6KLC_EQ>
+X-ME-Proxy-Cause: dmFkZTGaKie21/XPxha+Ai7cTevwvZ+wpmT8utUe7SMeck7ShXlS5OVPNGnke+mMYu0LQm
+    3SwceN78rT+Sg2TO0S20i2rNNI+5cN6nTOc9lmZa/QJIeHnQNwsJXIsMuI0TOCQo/gWE6k
+    lX+rPC9qaR5k/FKsjLswlcHgGytsjwKwUw0KuTGL1rzIcPiNtVUY7ApvWyPQpTHOLb/eDz
+    zgZ7PGSqcpKSKAKnehqSTLKv6KK0921IX85M4onasgYh5bIVxfPFGdC7BpCme687HCLYtU
+    Z4BX5f/LnQ3NoSOlhxh3YjMeTBMBe3Ym4hyCuuOMZ16tusIHD1QxdueuAtbSLgGHizifIq
+    jQeW43UHhrk4H4xP+HwUdxYCnAkeqr1zUr2EAyyBEZTHGLzywRFtfRU9/NmQF0btGajjOH
+    8qGo3NUM71N3IHtkJRcoZFEgTmAhzBDe+vGRfBsOQWxWoYknj0nialpjTrX5vCfrnRR8bb
+    7rqUiU0/7Cmdnzejk3B0c0CaMOVFXJW7pKRGI5x7qHyd0F7y9/uRnKihZOg8c2fKgpsTp5
+    JXY06vh2MqnbL9+v8Hf58uoQR4K3DqtsEWlRTYEL1+t0WnlFEPYuffJkBJ4DMtCPgYvyR6
+    MI6fNiCkXA5YT6jqX760OsxK2106codjZet7Foc7TP/ECws5YKCwuPvKBFPQ
+X-ME-Proxy: <xmx:bqQNa44PK8T_qccj_G2nJTEeIJ6Y8xQonpXfAquG_183kebSB6K3rg>
+    <xmx:bqQNa3QLVQ08vAV72FyExNAnb2kSiMep6SKFd--Bw6XD03Uh3brrlQ>
+    <xmx:bqQNa-yPchUPsl80g96ry_YMY_Anxscl-_5p0BHaYM1S_ResoL39JQ>
+    <xmx:bqQNa3q4ZfhAkjU56E6U2rNUoO93TAcdyST29xVW8bR9lugob5Eofg>
+    <xmx:bqQNa5mdkdcMXW3zp16CwleKd7cgAG_Ap320IDKGPK4FhD3luBGH-m7g>
 Feedback-ID: i80c9496c:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 10:59:23 -0500 (EST)
-Date: Mon, 30 Nov 2026 16:59:22 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
-To: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Cc: Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
+ 30 Nov 2026 11:29:33 -0500 (EST)
+Date: Mon, 30 Nov 2026 17:29:17 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+To: =?utf-8?Q?Barnab=C3=A1s_P=C5=91cze?= <barnabas.pocze+renesas@ideasonboard.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] media: rcar-vin: Return unused buffers correctly
-Message-ID: <20261130155922.GB3157946@ragnatech.se>
-References: <20261121-vin-fix-vb2-v2-1-602a3d876853@ragnatech.se>
- <e44f2383-0a7b-411c-ba42-5f19156d2a08@kernel.org>
- <awmU8zyMfRN9teIr@zed>
+	Magnus Damm <magnus.damm@gmail.com>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v1] media: rcar-vin: Use V4L2_COLORSPACE_RAW for raw
+ formats
+Message-ID: <20261130162818.GD3157946@ragnatech.se>
+References: <20261127102942.2208296-1-barnabas.pocze+renesas@ideasonboard.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -133,104 +134,70 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <awmU8zyMfRN9teIr@zed>
+In-Reply-To: <20261127102942.2208296-1-barnabas.pocze+renesas@ideasonboard.com>
 
-Hi Jacopo, Hans,
+Hi Barnabás,
 
-On 2026-11-27 15:47:59 +0100, Jacopo Mondi wrote:
-> Hi Hans
->    thanks for checking
-> 
-> On Fri, Nov 27, 2026 at 03:17:44PM +0100, Hans Verkuil wrote:
-> > On 21/11/2026 12:54, Niklas Söderlund wrote:
-> > > Unused VB2 buffers should be returned with state DONE not ERROR when
-> > > stopping.
-> >
-> > Why? With 'unused' I assume you mean buffers that have no data in them, i.e. they
-> > have never been used to capture video.
-> >
-> > So ERROR is correct for that. The state DONE is reserved for buffers that return
-> > a valid payload.
-> >
-> > It's standard behavior to return any unused queued buffers as ERROR when we stop
-> > streaming. That prevents userspace from trying to use their contents.
-> 
-> I probably mis-interpreting the:
-> 
->  "I/O returns to the same state as after calling ioctl VIDIOC_REQBUFS
->   and can be restarted accordingly."
-> 
-> part from
-> https://www.kernel.org/doc/html/latest/userspace-api/media/v4l/vidioc-streamon.html
-> 
-> (also because I now understand a buffer with FLAGS_ERROR is safe to
-> requeue according to
-> https://www.kernel.org/doc/html/latest/userspace-api/media/v4l/vidioc-qbuf.html#vidioc-qbuf
-> 
->  "It is recommended that drivers indicate recoverable errors by setting
->  the V4L2_BUF_FLAG_ERROR and returning 0 instead. In that case the
->  application should be able to safely reuse the buffer and continue
->  streaming."
+Thanks for your work.
 
-I had a similar understanding but I'm OK dropping this patch. Thanks for 
-looking at it.
+On 2026-11-27 11:29:42 +0100, Barnabás Pőcze wrote:
+> In `rvin_mc_try_format()`, `RVIN_DEFAULT_COLORSPACE` is used unconditionally.
+> That corresponds to the SRGB color space. However, this is reported even for
+> raw formats, where `V4L2_COLORSPACE_RAW` would be a better fit.
+> 
+> So check if the adjusted pixel format has bayer encoding and if so, report
+> the raw color space, otherwise fall back to `RVIN_DEFAULT_COLORSPACE`.
+> 
+> Fixes: e87c1a81f158d ("media: rcar-vin: Add support for MEDIA_BUS_FMT_SRGGB8_1X8 format")
+> Signed-off-by: Barnabás Pőcze <barnabas.pocze+renesas@ideasonboard.com>
+> ---
+> 
+> This is an RFC because this approach feels a bit ad-hoc, and while it solves the
+> issue at hand, maybe there is a better solution.
+
+I thin this works and it solves the issue,
+
+Reviewed-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
 
 > 
-> >
-> > Jacopo, I'm dropping this one from your PR.
+> ---
+>  drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c | 10 +++++++---
+>  1 file changed, 7 insertions(+), 3 deletions(-)
 > 
-> Fine, thanks for checking the PR!
+> diff --git a/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c b/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c
+> index 4961d28f42c78..28573c0bde863 100644
+> --- a/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c
+> +++ b/drivers/media/platform/renesas/rcar-vin/rcar-v4l2.c
+> @@ -543,19 +543,23 @@ static int rvin_subscribe_event(struct v4l2_fh *fh,
+>  static void rvin_mc_try_format(struct rvin_dev *vin,
+>  			       struct v4l2_pix_format *pix)
+>  {
+> +	rvin_format_align(vin, pix);
+> +
+>  	/*
+>  	 * The V4L2 specification clearly documents the colorspace fields
+>  	 * as being set by drivers for capture devices. Using the values
+>  	 * supplied by userspace thus wouldn't comply with the API. Until
+>  	 * the API is updated force fixed values.
+>  	 */
+> -	pix->colorspace = RVIN_DEFAULT_COLORSPACE;
+> +	if (v4l2_is_format_bayer(v4l2_format_info(pix->pixelformat)))
+> +		pix->colorspace = V4L2_COLORSPACE_RAW;
+> +	else
+> +		pix->colorspace = RVIN_DEFAULT_COLORSPACE;
+> +
+>  	pix->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(pix->colorspace);
+>  	pix->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(pix->colorspace);
+>  	pix->quantization = V4L2_MAP_QUANTIZATION_DEFAULT(true, pix->colorspace,
+>  							  pix->ycbcr_enc);
+> -
+> -	rvin_format_align(vin, pix);
+>  }
+>  
+>  static int rvin_mc_try_fmt_vid_cap(struct file *file, void *priv,
+> -- 
+> 2.56.1
 > 
-> >
-> > Regards,
-> >
-> > 	Hans
-> >
-> > >
-> > > Signed-off-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
-> > > ---
-> > > Changes in v2:
-> > > - Link to v1: https://patch.msgid.link/20260828-vin-fix-vb2-v1-1-97eb1f4f75c9@ragnatech.se
-> > > ---
-> > > * Changes since v1
-> > > - Fix unused buffers returned in rvin_stop_streaming() too.
-> > > ---
-> > >  drivers/media/platform/renesas/rcar-vin/rcar-dma.c | 4 ++--
-> > >  1 file changed, 2 insertions(+), 2 deletions(-)
-> > >
-> > > diff --git a/drivers/media/platform/renesas/rcar-vin/rcar-dma.c b/drivers/media/platform/renesas/rcar-vin/rcar-dma.c
-> > > index 5e515d16c164..d3d1af47f8b1 100644
-> > > --- a/drivers/media/platform/renesas/rcar-vin/rcar-dma.c
-> > > +++ b/drivers/media/platform/renesas/rcar-vin/rcar-dma.c
-> > > @@ -1434,7 +1434,7 @@ void rvin_stop_streaming(struct rvin_dev *vin)
-> > >  	for (unsigned int i = 0; i < HW_BUFFER_NUM; i++) {
-> > >  		if (vin->buf_hw[i].buffer)
-> > >  			vb2_buffer_done(&vin->buf_hw[i].buffer->vb2_buf,
-> > > -					VB2_BUF_STATE_ERROR);
-> > > +					VB2_BUF_STATE_DONE);
-> > >  	}
-> > >
-> > >  }
-> > > @@ -1449,7 +1449,7 @@ static void rvin_stop_streaming_vq(struct vb2_queue *vq)
-> > >  	dma_free_coherent(vin->dev, vin->format.sizeimage, vin->scratch,
-> > >  			  vin->scratch_phys);
-> > >
-> > > -	return_unused_buffers(vin, VB2_BUF_STATE_ERROR);
-> > > +	return_unused_buffers(vin, VB2_BUF_STATE_DONE);
-> > >  }
-> > >
-> > >  static const struct vb2_ops rvin_qops = {
-> > >
-> > > ---
-> > > base-commit: aa0f4c41d4870a18e65772a1817af16427200371
-> > > change-id: 20260828-vin-fix-vb2-28e1bb24a618
-> > >
-> > > Best regards,
-> > > --
-> > > Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
-> > >
-> > >
-> >
 
 -- 
 Kind Regards,
