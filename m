@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024004;
-	b=v0JH1PwI93cmfnKKDcNkiAA4v7hdtcODupHheLI9Vx6Li8bBre91ccE/xTt26v6Az/da
-	 8Kzwd6ik5QwB1WLkc48gT/Kt3BZM9ezOBjI35v71+9QURtZyuz7lvjvUX6eHV7/I2B6Cc
-	 MbX8j9cZUh7NanXSruPJ3dgaaNVHsOHH0CdRM90Ile8Bgi7iyac4BFDWGdNyn2ivRnsOE
-	 Oqqcad7NZs4Pe3XkY3zbx4uSHgd8PYq3UJ3NQkQHhYzavIeMnNA7Hq5gMNm4kVOGaCerj
-	 NDOqCCfHlpIujkIwuLCSwZNWrP8qfORQO0k69NoYoRsNJ+SBpzInXs86b0+euswSPpA==
+	t=1796024007;
+	b=5ty2Oq0d4Hm1o2ya8GUV/FOJu8lcL/J2AhZcTA8HM8o0pDEDDp93mQq3LXFyJJqX9xVj
+	 rtyK0ZnKGmrOXaqbVYhRfdAIHE2VThvsoFMEhYbrTOjovk8RCi6C6gr3IOKU/ib9BycuE
+	 9Z6wCzcU5ElkUTIpbjl01KN7E4oPwuf/f7tm1EzmWyr8L0d44Dr984HmCQeGvx5IOi4Fo
+	 e3M9DV1HFJ2y60qW+bwwXOXPgRlAIAvnUAxTOkkDyrSPhpV5JXGyJOHuycFKP0/uclLMz
+	 +tSz9k5R1NQvlRkMrQWK+9NbT6E49FlKpUJ63qTvGrk3PzuMcU4DKBURl6GR7XjzuKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024004;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
-	b=nWD/fGcTKSZUUM+h81qNGGFPC7YSveixBa9mtNWzUd5vqdA4lDazpUuQYARMFmeCmqMf
-	 4nhincoISmVF2TnJZudwDVr15LhJmswBK3dOj9F42NJ4SnXn7ZmB6sKLR4GFCzXyln+OJ
-	 tP8SVBpRySQDBf1gZib2fJ4OXwrGO1sAllhMvkCM6gJWoLwAHIJUVlSPiUbaAmj+ajYMc
-	 FZK+QOIs+wCEpNmSUJg6FApoz8NJ77V/aIdIOckBaXFm7fFrG5R/2v62Jv7vuhI6/66sZ
-	 lzvGjYgRpQGM6FBv5oywMHJxafZ7YJIXF4mwgOd2izlgFkd0vpOhzLgPi2hxzoZNQOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024007;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=s6znNcl4saDoLlH5lpaMfXDjcWZOe0XRpY6bgQabrLs=;
+	b=AaS8sKYw2Y96ZEeyGrEZIKqpnnPG4jiXIxSEIlTK0e2tgW9r58Hhfdle5xO8wzFEygNU
+	 rvgPxUM83sbZzeWqugwkEX6vxDnrmyN8BQWzqj6GMYN3uT4JXfk3XCx2DusNejHTEH6WR
+	 8Kxd3v5d5CxHZHKKD6J/c7MyjJrBdInwbbLln6MHgy/K7W6byBtNlvwWrx9C8Z/TGRaTe
+	 Ns+3ktomQB/Cy7jWHvId5ZOfcDzbz1BzNzm0+nG8nDjcceCCDAQpLQXDqbMcwUWqA1xh0
+	 kpJ2gWCv4Kl02eG6l+KUKQYl4JoKBZVRTyultu1rHVj2GoP0c56lgByyEds0+qnO56Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gQo5/U9H";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=RIphXbPS;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5578F606A31C;
-	Mon, 30 Nov 2026 07:33:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB9B606A320
+	for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 07:33:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DB9B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQo5/U9H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 907E61F00896;
-	Mon, 30 Nov 2026 07:33:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796024004;
-	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gQo5/U9Hps28mhpo5puT8Hp6+T1jf3QyEfibSGXLOKWZFX/5OwHxgDbdAyGYbHLsz
-	 PZCH2ZBqtYssGqhsNcPlkiRl6sJ7z/JJG+53GWazvyOshHwUPWPDW8Ys6enmgc36fG
-	 Mc/mlUE0eDfdbQ+bc5hNX1xACu7ol5BxSySRLBKuOOluNtUbOtMA7O56Q3PhdNhXBj
-	 zOPpfV9GQTQhF7YmZP/XKOjq5mULyr0CEgQGttldyBX88IBoHv871LbtGDQA5e8Fvr
-	 IM0f/mKPC40TUkJjHRj0GklHndAfFwOcZPasi5B7o98PJrvW3pZi51kqNfGaFk0lRu
-	 EJV1BL2V+3kcQ==
-From: netdev-bot+sinfo@kernel.org
-To: David Oberhollenzer <david.oberhollenzer@sigma-star.at>
-Cc: paul@pbarker.dev, niklas.soderlund@ragnatech.se, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-kernel@vger.kernel.org, upstream+netdev@sigma-star.at
-Subject: 
- Re: [PATCH] net: ravb: Honor the promsicuous mode state on device re-init
-Date: Mon, 30 Nov 2026 07:33:23 +0000
-Message-ID: <179602400313.3305.8034427961133358606@kernel.org>
-In-Reply-To: <20261130072856.16909-1-david.oberhollenzer@sigma-star.at>
-References: <20261130072856.16909-1-david.oberhollenzer@sigma-star.at>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=RIphXbPS
+Received: from killaraus.ideasonboard.com (unknown [IPv6:2400:2411:160:2f00:6854:c2c9:122:442c])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id BA6C24B0;
+	Mon, 30 Nov 2026 08:30:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796023847;
+	bh=VQGK+664ZUKiqny4Z3IYa+A7yUpXsk2FRJmWORAQ/rU=;
+	h=From:To:Cc:Subject:Date:From;
+	b=RIphXbPSJoSr3aVYOC2AuOTQe8d2O5lWbXYn2ebL4pnACoormQEg82JGxeFViZuGx
+	 LaRChP+MMoFaX3ZOIu3/1BCu9P2MeCoVeWZp6m3jvpN1zlVLwbWo3DL278nueEK0IG
+	 XQPIbwMFwoWxIy4AAwc/rI1e1MgyI2LYRW/RJO5s=
+From: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+To: dri-devel@lists.freedesktop.org
+Cc: linux-renesas-soc@vger.kernel.org,
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: [PATCH] MAINTAINERS: Retire Laurent Pinchart from shmobile-lcdc maintainership
+Date: Mon, 30 Nov 2026 16:33:20 +0900
+Message-ID: <20261130073320.64363-1-laurent.pinchart+renesas@ideasonboard.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -64,26 +59,32 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+Geert has taken over shmobile-lcdc maintainership and I haven't worked
+on the driver for a while. Update MAINTAINERS to reflect this.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Signed-off-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+---
+ MAINTAINERS | 1 -
+ 1 file changed, 1 deletion(-)
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0afa391498d0..d72996b3c0df 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -9148,7 +9148,6 @@ F:	Documentation/devicetree/bindings/display/renesas,rzg2l-du.yaml
+ F:	drivers/gpu/drm/renesas/rz-du/
+ 
+ DRM DRIVERS FOR RENESAS SHMOBILE
+-M:	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+ M:	Geert Uytterhoeven <geert+renesas@glider.be>
+ L:	dri-devel@lists.freedesktop.org
+ L:	linux-renesas-soc@vger.kernel.org
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Regards,
+
+Laurent Pinchart
+
