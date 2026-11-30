@@ -1,110 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032786;
-	b=nUXTUQ3QJDCwcKvXb6VEzKly/FQ0NvIHg6rA91ysr74GkzBHTK8HwTO2z/JD0D3eOAH/
-	 g+AfXJgwYbD3nWxGj65VWZbUP0E7BT2IEo2nBfqv6u9o07iwss7triNkHkV5mXYQydfP2
-	 KfVIosAws//3PhBXqWidKqk9cGKjwhuFKAZafsa3OXC0jkkhhGj/JOzW1ov9Rejizvmbc
-	 jb8ikOcnKC8Ba6lrfj/vER3YOqE5hYUunU3aJJfOFFzLWMINxzdkZkVl+b0USY3Yy+3FL
-	 11pXC1KA88NXEOccDJZjQ4HT8cuYLr7dkdEnOLB9TXrutTemDcvKQfeU4SLpzALwdHw==
+	t=1796033050;
+	b=hxkWeqF5OrY8pQXb66+9I8ONBV4bSs2APHHCuxbReje3wTP0wZWBTJpk9XC07A+F056C
+	 aTvlCxV7j3alM9hAdSWOBk9hQTeWvM5fDvivw4VxkXowY8jmOYxGHUTnBZ2Xhzh6Ghjem
+	 rDFj4qaUuDWf2YnffK3Ej/pEotIXfsHTv5s1wb16ii4nm0vRNg3oLbO+Hk7OcLq5EXgPL
+	 0ASe6/qMWe+viLN/Chwoxosofwx5JelUUAG5PoAjCx9yphamrQYyLMTtvKNo4IkAJPLf4
+	 LxnMZd4ELr0+5JIzEXOI5nksyp4JwXmrv/lnQmMYpNRPGOk7JtbkCn71rWo9Aks+TXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032786;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796033050;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=NxkO1EuZVIPPLP/hCNMi5HJGlHM7jvqkk7veYz6tLEc=;
-	b=OrXXBzl6MiCTHj1byO0M6TuOfuYdzQMld1Ko4+7mv8ntZ0Rx/n0oeFCHZdkiHChEy8BH
-	 JSIP4IrJQc1vnNRw3ArBNwskFnYsHnogysRd3jbd3EVtk52ngme42GDqVvabe6zqZD+hh
-	 zAiCX60Z9C3TrXI7Kb6oxkhbGrvZtzU2UZBVc3EPoorNOJfAHJg5f+BP6oseAWmf6DAt3
-	 jAvxOhgYxFvye92lLkesm8NIkAqponMytXadPXc1Y30yR4G7ATGe3+ZLx/zfX3eW2HZu9
-	 hAaWbQ22uN90dvw5xAiO/a/B/yHOUkqF2jUoiurvjGjM15/Jn0O6ZTUwIG9/T24wd/g==
+	bh=pJBI1TU8X2Yd6dT1Y316pE0csctQ95y6rByMRdzAMfM=;
+	b=uZ2eixbXO7KQ/tddw5Zwy0QGO4WWl/9B8vNKuNdtP48LIOI4b19QXVkJQB6B5a+mHvJx
+	 EmVt+WJZTgZL7RMYV9dlvHQVfflnsnQzB4HPgVLRppOyc9KW0mi/jHFUYAGaRZGd0jqZn
+	 u0W67BTg/mjjevOc59wsgS+HLVKSwtMFBNEcbNsS/Pp84VTdEO+baRxo6rRe3a0trb57n
+	 s1uF4Dno2C2ycAKZz6zqg5nksr48EELwtU4LJeDz79KtfRFeIlhbPvw3lXk1yGlKHyMNx
+	 7rq2UrvQpdp9ag63HmwgXNA8Rjy+6NxhRa0MphmAev7Scb3s984NVHC3c2E3mEf11lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=glider.be;
 	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=GyMtcf6p;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=RJKsSQzu;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=C2Pj9FzU;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=PmORsWtW;
 	arc=none smtp.remote-ip=202.12.124.143
 Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67198606A332
-	for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 09:59:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67198606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7737A606A331
+	for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 10:04:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7737A606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=GyMtcf6p;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=RJKsSQzu
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=C2Pj9FzU;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=PmORsWtW
 Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 7CE531303362
-	for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 04:59:45 -0500 (EST)
+	by mailflow.stl.internal (Postfix) with ESMTP id 5B9901303469
+	for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 05:04:09 -0500 (EST)
 Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 04:59:45 -0500
+  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 05:04:09 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796032776;
-	 x=1796036376; bh=NxkO1EuZVIPPLP/hCNMi5HJGlHM7jvqkk7veYz6tLEc=; b=
-	GyMtcf6pHfzcwGKaecvQvbxhnjtL//oBsXrP6I1M01PpHBVD2m2/YzQZYHP73zGk
-	nEEteCPM2fWsdr2JiVX6MFpm870fligGXPEG5X6ulTmRgTP2PUs/6Y5KIr3Ftv3z
-	Ozj2a/BMAL3+tgjBPRbq9KlUGSUpm9nY0JweJqKZd53ZLQ2oU5zMDS+n/5EU7jfM
-	w92VN2ZgfsuPnuwe6ix8d8qXqdiSLYoi43bUfYiTSDbc8we/24K/cunEN8INFLhg
-	kdqmRzr+Q0HRIC1tUwavdNZuDpXe51afUWi/Am4ed45KhO6fOGZ8UmIusgYXx7j1
-	eoYG/jMcEdqx0f0HwCLJLg==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796033043;
+	 x=1796036643; bh=pJBI1TU8X2Yd6dT1Y316pE0csctQ95y6rByMRdzAMfM=; b=
+	C2Pj9FzUDLYUOovXOBtpltg4qRBeX+QP8Fv4kVUaHqk9abD7UQkIDjamMI/8ut0Y
+	QBMVCFAKLOzDUM+ZBWfxuiEN4pCxBfNp25UK+PjCo1f7icwOqo2Js8kqSMs2iy4e
+	6gzqqbrsfZiXTUc0PoPQBfYiyi6OF6/YrVfIOeetzK6TB8exQKAjd1ons3zSXrPi
+	D7YFHIjA3Iz+Gf2vgPLzWeticv4am2ruvnW/vFKWHa6ytgUYOIBYe+zbqZm21yME
+	rGrcYryAPumjjeBNmupOZC4xUyXcIUyvbyn/cnkQDvCohQL7WuRYRyhjD+zIcfAj
+	rtE2XUwR3kAqn7c13kzJUw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796032776; x=
-	1796036376; bh=NxkO1EuZVIPPLP/hCNMi5HJGlHM7jvqkk7veYz6tLEc=; b=R
-	JKsSQzuC+r6tLv6TjMcxVl13Ip+lPwcZIq5hmb3nkEDWORqZOCu18/emo+fHOV6r
-	x2xEqdjdxioG4A3Ee2P+ggYXHwDFQIg+ln+StU+7FpYKPTUArtzI2dm6H29tSjPi
-	GK8T4wjeZ7ojPNXbaMjRuoUv8k5QHJH1/MeVwAhqAaREOtqPz1u59Axrjdsu+GVV
-	7o0hqITZTm98pUKY/CSgV1YXpezDbhwC3uaM2WG5C9BW/4eZ8YUCEsWCah7uS9MH
-	UyWiimGA6xjBaLQXz+v7ckVc4RmIiy3RWKtc5fwZsycIzKSNxPaUf0MxAJlsijgV
-	AHIAPKzPUhwx519G/BUqw==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796033043; x=
+	1796036643; bh=pJBI1TU8X2Yd6dT1Y316pE0csctQ95y6rByMRdzAMfM=; b=P
+	mORsWtWT8AdkmSkj/RIkvsBFSx0QWke3M9xk7UKFFlQ6aSx8LClF1er9Nsu9MYwy
+	NQepoeZtVpGeQbd+7gzRHSP5j50uscLa1umuCcLd9VJZUvKXGxE3/qBvylRAyqpY
+	Hbmjh/hiZOg9u2bR2W5wetHfnoKMu5p/wSQivJisGA6w4kvwemQ0DyYuOqXw0X6U
+	8vOElXH0IA/mUrH9x2IFePIkegf5th0RTDbZtqvtsPXnrNGgeMco7v+icPQmTyE9
+	ULtS7xXW8Z5vijY9flDs0l8l/EhK9Hkpc5whwIMeTruifx0ttnxQEWbx7bLrTMLC
+	5QIp+C8LiufmBQpaMAoCw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796032776; d=glider.be;
+DKIM2-Signature: i=1; m=1; t=1796033043; d=glider.be;
 	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
 	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:JLaRqCoaTQUppW6GybPFltYxz0lhmoGdz8kvXlhTp7hKtKa
-	B9b2RP887HBUoljvGSZxh13RFJq6eBOfDpWs5DW+aZNMjRLZPRe+drMAOmgsAh+2
-	BkB3yBghlmiM+oNUMl/5ztfWPJpB9m2PHXUgYCp9LZ2VRxsd+XRRtVXz8k7YFzxv
-	hB/8YJ/jpW/sDT2RzAB1FQM/+UtAlotXMJFoaE1jDacSKap+hnJC19iQ/kSP9Kc6
-	lD7YHiJekof+JNs0BKxsH2AECVJfArH22/IpRnmcvlaXSgB5x7DcRKT9m0cOHivb
-	WwaM9U4SCyoqvw1xCHxEI26s51GIPxEbxiX01cg==;
+	s=fm1:rsa-sha256:LrjkGa1a1tzF0YnrQMI16F8o02jCtOmKECP3JbSQ2JfXO3Q
+	LOE1a5+v8NEsBourTnkQNCIZpFOZWLqHWvy3V2lgdJLqjozAfGfvnyP8wIp5OL61
+	2ezWAcMb9QgBVtkRF04NAfpHJ7C/dhYjp65Y01lWSUXy3gXOTVfMjmjt4sPl3L1C
+	CNd/honvYqPbrE7sRPlD2p2QfUdNNea1z6E5ZaJ3bqez69/GDqfose8sTJYiNHlP
+	jJVlY928L9PGsF+HxgoEa32ihn5z8Xe9f6u8MywTbLCGwH1TXgYGXnlaUoB1Dy3F
+	qfephad0ulhbcKMywoYKjxwXduLyrDf4HpS0w3g==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:A9h9qRSqwL2oj7DZc1RXXAlyAIyaRnhwST69XIIpGrM=:XG+ZNwwVONmI7vDxfYGwFNGWuB8zsW94Xmgc0O2CGr4=;
-X-ME-Sender: <xms:A0kNa9Yf_a0IwDev6s-pErd33rGffFELY5030n8I0ofUIZfICp-xhQ>
-    <xme:A0kNa_OlN0iIJX_FlXP21r0jnd6DpU06neWNR3HjFEyeuvOceO2MYlotMF8CVFie-
-    wyTrCeM16KrwRjxaytZ1nPrrDQK5L6uFu--kGVRei-cTJPvTdSDpEc>
-X-ME-Proxy-Cause: dmFkZTF+xlKuuAsalQmiVruvvMLHOBHUC7g8U18QNXONU0rPx2dqNG0xsfiWwOAeZQRcGM
-    Vf/vPtSO/MMWf89bYh2aSncke/toO3PfTv3K0zZ2ihh0OlQLcO4/mUdPvrBwzritpOwY99
-    HwyPjLgMLAUYocwaYCsq+Wlfxec1QvbfzVLn1oeB5hECRFeOY4cnODQq8dAa6X5Fei57mF
-    Fv4UoaMKpanqn7K/lvsKHKJ3Ge5WfyA90ebycidTBlqgaBpq3v1Cv21Eukh7+RbWI4EMa5
-    /zjAQ3MRWjeZVzudcEnosm5L1KlQyGLknmWAZfO4HqyAVHf4JO/o2YqtNNsogA3T8nRwKs
-    v3+I0+80ZICC/pjtR2JqwMbCC4AyI/kjzTRop4f3QBjTXCnMJ40b5igbW7Mzo2N+SP9wJu
-    28kbJwLKwIavRlbYfNuWpHNMfqb+NfwCBVcym5JAIKkR3Vx712dgUB9AdxEFYs10TpFfcq
-    CDYiZNrWvlKpOiKaph24B918xY5hRHzhNuHpMWk5O7mIfozicLd29E3j2cge8E6sx386Ao
-    wuVChaqyHw/rITkFShI6049xAFUVdprgYCaqumjQ/FZko0ZttIHiaHDh1ScKf9BfLYsKQG
-    4RG/7aAKcN+NRUBjPKA7lKzMzbLTUJXc0kO2S31EnYO0sdp6D9KrMGIZH7Ew
-X-ME-Proxy: <xmx:BkkNa3GlhIiIt_q1CBplgZUCesqk9llKmiRQUIAePGk8A51p6lBetw>
-    <xmx:BkkNay010K6eFh4JVTlKNDc9jvaLMaErzdEO2lT54D6-SGCrQTH4AA>
-    <xmx:BkkNa_8t5f8JSINYuvoJXNBXjDlhMfe-EwpBtXo5i0dpI-WaNuW8Jw>
-    <xmx:BkkNa1H7YTaTxw5UCISTGjxi8A_QyZ3L2uhbjGElOLQztYhrceCulA>
-    <xmx:CEkNa1Jg4Hv4fYIRnFFR9nWLmZRaP_NW_NLQRgpcxqeSwDccULh5yQxZ>
+Message-Instance: m=1; h=sha256:ZrLoqNZaPR0VESyp1670meQtKr5e69UMQd7+/DMfsXk=:x4qBuRA74+L65/l7vDx8dcCNH2734Uw4lFXUL/woo40=;
+X-ME-Sender: <xms:D0oNa7aoEjT0fsWRh8IpW1Yg34WkXFayxD6Urg6TSLNbA8zUkk7Ziw>
+    <xme:D0oNa1Mt3Ca_Z1WSh-P8IKAXG0SEGaVZjK4mPHzIijBcxeH5b0ZcHJ-MO22nBMo_w
+    cn3OtIOHoOJ1JM4bLKgo0TtqL5l7f1_2ovPdiQ5RfzRbb4HY8G9V5Q>
+X-ME-Proxy-Cause: dmFkZTE63Xyw7nA/9VUVUDV0XuQkxdQhei826S6XbepIIHrq9cioWVi7BUT0hzeRvF2EGo
+    cRsbWptCQv+xZVglQG52H+IiQ8DsCL0F9CQgZIQlZVNYv7X+9GOuXeR1c2S/fS3kJBUN10
+    gz6dKfzlW05CSe6r539xv/ZuUGYau5KRMF/+OlQwlrZH+DirzcX0LlGNxwuNUb6/N5hEm9
+    dh5n98OfelU2qKuOuBJyBpV1H9aRi6HSb4/e/Nd69DGpf9/q7ioKZBuJmev09IciuwdJKt
+    P3X0sWkpRCTwZ9rjIAM/oZHmF6iAczRfq6DZm2OlTXwhUgXpCCw81QRpfRJV3y1omj3tW7
+    O4b4ArPrMOEdJKwLd21mgmiwsYbC2VADPWsI4Ejx1QvvovvCstuLnKn7RJIO9iH8nnjDTL
+    jDDT3Jx+UUZ+RSKXOKxtr2Khg6EQTp41MPLJyzlZO0FrR65JXW03aKkLIzmZV9ptonSQEY
+    YEPIr7l/ueQ1kGNuYFKwzPBsJxmyRlMTUV9fQb0BGBizNrPQxCgm9Ubp29S8VkKRbCQRYP
+    TheQiZJ29m+eWhWPWxj9I9KrL4A7EwetstV1VQNX37B/2mAWauxgJz3i/oSrW1QlSEpBkY
+    NQVo3B5RlwW93mixlKr4vLXI7OoKQj5J3s0naOrdj21pfl/RdzG4XCp/Fwfg
+X-ME-Proxy: <xmx:EEoNa0-EUIVAiSEHd8KSxPmdRpSaraew4ejcX627Bi3wqtw55fK_eg>
+    <xmx:EEoNa05gbVdkW9rnD0jCWy0aY2fUOgWGgApN7apcOjb1dLu7dV48mw>
+    <xmx:EEoNa1nXenMsiRebeO5KtMNy_Y0twYjLgynKhfED97TRGlbrS2CGaQ>
+    <xmx:EEoNa_EsTJ-mMCD_r9OgMV_8RVpd2BD-9IZfnzRbrXQgTQ6c5l6hcg>
+    <xmx:EkoNawdTsGI_9nWsVABto4ajNAv0EA_LFmPMB5C_y6T6kJcVsYcoIO-T>
 Feedback-ID: ia0f84a9e:Fastmail
 Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 793D3F8009E; Mon, 30 Nov 2026 04:59:31 -0500 (EST)
+	id EB842F8009C; Mon, 30 Nov 2026 05:03:58 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
@@ -115,73 +115,67 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AXa3aoVbMWWF
-Date: Mon, 30 Nov 2026 10:59:11 +0100
+X-ThreadId: ALqTCW52J4gV
+Date: Mon, 30 Nov 2026 11:03:38 +0100
 From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Manivannan Sadhasivam" <mani@kernel.org>,
- "Claudiu Beznea" <claudiu.beznea@kernel.org>
-Cc: "Lorenzo Pieralisi" <lpieralisi@kernel.org>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- "Rob Herring" <robh@kernel.org>, "Bjorn Helgaas" <bhelgaas@google.com>,
- "Philipp Zabel" <p.zabel@pengutronix.de>,
- "Magnus Damm" <magnus.damm@gmail.com>, claudiu.beznea@tuxon.dev,
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org,
- "Claudiu Beznea" <claudiu.beznea.uj@bp.renesas.com>, stable@vger.kernel.org,
- "Lad Prabhakar" <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Message-Id: <30b8a78e-6c0a-4c82-9992-82db173fda1b@app.fastmail.com>
-In-Reply-To: <aw0ilS-KC-QhAx9T@debian>
-References: <20261019065025.2146539-1-claudiu.beznea@kernel.org>
- <20261019065025.2146539-3-claudiu.beznea@kernel.org>
- <179562477303.5580.355686478965853081.b4-reply@b4>
- <f4805e08-06ac-4668-a081-668b180422f2@kernel.org> <aw0ilS-KC-QhAx9T@debian>
-Subject: Re: [PATCH v7 02/14] PCI: rzg3s-host: Fix runtime PM handling in the NOIRQ
- suspend/resume phase
+To: "Jiawen Liu" <1298662399@qq.com>,
+ =?UTF-8?Q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+ "Rafael J . Wysocki" <rafael@kernel.org>,
+ "Daniel Lezcano" <daniel.lezcano@kernel.org>,
+ "Magnus Damm" <magnus.damm@gmail.com>
+Cc: "Zhang Rui" <rui.zhang@intel.com>, "Lukasz Luba" <lukasz.luba@arm.com>,
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <09e5486d-b13a-4e26-85f4-a0436d117d52@app.fastmail.com>
+In-Reply-To: <tencent_1232B47EAD6812F24557C6090AF0E457A805@qq.com>
+References: <tencent_1232B47EAD6812F24557C6090AF0E457A805@qq.com>
+Subject: Re: [PATCH] thermal: rcar: handle runtime resume failures during probe
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-Hi Mani,
+Hi Jiawen,
 
-On Mon, Nov 30, 2026, at 08:18, Manivannan Sadhasivam wrote:
-> On Thu, Nov 26, 2026 at 07:04:28PM +0200, Claudiu Beznea wrote:
->> Genpd should also enable the power domain before this driver's probe().
->> Genpd calls genpd_power_on() through platform_probe() but the clock power
->> domains implemented for the devices that uses this driver [1], [2], don't
->> implement genpd .power_on()/.power_off().
->> 
->> On platform drivers probe:
->> 
->> platform_probe() ->
->>   dev_pm_domain_attach() ->
->>     genpd_dev_pm_attach() ->
->>       __genpd_dev_pm_attach(dev, dev, 0, 1, true) ->
->>         if (power_on) {
->>           genpd_lock(pd);
->>           ret = genpd_power_on(pd, dev, 0);
->>           genpd_unlock(pd);
->>         }
->> 
->> 
->> pm_runtime_resume_and_get() calls genpd_start_dev(), which is, for [1] and [2]:
->> 
->> genpd->dev_ops.start = pm_clk_resume;
->> 
->> This enable the clocks for us and is what genpd calls on its own though resume.
+Thanks for your patch!
+
+On Sun, Nov 29, 2026, at 14:02, Jiawen Liu wrote:
+> rcar_thermal_probe() ignores the synchronous runtime resume result and
+> continues to sensor MMIO and thermal-zone registration after the PM core
+> reports failure.
+
+This sounds like the failure does happen, followed by Bad Things.
+In practice, pm_runtime_get_sync() cannot fail on R-Car systems.
+So please write "If it fails...".
+
 >
-> Ah, this looks like a broken design. A genpd power domain must power on all
-> resources required for the consumers to work in its power_on callback.
-
-You are talking about powering the domain, through the
-
-    generic_pm_domain.power_o{ff,n})(struct generic_pm_domain *domain)
-
-callbacks.
-
-Claudiu is talking about starting the device, through the
-
-    generic_pm_domain.gpd_dev_ops.st{art,op}(struct device *dev)
-
-callbacks, which are called from Runtime PM.
+> Use pm_runtime_resume_and_get(), which retains a usage reference only
+> after a successful resume. On failure, disable runtime PM and return the
+> original error before hardware initialization.
+>
+> Fixes: 51d45d25948b ("thermal: rcar: add pm_runtime_xxx() support")
+> Signed-off-by: Jiawen Liu <1298662399@qq.com>
+> ---
+>  drivers/thermal/renesas/rcar_thermal.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/thermal/renesas/rcar_thermal.c 
+> b/drivers/thermal/renesas/rcar_thermal.c
+> index af6d09a75bb61..c6535b9cdd0fe 100644
+> --- a/drivers/thermal/renesas/rcar_thermal.c
+> +++ b/drivers/thermal/renesas/rcar_thermal.c
+> @@ -414,7 +414,11 @@ static int rcar_thermal_probe(struct 
+> platform_device *pdev)
+>  	common->dev = dev;
+> 
+>  	pm_runtime_enable(dev);
+> -	pm_runtime_get_sync(dev);
+> +	ret = pm_runtime_resume_and_get(dev);
+> +	if (ret) {
+> +		pm_runtime_disable(dev);
+> +		return ret;
+> +	}
+> 
+>  	for (i = 0; i < chip->nirqs; i++) {
+>  		int irq;
 
 Gr{oetje,eeting}s,
 
