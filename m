@@ -1,111 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796030720;
-	b=OJWK13EYINiK6kIYNGrZMNHpn9fontTjYSN8zw4wlnylKmWojG5st3JdqWL6EwELAM8d
-	 jixkeK7CrRvn3LSsKLXBRfqLo/IKk9/0X44ivxNlmdUBcAyLyJZfsoTDStLI2h2LkyRFW
-	 xl1hZfwkZdXJD6q0TkgVQuzYMZzmzAPxZG45oy/2JSW6l4DhvDGbCzR6ZTZj/Rl1x542x
-	 oXIv1/MsK72GNZ3x1ee/ByiyTBqbUM+lbQLYwBCtwcWnqD+g0KJ6mXCyBTLGika44v6/i
-	 HkMyYGOpKDhW0+7vODmnsPJaDzo52fOzruiQ5N46TIE4lY33N51KWbvtg6unbx/khuQ==
+	t=1796032206;
+	b=wnxFmkoNwMrQKi6tc0qE1HwLqE0K/PzatxOY/IYcsHNOMQpFUUZ2rljqyD/4+QGQQV++
+	 Vk8o/1W7rMkVAokhKxA3jKmPdVu3WX28hoU3lAoCEXV428qWv94DNJBx0I32cgrUotnRr
+	 3gXDrC6LhC9EqfT/S/y9kz5MuGGfDIenbGIwAZlOrg7w3cN4l3Qho2XD4IcpKU8TMLwEV
+	 cI363K51e+IieIIlzsETsdKFQzy1fTQhzR85LxEXfBp/oTLX3webrmt3yIm75QwXo56Tf
+	 rxekpbZ2GRbkoSzTSZey5Li2OMzYM324ipl4H2JH9uUrRnIxZGu/qs13u2w3TI3uy6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796030720;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=KpoOk9rE/y5IEhKhtbEPk7XivmQmA/8t00G3+0JPqD0=;
-	b=paGhjHplLYV1XB0CmxEPmsrkL9ygRsFnKMTxfGyiYD67UHkafRx2YMU35bhueR0Vuyow
-	 3htbk7v62Df//QjbGJI8tnXqWgn0dvrgX9nh9ILUPlJd0DS+YKNuXCnIwC+y2JqMoQLJN
-	 UigwgRSF5KCqAyXE24+8lw3yul4k02VOoOR4ZhAA+fEx3Xs7XwUpta0I4MSTxAZaLViTU
-	 A6FKZBV1XS9bZdrQJ7j1l3W7SxoWuedgaWzNlH9ZD5IitMpP4cTcg6t+WXeI1dwLEcvWf
-	 SmZF9X1wBgoNdDzidVE8VmWuZ8jXpxr0IjTylUmcZqqkTiEBFY5g2amcX322F4TB1vA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032206;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:To;
+	bh=KCrb4ImduaxtS/8kfjCFXZePSdsZhp+kYDviLhaaf9U=;
+	b=Ist0Svh0Zz4yA+Ztt1dWwP5jjCKqniE6q++007GXlCW4/ZPitujPXSbUlT7ArmYQgkQT
+	 /KRjY89h8g0zruAxAWR0hPXmYS3dCP2ACj4bW+8KF+BRqh7OXfPSbbWBh35+unjCXsSCG
+	 H1rtmZnq0xbnTK0FN/AK9EIJzHZvCar7knOAzBSLtKqmtuwx1MjBLZ0vAbe7vAk+qxksX
+	 xhdHlbEe1CLGdwhWVpmQV5Rn01qamTkR/KSCYCu6gFtNL3L4Dj2eUmDUVALAvWaAsihjG
+	 7rpXSElMx+ht+bWR5vF9I/jH7NPz2SYMVNHEBQ6+vVYa+dHdaP+4+wU/i1vlkzUuyNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=Fn6HBsBF;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=CS0o19zJ;
-	arc=none smtp.remote-ip=202.12.124.143
-Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DnsxjxuZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59117606A31C
-	for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 09:25:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59117606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ED0E606A338
+	for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 09:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=Fn6HBsBF;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=CS0o19zJ
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 93E4A1303493
-	for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 04:25:19 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 04:25:19 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796030713;
-	 x=1796034313; bh=KpoOk9rE/y5IEhKhtbEPk7XivmQmA/8t00G3+0JPqD0=; b=
-	Fn6HBsBF5F+HnNFJKpv8hMUvh1gpbPzV45Dd2MBXJ1mg6t43h6S0rQRODKBp56Fv
-	TKOG1WGoYiC1nUjYZrysBgt3X57AkSR17LGShYY6uhFSJeYHnK+Bl9Hkt+XySvde
-	CpgUKIFkYA74UsQaoCi0YfwR3zIkljlVd63UPK0LQCo+0RjcmVRTC1gpHnwDTYtJ
-	K5+xGA7QRrY995nYjzhBCIPwLwlOeS1SGdnbxQy/pjnRdvd+ruUJjBO0/Owz4eJE
-	3+GdFJ+0aUyPjnD+tyy6c+amZxdBqhOdUz0MgGJwD06yZl0w6gIQwCpS7hRwRcje
-	jmkjnS3XK3APRpt/DN0bhw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796030713; x=
-	1796034313; bh=KpoOk9rE/y5IEhKhtbEPk7XivmQmA/8t00G3+0JPqD0=; b=C
-	S0o19zJdmYaRf6n2mPIzbPvDNgUrLyarL0hgQHoVKF6FH3G98AWobCDIoNNDZE/n
-	yXgKRiCb85/u7o1oftK/6At1fQvAX2jVI1OO4G0bPAj7dae8G/s/yOcgvpaLBqZ8
-	7yDiqa5HZTH4B3qmr6wPeJ94n3xMH0HrlJzG+Vfqcf69DpE9b3G6P12v2hXdSQGa
-	GESzPCOFet/pUumAlQxl4NnuD50206xf4fay8YHdoxpHg5AUlKs8XldVJlYdX0nY
-	WOYQheoq9h1cNoHCq2qA3A6v2aQb7znBHdqGJq7wgY5lt5GW8YYREv4CS9Yyjh7+
-	/qhjQ3qj6Wy/mSwhQoHiQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796030713; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:JbPvt6EYIUHGfF76UBlLPWnAHhg/Utnj8GVLLbR85JXXB+o
-	tEFfcJczMjMaNN3Pf1ge+cQQIqS3LOz0G6wqqkTux3OliMwFRsbDqALDXp8EItoF
-	wJ2boP3lg4vsvVAOrg0RgWtuUOIar/VqEdh/BOjl7ytqxS9mygf8HX+uKqwutiPc
-	7oiTjsR6M92pzo5SrkZRrVb9AOG9ZNxU5UXJBlz5NkW39vEyshGqjfHhUOUDCBHN
-	yj+L2ZgHy59vcoXNLjxXWiboNJ92TKW3nCzDhc8WM7gtluixf77xnr+TslJQvpuT
-	5/9c1vwXhD1slBtOGP/4e5ZdVoHTeeMbnMwWXNg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:eCdvPT/LnzttLK2KbccaBNKNtX+xuxVYEdxkfIVPfHM=:Bio42p8jqlkqUzzDye9V2ESZFD4bQPqdKIx0iHDh2yw=;
-X-ME-Sender: <xms:8kANay-qU8ijIUKSQv9O9QbZIpCREnissPtMrRWe18Z2nWv3J4-LmA>
-    <xme:8kANa9iDaPc9Dh1rKZS5aBbDV38nXcMXSY-G4e_7UZRE5mv2ug4aebBRtaef3GCKU
-    iHPxJkc5ILfztNKP9RINJfoqsHY6S9Tj8_FELig8oSv2p84trkOlg>
-X-ME-Proxy-Cause: dmFkZTF43XjOXrDmVX7qxYHpDYDLVXyL0GABwctTNPWr8jtrmYWD7zuf/aUGxcpUrMbOOp
-    jg65Ztcd2sAKI17YkoBPOJUrFlTDLktseD2e45hi3NYJu6p8sx30xYdGpvMkRQj/rsWCID
-    jUmU/XOm3JhiaOQYVfOgMkZI/wgDlZ/lZ0wklDiBh1k8NjMqRpvBspKqQF0xZVpj2CFm6w
-    PKZ1FDxSo4K9f+1OaF0wkfqFv7xu36ZUybrRb+Ef3Y3qT+h/nUlTXg1zubRZXSrT2xGEAj
-    plHqwsLXL1sVEL0uPrybr2QAEQF28c5CfxZpwkmanrdH3QINRQYMWHUIuZeA5pYa2prddR
-    g8uBZcRUzruzi6sHk/c7AOU8RIATboVmZJThsxxXn0WNHVgE+i+l54bI8KNKrMcjHHnAYU
-    MHUTFoJk1qD+nKxelmxfOo87fsrgGLWdrv5MdVxyuCUi8C/7MSSzdYhNPzsNqlC4Yn2qtb
-    BTLuUFeCaspasxtNhMrtluJU9ECXN46C+WVqgUJ71QGwTRePWJzp7HT+6/40/RaJlrwMsf
-    Q+96Y4HFNZvr7Fvqc+4/ju9thVcI1LBe+l+hT0RgjJ7gEbLZXaoNEeMWTCaX3i9kiOoXzy
-    yiWeHexnOv86YTixa4JmHi/WlKN1b5DbwPN70twZqDEqN/awZh+YmQonqy+g
-X-ME-Proxy: <xmx:9UANawrOtyHrMZvZxgYloFh0em_ECT5fpcDAmP023CJqMzXHX49OvA>
-    <xmx:9UANa048EH7gUcymgkVnI-_OApVVmAG0wSs3Av4HiM3Hj9z_HNKxSA>
-    <xmx:9UANa-gETnZHSn3pfaDpiMTu2qq3EYe7bFMui1cbSlbOohXGUqA1Mw>
-    <xmx:9UANa65ZZSRz-_iyWdysrmE5QHtxCSTCxAPsk_Fhagrbuq2YlMf8Qw>
-    <xmx:-EANaximX0PToWcuBizjX7FeyCDCMli6UPwtoYOxs9_W5pmuLexz3KpU>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id BFF3CF8009E; Mon, 30 Nov 2026 04:25:06 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DnsxjxuZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D689D1F00A1B
+	for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 09:50:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796032205;
+	bh=KCrb4ImduaxtS/8kfjCFXZePSdsZhp+kYDviLhaaf9U=;
+	h=Subject:From:Date:To;
+	b=DnsxjxuZZ6t/3j3puhW7m6yo66SD+ri6zwAF8Ot6tMLSO+yglXV7H04shQBA1DRXL
+	 o+v5pzWWuXv1eLi1iIGHv+HwLCx/pEfRi6wIrnYv0q1ZsEm8ewLYZUeqzayPPvwkxK
+	 AFveYxMo+uTGUlY5teLwPx4Nn8mIN8jON4tLKk25STe78w/40YusXv3W/P2eGJ2c4x
+	 oEy31dVFg44OTycQLJfEBVEQ7jqb7s2pDtgEuWq4h+QPQDlyG1dKRqxf8j/3bezbTj
+	 RhC9k3sMxERKJ6BGia8+8tykevnPRQX6xtGmwjjR2vbf7xvVpfmMqVDQIynLmSlzSI
+	 fCLPX9YI5ABUg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B0F4739D5FF7
+	for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 09:50:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -115,111 +52,37 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AHzp_ovgKdEg
-Date: Mon, 30 Nov 2026 10:24:39 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Laurent Pinchart" <laurent.pinchart@ideasonboard.com>
-Cc: "Bui Duc Phuc" <phucduc.bui@gmail.com>,
- "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
- "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>,
- "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "Simona Vetter" <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-renesas-soc@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <c7f6e6e2-87f5-4ebe-828c-765581c4f552@app.fastmail.com>
-In-Reply-To: <20261130083735.GA57763@killaraus.ideasonboard.com>
-References: <20260707093004.987846-1-phucduc.bui@gmail.com>
- <avRbEGoPh3bqR93f@ninjato>
- <CAABR9nFt8LDyupBiri3PxDTERAQM0qs+cRcM41TRo1gQVAu+fg@mail.gmail.com>
- <20261130063940.GC24781@killaraus.ideasonboard.com>
- <abd85121-a4bc-4180-a9c4-fcd9ed0a8b3a@app.fastmail.com>
- <20261130083735.GA57763@killaraus.ideasonboard.com>
-Subject: Re: [PATCH v4] drm: shmobile: Fix white screen after resume when LCDC is
- stopped
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Subject: Patchwork summary for: linux-renesas-soc
+From: patchwork-bot+linux-renesas-soc@kernel.org
+Message-Id: 
+ <179603220416.3181732.13142150563304258278.git-patchwork-summary@kernel.org>
+Date: Mon, 30 Nov 2026 09:50:04 +0000
+To: linux-renesas-soc@vger.kernel.org
 
-Hi Laurent,
+Hello:
 
-On Mon, Nov 30, 2026, at 09:37, Laurent Pinchart wrote:
-> On Mon, Nov 30, 2026 at 09:30:19AM +0100, Geert Uytterhoeven wrote:
->> On Mon, Nov 30, 2026, at 07:39, Laurent Pinchart wrote:
->> > On Sat, Nov 28, 2026 at 10:27:05AM +0700, Bui Duc Phuc wrote:
->> >> On Wed, Nov 11, 2026 at 7:09=E2=80=AFPM Wolfram Sang wrote:
->> >> > On Tue, Jul 07, 2026 at 04:30:04PM +0700, phucduc.bui@gmail.com =
-wrote:
->> >> > > From: bui duc phuc <phucduc.bui@gmail.com>
->> >> > >
->> >> > > The LCDC on R8A7740 may show a completely white screen after r=
-esuming
->> >> > > from suspend (s2idle or s2ram).
->> >> > >
->> >> > > After resume, both Set A and Set B registers are reset to 0. A=
-s the
->> >> > > Frame End interrupt is not generated while the controller is s=
-topped
->> >> > > (DO=3D0), the hardware register switching mechanism is not tri=
-ggered.
->> >> > > Consequently, Set A remains at 0x00000000 even though a valid =
-Start
->> >> > > Address is written to Set B, resulting in a white screen.
->> >> > >
->> >> > > This is a timing-dependent race condition. In some configurati=
-ons,
->> >> > > debug options slow down the resume path enough for a Frame End
->> >> > > interrupt to occur, which can mask the issue.
->> >> > >
->> >> > > Fix this by priming both register sets with the Start Address =
-while the
->> >> > > controller is stopped, ensuring a valid base address is availa=
-ble
->> >> > > immediately after resume.
->> >> > >
->> >> > > Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
->> >> > > Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
->> >> > > Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
->> >> > > ---
->> >> > >
->> >> > > Note:
->> >> > > It was originally posted in March and has already received both
->> >> > > Reviewed-by and Tested-by tags. I'm resending it to bring it b=
-ack
->> >> > > to attention in case it was overlooked.
->> >> > >
->> >> > > Changes in v4:
->> >> > >  - No functional changes.
->> >> > >  - Resend.
->> >> >
->> >> > Still not upstream? Who is the person to pick this up? This is a
->> >> > valuable fix we surely want to have.
->> >>=20
->> >> This issue had been around for over 10 years, and it took me two
->> >> weeks to track it down and fix it. It's also been about eight mont=
-hs
->> >> since I sent the v1 patch in March.
->> >> Hopefully, the relevant maintainer will consider picking it up.
->> >
->> > Geert, I've assumed you would push the patch, was that an incorrect
->> > assumption ?
->>=20
->> Yes it was, I don't have DRM git write access (and don't envy that).
->
-> How do you get your other shmobile-lcdc patches merged in drm ? Through
-> pull requests ?
+The following patches were marked "mainlined", because they were applied to
+geert/renesas-devel.git (master):
 
-So far one PR, and one patch applied by mripard.
+Patch: soc: renesas: rz-sysc: Remove SYS_I3C_CFG register
+  Submitter: Diogo Ivo <diogo.ivo.sx@renesas.com>
+  Committer: Geert Uytterhoeven <geert+renesas@glider.be>
+  Patchwork: https://patchwork.kernel.org/series/1196503/
+  Lore link: https://lore.kernel.org/r/20261029-divo-ssgrlpcsrc-2966-i3c-anf-v1-1-a5d2ff9b1367@renesas.com
 
-Gr{oetje,eeting}s,
+Series: ptp: Add driver for R-Car Gen4
+  Submitter: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+  Patchwork: https://patchwork.kernel.org/series/1206965/
+  Lore link: https://lore.kernel.org/r/20261110080727.2377040-1-niklas.soderlund+renesas@ragnatech.se
+    Patches: [net-next,v8,1/3] dt-bindings: ptp: renesas,rcar-gen4-gptp: Add R-Car Gen4
+             [net-next,v8,3/3] arm64: dts: renesas: r8a779g0: Add gPTP node
 
-                                                Geert
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m=
-68k.org
+Total patches: 3
 
-In personal conversations with technical people, I call myself a hacker.=
- But
-when I'm talking to journalists I just say "programmer" or something lik=
-e that.
-                                                            -- Linus Tor=
-valds
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
