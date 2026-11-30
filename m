@@ -1,66 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027862;
-	b=uzyomHssz/EXeeaySf2J+6FBCAs7SJ7TMC+viTRlzeA1Rgshhs/TA5QGhOQe7MiY9L/Z
-	 s5ItbcINpKpbmQAZxSi0xnvpu+dWiFhZL40g9MwMuqxYn8i+7gabLQ/W8HUJtcG8Ni2yf
-	 WA/vB8279/78SoYyQVh9zf1pKrG7SRZgmj6SpXZR6lFM23CJwQEg/zsI5jMHkW7cIwV/y
-	 lOP+ow8wLTcXYybBJ7+/CaEWJGK+HflzD9yxYnREZIC5+yLZCo/e61oJRwMH5JmefyIEO
-	 CkHaMLhIEnxwTGczJ7MnYWwglmVr2Ujcg3S0qwprK9lAmMdeXUIXd6NWUPm1BLed9uA==
+	t=1796028171;
+	b=0nvoAWOAOXd1N/0Ym39aLoCkP1kyjnz1V1odGkxUOLEt3STn9F44kErYWAbHUjYACEdS
+	 ISJYw1gVsv98QQ5HX+NvVtX03PMqbE2iEcubRvndkeRy6UTuf8p9uP6D4pFs8cqf9D/FF
+	 tIi1Zp0Wiz3ipazQp0n8DyBjCnd+4Fc+G9ecH09tjVq38kRfYSjTVs6BlBBK+Mv55yqNU
+	 n/smfnzEvQTPFb7rqdVRZPKdIBbt7qo4g/ai/ERQwtrhRuNTY5cObQWsURmZQCHF3mu96
+	 TwBXHhnRaXLyw/mNZtKSMyb6ktUbK+AOZ6htO0NOjUVim4hRAhPgjxxu5i3B7kcJqLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027862;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=dpkmdNp3w8dsQTtd3NoodacnIYVHGa1hVu50JU/tiVw=;
-	b=kQrmFRwh5pAiZzNnVCCaGtElMkoey+BFoaQCymj4Hzw9+1rKegCYD9/Tm7L9fNpNXmNO
-	 RgrMIePqf4j9+pMgyJu0N4HaLem+cz6bRK8OBqpYbZOXYtEQeJ1oxx9bYxd67PCF22EvW
-	 zyT3c4d5epmAGfo+e8kOeaC5s/m3OmJi9/J/QfdJQkhzK88CQJjVQ40rhedNbCS+mbKX+
-	 n3+x3VcvcJBcqcARmjB0gFjIRNQ8UJFqt9vZqx0fEIEcZxsCNSeqdE6Y3Yyz+uX79R4dk
-	 L57PClQBVFR6dOiqvOP6oVSaFt7RTVWcB9Ixn+1acbPdT3LVPSADLkjcdkdL3X7Npgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796028171;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=3P9ZgqYw5WWK0o4YGL0p/92OR0gE4QcgDteYN4dpyLk=;
+	b=KvHT5A/Xvwr2xs9gIB+jE3Id25ieI7vAknK0TrkaczH+eKZH7vmv7fdjDrP34WecVLRd
+	 RtJwu+ofFlCO3pL9Y1FCKWBps7K8aX1itUIPxeUjBq16wn39lN5P+tCmZemo0jOgnhwxZ
+	 l/Ad7VWxvnrvO1y3iQEMdrALYETONDr0t/XoXNgyWOiFnJ/DO5KAWbZZMqvnDOP1qlobT
+	 5Hx/tX9aDDPHlLEn8VJ+lCzk9pUQUMOVY4wlPS9VSvC9Px3wm7Icqxnj0cl7/FsY4O+3W
+	 ReBvavztn8nn7Y3uNmnEaNLBkJzg6X8IdO5L5zge2fCPLWw3J4WHNR3OH6jgt9XPEKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=W0iww+jQ;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E92F606A332;
-	Mon, 30 Nov 2026 08:37:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E92F606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=W0iww+jQ
-Received: from killaraus.ideasonboard.com (unknown [IPv6:2400:2411:160:2f00:6854:c2c9:122:442c])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id DE47DC31;
-	Mon, 30 Nov 2026 09:35:01 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796027702;
-	bh=ZfP+9FBBP2n8yu3euf6cBaBXG1hNaM9+fbNu4t+dVV0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=W0iww+jQae/JhUh4v1Jjaqy7rBmLYKTFaZ9s4KskYug5jwIhpqp+3qq3TKi1RKzkp
-	 wXaNXoL74PPZUOlHtsDLNlHxdGVtrvDgrqF0YK8hwwXUcRyn2xaMhAa+6mkJWnFnAd
-	 ncF/WABV/qYcF/rBs6IAiEfweYqP6x8L7U/rwFl8=
-Date: Mon, 30 Nov 2026 17:37:35 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Bui Duc Phuc <phucduc.bui@gmail.com>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
-	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] drm: shmobile: Fix white screen after resume when
- LCDC is stopped
-Message-ID: <20261130083735.GA57763@killaraus.ideasonboard.com>
-References: <20260707093004.987846-1-phucduc.bui@gmail.com>
- <avRbEGoPh3bqR93f@ninjato>
- <CAABR9nFt8LDyupBiri3PxDTERAQM0qs+cRcM41TRo1gQVAu+fg@mail.gmail.com>
- <20261130063940.GC24781@killaraus.ideasonboard.com>
- <abd85121-a4bc-4180-a9c4-fcd9ed0a8b3a@app.fastmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19A97606A695
+	for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 08:42:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19A97606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-6e560e00a86so6250572eaf.1
+        for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 00:42:49 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796028169; x=1796632969;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3P9ZgqYw5WWK0o4YGL0p/92OR0gE4QcgDteYN4dpyLk=;
+        b=vkxvsldxJSkAkjprfwTuAuFxgn8MIuvrCRb6nxXGLHXXPqrbOY2Pd9Aw4jdQyMIk+8
+         woy3tHFMbjEQFPtT9CEsBTFqXJESOR7FoWvuW1pYW0oNeh23qHu40OM0kckWDznPqddz
+         aDdR3EaRqJzScGWvlA9bBpuMuR+qJRqUS2cfJn6d9KTCDR3Uy8NlujTy+SXh2cLMDjKc
+         DmHI8yh1XUmj5A6BKUjanV7Jxve72trPZobThhAcXap82q9GXMF4bvTbdUkMyAU9tUX6
+         /zmZhmKHX/u1W0sQQS3T1nxRssU5IrrlblDICi3MWuw02C+8wFAS9UMmL/ZEZs+MkiSj
+         fw2w==
+X-Forwarded-Encrypted: i=1; AL+hErGsfUWxMayGcqGTXHLr0AzcB5DeVF9So087b8ORTI3fnNNrGKv0WGWEyf3ZEw1PrjNbPtjulxV8LnbRZQWzOBiNqQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+kzk8+psCaURkjOAkUESi3agHdUupcg1oqImzHacHx6DYDMD1o
+	CEEcBBynqCF6nBuUeA/jeImPkbTyaNUVweWNt5y3JWz1B5kFkfUF9iR1bpTJfMIy
+X-Gm-Gg: AZFdTZd7ujSBhSpyntP95a2zOD5Mmm9QLKxNaALlZ24LIVDAyMEBravka533KvJJIjj
+	E5mo7V5mHyS/E4QDKBIFnov0Cw6JRY415UgS4iAhm7sgzUcQ+7imbTi4ImtfNLD82sEVyR8SuHw
+	xjCkaqxX8wfpGVoN55unIChSQi4Kt3pFcuQBS964UU46r/MStGijFQr1tgFyJD93nl+5DFkgW0Q
+	kOpvY8okI+ZuQrNjcV00fZvRuQMWE4nrbFxlz4GJ1gDoH4CpR+zko6L3kvWfkQGf4cX9rsxWMuO
+	iTnI4DHVGl+T0AsGJyEkm+a9EZQjjRHyLkL+/+lTZVxAdVDPW0OPCBa5gidQ+9hiRmrVs1FrawM
+	Y8SrmsPMBb2qzIjSbDVhOLrCku4b7JAI909xCzIhytw2PJ3glPZNSlX7nO2GUVYKJLw9ZMaeuFu
+	KyMhX9HLDVtQGt3tRF3KVlFQJZgH6J85BZv+RSKp1ta3DUcKNbbG63j5LlB/iDUetJeoHO0olVP
+	ZlPQ4zZ3VE9Fj4+qWxT2YPWchcQmj+SBE+Jz6U9EJ2nFvZ0TZ8hrBrxi7ZnvKKdDVx9/Z/Rj/XG
+	yXCLIjPiGidZ7xkASaZEblxNfFyRWqsMQrLauFkp9vgjakkQU/NcrAgb8Xazs3nhZIVDNP0=
+X-Received: by 2002:a05:6820:a74e:20b0:716:c018:ed9f with SMTP id 006d021491bc7-71b3959930bmr19958775eaf.53.1796028168739;
+        Mon, 30 Nov 2026 00:42:48 -0800 (PST)
+Received: from mail-oi1-f182.google.com (mail-oi1-f182.google.com. [209.85.167.182])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b380e4a6dsm23044311eaf.13.2026.11.30.00.42.48
+        for <linux-renesas-soc@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 00:42:48 -0800 (PST)
+Received: by mail-oi1-f182.google.com with SMTP id 5614622812f47-4f14642adb4so6199414b6e.1
+        for <linux-renesas-soc@vger.kernel.org>; Mon, 30 Nov 2026 00:42:48 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGDe/edU8ZPcRfu6pHcyg5Rle3hU7ibSltAiyeT2cJK/6nQFDAazh9ltuak+6Ql109t9HKZY13gArZdaoVBM9FJZA==@vger.kernel.org
+X-Received: by 2002:a05:6122:4f9a:b0:5ec:b6d7:9c86 with SMTP id
+ 71dfb90a1353d-5ee8af4a6a9mr20982604e0c.18.1796027788396; Mon, 30 Nov 2026
+ 00:36:28 -0800 (PST)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -70,73 +80,75 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <abd85121-a4bc-4180-a9c4-fcd9ed0a8b3a@app.fastmail.com>
+References: <cover.1795094688.git.geert+renesas@glider.be> <awyaZluUxJKkStsG@x1g10>
+In-Reply-To: <awyaZluUxJKkStsG@x1g10>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Mon, 30 Nov 2026 09:36:17 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdW+QFNBpYPmBvPhXop9DFfOKk5Rtr8T1WX0O1UPok=kbw@mail.gmail.com>
+X-Gm-Features: Aa3M54ppsbAw07rxi7d6jCOCNz-g8XEpE29N79D0meWC2wdxWntNl2AIVEscFPY
+Message-ID: <CAMuHMdW+QFNBpYPmBvPhXop9DFfOKk5Rtr8T1WX0O1UPok=kbw@mail.gmail.com>
+Subject: Re: [PATCH 0/6] clk: Improve consumer field in debugfs clk_summary
+To: Brian Masney <masneyb@kernel.org>
+Cc: Aaro Koskinen <aaro.koskinen@iki.fi>, Andreas Kemnade <andreas@kemnade.info>, 
+	Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, 
+	Tony Lindgren <tony@atomide.com>, Russell King <linux@armlinux.org.uk>, Paul Walmsley <paul@pwsan.com>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Sandy Huang <hjc@rock-chips.com>, 
+	=?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
+	Ulf Hansson <ulfh@kernel.org>, linux-clk@vger.kernel.org, 
+	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	dri-devel@lists.freedesktop.org, linux-pm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Nov 30, 2026 at 09:30:19AM +0100, Geert Uytterhoeven wrote:
-> On Mon, Nov 30, 2026, at 07:39, Laurent Pinchart wrote:
-> > On Sat, Nov 28, 2026 at 10:27:05AM +0700, Bui Duc Phuc wrote:
-> >> On Wed, Nov 11, 2026 at 7:09 PM Wolfram Sang wrote:
-> >> > On Tue, Jul 07, 2026 at 04:30:04PM +0700, phucduc.bui@gmail.com wrote:
-> >> > > From: bui duc phuc <phucduc.bui@gmail.com>
-> >> > >
-> >> > > The LCDC on R8A7740 may show a completely white screen after resuming
-> >> > > from suspend (s2idle or s2ram).
-> >> > >
-> >> > > After resume, both Set A and Set B registers are reset to 0. As the
-> >> > > Frame End interrupt is not generated while the controller is stopped
-> >> > > (DO=0), the hardware register switching mechanism is not triggered.
-> >> > > Consequently, Set A remains at 0x00000000 even though a valid Start
-> >> > > Address is written to Set B, resulting in a white screen.
-> >> > >
-> >> > > This is a timing-dependent race condition. In some configurations,
-> >> > > debug options slow down the resume path enough for a Frame End
-> >> > > interrupt to occur, which can mask the issue.
-> >> > >
-> >> > > Fix this by priming both register sets with the Start Address while the
-> >> > > controller is stopped, ensuring a valid base address is available
-> >> > > immediately after resume.
-> >> > >
-> >> > > Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> >> > > Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> >> > > Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
-> >> > > ---
-> >> > >
-> >> > > Note:
-> >> > > It was originally posted in March and has already received both
-> >> > > Reviewed-by and Tested-by tags. I'm resending it to bring it back
-> >> > > to attention in case it was overlooked.
-> >> > >
-> >> > > Changes in v4:
-> >> > >  - No functional changes.
-> >> > >  - Resend.
-> >> >
-> >> > Still not upstream? Who is the person to pick this up? This is a
-> >> > valuable fix we surely want to have.
-> >> 
-> >> This issue had been around for over 10 years, and it took me two
-> >> weeks to track it down and fix it. It's also been about eight months
-> >> since I sent the v1 patch in March.
-> >> Hopefully, the relevant maintainer will consider picking it up.
+Hi Brian,
+
+On Sun, 29 Nov 2026 at 22:35, Brian Masney <masneyb@kernel.org> wrote:
+> On Thu, Nov 19, 2026 at 02:40:33PM +0100, Geert Uytterhoeven wrote:
+> > When a driver uses of_clk_get_from_provider() to obtain clocks, the
+> > latter show up as "deviceless" in the consumer column of the clk_summary
+> > file in debugfs.
 > >
-> > Geert, I've assumed you would push the patch, was that an incorrect
-> > assumption ?
-> 
-> Yes it was, I don't have DRM git write access (and don't envy that).
+> > This patch series aims to improve that, by introducing a new variant
+> > dev_clk_get_from_provider() that also takes a consumer device.
+> > When callers provide it, the consumer's name will be shown in the
+> > clk_summary output.
+> >
+> > Sample clk_summary change snippet on R-Car H1 Marzen:
+> >     - sata 1 1 0 62500000 0 0 50000 Y deviceless    of_clk_get_from_provider
+> >     + sata 1 1 0 62500000 0 0 50000 Y fc600000.sata dev_clk_get_from_provider
+> >
+> > Overview:
+> >   - The first patch removes the unused "dev" member from struct clk and
+> >     the "dev" parameter from clk_hw_create_clk(): it felt wrong to add
+> >     yet another user of clk_hw_create_clk() passing a useless device
+> >     pointer,
+> >   - The second patch introduces the new dev_clk_get_from_provider()
+> >     function,
+> >   - Patches 3-6 convert users to the new helper:
+> >       - The Renesas clock patch was tested on R-Car H1 and H3, and
+> >       should work fine on other Renesas SoCs,
+> >       - The Rockchip HDMI patch was only compile-tested, but is probably
+> >       fine, too,
+> >       - The OMAP2+ patch definitely needs testing,
+> >       - The Renesas pmdomain patch depends on work in progress.
+> >
+> > This series has been tested on R-Car H1, H3, and X5H.
+>
+> Jerome and I reviewed the core changes on patches 1 and 2. Feel free
+> to add those to the Renesas clk tree if you'd like.
 
-How do you get your other shmobile-lcdc patches merged in drm ? Through
-pull requests ?
+I had planned to send a v2 with an "of_"-prefix added to
+dev_clk_get_from_provider(), and the OMAP2+ patch dropped.
+Thanks!
 
-> > I've just noticed I'm still listed as maintainer for the shmobile-lcdc
-> > driver. As I haven't worked on it for a long while (and I'm not even
-> > sure if I have functional hardware to test it), I'd like to retire and
-> > leave you as sole maintainer. Would that be OK ?
-> 
-> That would be fine for me. Thanks!
+Gr{oetje,eeting}s,
+
+                        Geert
 
 -- 
-Regards,
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
-Laurent Pinchart
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
