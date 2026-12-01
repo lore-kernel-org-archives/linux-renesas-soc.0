@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796122391;
-	b=lnivorjAcPJMI32JsINjM1QTy0rZxCtFr1+ZHX8bHknmdPtSB3zyqq1V33OwdQ5tbCT7
-	 MIar1JvZBX2RFQZJcTWqVNEv8KIiNEzs7QibNdZF0SEZs0Cr3ejRE1HN56iXkawFmS2xl
-	 SEcbwXP8C7Wd30x6SUD5+y0lg98ptj1Aipt5/iVB+qA0T5NXm43dbIefg9RFEu4BByIUx
-	 2CrNgz3ZRLZWuv4gcNkvbLvpM8PUQkANB2ihdSZqprfNrJArXZyHxxg36E91YwtfRQCzz
-	 w8Q1td2aG53ctgSAHEtvVwhSbi8YBmqTZL7RuYlQf+oyISM4r5ZA7Y08vpd9f/F0Aug==
+	t=1796122890;
+	b=kOmVg0btT19uzP/ak224it2HGK0MoOSFX+3AjKHaHeaKTlM4RPSlj8Yki4p3z+UnAfsh
+	 HS3xC+ERXjZNrCkULGvoWAPZmdXRdzlCOBNMP9ULX+DsogY2w7KKO2AtQL0j3k7UhTweW
+	 ZXar4dPQUHk+XIUdSjM2mkd2T3WxgJTGrhY4+R+viZlGIIdgYUxCZhbv/aJXVCaPaMGLD
+	 UqM6JGYuNdJ/VqDf4hmlVb5kYrUI0VOCQwfytp+dPJ7FFPgA8GCdPcWypqrNgCauC9xZ9
+	 JdpJl3k9iEIdf2qMAYn47eajOU8aM0oI/u+UFal4XpEgXn0REsysFvxq8YitTEm3oeg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122890;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=wYCzMdNfJFCJk3bsr+FLiizal94Rpx73+QWkOiDpZ1g=;
-	b=pbSh+MHGzb5cJAdzYkoWN8A7WBKZi+5cePndDQkltJJSb64lJaWfBsVGRMAMrVT1my5R
-	 NfeQ+tTb50aLrnUW8krQC7+c0r2HNcOEUnwf6nHsCi3iDov66uoL1SPbbvfVYoXKcTtFR
-	 rCgevuSG8+TFo5oXDmJHB8vDIjLl42bseXnRk+7hZfNuwqrp5eNsIn0qi6Fh56lNZL/Qc
-	 /trzHLhN8ZjkGxkCQKKKjKXmemAglXQqd8nS0uZ3VOdK+UbxKiN7aMDqyLo29I2fRdYXP
-	 TAGQVMbVYC4UqwrevaZWCzHo+xP2bgFABbs+F4HzzSecdoNRToh67OX5sRG1RUyofMw==
+	bh=6ZFvjE+zSyH5GexSMfD3heCnu8Hm4xU2UdZm5/UEyvY=;
+	b=U4MfktZwyO2C7LjTRfpHzzm1eKIWabaOYJKAnQbqabLy2LQAdioXIxMPr/pN3A5Hpcv8
+	 zdwxmuUrlGIjW8LgPx/irPpwTj6ql1XW1EzfhvDOFP7oK/5dDd5XFmn7R3saXerRbFXbj
+	 hiNuj+CMHklYXXPtAo15cT/RQrBtqB2AgXn23hKgrOezxi2NZWeRBH8sdSh8JzpCGpJWq
+	 jFjuVOxCBA/x9UzoYlwW/x2ua4jRrwb1YNkFzct3NYnXXJ6nkTFt+urSGpBNXjtR+YGPA
+	 iLHf1FVlo42kYlEVGy6A4P8w8ugeDuDu+lypklD4y1gtucMs1qvetKJU08exZu11KUQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WK38D0wf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="cF+8/C8v";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58516606A320
-	for <linux-renesas-soc@vger.kernel.org>; Tue,  1 Dec 2026 10:53:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58516606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C0C0606A320
+	for <linux-renesas-soc@vger.kernel.org>; Tue,  1 Dec 2026 11:01:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C0C0606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WK38D0wf
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso110953755e9.3
-        for <linux-renesas-soc@vger.kernel.org>; Tue, 01 Dec 2026 02:53:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796122390; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cF+8/C8v
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso10276396f8f.0
+        for <linux-renesas-soc@vger.kernel.org>; Tue, 01 Dec 2026 03:01:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796122888; cv=none;
         d=google.com; s=arc-20260327;
-        b=ndqMMHwOvL4bu6t+AEWopB+Eyi5PwlVN3rPngmFpnQVgvM8wccPTXtSmn+ZufUOlBH
-         klFt6crtyXMGlUQ7M2IkI/ty22b2eCZEBVo1zE/urHOxaN3GTnmWM87NkzlBANUUUCpl
-         HfAH6HxpciffAwe219+B21pTbzJFJ5vTvWaMpRa/3a/PgwzgvV86H5M4ndSkdE89otyF
-         wfy3TqJYZP0Jfzs85G2upBqzg3OmTjTqkolqId5rxnpyz5F95kEolUJUy+CmivEpyKc3
-         Vta0uCUXhWFfTLj+chYspWNC62e95TKjkAd56xpM8YmOK82bHrwzzDJdPNQVH3oUxob8
-         y3kw==
+        b=VFk0bD1//OzLJqe6JBiD4kARJEvBAWn/9U89rwM1CeHlhmPbjdrEjpA0iFv0/RQsQ4
+         4chUlKMWhq5J66IX+z3TlK83LtYwy+Y6MV7DNbatcmqMqRWRh0YlTfnCXWaX5LdLnUMN
+         4JLPcqqRvmJW6Ah7GecmWZIGSbeOXXZBAmb24UpfFs4P9YernYS4o6c/FBhjObsKBriu
+         xOGHS9rDy8h2wK3Jw0rJm+8RJ/IR4FwuwrBdr+Rs7MA/RrTzuEFS10tO5m5qGeOUJDd8
+         yFKR37iowItrl8zpA3C7I6a5hXyMt82hS1a79B32YlWX3A99HLozEGRn1KryiFseKIV2
+         JtpQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=wYCzMdNfJFCJk3bsr+FLiizal94Rpx73+QWkOiDpZ1g=;
-        fh=CvEdD7VIZbj4QbtazNISqqLn8NepsqUu9v9xgo90sSA=;
-        b=W2huD4Ybi4gBGD25JmXuDorezhz0WZq5/USNAgWyrWuik3I2mYiGx+R/HVINhtrLKZ
-         wcEsS19VF+9nHXVQOGgHGmUN+k18m99HvS9oiy/GS1kdi+G7yWILs31zARaBVu3icwYF
-         0ewndoGNT92oHnJ0rPoioB2u9YJG5vDWQKUZZJItWaXqPiaLqpBMytbU1IYGkgv37xK4
-         WQ8w7YX1HTIAsWMmGpItZP2XClNvrt6FwTvD1ukm/fWd36WTHhFelkEyRAYNv2Imc8oj
-         s8JmO5x/e1ESjBLqkB/NmfKShGKTMYgxTwSf90LVGzTjdRKkO7xke1URMJB02IacrHBV
-         6zhw==;
+        bh=6ZFvjE+zSyH5GexSMfD3heCnu8Hm4xU2UdZm5/UEyvY=;
+        fh=a3YEeokFL6eO4UqJFRbKI/bB+0Ti6dqJ9wOWqr1sLq4=;
+        b=ZW2MCpml5aOGYqjczHWzU98YLYLv420OaaACS1kJNgC8l2lsp9KIdwgJf+a2Ri3MiW
+         qQ+ikQEARii/23gMqaFB3S0Pr8yWcVMFSCtUYzDiINwoOshIWFvewt+dA5HkPY0pfUZ9
+         rx9U0kZw9oGWe4kh7/MfLtBGiB/Zp2jFn1XizmaVTl+aY44/AP1seAs53mAbQ2vYQD4Q
+         RB2BKt+Fc9PJZI9M/ViC6DQH9N8NC6yNoeo9oAgPYdIZhA4ragBNb5MDyMoRkIUjNwLa
+         4MagBRgy0ayQmbXSZP12tqdCNZm1lply3KVHd2lZg2q8D+7UL9O4bd4dBi22iuNiD195
+         jamQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796122390; x=1796727190; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796122888; x=1796727688; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=wYCzMdNfJFCJk3bsr+FLiizal94Rpx73+QWkOiDpZ1g=;
-        b=WK38D0wfetUziDPaXdEgUNNx1qzMoLB/8gE0CUJYVHOGiYwglvuL/eV7IgsIWB8s+e
-         KhdlPMP0MeZKzu2sohfej9Q5nngY2UOSGbI5AueaT1XCF4V7GTkh+9ECi3WMxNDv/Uln
-         DKDM53BeQm0cuJEKA4T+DW2opsEtDNwToY5kiutX0EONBZBQcPKl+L4B8twUfxGpIzrD
-         fWdiZMuny4VneKmphN/YZQFiecsogZazQqlwH5aKv68LDYKCoJjcFQpS6+oB5qGgp0Ww
-         gcLDHX+n89jvTEEW9NUiG0qkccg5pm0lrpVy740xwSvVJ2uwI5LdMijrGfCDED6eB32x
-         vb0A==
+        bh=6ZFvjE+zSyH5GexSMfD3heCnu8Hm4xU2UdZm5/UEyvY=;
+        b=cF+8/C8vlsktynQDXfYsePGoZ4UVomxHoBGAvAE1SDfoxYSNOkojU0PhCMfOt5aj5W
+         8hdZELMjUAzgvmJaX41TyjL+cA4xRTEdjQLT63Ft9hMI3rwclaoAaZcz+hQlEmOBBY+1
+         4/S7vWQCcGo/a9L4GNx1pzO/ozMLRCYYPmaJymqi4EVbIgjz/Aj8ZnBe1duy8Nt7GM/k
+         PavrEVImrsL2cE94WtPig2DH4+OsNzRVJ7A4GhybrvFTHNbM277PXwLftdPpiJggwNnZ
+         bBIzoj4ogJncF9NOOkFxCfH0u6Whr4ep2hTJSxaBsCAet2uPRz/FWNA2qlsZQtA7Oomh
+         WFJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796122390; x=1796727190;
+        d=1e100.net; s=20260707; t=1796122888; x=1796727688;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wYCzMdNfJFCJk3bsr+FLiizal94Rpx73+QWkOiDpZ1g=;
-        b=GYphUC1ruqy5dVZ33RI9Pb+pOhFJnKXh+3MhYUbEhwkWIkR+jpdPuPfNRd4Nl8rh7a
-         rfURQLIge2FtWJb69WdYnjYYdF2Ad+Sos5MqTOTqsXIr/8Ab1D/pyadi8KRRIm+vhXxE
-         Rx09l2Ol6amXdlqebTBnYgFREJLE2Mfx/8yPiq2iUE3eYdQF5z6veGLWJ7OvlaN8GI40
-         CtwR99ZdcciU5wt1hvpoZIt+j6b5/BeraHDKPso+na/2bP9D3vDvkXHo1Haf369YSKp0
-         8Ac2RGUZjSJa+S/XuitzlUqMNxTluYTyvgT5+cSy1UxAZgeZ4U1Znr/RKMEYI1nz5zsQ
-         fh9A==
-X-Forwarded-Encrypted: i=1; AL+hErHR8eDo2CeMvRscGP2nBGyYrbNxa7ZggV2QIgAs0PW9WU9EjjVlYwTdpo00lia1Y7yFNplt7aIXdByV9qGX0Ekw+g==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/yKwk0QARzgxqWTCPOrbPoDi8Z45MB82dl3NyFF6TdcC0TDc6i
-	zSY9n3WojxwtdA3dNmZwzzleABv+ekk9BxN197GaZtTgzowUs1GlWLBEucTcfqwxuukLwuH8/c5
-	9XffiHmWbh9BGal4x7lZ8VQeOGeWmZKY=
-X-Gm-Gg: AZFdTZcWJ/N0HhshNe/TzdFHk5HKfBEUeifARxtGjQvaBBhI2BjsXG3ocUMsxKJeU/l
-	7NdY3uy1Gl2rnRLQmTBXT1pRS7J+4R99MOlpg1jPtpqTn4Hy5ADrRhc9E2VwPu18oodzUnERAxW
-	Mgr2SevcFjl4iJkESK0UpZHLU42/gWv7eWeqmFBw6IqJK7NN2pJHsFhRAi1oeafNrW5Ogm/dh2f
-	wIrBX/3BlSk4E1z3BN4kHj9koSnoBCiMnroqE8B0ThLOJUXnGKkk5thAL4qwXy6VB1ODGnvYMMs
-	M3wfjQtmrqnFI1c3DcmW12Ia/anzdAJqdUE3gLHG/YuIG2wUXTzbUG/IfByqe8JWiAz8AVEyqJI
-	ywrqBTQEN/WiPHRxIuo2Mqm2eyie1Qz4prNS09ht3IW1eHrTGSXyY0fgjUQxP5Q4UvHMiyXYrl7
-	0p7GPcLONwS7dwifsXey6b2Vu7BLFPl5GbmXpCcdRJ3VP5r1nxnMNCJmOjPw==
-X-Received: by 2002:a05:600c:46d3:b0:4a3:12fb:1ee7 with SMTP id
- 5b1f17b1804b1-4bb88812c9dmr757002055e9.25.1796122389574; Tue, 01 Dec 2026
- 02:53:09 -0800 (PST)
+        bh=6ZFvjE+zSyH5GexSMfD3heCnu8Hm4xU2UdZm5/UEyvY=;
+        b=DKBOnimNmS674OleZxFGTmFTBhQgPZ2bv3ELRjx95V/sxOPaMOHRoP2a0iyQzWPUyv
+         z8ejxh/WjEnzLZ1N42TrjY0xQPFcEBI98KWMfjrCP+lRzpMQnjOsLnURuCDpkZsUNFUR
+         Y7zwH9+SiM5DcD3OjtC/2/Oo3kOD7rYSGhFB6nbDGWuxLDpkWgplqt0eDBu8zyFEIOf/
+         LRhbKJroLK4v7LODy/FyKbJbLkRnfaSo7QZxGMsa1g+YFshZrXUOx0B82QxGknkQNQ8V
+         1SYRm3ghzVqVQCzKEG0nW8MUBdk3Z/Auawq0G8lZtE2ZmiDhjuLLM43gTnBqipcBW5yd
+         x30A==
+X-Forwarded-Encrypted: i=1; AL+hErGTEctWs9C7nNpyiDx5Dk/jMi+a89gd9kGFDn8IpzNdIIqM9OZxQrjL8Ml0udhMYaukMvE2LChtc+WByK4keJiviw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8f8bvoRTkI8oVVzu5RiNAMMyhY+etX1+ybdoAQVyGMh7XQpNuE
+	WG2tA/4HxWNlK8HtovcLoDFT7BIcTzy1rujGktGorXGmqa8F63W0b7vcrRxUGxphkuypPHc2gUU
+	MunFne2VkjEZNBhjmmuoB9Ya3fMDJr9c=
+X-Gm-Gg: AZFdTZftK+STBYh+rc30OGNXfvvt9GWocXDJdKAjT6y8ok7rLVqDIds1TAh4qepYbfb
+	u0SUUU4hAXp7L05alEMoIvAtHV0l2Er+CXXNEQA8GniJ7NTglgu1IfgVEkuqQJ/GXR0wQ5gzQAC
+	txxMn9Nb1W+PlQQgKNlFAYW+imvgsGYAnyJpGjxYgTfRlXqlb9+HH5aDD8zwOJ8109VSizMtDv6
+	VD3z1qxiuPvMUSiH1mxyRReU2WIWxgN8IWpwzKZdQfkYM4J2uW9xH5N5SrFVL6hho3rTvnanRjU
+	Wd2Yx2hsEvVyAARB8omF2zSxNRqRtgoAHNT+BGoCfS+xIfhaMMy9qvhEdr+u+oX7F10iR9KG3U/
+	hD1zVdXihsYSi6AYIKfDnm3Oe++2pyRu5OV19RSXMcObDL8fsZAYWQFJTmJZzW2IMgBaUKB50ws
+	Loi/FfsfOVHZKOFr0zAZAZp4+T0OiqFYmOtUB3Z3kbDzWOG9IIsgRLWJvxrA==
+X-Received: by 2002:a05:6000:2286:b0:4a6:8d5b:7338 with SMTP id
+ ffacd0b85a97d-4cb151c1ca0mr1031839f8f.37.1796122887846; Tue, 01 Dec 2026
+ 03:01:27 -0800 (PST)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -105,15 +105,14 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120002549.1908299-23-prabhakar.mahadev-lad.rj@bp.renesas.com>
- <179548718931.3135.3714317987961155691@kernel.org>
-In-Reply-To: <179548718931.3135.3714317987961155691@kernel.org>
+References: <20261120002549.1908299-5-prabhakar.mahadev-lad.rj@bp.renesas.com> <179548718033.3135.6350808715041189386@kernel.org>
+In-Reply-To: <179548718033.3135.6350808715041189386@kernel.org>
 From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
-Date: Tue, 1 Dec 2026 10:52:43 +0000
-X-Gm-Features: Aa3M54pe5-F1ayrzblB9romssHj8KHNhPNVFmc_O0CNd_IOAq0CbqIz8ZsegeiU
-Message-ID: <CA+V-a8ugSnbPruPU-o-SuqzoCwBMWDSPVsshoqzUBrdXoCFEWA@mail.gmail.com>
-Subject: Re: [PATCH net-next v5 22/24] net: dsa: rzn1-a5psw: Keep MAC TX
- enabled on RZ/T2H
+Date: Tue, 1 Dec 2026 11:01:00 +0000
+X-Gm-Features: Aa3M54pMaZsyTGFnaqA5L10kXe_BwOSZFgnV2CDdfn_cmAWC3TJqJpHILmd3Css
+Message-ID: <CA+V-a8s1eddLrCQ7M2eeOjDEvBmEv808RC+MFc5K4vh9pwce4w@mail.gmail.com>
+Subject: Re: [PATCH net-next v5 04/24] net: pcs: rzn1-miic: Select ETHSW port
+ speed through SWCTRL
 To: netdev-bot+sashiko@kernel.org
 Cc: clement.leger@linux.dev, andrew@lunn.ch, olteanv@gmail.com, 
 	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
@@ -131,10 +130,10 @@ Content-Transfer-Encoding: quoted-printable
 On Tue, Nov 24, 2026 at 2:26=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
 te:
 >
-> Thank you for your contribution! Sashiko AI review found 1 potential
+> Thank you for your contribution! Sashiko AI review found 2 potential
 > issue(s) to consider.
 >
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
 >
 > If you believe none of the issues are legitimate, please reply to each
 > issue of Medium severity or higher and explain why the AI is wrong.
@@ -144,112 +143,139 @@ k
 y
 > (one such reply per series is enough).
 >
-> - [Medium] This patch's stated invariant for keep_mac_tx_enabled SoCs
->   (RZ/T2H, RZ/N2H; the next patch, "net: dsa: rzn1-a5psw: Add support=E2=
-=80=A6
+> - [Medium] Possibly incomplete MAC configuration for duplex on RZ/T2H/N2H
+>   ETHSW ports.
+> - [Low] This patch leaves a comment in miic_init_hw()
+>   (drivers/net/pcs/pcs-rzn1-miic.c) that is now wrong for RZ/T2H.
 >
 > --
 >
-> net: dsa: rzn1-a5psw: Keep MAC TX enabled on RZ/T2H
+> net: pcs: rzn1-miic: Select ETHSW port speed through SWCTRL
 >
-> On SoCs with keep_mac_tx_enabled set, this patch stops clearing
-> CMD_CFG.TX_ENA and gates port transmission through PORT_ENA.TXENA
-> instead. The TXENA bit is computed from both the STP/admin state and
-> the link state. CMD_CFG.SW_RESET is no longer written during setup, and
-> the probe path pulses the switch reset line instead.
+> On RZ/T2H and RZ/N2H, this patch programs SWCTRL.SET10/SET1000 from
+> miic_link_up() for converters routed to ETHSW ports. The commit message
+> says COMMAND_CONFIG_Pn.ENA_10 has no effect on the actual MAC speed on
+> those parts. The matched MODCTRL configuration is now kept in struct miic=
+,
+> so the switch port that a converter is routed to can be looked up at
+> link-up time.
 >
-> > diff --git a/drivers/net/dsa/rzn1_a5psw.c b/drivers/net/dsa/rzn1_a5psw.=
-c
-> > index 751d03b0bde4c..86d5b9d52f8db 100644
-> > --- a/drivers/net/dsa/rzn1_a5psw.c
-> > +++ b/drivers/net/dsa/rzn1_a5psw.c
+> > diff --git a/drivers/net/pcs/pcs-rzn1-miic.c b/drivers/net/pcs/pcs-rzn1=
+-miic.c
+> > index 682a73cf5a87d..96f4cb533a719 100644
+> > --- a/drivers/net/pcs/pcs-rzn1-miic.c
+> > +++ b/drivers/net/pcs/pcs-rzn1-miic.c
 >
 > [ ... ]
 >
-> > @@ -996,9 +1037,22 @@ static int a5psw_setup(struct dsa_switch *ds)
-> >       dsa_switch_for_each_port(dp, ds) {
-> >               port =3D dp->index;
+> > @@ -383,6 +396,27 @@ static int miic_config(struct phylink_pcs *pcs, un=
+signed int neg_mode,
+> >       return 0;
+> >  }
 > >
-> > -             /* Reset the port */
-> > -             a5psw_reg_writel(a5psw, A5PSW_CMD_CFG(port),
-> > -                              A5PSW_CMD_CFG_SW_RESET);
-> > +             /* Gate TX on link state only for user ports */
-> > +             if (!a5psw->of_data->keep_mac_tx_enabled || !dsa_port_is_=
-user(dp))
-> > +                     a5psw->link_up |=3D BIT(port);
+> > +static void miic_swctrl_set_speed(struct miic *miic, int port, int spe=
+ed)
+> > +{
+> > +     const struct miic_of_data *of_data =3D miic->of_data;
+> > +     u8 conf =3D miic->conv_conf[port + 1];
+> > +     u32 val =3D 0;
+> > +     int sw_port;
 > > +
-> > +             /*
-> > +              * Writing CMD_CFG =3D SW_RESET also writes TX_ENA as 0, =
-which
-> > +              * must never happen on some SoCs. Their switch is reset =
-through
-> > +              * its reset line in probe, so the statistics are already
-> > +              * cleared; only disable the MAC receive path.
-> > +              */
-> > +             if (a5psw->of_data->keep_mac_tx_enabled)
-> > +                     a5psw_reg_rmw(a5psw, A5PSW_CMD_CFG(port),
-> > +                                   A5PSW_CMD_CFG_RX_ENA, 0);
+> > +     if (conf < of_data->swctrl_conf_start ||
+> > +         conf >=3D of_data->swctrl_conf_start + of_data->swctrl_conf_c=
+ount)
+> > +             return;
+> > +
+> > +     sw_port =3D conf - of_data->swctrl_conf_start;
+> > +
+> > +     if (speed =3D=3D SPEED_1000)
+> > +             val =3D MIIC_SWCTRL_SET_SPEED_1000(sw_port);
+> > +     else if (speed =3D=3D SPEED_10)
+> > +             val =3D MIIC_SWCTRL_SET_SPEED_10(sw_port);
+> > +
+> > +     miic_reg_rmw(miic, MIIC_SWCTRL, MIIC_SWCTRL_SET_SPEED_MASK(sw_por=
+t), val);
+> > +}
 >
-> [Severity: Medium]
-> Where does TX_ENA actually get set on these SoCs before the first link-up=
-?
+> [Severity: Low]
+> This isn't a bug, but on RZ/T2H the comment in miic_init_hw() above the
+> probe-time SWCTRL/SWDUPC writes now seems to contradict this function:
 >
-> The new reset pulse in a5psw_probe() puts every CMD_CFG register back to
-> its hardware reset value:
+> drivers/net/pcs/pcs-rzn1-miic.c:miic_init_hw() {
+>     ...
+>                 /* Disable speed/duplex control from these registers, dat=
+asheet
+>                  * says switch registers should be used to setup switch p=
+ort
+>                  * speed and duplex.
+>                  */
+>                 miic_reg_writel(miic, MIIC_SWCTRL, 0x0);
+>                 miic_reg_writel(miic, MIIC_SWDUPC, 0x0);
+>     ...
+> }
 >
->         ret =3D reset_control_reset(reset);
+> On RZ/T2H, writing SWCTRL =3D 0 does not hand speed control to the switch=
+.
+> It selects 100 Mbps on every ETHSW port, and miic_swctrl_set_speed() now
+> uses SWCTRL as the real speed control.
 >
-> This branch then clears only RX_ENA. TX_ENA keeps whatever value the
-> reset default gives it.
+> Could this comment be updated to say it describes RZ/N1 only? Otherwise a
+> later cleanup that trusts it could drop the SWCTRL programming. The
+> comment is still unchanged at the end of the series.
 >
-> The only code that writes TX_ENA=3D1 is the full register write in
-> a5psw_phylink_mac_link_up():
->
->         a5psw_reg_writel(a5psw, A5PSW_CMD_CFG(dp->index), cmd_cfg);
->
-> Unused ports never get there. User ports get there only after their
-> first PHY link-up, and the CPU port only after its fixed-link comes up.
->
-> If the RZ/T2H / RZ/N2H reset value of TX_ENA is 0, would unused ports
-> keep TX_ENA=3D0 permanently, and user ports keep it at 0 until their firs=
-t
-> link-up? That would contradict the invariant this patch is meant to
-> enforce. The old SW_RESET path in this same loop wrote TX_ENA=3D0
-> explicitly, so the register does accept 0 there.
->
-> The following patch in the series ("net: dsa: rzn1-a5psw: Add support
-> for RZ/T2H Ethernet switch") sets .keep_mac_tx_enabled =3D true in
-> rzt2h_of_data, and this behaviour is still present at the end of the
-> series.
->
-> Would something like this set the bit regardless of the reset default?
->
->         a5psw_reg_rmw(a5psw, A5PSW_CMD_CFG(port),
->                       A5PSW_CMD_CFG_RX_ENA | A5PSW_CMD_CFG_TX_ENA,
->                       A5PSW_CMD_CFG_TX_ENA);
->
-On the RZ/T2H and RZ/N2H, COMMAND_CONFIG_Pn.TX_ENA resets to 1 (HW
-manual section 29.3.6.2), and probe now pulses the switch reset line
-before setup, so TX_ENA is already set on all ports, including unused
-ones, before the first link-up. The SW_RESET path wrote TX_ENA=3D0 only
-because it overwrote the whole register; that is what this patch
-removes.
-
-That said, setting TX_ENA explicitly is cheap and makes the invariant
-independent of the reset value, so I'll update the RMW in
-a5psw_setup() to clear RX_ENA and set TX_ENA.
+I will update the comment in the next version.
 
 Cheers,
 Prabhakar
 
-> > +             else
-> > +                     a5psw_reg_writel(a5psw, A5PSW_CMD_CFG(port),
-> > +                                      A5PSW_CMD_CFG_SW_RESET);
+> >  static void miic_link_up(struct phylink_pcs *pcs, unsigned int neg_mod=
+e,
+> >                        phy_interface_t interface, int speed, int duplex=
+)
+> >  {
+> > @@ -415,6 +449,8 @@ static void miic_link_up(struct phylink_pcs *pcs, u=
+nsigned int neg_mode,
 > >
-> >               /* Enable only CPU port */
-> >               a5psw_port_enable_set(a5psw, port, dsa_port_is_cpu(dp));
+> >       miic_reg_rmw(miic, MIIC_CONVCTRL(port),
+> >                    (MIIC_CONVCTRL_CONV_SPEED | MIIC_CONVCTRL_FULLD), va=
+l);
+> > +
+> > +     miic_swctrl_set_speed(miic, port, speed);
+> >  }
 >
-> [ ... ]
+> [Severity: Medium]
+> Does MIIC_SWDUPC need the same handling as SWCTRL on RZ/T2H?
+>
+> Only speed is copied into the switch-control registers here. In
+> miic_link_up(), duplex only sets MIIC_CONVCTRL_FULLD on the converter.
+> MIIC_SWDUPC keeps the 0 written in miic_init_hw() and is never written
+> again.
+>
+> On the switch side, half duplex is only set through COMMAND_CONFIG. That
+> is the same register block whose ENA_10 bit the commit message says has
+> no effect:
+>
+> drivers/net/dsa/rzn1_a5psw.c:a5psw_phylink_mac_link_up() {
+>     ...
+>         if (duplex =3D=3D DUPLEX_HALF)
+>                 cmd_cfg |=3D A5PSW_CMD_CFG_HD_ENA;
+>     ...
+> }
+>
+> a5psw_phylink_get_caps() advertises MAC_100 | MAC_10 on user ports, so
+> phylink can resolve a 10/100 half-duplex link.
+>
+> Suppose SWDUPC selects duplex on RZ/T2H the way SWCTRL selects speed, and
+> HD_ENA is as ineffective as ENA_10. The MAC would then stay at whatever
+> duplex SWDUPC =3D 0 encodes, not the negotiated duplex. Could that cause =
+a
+> duplex mismatch on half-duplex links?
+>
+> Nothing in the tree documents SWDUPC semantics on RZ/T2H, so this would
+> need checking against the hardware manual. Testing with full duplex only
+> would not show it. RZ/T2H ETHSW ports only carry traffic once a later
+> patch in this series, "net: dsa: rzn1-a5psw: Add support for RZ/T2H
+> Ethernet switch", is applied.
 >
 > --
 > Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
