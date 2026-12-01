@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.9
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796159580;
-	b=PSs4ov1Srfk3OMUb5AAMgWPM3u4J3qeI2I+W4YiAX0/iMnPGxLtJHwvvoUDb1AP1Iv7W
-	 psQFhJXtIw6Hh7F5aj9MI9YwHC/65PwFjfpJE6Vkkg3e5e3uvtzdbvwVTBFd8Q8W0CXU6
-	 icjUvuyd0724FEZMo0XDEAtSvfZHs/eF7HNa1lskePQfPY2DnHHzQCfrGdlUNfEtyAT4P
-	 a2pRik67gJxRMujhMVL931do/NBd8L/rBzLIYCYIxcGOt19KtMPfktIF+y5YI1yRZbeVy
-	 2X7xJ0WBzb4X2gp42YoTOdWnALYNoP4v3HiHJdb8ZP2v1Ib9oihT/7HASzzOY0RrCRg==
+	t=1796162113;
+	b=DCJjBA7sjUz4kDFeE/lzGigvxiJ2DBU93x+d34uE45Jm4UDUQ4d0tjr5P6CZx5wgSbye
+	 hKvthAQlxFZzE6UEt5Rt74+cHLMsdHESXZr+gr5pX4RiUqYoukGEvOEoy57AU5W7cl6kg
+	 pSVK0+4RxU+njYZX7H6gpyuE7CqMejzsIgIEZCr2HCqV34rI6W34125oBvW5TWAlfzKr/
+	 QL9LxPiis4Pi7JB9mHTmaGrlwMZY4fSp3Zd9XxCWKunEY9i0tMpt1ma2UXsOC7LOpnTqR
+	 EGjk4+KN1hGuorOifLRvDMJeroBLxqir07ZUYqVz9vw30mwBL/9IVfdou0gK0zxpihg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796159580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796162113;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
@@ -24,75 +24,72 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0RqiA5TopZLQyD2d6e71S1ZmAE8hMJ0w2GXlHP4v6ww=;
-	b=L4O6YXj+AyJ+jQpNKbQt7bfRoTyVrs2ltdfOV6wR34J9Px3jy1YBQw+63fTjlJdk7Bkl
-	 cLxd7D2gtB0xA/cL42Bfob2pD7BtH4b0oJzNexd2zwjiN9HdzmRw61wOgYx7OtBdlxjaZ
-	 DUZovMecYJP3canE4pp0muyGwtdgA20/Oom6ryVCdxHjIE+RHUoBf618JwAb2gunWrs/g
-	 NLxTXhkkrM5I3Pbm7wH6vC7cAo8twVYc0BUR1SwzxyryAwV8BNeflWaVzTh07nLEemj8q
-	 Gi016TWhDaea1OyG+H9CA7ZPOt8x8BKRC4N0rHLkl7Nk3nagM4RTyJhXhjJuODmw/1A==
+	bh=awFfinr7rORrBc2sXVK6SCERy05BDKbDe/HkPyvXuL8=;
+	b=eBYtlYNDCPB7OTZ7WUUwwOIFQEU+azf5W6wbHi4uhRY1gMD8tT0mjxoOPLas+EeC5ocz
+	 N0zbJuO5UXxquWdifJjoG0i3vqJhtVYg+Gfc9sZ6xIhbXrf7scYBZskWitvQEDhJtrYSo
+	 ePwNu5NkNGo8Wwiq62k1sKsSXCU2P6jWxiky1YgYWY06U8HiqI+3HVxTZkaI5Hi+kuWQP
+	 tRP//2wXYGvvKmUDEUD2xfl/KwcuQD/EE+CdDlyvme6Vl63MKjSIe+cVJdm5/PwtHu+Ol
+	 a1qFMio6a+7r0rc8PtNrXGOvtuynHXX8AuvreQV/h7aL2j8oHW1l8zcmBz8am2kSRKg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ZyT2ol6u;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.9
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012009.outbound.protection.outlook.com [52.101.66.9])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="odlI/kYw";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.46
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013046.outbound.protection.outlook.com [52.101.83.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4036606A31A;
-	Tue,  1 Dec 2026 21:12:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4036606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18FA3606A322
+	for <linux-renesas-soc@vger.kernel.org>; Tue,  1 Dec 2026 21:55:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18FA3606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ZyT2ol6u
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=odlI/kYw
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JplvNpb/LxgwO+zbFzsM8CgcHdGxa2IXENzb9N48ReH9xPW4gyTTyHLUcOOg6S8hobztAcwDfmqa7CeuDgPWbtIaI7YipGJPScFKIWfCqPSNSByQ2qbjzCWaMIRTic1QMrvF6/pKpeGwRWMoNdo5YHkNfeq/BshQbIDHoYuDSV/ILCvTjfdD3kKGHhj/+lzeQpyUhGT8cRtLURWO1EQdNhcKRY7AV5BX1uOzoHqMUgWx2BkgG25t/80fDmJSK/gHxhGL5ZDcC+/rRJtjzDzx+Oq0AGLI2ZN1x6e/r8jgOGqI6bgV+522YLYu59Rfuq4tBZOHWcnbBAglqv68/zx4ww==
+ b=ua3z14nWAHU5Z/Fzsp65EwgB8SZqKNbSAaGz0V0MZbjBCqgskxF4PxcoPITgi0/Dkf38Sgp6tntGEb7kUJ82niaw93FZJjFo2BdS3Mv9LPRbdDiG4WGR4/banxWU2s6JVprls3Nesl9iy+9wj7ouaBnzI2c8gVSnhbJ4hzTHqw2q887GmRQRoZpIaUVnqauQY7w2UqVwSntr/Fequ2BGt6VuVO9lq5mTAE//DiJ4wY0AvfNLBrj2msrfqF1EZLSUMzViYanhbG0BjFhdQWJQ8eT0qnCLfpO3ukP6lmIkmcrcxDoNGo9FywWp2KVzwbxTCPW7arVK90tMdCmGJFUzqw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0RqiA5TopZLQyD2d6e71S1ZmAE8hMJ0w2GXlHP4v6ww=;
- b=Qjq742szPTjJ5UfgGaPg/KDKLN1ls9YEirIzXSiDrZm4dM2ueoVA7iO4umnGB6O0pjq3HkC+FzBnAOhYVn7W6Sx8vuU1JNL6Qn9OfrkkVuvt2cwyX7ofg3ATUWghtqO7PXOcn/yz2NxMZ+qwkQCOP5rf4DQKU1eil/L7IB7s06trCSJE4beZaPAZlKkaRoE6MiTw2v2OZfOImzYBSz7HtL64HYFlyDqOAlElpvRormF+LYYTJMZ1jyeGDe26d4pjcZ/gT0pY6Pr2+OW3AKbZNWvujOccnWm92I2osf6wZFke7P+NKp5Ia3sK1kfdaWlkTSnws/Ijv49vvZX1py/0xg==
+ bh=awFfinr7rORrBc2sXVK6SCERy05BDKbDe/HkPyvXuL8=;
+ b=yZd5VOqezikJsnb8HMM0xynqv1Ymp8R9Q2Y4x2kwvoQArXykNWvn2nRY7NEKfhSsq6Blk69GtlBhR3tZ0BIwVJfQK0cogjKFET9vmjCDpnIZ5cWWeF443/7tgOLLejHjqF1KpjG6n2rlU2OyIWIwfLIiO/opap6AnlBCtdIod3PD//ruW/uwFUQXFCk1kgAhBA4gvsw9wFUz4W2n24HaIAWWh6nYhO+gWAZ2yqOrhLdb/lMo+/cDJDLtBe6WF1rO7SMc2AhG7VPCalB0+cYuaWZiJs2FdT7MnttxRe9YPDK8MVwYuujqtoaNRClMVnGvoC6f9vi7TDww2yxYXjCsog==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0RqiA5TopZLQyD2d6e71S1ZmAE8hMJ0w2GXlHP4v6ww=;
- b=ZyT2ol6utZkngSRxB29aDCDlIdohLizYsu9PTraQfKT37Fm5luSRRJbsk+rTJYndzgto0hoAIg6qZoCu2Z6mSX9oYHhiIAh4UnTu75YoSy1IyhTP6w4F6QbZXjX15gPg2iu7RKreRPAl19kmEN/h4iIEV7KungYj1PetugBmLpPfePAu6igFOWGmtux//WFIgNqGgAoQV/5pJytZWsrsR/FR0nB6nNwxzbeRfIG73M70QczGTuedkDIaRLGTl75U4eGfQ3LbF1CiHliqfOQ3Y97ld06iMMKxWDPn0QiAilVYn6z4fPP14cxGpqUFX3IMKvIaIyN6Sr0CRkNSYW5ASA==
+ bh=awFfinr7rORrBc2sXVK6SCERy05BDKbDe/HkPyvXuL8=;
+ b=odlI/kYwPx3C2TcrBAkedT59s5QdyPRjmGsKuuyR54kvcmB0uaVLr7ZVrHupAytMUR7NHmLdLGdDZEYC6wkQ2RT94rDuL1zUBc9njrYh5B3JMAQzkEE+qQK4Ic1+yYdqtx3DbVBzAlsB2o6m7B518PvJgkDVNspZ8j493CZmSxMVSnKIYMJZofl882ZEBwDfCG4um8bTIWZ9LqpBhFiTs0GOXuTBUCmzyzc4c3meYXyKcJsLb1paXpP4/kb0ofOoqcprLFvzKJwdx1xxWy2rZaoEaA0adzScJC6NpFrCy1/zxIm2VszgZxP8q9Dgpx+6d5idu3mXsYVyAr5r5go+VA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AM0PR04MB11913.eurprd04.prod.outlook.com (2603:10a6:20b:6fb::22) with
+ by BESPR04MB811016.eurprd04.prod.outlook.com (2603:10a6:b10:12c::6) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 21:12:57 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
+ 2026 21:55:09 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 21:12:57 +0000
-Date: Tue, 1 Dec 2026 16:12:49 -0500
+ 21:55:09 +0000
+Date: Tue, 1 Dec 2026 16:55:04 -0500
 From: Frank Li <Frank.li@oss.nxp.com>
 To: Wolfram Sang <wsa+renesas@sang-engineering.com>
 Cc: linux-renesas-soc@vger.kernel.org,
 	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
 	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-i3c@lists.infradead.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: i3c: renesas,i3c: add R-Car Gen5 support
-Message-ID: <aw84UZfBtDJ1j15E@lizhi-Precision-Tower-5810>
+	Magnus Damm <magnus.damm@gmail.com>, linux-i3c@lists.infradead.org
+Subject: Re: [PATCH 2/2] i3c: renesas: add R-Car Gen5 support
+Message-ID: <aw9COGa1SEWW6Jvv@lizhi-Precision-Tower-5810>
 References: <20261201095257.4446-4-wsa+renesas@sang-engineering.com>
- <20261201095257.4446-5-wsa+renesas@sang-engineering.com>
+ <20261201095257.4446-6-wsa+renesas@sang-engineering.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201095257.4446-5-wsa+renesas@sang-engineering.com>
-X-ClientProxiedBy: PH8P223CA0022.NAMP223.PROD.OUTLOOK.COM
- (2603:10b6:510:2db::27) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <20261201095257.4446-6-wsa+renesas@sang-engineering.com>
+X-ClientProxiedBy: CPAP307CA0006.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:3::14) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
@@ -104,228 +101,239 @@ List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM0PR04MB11913:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5914e637-fdf8-4d97-1388-08df4fefdf56
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|BESPR04MB811016:EE_
+X-MS-Office365-Filtering-Correlation-Id: fb5cb073-b38a-4f30-2403-08df4ff5c49a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|19092799006|10067099003|56012099006|261102123227099003|261028144727099003|261021123027099003|261022105027099003|261021121427099003|261026140227099003|261026121527099003|261009223027099003|22082099003|18002099003|11063799006|4143699003;
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|19092799006|376014|10067099003|56012099006|260925021911599003|260925021311599003|260925022911599003|261026140227099003|261028144727099003|261102123227099003|261022075727099003|261021121427099003|261021123027099003|261022105027099003|261009223027099003|261009221227099003|18002099003|22082099003|11063799006|4143699003;
 X-Microsoft-Antispam-Message-Info:
-	nKxV5CgMrk6Bx2WHAc9hSB/uHyH5iVJowo8hkGVIyfuzdnStTvRzKVin4faS9l0kgyyuwqqxofUSAji5P9IeJ2NH1l0wqKO5gvyuVWD8HoXHmMtm2XkFSsappbGNMuUYeGx+sjpwkwaE8elgIrYaRHMThW+d0GXSZ8UTo6xKhFxhInyqcIiEL6Rp+PQG/aUqJAGm8pAzQpQwhjlPa6eg5dQ7CzHqp6szJqPgP8cFVOMFsb6HFnZDdIXjLELk9+QXaUM3UJN7w6jsabpLcwvOKVm/IMRrTLRdBH4HHzhnUzqJZBlWlrnXXrAEM3twziDz7ytD2N3AP8Z33IRa93eUg5Ty2SkYNL3PL2lb4M8RqwrcdjNNUyTuSqule10EqWFCwPoNePOQtS7gTUQ6zKLVR64cZeWfTBZRUu78pIbSJdHOHntNqBtaUVGY3TzApmSm7DcbjKr3jJNcEHv/p7XLtR+JzMwKRbOj5tKlo1YKtcaC1h0WsHsxIyRK78SKK8s6giUyQia5mJFHopmoBj4KoVmk5UTNLsH/OOeY3I5DzgvMAdEm59oObXBJ5scKFryr+Xa3AhQ8nuaanAHPM8RPo6YxxdJitM1OFiL+jO+VO4bFkSpclKmi+zXsMY9CQQKHntppQLiCciOll8E2QamBSIFIMN7kKLB9k8TW/LaXeS8=
+	Qbm9XcPqkn4UAISS5YHTUYz8BvnY/2COHegXxELml0GpThh434G4YPvzJT3YC8GTEdkRRpmrMSMs5EmxhMHB2sCKQBrQCISSMVZWhyIHzUwjDZg0vlsVw1Mlz6qroMzIA4vVLImzq1fVBgzyBej+Xws18iAhOLmxve97yKRIg79ZqKGloY0ijPYX0g0so9Q1sBW4YKKcIDfL9y65iMmjgR9uMy83P88g1S0ajHgY7CtaCMbEiAryPMoSYYlZV4pGhkDIAgiyrIbnafpG5jlkyedpH+wYvAMPXoRnYR6zNZstgSK0Rs/Hc4RJVmfB0Hjv13ChjguatvK/xz+HMCnIGGSiN5PWz2C9xrxkXdKmr3MeQFDKFf5XjSjxuTwDf4wUFVvqlb/wXVMtb+Bgp0xTTRqNE/x4vKwP5dALx12kSfHddaciOsWll6mHdzD3Iw8WwGU6fYMmM8mfwHHWXJGyD5VBcY3YCBtec9jbnJg/GfCYZRxQOrChAYYKVlTq7709HIUGb8QG5LW016tAbnUrEirsULLpMgyzg3eKw2C7b9MskaJEkfLve2DWppSoL60VZI3Pkk4uhDFmmx7MV7FPE60/pzQ/JUyH68rHV9v6Dnc0duYsyxJnY3cvSpda7Yrh/DRSPnRkBqWv0xvwctBRMTTvFXhUll65ULdm4MHaplQ=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(19092799006)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261021123027099003)(261022105027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(19092799006)(376014)(10067099003)(56012099006)(260925021911599003)(260925021311599003)(260925022911599003)(261026140227099003)(261028144727099003)(261102123227099003)(261022075727099003)(261021121427099003)(261021123027099003)(261022105027099003)(261009223027099003)(261009221227099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?JnZKEVCI0pFQmOZJWQ2DtLCgH89C1QxNPqwyVzCp2C4RNBj4miRZ7gOKf/ma?=
- =?us-ascii?Q?RZCN8G605Hhm4VyoSE4b55HDmAintX9JFFw5UWJGpV/K8hr1FFq/QIdpg9Wb?=
- =?us-ascii?Q?BBSiSg+VVfcHSFoQKwDLurRgchAmFZwLcEkqDdNhzF7b9Lrtey/5979c1rxa?=
- =?us-ascii?Q?cT7n3FDtMXeMTPziaFf8OYBzSLCOF910C59x4PrOVamC1f7cgQk9U6DdXhTc?=
- =?us-ascii?Q?hV+h5pEsPMTLfftwETL6I30MpKwW+1B7WLgShKuFh8iC8d0k++F4pGUDQPEK?=
- =?us-ascii?Q?srYVe2UQITv/uqOljLK2nRSC9ynSVN4lNQwtNwQBQrtMCE7EpuZbAaYP8dMi?=
- =?us-ascii?Q?XnJMVgxwVFhMfT/NCX4Ccu4nyqr7xDvuxcjOH+Ps4X4Hq1lge66A3bVy+wNn?=
- =?us-ascii?Q?QgZEYEiPtlnlV1gwwttdfCgVavv9ocz33NfTreKeG9Y79APBr7ytwZ+aN1lH?=
- =?us-ascii?Q?QjzvHZd5Kf6l/UECLvNpjJpM/9yUHUYkri01sQHSp3yLwg5XYWrt3TbmtlcM?=
- =?us-ascii?Q?k3frEJi2At1/TLqrRC8aeNrPl/98hSY2Ezfnmoqpr+05r6mUBrbvFlEV/ugt?=
- =?us-ascii?Q?99QIeeKF05oN/Fz+cCmTmdEVMZN4ULgqcm0v8J5ncMhH84SCNnpBU/3fTvLL?=
- =?us-ascii?Q?hLZG4JI8/6rW3DBtvdbEn9RHWf0/3bcghiba54qcF6tCtGn5BjwPS5RLgRr9?=
- =?us-ascii?Q?b/BLoQXh6TiV8NXou2ZLVMLFICxeJAwjLgFOZiS0zaar1EUwaNTHXe0IFzd0?=
- =?us-ascii?Q?njqKO2zKxfdGsuw9rDEU5OBjJvGvvgndlKwurdF1zsS/IWDVuzrFVkoehC5O?=
- =?us-ascii?Q?WgyBbqBJ6DVN8Wq2RO1slQdefvJK+UybCEFHyF19qbzgJvO/HQC+K40fRVBQ?=
- =?us-ascii?Q?7jNj4zr/pkgPv59XB6h8nlKmk7ikpgBqx5ki3VkkFkTy8o1KnlaTf7lQaZ5l?=
- =?us-ascii?Q?9zInkdjGjTvBeJUMs7g4UjUEYxI16v+hinm4jwZipL+NcTm67DZntmzLdiD7?=
- =?us-ascii?Q?4JAcg3dN6n6yS4g/R6pBIR81HwaOd5lM9m6xGrg2PxU8JzLBdWLV3LHJTbah?=
- =?us-ascii?Q?MmylxwQpnw2t/prO9kqFlUDSX3fDbLFjvcy8Xdj9MYbtUU2vRTySMKRyxkaK?=
- =?us-ascii?Q?0C1wB38CRUSIzg9VOCtYMbsvqAX9lV7zr9bf3H5llZPxQyWLYMGXh8kp24n+?=
- =?us-ascii?Q?gtd94bHKsO0fNr57hfyDDRHNtOysBM4eHGvhoP7KcnhkIDNH/QMBWsfxb7bT?=
- =?us-ascii?Q?cOfjfiwO9KEJs5yeu0NvAK/5Ptw48os2I4FYOYs3uS0u2b5qEGjl+p7dzfzQ?=
- =?us-ascii?Q?gO/reRQP375f4jyHpof8KcH41ay68hlqIeOcJpn3lrJ/FT0YuzZT7F18+4Ro?=
- =?us-ascii?Q?ulN6/lA2yMxAFo3/VV7HgKuUSHuTtapQBtoaIPdi8Cn2kXaRwqUiHdV2Y5eU?=
- =?us-ascii?Q?X+sznFj0eRJRft4AxNmwYiQglcBD6rSVPL0q+i8fSBOb2GSpTREmh/AkffW4?=
- =?us-ascii?Q?pHR7t4Fg92D7ueVzBs++r18q4zwk8yaK3WnhvH2Laf9d2HkBPSPGWOh46LVE?=
- =?us-ascii?Q?Zg3j1lROq6LJzaLpB1E8pZs660RC8Eyy21FI+xN1pD4MTR8th6/0U5WvnThB?=
- =?us-ascii?Q?/LX5Oeg3VHHMWO2eDINqMKhX27/uz812UOJhpogujsOQX8j0rtsP4UMuPGSH?=
- =?us-ascii?Q?c8xjj9xr10AHBC2yoCpiFRkQDsunRSg64AOKSd5FyVmgyLyFb10La/ZwHtcz?=
- =?us-ascii?Q?LwTMzIbg3xTwYH3kWR2PxIXKbvdmkQ9m+IMKX5q5JfLRaA2ZdvFK?=
+	=?us-ascii?Q?QJdwmLPpcgQlyh/UIhq4VXM4wpo855fyXLOieFl+YSGJui4Fe07mxrns6skC?=
+ =?us-ascii?Q?l+eqDdWPxa4gED/7b1CGwtxZ851kjm4AdEGTwIAOMTe3tIvzem58C9/a/oU6?=
+ =?us-ascii?Q?Z0cT+MHQNGo+ZGN/qkHNT4HLhlY1b8aBnJVuEStUko1wPSP9iB0CA8WU7I4u?=
+ =?us-ascii?Q?yc+sxf2KS5Xc8vfwM5s8la847a4j7MMXluq/xhYdOTaaM0k4XgLO+I9Qa+ss?=
+ =?us-ascii?Q?uZ021rw8gIE8GI1sShJsi6FY+/AfC0sJA4zwgI9ni0jVW9FHr3IYuCDjQD7a?=
+ =?us-ascii?Q?fJ1YPu8Xk0enqXYTINZPxAYX5hbm6nNzrBisA4GsRDgGhJI7XQWSYFOkoltB?=
+ =?us-ascii?Q?FcBV8bK7RmFK93gOxFD7mOnJ7ael5i1VjM9zqrvP5ylrS1KlkzYwCh8PHMwy?=
+ =?us-ascii?Q?DHmWMRSUvc5pYoB04bHh8KmoGHM3EvqbSU/HyrsCNJgcLfhmNMTxk8RlaAc1?=
+ =?us-ascii?Q?km+2p/F1tcTiomzhfdVNfCm75DbYBpWpYC8KTFlneG/Uo82taZcanTzt0Byo?=
+ =?us-ascii?Q?hEPJJIMrEULar1B/Nz00F+GdCyM6znvbUwQ00PdzOf0OEyys0XZB1ynjJABg?=
+ =?us-ascii?Q?wh2eAGZh4ZTgzLiJK5W0BQxVU/30GP9gOlT56S1RWFeEOO3gYV0QKFX4AQYR?=
+ =?us-ascii?Q?+vW/lNp6kb0mnkE/uoFIB1UvL94Zbm41XkkICvTCvq7ZAk+vuzajhg/pwWqX?=
+ =?us-ascii?Q?TnYaHYrH5Z8aFE7m+iuUjTL0fZl/3ncEfOn8V5bZYJ0Ii18PBAwdR+P35aJ3?=
+ =?us-ascii?Q?6ZOyXZtPQe1fefnHZuKEqXaNMcJ7KkbP/5EL6F2X/GBvEqkG6ffYkIE7jSHf?=
+ =?us-ascii?Q?tvSrEslx6+s1u3juG6Yg8ai3OcNkg/7aqyYBSGggwczCGQ9aSya4pwN0r2Ji?=
+ =?us-ascii?Q?snFdFyb2hp4pVPhLE2b/pvDPT8D8mIha0tgMw+ogmExNBqJR7BYoTaqaIGxk?=
+ =?us-ascii?Q?v2QPSIqlcDK46J3ed6TPYrM/ABlKxs8zBWOe8Vxh2VIaGALN08odXfrsoBYk?=
+ =?us-ascii?Q?P3+Nq9NG6nXJ4oRvC/jFV1OuqsbnwmN5nRpgagGpEHoUD3u76DA15ohSgCah?=
+ =?us-ascii?Q?c9e1jmpjnwwv0csuqcUm9lSh7MrV3lnDz6ICohyGzUOIMZkSkSjh5R1SkihP?=
+ =?us-ascii?Q?P1LjpQsXEaGiBgmHtVAerIvKS7OmPYITkj+W8dAKJcrLagpaxwx7A/0SY9n8?=
+ =?us-ascii?Q?UTVh1rzv4j45uwtfTLYlLU1CaHT8TuaiOyNyoVEUv3exZOdBj/Wk9PtkyFTi?=
+ =?us-ascii?Q?T9CMgd06KSf4PHbscJjF0kIKLdbkztSS4/h7y98HAexwIeuYlaBOEMD5D2ac?=
+ =?us-ascii?Q?w1eOAERC0xl81WdgC30/tLh8wlFaNQOPPkBqU8bJjtPvvdk+EnoztQ5LasoP?=
+ =?us-ascii?Q?Ar2u5+rzKWqFn/1u92uhqgQ7E4r9JKUdVWEJDy33AeT9Eg8upAW7Z8jxVFe+?=
+ =?us-ascii?Q?t9Z44TQA6IXNDLxvbmGwmnThZdZ14iGSi+dVV8KGZ6zhug2DOCo7Ldqw2k9X?=
+ =?us-ascii?Q?YqTuqE+N9qE0Yhon7hdx1ANoZKJQNeU3usF9LniN6RLHBXBYaKhgDGs/TsbT?=
+ =?us-ascii?Q?mBWLZdyV2CTSr/zyNWhliuCJA5Czy1iQQQpi9kYyNQtab9o1WdRC78lQgLrU?=
+ =?us-ascii?Q?xm/ZdypgtTn+LbL+3wgb6CQL6p+6e3sZzdLGErrL+EK9aL0Bqr+hKcGKXB0C?=
+ =?us-ascii?Q?Tx9wsG2JVthL6pZgZZdB+BFVXIhyfrFwoWzh12A7yU/3I9HjpZe3JY9iVEJ0?=
+ =?us-ascii?Q?hRgRLRwW1oWoGJM7rQutQLCZ9uk/kr2YoZxzfhmjyC058h4AHir7?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5914e637-fdf8-4d97-1388-08df4fefdf56
+X-MS-Exchange-CrossTenant-Network-Message-Id: fb5cb073-b38a-4f30-2403-08df4ff5c49a
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 21:12:57.3500
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 21:55:09.4924
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: DudTuZ+kZFDthJNGhHMH4UG+47tACY3wKIitZMG9WRdoIm2EowS+HexeENbXU6A0KiNAwMzRoJs0AtHxyfrPUIbMX27ofwVzyPF84p3p9G2QNFYALPL02+6x8IeRBg6J
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR04MB11913
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7Y+o7Mp142zc6Sl4G4e/4jlbxm3HZonF4aPfJsXMtoiXOCJjkD2gUsB85ALPs/u7Pnh5tSE8AMLu7gNcpAFnK7RbX2TP8EzmnocxQNjMA0JL0dw16ghZ9qkXwthBsFaR
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BESPR04MB811016
 
-On Tue, Dec 01, 2026 at 10:52:58AM +0100, Wolfram Sang wrote:
-> X5H is the first member of the R-Car Gen5 family. The biggest change is
-> that only one interrupt is used instead of many. Also, only one reset is
-> needed.
+On Tue, Dec 01, 2026 at 10:52:59AM +0100, Wolfram Sang wrote:
+> R-Car Gen5 uses only a single interrupt. So, add a central interrupt
+> handler which calls into the existing ones depending on interrupt status
+> registers (one is new). In probe(), the proper handling is based on the
+> number of interrupts provided. It may look inconsistent that 'ntst' is
+> using a set of if-blocks, whereas 'bst' uses if/else-blocks. But this
+> actually matches the state machine of the driver to the best of our
+> knowledge.
 >
 > Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 > ---
 >
-> Passed 'dt_binding_check' and 'dtbs_check' for all users of this I3C
-> controller here.
+> Tested with an Ironhide board (R-Car X5H) and the attached temp sensor
+> on bus I3C0. Also no regressions seen with a RZ/G3S based board.
 >
->  .../devicetree/bindings/i3c/renesas,i3c.yaml  | 108 ++++++++++++------
->  1 file changed, 70 insertions(+), 38 deletions(-)
+>  drivers/i3c/master/renesas-i3c.c | 84 +++++++++++++++++++++++++++++---
+>  1 file changed, 77 insertions(+), 7 deletions(-)
 >
-> diff --git a/Documentation/devicetree/bindings/i3c/renesas,i3c.yaml b/Documentation/devicetree/bindings/i3c/renesas,i3c.yaml
-> index a20d875086d4..ceff97a5ddf7 100644
-> --- a/Documentation/devicetree/bindings/i3c/renesas,i3c.yaml
-> +++ b/Documentation/devicetree/bindings/i3c/renesas,i3c.yaml
-> @@ -22,51 +22,59 @@ properties:
->                - renesas,r9a09g056-i3c # RZ/V2N
->                - renesas,r9a09g057-i3c # RZ/V2H(P)
->            - const: renesas,r9a09g047-i3c
-> +      - items:
-> +          - enum:
-> +              - renesas,r8a78000-i3c # R-Car X5H
-> +          - const: renesas,rcar-gen5-i3c
+> diff --git a/drivers/i3c/master/renesas-i3c.c b/drivers/i3c/master/renesas-i3c.c
+> index 5719b78f0503..e11107454004 100644
+> --- a/drivers/i3c/master/renesas-i3c.c
+> +++ b/drivers/i3c/master/renesas-i3c.c
+> @@ -21,6 +21,7 @@
+>  #include <linux/list.h>
+>  #include <linux/module.h>
+>  #include <linux/of.h>
+> +#include <linux/of_irq.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/pm_runtime.h>
+>  #include <linux/reset.h>
+> @@ -197,6 +198,19 @@
+>  #define NDBSTLV0		0x398
+>  #define  NDBSTLV0_RDBLV(x)	FIELD_GET(GENMASK(15, 8), x)
+>
+> +#define INTCLR			0x400
+> +#define INTCLR_INTRESP		BIT(0)
+> +#define INTCLR_INTCMD		BIT(1)
+> +#define INTCLR_INTIBI		BIT(2)
+> +#define INTCLR_INTRX0		BIT(3)
+> +#define INTCLR_INTTX0		BIT(4)
+> +#define INTCLR_INTRCV		BIT(5)
+> +#define INTCLR_INTHRESP		BIT(6)
+> +#define INTCLR_INTHCMD		BIT(7)
+> +#define INTCLR_INTHRX		BIT(8)
+> +#define INTCLR_INTHTX		BIT(9)
+> +#define INTCLR_ALL		GENMASK(9, 0)
+> +
+>  #define RENESAS_I3C_MAX_DEVS	8
+>  #define I2C_INIT_MSG		-1
+>
+> @@ -1427,6 +1441,52 @@ static irqreturn_t renesas_i3c_start_isr(int irq, void *data)
+>  	return IRQ_HANDLED;
+>  }
+>
+> +static irqreturn_t renesas_i3c_main_isr(int irq, void *data)
+> +{
+> +	struct renesas_i3c *i3c = data;
+> +
+> +	u32 ntst, bst, ntst_filterd, bst_filterd;
+> +	irqreturn_t ret = IRQ_NONE;
+> +
+> +	ntst = renesas_readl(i3c->regs, NTST);
+> +	ntst_filterd = ntst & renesas_readl(i3c->regs, NTIE);
+> +	bst = renesas_readl(i3c->regs, BST);
+> +	bst_filterd = bst & renesas_readl(i3c->regs, BIE);
 
-not sure why need this fallback? if new soc coming, should fallback to
-renesas,r8a78000-i3c
+Need clean irqs before call renesas_i3c_tx*(); irq handle mang generate
+new irq, so irq missed.
+
+> +
+> +	if (ntst_filterd & NTST_TDBEF0) {
+> +		ret |= renesas_i3c_tx_isr(irq, data);
+> +		renesas_set_bit(i3c->regs, INTCLR, INTCLR_INTTX0);
+> +	}
+> +
+> +	if (ntst_filterd & NTST_RDBFF0) {
+> +		ret |= renesas_i3c_rx_isr(irq, data);
+> +		renesas_set_bit(i3c->regs, INTCLR, INTCLR_INTRX0);
+> +	}
+> +
+> +	if (ntst_filterd & NTST_RSPQFF) {
+> +		ret |= renesas_i3c_resp_isr(irq, data);
+> +		renesas_set_bit(i3c->regs, INTCLR, INTCLR_INTRESP);
+> +	}
+> +
+> +	if (ntst_filterd & ~(NTST_RSPQFF | NTST_RDBFF0 | NTST_TDBEF0)) {
+> +		renesas_writel(i3c->regs, INTCLR, INTCLR_ALL);
+> +		ret |= IRQ_HANDLED;
+> +	}
+> +
+> +	if (bst_filterd & BST_STCNDDF) {
+> +		ret |= renesas_i3c_start_isr(irq, data);
+> +	} else if (bst_filterd & BST_SPCNDDF) {
+> +		ret |= renesas_i3c_stop_isr(irq, data);
+> +	} else if (bst_filterd & BST_TENDF || bst_filterd & BST_NACKDF) {
+> +		ret |= renesas_i3c_tend_isr(irq, data);
+> +	} else {
+> +		renesas_clear_bit(i3c->regs, BST, bst);
+
+Most irq status is w1c. are sure clear bit?  some hardware may use read
+clean for irq status.
 
 Frank
->
->    reg:
->      maxItems: 1
->
->    interrupts:
-> -    items:
-> -      - description: Non-recoverable internal error interrupt
-> -      - description: Normal transfer error interrupt
-> -      - description: Normal transfer abort interrupt
-> -      - description: Normal response status buffer full interrupt
-> -      - description: Normal command buffer empty interrupt
-> -      - description: Normal IBI status buffer full interrupt
-> -      - description: Normal Rx data buffer full interrupt
-> -      - description: Normal Tx data buffer empty interrupt
-> -      - description: Normal receive status buffer full interrupt
-> -      - description: START condition detection interrupt
-> -      - description: STOP condition detection interrupt
-> -      - description: Transmit end interrupt
-> -      - description: NACK detection interrupt
-> -      - description: Arbitration lost interrupt
-> -      - description: Timeout detection interrupt
-> -      - description: Wake-up condition detection interrupt
-> -      - description: HDR Exit Pattern detection interrupt
-> -    minItems: 16
-> +    oneOf:
-> +      - items:
-> +          - description: Non-recoverable internal error interrupt
-> +          - description: Normal transfer error interrupt
-> +          - description: Normal transfer abort interrupt
-> +          - description: Normal response status buffer full interrupt
-> +          - description: Normal command buffer empty interrupt
-> +          - description: Normal IBI status buffer full interrupt
-> +          - description: Normal Rx data buffer full interrupt
-> +          - description: Normal Tx data buffer empty interrupt
-> +          - description: Normal receive status buffer full interrupt
-> +          - description: START condition detection interrupt
-> +          - description: STOP condition detection interrupt
-> +          - description: Transmit end interrupt
-> +          - description: NACK detection interrupt
-> +          - description: Arbitration lost interrupt
-> +          - description: Timeout detection interrupt
-> +          - description: Wake-up condition detection interrupt
-> +          - description: HDR Exit Pattern detection interrupt
-> +      - items:
-> +          - description: Main interrupt
->
->    interrupt-names:
-> -    items:
-> -      - const: ierr
-> -      - const: terr
-> -      - const: abort
-> -      - const: resp
-> -      - const: cmd
-> -      - const: ibi
-> -      - const: rx
-> -      - const: tx
-> -      - const: rcv
-> -      - const: st
-> -      - const: sp
-> -      - const: tend
-> -      - const: nack
-> -      - const: al
-> -      - const: tmo
-> -      - const: wu
-> -      - const: exit
-> -    minItems: 16
-> +    oneOf:
-> +      - items:
-> +          - const: ierr
-> +          - const: terr
-> +          - const: abort
-> +          - const: resp
-> +          - const: cmd
-> +          - const: ibi
-> +          - const: rx
-> +          - const: tx
-> +          - const: rcv
-> +          - const: st
-> +          - const: sp
-> +          - const: tend
-> +          - const: nack
-> +          - const: al
-> +          - const: tmo
-> +          - const: wu
-> +          - const: exit
-> +      - items:
-> +          - const: main
->
->    clocks:
->      items:
-> @@ -89,11 +97,13 @@ properties:
->      items:
->        - description: Reset signal
->        - description: APB interface reset signal/SCAN reset signal
-> +    minItems: 1
->
->    reset-names:
->      items:
->        - const: presetn
->        - const: tresetn
-> +    minItems: 1
->
->  required:
->    - compatible
-> @@ -137,10 +147,32 @@ allOf:
->          clock-names:
->            minItems: 3
->          interrupts:
-> +          minItems: 16
->            maxItems: 16
->          interrupt-names:
-> +          minItems: 16
->            maxItems: 16
->
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: renesas,rcar-gen5-i3c
-> +    then:
-> +      properties:
-> +        clocks:
-> +          maxItems: 2
-> +        clock-names:
-> +          maxItems: 2
-> +        resets:
-> +          maxItems: 1
-> +        reset-names:
-> +          maxItems: 1
-> +        interrupts:
-> +          maxItems: 1
-> +        interrupt-names:
-> +          maxItems: 1
+
+> +		ret |= IRQ_HANDLED;
+> +	}
 > +
->  unevaluatedProperties: false
+> +	return ret;
+> +}
+> +
+>  static const struct i3c_master_controller_ops renesas_i3c_ops = {
+>  	.bus_init = renesas_i3c_bus_init,
+>  	.bus_cleanup = renesas_i3c_bus_cleanup,
+> @@ -1442,7 +1502,7 @@ static const struct i3c_master_controller_ops renesas_i3c_ops = {
+>  	.i2c_xfers = renesas_i3c_i2c_xfers,
+>  };
 >
->  examples:
+> -static const struct renesas_i3c_irq_desc renesas_i3c_irqs[] = {
+> +static const struct renesas_i3c_irq_desc renesas_i3c_multiple_irqs[] = {
+>  	{ .name = "resp", .isr = renesas_i3c_resp_isr, .desc = "i3c-resp" },
+>  	{ .name = "rx", .isr = renesas_i3c_rx_isr, .desc = "i3c-rx" },
+>  	{ .name = "tx", .isr = renesas_i3c_tx_isr, .desc = "i3c-tx" },
+> @@ -1450,12 +1510,19 @@ static const struct renesas_i3c_irq_desc renesas_i3c_irqs[] = {
+>  	{ .name = "sp", .isr = renesas_i3c_stop_isr, .desc = "i3c-stop" },
+>  	{ .name = "tend", .isr = renesas_i3c_tend_isr, .desc = "i3c-tend" },
+>  	{ .name = "nack", .isr = renesas_i3c_tend_isr, .desc = "i3c-nack" },
+> +	{ /* sentinel */ }
+> +};
+> +
+> +static const struct renesas_i3c_irq_desc renesas_i3c_single_irq[] = {
+> +	{ .name = "main", .isr = renesas_i3c_main_isr, .desc = "i3c-main" },
+> +	{ /* sentinel */ }
+>  };
+>
+>  static int renesas_i3c_probe(struct platform_device *pdev)
+>  {
+> +	const struct renesas_i3c_irq_desc *irq_desc;
+>  	struct renesas_i3c *i3c;
+> -	int ret, i;
+> +	int ret, i, num_irqs;
+>
+>  	i3c = devm_kzalloc_obj(&pdev->dev, *i3c);
+>  	if (!i3c)
+> @@ -1493,20 +1560,22 @@ static int renesas_i3c_probe(struct platform_device *pdev)
+>  	if (ret)
+>  		return ret;
+>
+> -	for (i = 0; i < ARRAY_SIZE(renesas_i3c_irqs); i++) {
+> +	num_irqs = of_irq_count(pdev->dev.of_node);
+> +	irq_desc = num_irqs == 1 ? renesas_i3c_single_irq : renesas_i3c_multiple_irqs;
+> +
+> +	for (i = 0; irq_desc[i].name; i++) {
+>  		const char *irqname;
+>
+> -		ret = platform_get_irq_byname(pdev, renesas_i3c_irqs[i].name);
+> +		ret = platform_get_irq_byname(pdev, irq_desc[i].name);
+>  		if (ret < 0)
+>  			return ret;
+>
+>  		irqname = devm_kasprintf(&pdev->dev, GFP_KERNEL, "%s:%s", dev_name(&pdev->dev),
+> -					 renesas_i3c_irqs[i].desc);
+> +					 irq_desc[i].desc);
+>  		if (!irqname)
+>  			return -ENOMEM;
+>
+> -		ret = devm_request_irq(&pdev->dev, ret, renesas_i3c_irqs[i].isr,
+> -				       0, irqname, i3c);
+> +		ret = devm_request_irq(&pdev->dev, ret, irq_desc[i].isr, 0, irqname, i3c);
+>  		if (ret)
+>  			return ret;
+>  	}
+> @@ -1615,6 +1684,7 @@ static const struct dev_pm_ops renesas_i3c_pm_ops = {
+>  static const struct of_device_id renesas_i3c_of_ids[] = {
+>  	{ .compatible = "renesas,r9a08g045-i3c" },
+>  	{ .compatible = "renesas,r9a09g047-i3c" },
+> +	{ .compatible = "renesas,rcar-gen5-i3c" },
+>  	{ /* sentinel */ },
+>  };
+>  MODULE_DEVICE_TABLE(of, renesas_i3c_of_ids);
 > --
 > 2.53.0
 >
