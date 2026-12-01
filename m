@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796133738;
-	b=e1laOXH+nNzUrgAHBKCrzq1ude0euHV+ESNPsL+53BtPvcVUIhknAsYmwBLQBYJRb9Er
-	 K7xvAnEt4FA7T0a1wOzGNuzJUrokV4KLTbJnRFqJP7WC8qiDyw4MBCKwB2JHK23IzcMzE
-	 kW9l+vdLCuNSutX5aKTqCuQMrFgV7sg093lLgI2QNTAKEZ9GYAE87LAuz4CV14urKHAPM
-	 PXRAPXoB5EDu7onwUOdaQ++Dr1+4edghEejwHY+CMA8vfZ7qdCEtIuJlnbYbFBQL5z5Bq
-	 eIeBQBYScw7Rl5WlpWSRP/P8i2P8e/99Fx9g7ueUGkdqOpIGA/k+eyRVGnx1DaI6rWQ==
+	b=NcLOrHPVx0gJ71eif1IsKMy6dRcKxVqiSTKoAhhTIeA0Jd5luYsWWt35PXodrsOqJX2B
+	 n0ForBzqmpMBgDz3t6HBuQRwyKFAbpXtQGzifiTxOVDISaPL/jlKH6HCSGxKF/7CgZSYa
+	 0bG2WwxBThOqPHjN9n2KqekZ0Jlpn0z8kSuwAsXyX+RujJE0wWnasAfBccSaK0yCWb5wk
+	 PunK3ONu2wQOcXczDxbwD+2jP6G8mdYhcba7Xp2kWOLleVCdbKwOnFAnZHLG4T5lX3qKU
+	 vu1Yd+uBj2lj5F8CjOBE7Q+GY3jmirm3Cn0Cu8JwV7mc7vB6ipXxk9xsdupplMxdn+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796133738;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=yinA03L0mfnK+ZL5UezK2qp4xvKhsQLsvACR0IBfHcA=;
-	b=YcahUTOtYIE4b6WR5blnGTc2L0OXZggLPZeQ23xBMZoFjY8oasA5xxUzu+0EysmP14m7
-	 uPS/ybzAS6d1JhUbpzwYJ9lrAOHWOwNb47ertvXoj97HsxTAtnzLKJp85kjHsUGbgL2gJ
-	 YgpXZ96rJ40hrlmQKl4SYjDTDphIe12RTwmqjKkR/B9pbJi/GZAqooKw1LTpL8YmIMi9Y
-	 FpR5lQZpPTlQZ84N17xDH168v9IZp1HmXM9yuI7JtCVg/qpHI3fTajghy6Ep96Lef4l9+
-	 FW+ikwyu7GwPo4qU/V6NLxF1ye5s7JJ4UipKucFNlFBvopsZA3KYbFo8TmBX/V9layA==
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=uheP7JTkRXPH5ln5+m+55Xwd9D+CKmIXBgfrJ5ZU7gc=;
+	b=oVwsnM8xFCJWB7aSToAesIL+aTJsp8cpiIYfFaj3UDvJiZ0kBZHGU+5v48dFvp3IJBk6
+	 mEdlmjbWJua7forF48V5e+Ms7OjklZvTh60RfaTbkpgEQZ5ehwTQgv4w/dXx4M6zFA92E
+	 Anpt77cmZkaP+L0In9jXb5SLEabmds/Bne2b1o/GW9kITHg7w3a4y2pXPyAJjfMaB3HFU
+	 ZCoyo78s62AXCkjqAAwQ8GISSKGuF2UD0Rhevv02S8+omMV8/cUMfSz79kEDndxPt5OU+
+	 NbS5nP1oE9r5uMsELUIauXXIZyFwsX63YhTNmoZL3Zta2B29bjAY55yr8o6MbwXJ/hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=WLQXyVXT;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=asprLWpM;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4593606A320;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEA90606A31A;
 	Tue,  1 Dec 2026 14:02:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4593606A320
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEA90606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=WLQXyVXT
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=asprLWpM
 Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56b0815f5;
-	Tue, 1 Dec 2026 22:02:11 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56b0815f3;
+	Tue, 1 Dec 2026 22:02:10 +0800 (GMT+08:00)
 From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 To: geert+renesas@glider.be,
 	sboyd@kernel.org,
@@ -47,12 +47,10 @@ Cc: p.zabel@pengutronix.de,
 	linux-clk@vger.kernel.org,
 	biju.das.jz@bp.renesas.com,
 	prabhakar.mahadev-lad.rj@bp.renesas.com
-Subject: [PATCH 1/3] clk: renesas: cpg-mssr: Fix potential stale power-domain provider
-Date: Tue,  1 Dec 2026 22:02:07 +0800
-Message-Id: <20261201140209.3318099-2-202300460064@mail.sdu.edu.cn>
+Subject: [PATCH 0/3] clk: renesas: Unregister power-domain providers on probe failure
+Date: Tue,  1 Dec 2026 22:02:06 +0800
+Message-Id: <20261201140209.3318099-1-202300460064@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261201140209.3318099-1-202300460064@mail.sdu.edu.cn>
-References: <20261201140209.3318099-1-202300460064@mail.sdu.edu.cn>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -63,57 +61,30 @@ List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa231e9bdf203a2kunmb1509dbc487bf2
+X-HM-Tid: 0aa231e9b94603a2kunmb1509dbc487bef
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCT0sdVklJT00aGhoZHRlCH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGh0aVhoeSBkaGhoeGRlPTVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlLVUtVS1VLWQ
+	Y+
 DKIM-Signature: a=rsa-sha256;
-	b=WLQXyVXTfmnxn9vo/nFlvpSy8LljiJ4W/qn4NAhuBMrriMGw/hN6/sPkWytohTNGnDIScFA0M3fyShyLHe2LET36DuFQwpVJjLyGEz06AZRgew68mQrPRzDHfgCTU2qmjbdxlYfBD0y2JW3XAMXGT/7XJAbf6WvacqnucO3GuVM=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=yinA03L0mfnK+ZL5UezK2qp4xvKhsQLsvACR0IBfHcA=;
+	b=asprLWpM6MCHo7aL7dijcp8XLA5zFCZrng5yPDiwEwRY8jjVp58u/sc9Vw4fJZARx8erl2ImTPet1x7bxA0wmZ3K/2rsFW1uZrCQHvArJ93Dr9skp34BUksmZy06QPoftVJ1hUHJRo/wPNcuF4BtbqwPAhj+ixgvExVwnq69PZY=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=uheP7JTkRXPH5ln5+m+55Xwd9D+CKmIXBgfrJ5ZU7gc=;
 	h=date:mime-version:subject:message-id:from;
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+These drivers remove their managed power domains after a later probe
+failure but leave the OF providers registered. Withdraw each provider
+before the domain and its storage are released.
 
-A later probe failure removes the clock domain and releases its managed
-storage, but leaves the OF power-domain provider registered. A
-subsequent lookup can therefore return a freed domain.
+Tian Xuechen (3):
+  clk: renesas: cpg-mssr: Fix potential stale power-domain provider
+  clk: renesas: rzg2l: Fix potential stale power-domain provider
+  clk: renesas: rzv2h: Fix potential stale power-domain provider
 
-Withdraw the provider before the existing managed domain cleanup runs.
-
-Fixes: 6197aa65c490 ("clk: renesas: cpg-mssr: Add support for reset control")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
----
  drivers/clk/renesas/renesas-cpg-mssr.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ drivers/clk/renesas/rzg2l-cpg.c        | 11 ++++++++++-
+ drivers/clk/renesas/rzv2h-cpg.c        | 11 ++++++++++-
+ 3 files changed, 30 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/clk/renesas/renesas-cpg-mssr.c b/drivers/clk/renesas/renesas-cpg-mssr.c
-index 1ed11ce4a04c..d3b8d9b0387c 100644
---- a/drivers/clk/renesas/renesas-cpg-mssr.c
-+++ b/drivers/clk/renesas/renesas-cpg-mssr.c
-@@ -670,6 +670,11 @@ void cpg_mssr_detach_dev(struct generic_pm_domain *unused, struct device *dev)
- 		pm_clk_destroy(dev);
- }
- 
-+static void cpg_mssr_genpd_del_provider(void *data)
-+{
-+	of_genpd_del_provider(data);
-+}
-+
- static void cpg_mssr_genpd_remove(void *data)
- {
- 	pm_genpd_remove(data);
-@@ -708,7 +713,11 @@ static int __init cpg_mssr_add_clk_domain(struct device *dev,
- 
- 	cpg_mssr_clk_domain = pd;
- 
--	return of_genpd_add_provider_simple(np, genpd);
-+	ret = of_genpd_add_provider_simple(np, genpd);
-+	if (ret)
-+		return ret;
-+
-+	return devm_add_action_or_reset(dev, cpg_mssr_genpd_del_provider, np);
- }
- 
- #ifdef CONFIG_RESET_CONTROLLER
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
