@@ -1,78 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.9
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796152439;
-	b=BW5ECNU8ShcIJ/YMztUchIaGkQZpyeb6Nq9knu7f9gvJfqQndSo4V3g0nNBHB6sseWgK
-	 bWgcyTY8QCkz2yThoTm36hvWThxdlsBe9nAVERbFKTpZwxBszIXBzzxH7A194y0LEn2nM
-	 t7LMfsgIL97+ntP12ux8bp3/Ed2yy3DhnUc8WT1m/pNONrtsvqui7S9NX9vp4m0XZzx+0
-	 JGy6Lb8vLKbLaZpU2VE1/ocDFXwaWJ+eHDOz6dE9NUbxpzRZdPC18XuRyQKTngjN2bWEe
-	 e34p+gKotnogr35O5wkuB0PpOkhx6Xv/Riycas08QwYHk5EF/1G5pJaajLY8B3/s/sQ==
+	t=1796159580;
+	b=PSs4ov1Srfk3OMUb5AAMgWPM3u4J3qeI2I+W4YiAX0/iMnPGxLtJHwvvoUDb1AP1Iv7W
+	 psQFhJXtIw6Hh7F5aj9MI9YwHC/65PwFjfpJE6Vkkg3e5e3uvtzdbvwVTBFd8Q8W0CXU6
+	 icjUvuyd0724FEZMo0XDEAtSvfZHs/eF7HNa1lskePQfPY2DnHHzQCfrGdlUNfEtyAT4P
+	 a2pRik67gJxRMujhMVL931do/NBd8L/rBzLIYCYIxcGOt19KtMPfktIF+y5YI1yRZbeVy
+	 2X7xJ0WBzb4X2gp42YoTOdWnALYNoP4v3HiHJdb8ZP2v1Ib9oihT/7HASzzOY0RrCRg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796152439;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kssX9y58vZ3G/eGKRP/mucRkTg69HHUltEtL8vIqJm4=;
-	b=HMD5DVeG4tKlYNycYgnwyh9bfL61WB5H3Khd0jFxmRF07z9AdbqcDETNpmDZTTN/iJ+V
-	 zjoUINDkpm2vvBR3mlQ/A6yEibEPW/YF01plI8WqfvWAeoOljLxYP4RaA9VUmfLs5Beip
-	 8IEC8G8jMB3u8Dh+xCzRt2aIf71EdxXHRk7T+oiq26OgYseZiHkend7ErEr7RHSPD/p0N
-	 ggJcEN7MMEnb9rLFMq0VjzrWEnN0moRPwqgc9e/FdtG1JSIRofG+ipmuLfnr0e7J60Muk
-	 QWUI+adPsp2ced8fQX8hD17e05R7m8GDnZTNJV0WHHH7egHN8Wd903vb4CthM2PElpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796159580;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=0RqiA5TopZLQyD2d6e71S1ZmAE8hMJ0w2GXlHP4v6ww=;
+	b=L4O6YXj+AyJ+jQpNKbQt7bfRoTyVrs2ltdfOV6wR34J9Px3jy1YBQw+63fTjlJdk7Bkl
+	 cLxd7D2gtB0xA/cL42Bfob2pD7BtH4b0oJzNexd2zwjiN9HdzmRw61wOgYx7OtBdlxjaZ
+	 DUZovMecYJP3canE4pp0muyGwtdgA20/Oom6ryVCdxHjIE+RHUoBf618JwAb2gunWrs/g
+	 NLxTXhkkrM5I3Pbm7wH6vC7cAo8twVYc0BUR1SwzxyryAwV8BNeflWaVzTh07nLEemj8q
+	 Gi016TWhDaea1OyG+H9CA7ZPOt8x8BKRC4N0rHLkl7Nk3nagM4RTyJhXhjJuODmw/1A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlYCORCs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ZyT2ol6u;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.9
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012009.outbound.protection.outlook.com [52.101.66.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF28606A325;
-	Tue,  1 Dec 2026 19:13:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4036606A31A;
+	Tue,  1 Dec 2026 21:12:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4036606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OlYCORCs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796152438;
-	b=nwBHC16/Bb21RGg6sJTtyYqYFpKdcIwh8grTLLPhfKLF0URGDLarF67anFMW5OwDyM7p
-	 Fpd52BNEIqSpHcvcoS+mz/npzdQt/INASxnajRfiflbt0xUB6NKqEuSeY2vi2d16sSjoq
-	 1I6Eb1yU0xWOTvSAYXxRcKooAu2H3D4CA9yy8l0wFPlFoJR4ENnBlci63HZKEi9Erhj9K
-	 hq4TSYNQKx07cf4eH7Gn2GnI1E/9xc3Wk/GWzLVwthEteLPdJxcTKwB0Qi3PJtfbR/mpN
-	 1a2oALSoVrvYOLSQIdKkMl3sim0rvy1FzZiIn0LuXGHqoHaQ7TG9ZZQ4CKV+iZMF4XQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796152438;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kssX9y58vZ3G/eGKRP/mucRkTg69HHUltEtL8vIqJm4=;
-	b=glKeaEeTaVl1GXMvdAt4+xX+KU+e38Shhmt6JOLl5qU3Bd/jZCOBQ3OZ8wvRzAXtERRq
-	 CUrWkso+TuQTx4cJT6S4l9530lPV43ldyhkjsogPSDUn1Gp2VkL5nNVOmZkPwnMHJD+mU
-	 x0pqbmC3AyQ3KLG4A9sF7pqwroByt41WQYHMWmj8x4QBQJIbHA6+pcWN5DLLW7iyVPBsV
-	 Cj90m9J2Us/wpbLo81zUupVR4wEfDx/Xm4ZPtqQ2AA4T/jchesrYmcG/0goGasSfOJwmD
-	 wUrgVb98Q0dMANZco7x0TBy1YKAETAutvt/JAXLKx+bktJWGwHnn1+c/E5DhcMgYa/A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7EDBE1F000C1;
-	Tue,  1 Dec 2026 19:13:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796152438;
-	bh=kssX9y58vZ3G/eGKRP/mucRkTg69HHUltEtL8vIqJm4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OlYCORCsEYB9wyGixU7eMGTSiWheMq88vucWT1iz7LlTEGKoz+aHDqok8uZHTO9Dg
-	 jEgfZF210prj7AKoo2v5HuF54caAOndRTliBERdGSVJaYUajFdu38s3ag5phLk4tbO
-	 1VUZuxFIiFeLItuMpcwkaBICR3Ru/vNXtP+x/47ZzCAUELK2d60ZZeexRYIQK+LcpN
-	 I4Ok7xUgRawrmr+iyLElM5jOQaL0O0/sr4ylTWR+0UDmkph3NZIZnpF7ypezoGBGBb
-	 uZp442rWDEh3wuAibWXeZyYRdXPI4jlh+3Viii/U3PXGUIsXLGWhMgsuIwYd3WaIzB
-	 MkcROTNYSlbfg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4EEE84EFA8;
-	Tue,  1 Dec 2026 19:13:41 +0000 (UTC)
-From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:13:41 +0400
-Subject: [PATCH net 5/5] nfc: nfcmrvl: do not use devres for the reset GPIO
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ZyT2ol6u
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JplvNpb/LxgwO+zbFzsM8CgcHdGxa2IXENzb9N48ReH9xPW4gyTTyHLUcOOg6S8hobztAcwDfmqa7CeuDgPWbtIaI7YipGJPScFKIWfCqPSNSByQ2qbjzCWaMIRTic1QMrvF6/pKpeGwRWMoNdo5YHkNfeq/BshQbIDHoYuDSV/ILCvTjfdD3kKGHhj/+lzeQpyUhGT8cRtLURWO1EQdNhcKRY7AV5BX1uOzoHqMUgWx2BkgG25t/80fDmJSK/gHxhGL5ZDcC+/rRJtjzDzx+Oq0AGLI2ZN1x6e/r8jgOGqI6bgV+522YLYu59Rfuq4tBZOHWcnbBAglqv68/zx4ww==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=0RqiA5TopZLQyD2d6e71S1ZmAE8hMJ0w2GXlHP4v6ww=;
+ b=Qjq742szPTjJ5UfgGaPg/KDKLN1ls9YEirIzXSiDrZm4dM2ueoVA7iO4umnGB6O0pjq3HkC+FzBnAOhYVn7W6Sx8vuU1JNL6Qn9OfrkkVuvt2cwyX7ofg3ATUWghtqO7PXOcn/yz2NxMZ+qwkQCOP5rf4DQKU1eil/L7IB7s06trCSJE4beZaPAZlKkaRoE6MiTw2v2OZfOImzYBSz7HtL64HYFlyDqOAlElpvRormF+LYYTJMZ1jyeGDe26d4pjcZ/gT0pY6Pr2+OW3AKbZNWvujOccnWm92I2osf6wZFke7P+NKp5Ia3sK1kfdaWlkTSnws/Ijv49vvZX1py/0xg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=0RqiA5TopZLQyD2d6e71S1ZmAE8hMJ0w2GXlHP4v6ww=;
+ b=ZyT2ol6utZkngSRxB29aDCDlIdohLizYsu9PTraQfKT37Fm5luSRRJbsk+rTJYndzgto0hoAIg6qZoCu2Z6mSX9oYHhiIAh4UnTu75YoSy1IyhTP6w4F6QbZXjX15gPg2iu7RKreRPAl19kmEN/h4iIEV7KungYj1PetugBmLpPfePAu6igFOWGmtux//WFIgNqGgAoQV/5pJytZWsrsR/FR0nB6nNwxzbeRfIG73M70QczGTuedkDIaRLGTl75U4eGfQ3LbF1CiHliqfOQ3Y97ld06iMMKxWDPn0QiAilVYn6z4fPP14cxGpqUFX3IMKvIaIyN6Sr0CRkNSYW5ASA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AM0PR04MB11913.eurprd04.prod.outlook.com (2603:10a6:20b:6fb::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 21:12:57 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 21:12:57 +0000
+Date: Tue, 1 Dec 2026 16:12:49 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: linux-renesas-soc@vger.kernel.org,
+	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>, linux-i3c@lists.infradead.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: i3c: renesas,i3c: add R-Car Gen5 support
+Message-ID: <aw84UZfBtDJ1j15E@lizhi-Precision-Tower-5810>
+References: <20261201095257.4446-4-wsa+renesas@sang-engineering.com>
+ <20261201095257.4446-5-wsa+renesas@sang-engineering.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201095257.4446-5-wsa+renesas@sang-engineering.com>
+X-ClientProxiedBy: PH8P223CA0022.NAMP223.PROD.OUTLOOK.COM
+ (2603:10b6:510:2db::27) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -82,148 +103,229 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-lpr-net-v1-5-6d9279b0f3f1@mbzuai.ac.ae>
-References: <20261201-s2p-lpr-net-v1-0-6d9279b0f3f1@mbzuai.ac.ae>
-In-Reply-To: <20261201-s2p-lpr-net-v1-0-6d9279b0f3f1@mbzuai.ac.ae>
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Michal Simek <michal.simek@amd.com>, Esben Haabendal <esben@geanix.com>, 
- David Heidelberg <david@ixit.cz>, Jialu Xu <xujialu@vimux.org>, 
- Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Byungho An <bh74.an@samsung.com>, 
- =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-Cc: =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>, 
- Andrew Lunn <andrew@lunn.ch>, netdev@vger.kernel.org, 
- linux-renesas-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- oe-linux-nfc@lists.linux.dev, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796152419; l=3969;
- i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=JH5b1sfldHtFRK0sPds8PPSA29vbY9imPYfw8QN+g0w=;
- b=tTV6MaKrBLxVEHN8IwHdO3SooQVYuac1lFgMzzlkTXuPXU2iHJwkP4TlQJhn8w36bQxHlh7TU
- TC4rUaYXgFQBYlQL9oo50xv/JsZF85yO/K9JsXb4qhEX3LAphJM9Jwp
-X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
- pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
-X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
- with auth_id=1625
-X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Reply-To: arina.kharlamova@mbzuai.ac.ae
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM0PR04MB11913:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5914e637-fdf8-4d97-1388-08df4fefdf56
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|19092799006|10067099003|56012099006|261102123227099003|261028144727099003|261021123027099003|261022105027099003|261021121427099003|261026140227099003|261026121527099003|261009223027099003|22082099003|18002099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	nKxV5CgMrk6Bx2WHAc9hSB/uHyH5iVJowo8hkGVIyfuzdnStTvRzKVin4faS9l0kgyyuwqqxofUSAji5P9IeJ2NH1l0wqKO5gvyuVWD8HoXHmMtm2XkFSsappbGNMuUYeGx+sjpwkwaE8elgIrYaRHMThW+d0GXSZ8UTo6xKhFxhInyqcIiEL6Rp+PQG/aUqJAGm8pAzQpQwhjlPa6eg5dQ7CzHqp6szJqPgP8cFVOMFsb6HFnZDdIXjLELk9+QXaUM3UJN7w6jsabpLcwvOKVm/IMRrTLRdBH4HHzhnUzqJZBlWlrnXXrAEM3twziDz7ytD2N3AP8Z33IRa93eUg5Ty2SkYNL3PL2lb4M8RqwrcdjNNUyTuSqule10EqWFCwPoNePOQtS7gTUQ6zKLVR64cZeWfTBZRUu78pIbSJdHOHntNqBtaUVGY3TzApmSm7DcbjKr3jJNcEHv/p7XLtR+JzMwKRbOj5tKlo1YKtcaC1h0WsHsxIyRK78SKK8s6giUyQia5mJFHopmoBj4KoVmk5UTNLsH/OOeY3I5DzgvMAdEm59oObXBJ5scKFryr+Xa3AhQ8nuaanAHPM8RPo6YxxdJitM1OFiL+jO+VO4bFkSpclKmi+zXsMY9CQQKHntppQLiCciOll8E2QamBSIFIMN7kKLB9k8TW/LaXeS8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(19092799006)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261021123027099003)(261022105027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?JnZKEVCI0pFQmOZJWQ2DtLCgH89C1QxNPqwyVzCp2C4RNBj4miRZ7gOKf/ma?=
+ =?us-ascii?Q?RZCN8G605Hhm4VyoSE4b55HDmAintX9JFFw5UWJGpV/K8hr1FFq/QIdpg9Wb?=
+ =?us-ascii?Q?BBSiSg+VVfcHSFoQKwDLurRgchAmFZwLcEkqDdNhzF7b9Lrtey/5979c1rxa?=
+ =?us-ascii?Q?cT7n3FDtMXeMTPziaFf8OYBzSLCOF910C59x4PrOVamC1f7cgQk9U6DdXhTc?=
+ =?us-ascii?Q?hV+h5pEsPMTLfftwETL6I30MpKwW+1B7WLgShKuFh8iC8d0k++F4pGUDQPEK?=
+ =?us-ascii?Q?srYVe2UQITv/uqOljLK2nRSC9ynSVN4lNQwtNwQBQrtMCE7EpuZbAaYP8dMi?=
+ =?us-ascii?Q?XnJMVgxwVFhMfT/NCX4Ccu4nyqr7xDvuxcjOH+Ps4X4Hq1lge66A3bVy+wNn?=
+ =?us-ascii?Q?QgZEYEiPtlnlV1gwwttdfCgVavv9ocz33NfTreKeG9Y79APBr7ytwZ+aN1lH?=
+ =?us-ascii?Q?QjzvHZd5Kf6l/UECLvNpjJpM/9yUHUYkri01sQHSp3yLwg5XYWrt3TbmtlcM?=
+ =?us-ascii?Q?k3frEJi2At1/TLqrRC8aeNrPl/98hSY2Ezfnmoqpr+05r6mUBrbvFlEV/ugt?=
+ =?us-ascii?Q?99QIeeKF05oN/Fz+cCmTmdEVMZN4ULgqcm0v8J5ncMhH84SCNnpBU/3fTvLL?=
+ =?us-ascii?Q?hLZG4JI8/6rW3DBtvdbEn9RHWf0/3bcghiba54qcF6tCtGn5BjwPS5RLgRr9?=
+ =?us-ascii?Q?b/BLoQXh6TiV8NXou2ZLVMLFICxeJAwjLgFOZiS0zaar1EUwaNTHXe0IFzd0?=
+ =?us-ascii?Q?njqKO2zKxfdGsuw9rDEU5OBjJvGvvgndlKwurdF1zsS/IWDVuzrFVkoehC5O?=
+ =?us-ascii?Q?WgyBbqBJ6DVN8Wq2RO1slQdefvJK+UybCEFHyF19qbzgJvO/HQC+K40fRVBQ?=
+ =?us-ascii?Q?7jNj4zr/pkgPv59XB6h8nlKmk7ikpgBqx5ki3VkkFkTy8o1KnlaTf7lQaZ5l?=
+ =?us-ascii?Q?9zInkdjGjTvBeJUMs7g4UjUEYxI16v+hinm4jwZipL+NcTm67DZntmzLdiD7?=
+ =?us-ascii?Q?4JAcg3dN6n6yS4g/R6pBIR81HwaOd5lM9m6xGrg2PxU8JzLBdWLV3LHJTbah?=
+ =?us-ascii?Q?MmylxwQpnw2t/prO9kqFlUDSX3fDbLFjvcy8Xdj9MYbtUU2vRTySMKRyxkaK?=
+ =?us-ascii?Q?0C1wB38CRUSIzg9VOCtYMbsvqAX9lV7zr9bf3H5llZPxQyWLYMGXh8kp24n+?=
+ =?us-ascii?Q?gtd94bHKsO0fNr57hfyDDRHNtOysBM4eHGvhoP7KcnhkIDNH/QMBWsfxb7bT?=
+ =?us-ascii?Q?cOfjfiwO9KEJs5yeu0NvAK/5Ptw48os2I4FYOYs3uS0u2b5qEGjl+p7dzfzQ?=
+ =?us-ascii?Q?gO/reRQP375f4jyHpof8KcH41ay68hlqIeOcJpn3lrJ/FT0YuzZT7F18+4Ro?=
+ =?us-ascii?Q?ulN6/lA2yMxAFo3/VV7HgKuUSHuTtapQBtoaIPdi8Cn2kXaRwqUiHdV2Y5eU?=
+ =?us-ascii?Q?X+sznFj0eRJRft4AxNmwYiQglcBD6rSVPL0q+i8fSBOb2GSpTREmh/AkffW4?=
+ =?us-ascii?Q?pHR7t4Fg92D7ueVzBs++r18q4zwk8yaK3WnhvH2Laf9d2HkBPSPGWOh46LVE?=
+ =?us-ascii?Q?Zg3j1lROq6LJzaLpB1E8pZs660RC8Eyy21FI+xN1pD4MTR8th6/0U5WvnThB?=
+ =?us-ascii?Q?/LX5Oeg3VHHMWO2eDINqMKhX27/uz812UOJhpogujsOQX8j0rtsP4UMuPGSH?=
+ =?us-ascii?Q?c8xjj9xr10AHBC2yoCpiFRkQDsunRSg64AOKSd5FyVmgyLyFb10La/ZwHtcz?=
+ =?us-ascii?Q?LwTMzIbg3xTwYH3kWR2PxIXKbvdmkQ9m+IMKX5q5JfLRaA2ZdvFK?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5914e637-fdf8-4d97-1388-08df4fefdf56
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 21:12:57.3500
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: DudTuZ+kZFDthJNGhHMH4UG+47tACY3wKIitZMG9WRdoIm2EowS+HexeENbXU6A0KiNAwMzRoJs0AtHxyfrPUIbMX27ofwVzyPF84p3p9G2QNFYALPL02+6x8IeRBg6J
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR04MB11913
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+On Tue, Dec 01, 2026 at 10:52:58AM +0100, Wolfram Sang wrote:
+> X5H is the first member of the R-Car Gen5 family. The biggest change is
+> that only one interrupt is used instead of many. Also, only one reset is
+> needed.
+>
+> Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+> ---
+>
+> Passed 'dt_binding_check' and 'dtbs_check' for all users of this I3C
+> controller here.
+>
+>  .../devicetree/bindings/i3c/renesas,i3c.yaml  | 108 ++++++++++++------
+>  1 file changed, 70 insertions(+), 38 deletions(-)
+>
+> diff --git a/Documentation/devicetree/bindings/i3c/renesas,i3c.yaml b/Documentation/devicetree/bindings/i3c/renesas,i3c.yaml
+> index a20d875086d4..ceff97a5ddf7 100644
+> --- a/Documentation/devicetree/bindings/i3c/renesas,i3c.yaml
+> +++ b/Documentation/devicetree/bindings/i3c/renesas,i3c.yaml
+> @@ -22,51 +22,59 @@ properties:
+>                - renesas,r9a09g056-i3c # RZ/V2N
+>                - renesas,r9a09g057-i3c # RZ/V2H(P)
+>            - const: renesas,r9a09g047-i3c
+> +      - items:
+> +          - enum:
+> +              - renesas,r8a78000-i3c # R-Car X5H
+> +          - const: renesas,rcar-gen5-i3c
 
-nfcmrvl_nci_uart_open() runs every time the N_NCI line discipline is
-set and passes the tty device to the code that requests the reset GPIO
-with devm helpers. The tty device outlives the line discipline, and
-nfcmrvl_nci_uart_close() does not release the GPIO. The next open gets
--EBUSY and falls back to the module parameters, without the reset line
-and without the DT settings.
-This needs a marvell,nfc-uart child node under the UART and a kernel
-without serdev ttyport (SERIAL_DEV_CTRL_TTYPORT=n).
+not sure why need this fallback? if new soc coming, should fallback to
+renesas,r8a78000-i3c
 
-Commit 0cbe40112f42 ("NFC: nfcmrvl: do not use device-managed
-resources") removed devres from this driver for this reason, and the
-conversion to GPIO descriptors brought it back.
-
-Request the GPIO with the unmanaged helpers and put it in
-nfcmrvl_nci_unregister_dev() and in the error paths of
-nfcmrvl_nci_register_dev().
-
-Fixes: 253350dbf3e7 ("nfc: nfcmrvl: convert to gpio descriptors")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
----
- drivers/nfc/nfcmrvl/main.c |  9 +++++++--
- drivers/nfc/nfcmrvl/uart.c | 15 +++++++--------
- 2 files changed, 14 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/nfc/nfcmrvl/main.c b/drivers/nfc/nfcmrvl/main.c
-index 6efa83219117..0e2a7f8353b2 100644
---- a/drivers/nfc/nfcmrvl/main.c
-+++ b/drivers/nfc/nfcmrvl/main.c
-@@ -102,8 +102,10 @@ struct nfcmrvl_private *nfcmrvl_nci_register_dev(enum nfcmrvl_phy phy,
- 	u32 protocols;
- 
- 	priv = kzalloc_obj(*priv);
--	if (!priv)
-+	if (!priv) {
-+		gpiod_put(pdata->reset_gpio);
- 		return ERR_PTR(-ENOMEM);
-+	}
- 
- 	priv->drv_data = drv_data;
- 	priv->if_ops = ops;
-@@ -114,7 +116,7 @@ struct nfcmrvl_private *nfcmrvl_nci_register_dev(enum nfcmrvl_phy phy,
- 
- 	if (!priv->config.reset_gpio) {
- 		priv->config.reset_gpio =
--			devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
-+			gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
- 		if (IS_ERR(priv->config.reset_gpio)) {
- 			priv->config.reset_gpio = NULL;
- 			nfc_err(dev, "failed to get reset gpio\n");
-@@ -171,6 +173,7 @@ error_fw_dnld_deinit:
- error_free_dev:
- 	nci_free_device(priv->ndev);
- error_free:
-+	gpiod_put(priv->config.reset_gpio);
- 	kfree(priv);
- 	return ERR_PTR(rc);
- }
-@@ -186,6 +189,8 @@ void nfcmrvl_nci_unregister_dev(struct nfcmrvl_private *priv)
- 
- 	nfcmrvl_fw_dnld_deinit(priv);
- 
-+	gpiod_put(priv->config.reset_gpio);
-+
- 	nci_free_device(ndev);
- 	kfree(priv);
- }
-diff --git a/drivers/nfc/nfcmrvl/uart.c b/drivers/nfc/nfcmrvl/uart.c
-index 9aedd168759c..3023757ab976 100644
---- a/drivers/nfc/nfcmrvl/uart.c
-+++ b/drivers/nfc/nfcmrvl/uart.c
-@@ -62,8 +62,7 @@ static const struct nfcmrvl_if_ops uart_ops = {
- };
- 
- static int nfcmrvl_uart_parse_dt(struct device_node *node,
--				 struct nfcmrvl_platform_data *pdata,
--				 struct device *dev)
-+				 struct nfcmrvl_platform_data *pdata)
- {
- 	struct device_node *matched_node;
- 	struct gpio_desc *reset_gpio;
-@@ -86,11 +85,11 @@ static int nfcmrvl_uart_parse_dt(struct device_node *node,
- 	pdata->flow_control = of_property_read_bool(matched_node, "flow-control");
- 	pdata->break_control = of_property_read_bool(matched_node, "break-control");
- 
--	reset_gpio = devm_fwnode_gpiod_get_optional(dev,
--						    of_fwnode_handle(matched_node),
--						    "reset", GPIOD_OUT_HIGH,
--						    "nfcmrvl_reset_n");
--	if (IS_ERR(reset_gpio)) {
-+	reset_gpio = fwnode_gpiod_get(of_fwnode_handle(matched_node), "reset",
-+				      GPIOD_OUT_HIGH, "nfcmrvl_reset_n");
-+	if (reset_gpio == ERR_PTR(-ENOENT)) {
-+		reset_gpio = NULL;
-+	} else if (IS_ERR(reset_gpio)) {
- 		of_node_put(matched_node);
- 		return PTR_ERR(reset_gpio);
- 	}
-@@ -119,7 +118,7 @@ static int nfcmrvl_nci_uart_open(struct nci_uart *nu)
- 	 */
- 
- 	if (dev && dev->parent && dev->parent->of_node)
--		if (nfcmrvl_uart_parse_dt(dev->parent->of_node, &config, dev) == 0)
-+		if (nfcmrvl_uart_parse_dt(dev->parent->of_node, &config) == 0)
- 			pdata = &config;
- 
- 	if (!pdata) {
-
--- 
-Git-157)
-
-
+Frank
+>
+>    reg:
+>      maxItems: 1
+>
+>    interrupts:
+> -    items:
+> -      - description: Non-recoverable internal error interrupt
+> -      - description: Normal transfer error interrupt
+> -      - description: Normal transfer abort interrupt
+> -      - description: Normal response status buffer full interrupt
+> -      - description: Normal command buffer empty interrupt
+> -      - description: Normal IBI status buffer full interrupt
+> -      - description: Normal Rx data buffer full interrupt
+> -      - description: Normal Tx data buffer empty interrupt
+> -      - description: Normal receive status buffer full interrupt
+> -      - description: START condition detection interrupt
+> -      - description: STOP condition detection interrupt
+> -      - description: Transmit end interrupt
+> -      - description: NACK detection interrupt
+> -      - description: Arbitration lost interrupt
+> -      - description: Timeout detection interrupt
+> -      - description: Wake-up condition detection interrupt
+> -      - description: HDR Exit Pattern detection interrupt
+> -    minItems: 16
+> +    oneOf:
+> +      - items:
+> +          - description: Non-recoverable internal error interrupt
+> +          - description: Normal transfer error interrupt
+> +          - description: Normal transfer abort interrupt
+> +          - description: Normal response status buffer full interrupt
+> +          - description: Normal command buffer empty interrupt
+> +          - description: Normal IBI status buffer full interrupt
+> +          - description: Normal Rx data buffer full interrupt
+> +          - description: Normal Tx data buffer empty interrupt
+> +          - description: Normal receive status buffer full interrupt
+> +          - description: START condition detection interrupt
+> +          - description: STOP condition detection interrupt
+> +          - description: Transmit end interrupt
+> +          - description: NACK detection interrupt
+> +          - description: Arbitration lost interrupt
+> +          - description: Timeout detection interrupt
+> +          - description: Wake-up condition detection interrupt
+> +          - description: HDR Exit Pattern detection interrupt
+> +      - items:
+> +          - description: Main interrupt
+>
+>    interrupt-names:
+> -    items:
+> -      - const: ierr
+> -      - const: terr
+> -      - const: abort
+> -      - const: resp
+> -      - const: cmd
+> -      - const: ibi
+> -      - const: rx
+> -      - const: tx
+> -      - const: rcv
+> -      - const: st
+> -      - const: sp
+> -      - const: tend
+> -      - const: nack
+> -      - const: al
+> -      - const: tmo
+> -      - const: wu
+> -      - const: exit
+> -    minItems: 16
+> +    oneOf:
+> +      - items:
+> +          - const: ierr
+> +          - const: terr
+> +          - const: abort
+> +          - const: resp
+> +          - const: cmd
+> +          - const: ibi
+> +          - const: rx
+> +          - const: tx
+> +          - const: rcv
+> +          - const: st
+> +          - const: sp
+> +          - const: tend
+> +          - const: nack
+> +          - const: al
+> +          - const: tmo
+> +          - const: wu
+> +          - const: exit
+> +      - items:
+> +          - const: main
+>
+>    clocks:
+>      items:
+> @@ -89,11 +97,13 @@ properties:
+>      items:
+>        - description: Reset signal
+>        - description: APB interface reset signal/SCAN reset signal
+> +    minItems: 1
+>
+>    reset-names:
+>      items:
+>        - const: presetn
+>        - const: tresetn
+> +    minItems: 1
+>
+>  required:
+>    - compatible
+> @@ -137,10 +147,32 @@ allOf:
+>          clock-names:
+>            minItems: 3
+>          interrupts:
+> +          minItems: 16
+>            maxItems: 16
+>          interrupt-names:
+> +          minItems: 16
+>            maxItems: 16
+>
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: renesas,rcar-gen5-i3c
+> +    then:
+> +      properties:
+> +        clocks:
+> +          maxItems: 2
+> +        clock-names:
+> +          maxItems: 2
+> +        resets:
+> +          maxItems: 1
+> +        reset-names:
+> +          maxItems: 1
+> +        interrupts:
+> +          maxItems: 1
+> +        interrupt-names:
+> +          maxItems: 1
+> +
+>  unevaluatedProperties: false
+>
+>  examples:
+> --
+> 2.53.0
+>
