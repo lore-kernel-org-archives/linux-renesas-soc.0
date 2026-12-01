@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.69
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.22
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796162689;
-	b=WOFymdC/czCwXvZLC3KtMHuh82IM/SnGGU6yZPizGizIfVkgzz4cK44RzzGIpvBRQ59P
-	 pI+nvSVTG6ye1HOJ1kh/8OB3dunmoaaR0ljVQFe/29Ty6VMfe49QbFPdmKTOTMyvCqzOH
-	 zOXzzB4aLZxv+fUZRlnMANnWe/G9Yr47MesqZIFDVF4t72PTVJ8d91h8LYI9bFNeaxjfo
-	 lp2dilU9NScrTcBcSPUsrGg2/AZWm84EXBH+1fZGjpcKzLRk2sIQJ+gJzOH6/l+l+hSyJ
-	 L+lqBF+1CjE3vVRJdnPvQ0+8vSmfX3J+eRWs/oFKpK97MDGRyQ4aXzzWWQ/v1H0wUHg==
+	t=1796162687;
+	b=GFmUYpNPgj6myge+icIqRIcgc+xAe237DjxYLJGAvDG52B1B6OQST2GtV5Lqkd7rPqL1
+	 Qfo9NhKZWVHB4x2kou3pdZKGu+ORZwXDVCLrFfq5+twlB8fzngjLfgldyzKRm5dB+YW30
+	 1hGOXFPI47Le8F4xtDqV71hLDjnYYb6dsDRJUaO5K4kf/05H/Dfk30Pg6rWfSasvpY57q
+	 2LDtBKxI2UuzzE15Q2kRlzVnW86mILF6eApx/GxEopydqhtEY//xkFBTBuzvahOx9Hwdc
+	 wbneRIAdNcQ+TFWe4czyv3PjBftW6rU0xDVFCqhMIrwfS/e+i5qBDi5yzX1S7YBHQAw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796162689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796162687;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -25,35 +25,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=bc6+Hx8crevuA5ZC1lbT8joNeTO8XXKNLzb4u3UhM30=;
-	b=SheoEI2nhEqz0XGmcsO8XRk0RibEKdUPnw2dM83JpQObr0fC4s4ZUg5Fa9QcNozQXzK0
-	 B0weqiJcijEldJ2QJ1d1eFBDJ/peIjI/aC1IBVfn1SaCraUScwz6KvVGIPcw9OtJXQrwM
-	 wzbsWne5D0w4APAyx9zoOBb5COdTTmhKnrs4EMzb8ffINsvkdH6L6vtGknzextbEOgZIk
-	 2T1G4W8RsYSemjocGpTLDcAin6fPghhlasylD/7DeGDOsx+Tc+7hG5aBiOukUKD64LiXJ
-	 583sEHVYKIAx7gcM/sNftVjE/e+O/HDfkQ8fp++7P7nsETWvauj9+Hvg3wQ5KAtS6zA==
+	bh=6t27jBXgDzneGzal2Jca+DjdeaKUqPYzxdefXDVosFY=;
+	b=DusRqG5IHwR0EeKTaacIFlcL9YU9rijISNqCTF+vX0N0YBwFxVZM1OZTJVcqniYPUfZw
+	 D7pHZnvP7OLzpTxD/uSLPL8Ej7bV0gMKb2Pj9By3qaqkhDwtj+pBXPksRZKJjRGRZfjHV
+	 Kyee5VsOaj6JqFzd1rgabS0ygWB6DBKS+7aUQiML96pvG4ok5If2W5T1svWmLoDV+9NzQ
+	 dEEGMobLpEaXOKG3jxQtIwpbdS4Q+YaUjd6n3cW7KYsM4Rz8FLkelV8LY882MHj6kThs3
+	 TOgq5S7nYAGyk9MpVAYxREUQuvxZyWMnhYOtVaKl43dMlJTO6T8N8AYdJFdS/6rp4lQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=renesas.com;
 	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=mvQ4OVeB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.69
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011069.outbound.protection.outlook.com [40.107.74.69])
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=p20cD70G;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.22
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010022.outbound.protection.outlook.com [52.101.229.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 389B7606A31A;
-	Tue,  1 Dec 2026 22:04:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 389B7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 455EA606A331;
+	Tue,  1 Dec 2026 22:04:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 455EA606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=mvQ4OVeB
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=p20cD70G
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LqC+8QoFUTqIshfBErDeZWuBfvp7EG3DEfJg2p1zcFu9IOQoLZUSuhRYmAvCj4XnFdV5Zyksp02Upkh98PwpCrvPpmrwgSHQw5EoEPN/oSqvkz2ufVQCDrxivolGLe18sP7frx+CQfmHLRutc3UVK+Oil2J7AeOwT1EnHmrN6Iu9CBp/YGw9Q3wAzfONn23IJy++LcvF0/q0HyndssdR2sqWemanas4shRNYoWi2nuCfl6XhdK6HcYhJWBmg34W6hUfpfAkXwZ0cpEWHOOC9f7OeLleUhMmrvr3s46M3UPp++eB8/i1VnnFnMbOoTOjOY5U8pGFu6/8/0ObEF+BAyw==
+ b=xe7/x9DIP5f+X/eK9Wqa7tEEfzCXWNJcRF24waJ+qkd0EoceYjvOSvzrLnv3TYRci74nh8sxClykmrU3KBJYUGlwALnaww5X3Bov2Sobi/IP7mPRaBB6DzNHnvdZ2EpX2XjOa04SWgIBr1OhWLWkuUHURVFt4Kj0dpqbLFUtO97kxOFHRLmbNpjtGBrs2mYrHviH5qkZuK9rOVKvX21E7nXrNfmeU/flQBJjhrT6cnr3RSCAaYklGCt20JfzOQ8625KR/Rab+fpc2txk4hC04r+G4ivpe95ycP7MIcOY7MsVhBtKYul6ZgTtBYDIe/e6CtkBfivSn3E2SVXlDd651g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bc6+Hx8crevuA5ZC1lbT8joNeTO8XXKNLzb4u3UhM30=;
- b=ACFVGQE2gMdZOxCF0QBDF/64cp6pY0+fP9oCanyyExYCbR0t4nyD/eGYwRp7aTr3ow3EVQQ+KCuJMNOEucxph2l28C52IsHDPfP3PEiYqPHDbNc4FMtCczLmM+PRK+W5hUGIIwkBjWRX/J3G280ZID5QDPz5Xp7XtYhSnRgwdS2eR8VnT8TJcCtCHz3hi3Zon/OhQ767iXdf6Tup0ZEUkbXl5IHkSow+fTRZswk1KYDbXAcAlpF5by88zPlGudV11s1gHMmynQffQsTrX3fBlwOsqLHgcZbuNOxu1CsezjgBOzaRc6RdCbAZQuvy5emzjmtUeVPaBxgeF/wDg0CyXw==
+ bh=6t27jBXgDzneGzal2Jca+DjdeaKUqPYzxdefXDVosFY=;
+ b=pBqY7e73Jcw2HM9Mmr08q5U/bK4uVabhaxZd1vHMZ5S0ypDnDQhvSnHJRHM5y5lmPkEvnQlEIey+spIXEt+3IwftUVniESPltR+HIwDL2mTwm0FF0NFWqbpyi/r2UhO4aSqHua8IU4RVrj0g7Flxo4ShTd1ajB3febMkfuNMQLll0Bjb3dP8ZP/J/iK+E5FIchiA6TFmCBIDNXP3i60moZ0hTOjpCs6IzpYn3AWarfZnPlXnl2GEo18eIvle3iEyG9iZQlDMXlyrcaptNOpyfde4vcpYD2DaATjS99bcyUCAR2p/3z+S6sR5Zum95EdGP1sKLHO1RRyiXmY/I8yntQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  8.62.32.50) smtp.rcpttodomain=bp.renesas.com smtp.mailfrom=renesas.com;
  dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
@@ -61,18 +61,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=bc6+Hx8crevuA5ZC1lbT8joNeTO8XXKNLzb4u3UhM30=;
- b=mvQ4OVeB7U2/AE9l1MBYxHEgSsg1U7aYjWPHVfQM8sJp8J/W0aTpJlz2dcWH87NtK/Yp/6SMXXLj/k6h9T2DtD+IyzZ020PVzRnh0cCtLafshD20HwCSKPO++jPdSywpcyON88411eb98zFTJnzmZV4a9ykaB3Q6hKuuDPmAhkg=
-Received: from TYCP301CA0010.JPNP301.PROD.OUTLOOK.COM (2603:1096:400:386::13)
- by OSCPR01MB13050.jpnprd01.prod.outlook.com (2603:1096:604:330::6) with
+ bh=6t27jBXgDzneGzal2Jca+DjdeaKUqPYzxdefXDVosFY=;
+ b=p20cD70G3PPin9VUEk48tpi1i5fEc2XJbQ2zX528ldegWw1ggwl83/MkE+SkaCrLR1elvhG7qvAtjUttPKbYcQYAgoQsXhwH/cZOz5NkW0tPpiJhiUgJKltjjbkUMgrk2U/ixh5QORwErEck6eQeFlqKCXBm/Fx7zcJkvQDi3sI=
+Received: from TYCPR01CA0190.jpnprd01.prod.outlook.com (2603:1096:400:2b0::7)
+ by TY3PR01MB11789.jpnprd01.prod.outlook.com (2603:1096:400:406::10) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 22:04:45 +0000
-Received: from TY2PEPF00005623.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:386:cafe::a5) by TYCP301CA0010.outlook.office365.com
- (2603:1096:400:386::13) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 22:04:41 +0000
+Received: from TY2PEPF00005621.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:2b0:cafe::55) by TYCPR01CA0190.outlook.office365.com
+ (2603:1096:400:2b0::7) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 22:04:44 +0000
+ Dec 2026 22:04:41 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=renesas.com;
@@ -80,21 +80,21 @@ Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
  8.62.32.50 as permitted sender) receiver=protection.outlook.com;
  client-ip=8.62.32.50; helo=ejcrelay005p.adwin.renesas.com; pr=E
 Received: from ejcrelay005p.adwin.renesas.com (8.62.32.50) by
- TY2PEPF00005623.mail.protection.outlook.com (10.167.240.54) with Microsoft
+ TY2PEPF00005621.mail.protection.outlook.com (10.167.240.52) with Microsoft
  SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
- via Frontend Transport; Tue, 1 Dec 2026 22:04:44 +0000
+ via Frontend Transport; Tue, 1 Dec 2026 22:04:41 +0000
 Received: from demon-pc.adwin.renesas.com (unknown [10.226.93.33])
-	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id C5E8B3000274;
-	Wed,  2 Dec 2026 07:04:42 +0900 (JST)
+	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id 7BB263000274;
+	Wed,  2 Dec 2026 07:04:39 +0900 (JST)
 From: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
 To: William Breathitt Gray <wbg@kernel.org>,
 	Biju Das <biju.das.jz@bp.renesas.com>
 Cc: linux-iio@vger.kernel.org,
 	linux-renesas-soc@vger.kernel.org,
 	Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
-Subject: [PATCH v4 13/15] Documentation: ABI: sysfs-bus-counter: deprecate cascade_counts_enable
-Date: Wed,  2 Dec 2026 00:02:55 +0200
-Message-ID: <20261201220257.647022-14-cosmin-gabriel.tanislav.xa@renesas.com>
+Subject: [PATCH v4 12/15] counter: rz-mtu3-cnt: keep LWA in sync with usage
+Date: Wed,  2 Dec 2026 00:02:54 +0200
+Message-ID: <20261201220257.647022-13-cosmin-gabriel.tanislav.xa@renesas.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261201220257.647022-1-cosmin-gabriel.tanislav.xa@renesas.com>
 References: <20261201220257.647022-1-cosmin-gabriel.tanislav.xa@renesas.com>
@@ -110,61 +110,281 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TY2PEPF00005623:EE_|OSCPR01MB13050:EE_
+X-MS-TrafficTypeDiagnostic: TY2PEPF00005621:EE_|TY3PR01MB11789:EE_
 Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: ae94f308-4fb8-42c0-a2b8-08df4ff71ba8
+X-MS-Office365-Filtering-Correlation-Id: 1e8d35e5-815c-4f48-58a8-08df4ff719bb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|11063799006|261009223027099003|18002099003|56012099006|10067099003|261021121427099003|261102123227099003|261021123027099003|261026121527099003|22082099003;
+	BCL:0;ARA:13230040|23010399003|82310400026|1800799024|376014|36860700016|11063799006|18002099003|6133799003|261009223027099003|22082099003|260925021311599003|260925022911599003|260925021911599003|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003|261026121527099003|261028144727099003|261026140227099003|261022075727099003|261022105027099003;
 X-Microsoft-Antispam-Message-Info:
-	2og9ade4BhYoCyzb4H0mFSasReSld+8ZWYEXp/eCmrk/MVFYKUqC2UKMMdrnpygJonN5L9VaIUFNieFzU7kQ2q9HjRPkmuhmjJVQwqolRoVgJ7HhAuq0h2fqrbwpCt6jRyblyP3p5G0X+Br9o97NO7Xm9+sd7Mx7qIeAYATXOR/jyrDmRTFaYUMHqzQ0aRDv1Bk0WKJNYROwD9OqFLr/jqylamBS/JD3vGta531/H+n4WZNUYpc+Chw5B8u2SVjvfYRAhI7qfnPXaK8dMZ70UviM3cgOazWdVqxB42Bb3ULczg+nLro0WkndtLDEarndBeN8XF0c10dIsJEP+nS12/zJd4toqf80nWobyey/WXq9oa/vLvQtEfIe5kSzPbnu0dHX5LFx1yXdFjWCLri2e+QOPcVXAKhl2N8ZmAwp37AQX1MTQcJY8VWSZ8mwgzQlLKdsGWggoycP6pdBIRxrMtm/FWJlZrRSw08PNywLNAC80W+SWQoya/PC7RD3Bi1CtEvcgRmSOFxUu6j+0I1rj/vNnrRbO83aSNu0VXn9Ty5vBD0LpS4T2X2f7YbS+9L+mqukS0WxhH44ZJGvJqFPQKJMSmrbYm8bBeI/y8MUwFee6ElXo8duR/5StgMre/FV1DVm9u8UJPHSQy2NS27y9FCXog4xvITornytEB2i9byyQR/udxzXU7WWbaOoLrR0OBsoSHNGTBppf4ICLOq+Hw==
+	bPiTXaRivLHaNy8d39/ugRxHIqhiOOdeASmQBJxoDlgILmPJ+y8MKgYc4KzpIJir8zdIWQauTOXfsuWA0JrXOEkBgUQjq9oOngC4b08XhGCFBWpH5eeob7IMVdGlSxD2bOwbhUDBrF0Q/D21/wEEZWgBRmAsCxIchsK3Zk8+rtxNLckpm8rWSqJ+z67c4NNII/U3byEo4jyIGSlhV8CUPpIPLlVM9MGKGbUDVLDSQa+WvyRZ9az+KmKCFQ+gMm0k8IL2pTY1QFVZyWPLrQ+d50A8zuVqPhwIlQcTigz2aSBSStouWtBD3I9y9uecug4SyEOvdY4qI1ALvcBtplVboOKvOiWYDjpZcVmb14HnTRSxAZ4F/g7JNqmDg4X3/mLhomZymF/XWQ/+tksoHnoPk07sBHHYd38n7MGYLElC7O4FWARbX7s2sJsXevCgMUjUm9Hdz+PV+NE//2w2KAMUdPJbBcsUXzO2vRXP6ptmliyJ8fnQjHl3IW57HVMfMI2drYFdpUhemfuhDD88yI/7LvtEG4gaKgXRd3L2+bsnv0U3nhr1VsPQoK2C07k3h3uOOQN5ryFqUaSzEqGE3sjkqrZDfJbnppiek6NqwNmoq1XX9gFYQfHNBAXiRvH8xNXPho40CQn/4FAtkugHNX58+eN566oAlOnj89Mh3TUeR8uE0Gquw+mnNWtZgXBmlPaPSQTHuL8ZXfeep8qBZNa9Ug==
 X-Forefront-Antispam-Report:
-	CIP:8.62.32.50;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(261009223027099003)(18002099003)(56012099006)(10067099003)(261021121427099003)(261102123227099003)(261021123027099003)(261026121527099003)(22082099003);DIR:OUT;SFP:1101;
+	CIP:8.62.32.50;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(1800799024)(376014)(36860700016)(11063799006)(18002099003)(6133799003)(261009223027099003)(22082099003)(260925021311599003)(260925022911599003)(260925021911599003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261028144727099003)(261026140227099003)(261022075727099003)(261022105027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	zC/mkpmZ5v7KqNebxAic7eotCcCr72wCxSfKSEL9ezRlmNcPnjUF4FfCepun4B/ukUDx5+aeSfVFrBAfU3sPscYtNI3kl3hoAHMf4Df5j8KD2/DTh7RakwPIOghC7bUhPqM+aInuir/MO70VW5i5pEFpXN7khzEf+hgR14Pdms7AhraiI6q/AMJMcavlLYSrebr+nqKeumZWGNnDS9n0mwvigq6bEat9ydY8MgQLgnbr1tWY2lhf0sBBZ3e0DkkhmYnY7I5TzKiU0lS/64ts+i5qn1hJT/l/RqunerLJpl0j8Jju5RvFEZYgIG2rQ9GpH50evaA8p0fW4QJ5dkn965hFHFBnlrZBjRR/5GgEFizQyAB+UB1XEKYvUFME99MaAghm506VGnN/OjPAFhEbW7EKb3pVg2J0CCA3DJvTWqAurAtBYpOSRLMAJnOto6M4
+	F9mU5JPd+q3yGz7Ru8V+cFn4jd18Zbijk5yQHYeb0QDGotMu3ypbFOmudJfAQxym5o4jNotbksdm83l+0wjtGIciua9rdNq2bEyQak7PXB75OZDXn3T7vgnRJJ0bhPQbnTqTz+c6luTW3um1bY8gRU+E1W/e/ozwXRlFEeHLuNLYBKpDECrphk/kHsjFDRs3oOqvKWZ0m2D1fySb9m3Q0/edKTkVtLtGPxBqXO0VM2tnnC40bR+EDjBLw4vlGwL14uKFlSjuiErDYrTYkDkFp7gJrGocBujt4uXbOFfSmIht6xGpB3U0ejg5YKtH3mh63HnMRr3zjIH+15IXNTx91PpJBVWxqyDJK2Z+f67lDffsPSmF0nBHpidWUl8e5owURYZ3m4pbiEIe9Z43qayE52enUoRdDqWL7UR9BibgMT7uP6MFkHei4cMzbrJ+O5tC
 X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 22:04:44.8937
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 22:04:41.6612
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: ae94f308-4fb8-42c0-a2b8-08df4ff71ba8
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1e8d35e5-815c-4f48-58a8-08df4ff719bb
 X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay005p.adwin.renesas.com]
-X-MS-Exchange-CrossTenant-AuthSource: TY2PEPF00005623.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthSource: TY2PEPF00005621.JPNP286.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSCPR01MB13050
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY3PR01MB11789
 
-Only the rz-mtu3-cnt driver provides cascade_counts_enable. The driver
-now handles count cascading automatically, so writing the attribute
-has no effect.
+LWA is enabled/disabled by writing 1/0 to the cascade_counts_enable
+sysfs entry.
 
-Mark the attribute as deprecated and document its current behavior.
+The 32-bit channel cannot function without LWA being enabled, and the
+16-bit channels cannot function with LWA enabled. Count and ceiling
+accesses fail with -EBUSY if LWA does not match the count in use, so
+users have to write the matching value to cascade_counts_enable first.
+
+PWM mode cannot function with LWA enabled.
+
+It is possible to accidentally leave LWA enabled while trying to use PWM
+mode, leading to unintended access to the TGRA or TGRB registers of
+MTU1 and MTU2, which should not be accessed while LWA is enabled.
+
+It is also possible to toggle LWA while PWM is enabled on MTU2, as the
+checks inside rz_mtu3_lock_if_ch0_is_enabled() do not check if MTU2 is
+busy, even if this setting affects MTU2.
+
+Set LWA when enabling the 32-bit count so users can use it without first
+writing cascade_counts_enable. Clear LWA when disabling the 32-bit count
+to allow subsequent use of the 16-bit counts and PWM.
+
+Remove rz_mtu3_is_counter_invalid() checks as it is now guaranteed
+that LWA has the proper value if a count is enabled.
+
+This also drops the busy check that rz_mtu3_lock_if_counter_is_valid()
+carried. A count cannot be enabled without the underlying MTU channel
+being claimed as busy by the count driver itself, so the check is
+redundant.
+
+Keep the cascade_counts_enable sysfs entry for ABI compatibility.
 
 Signed-off-by: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
 ---
 
 V4:
- * new patch
+ * refer to LWA in the subject
+ * explain the -EBUSY errors on LWA mismatch
+ * explain use of the counts without writing cascade_counts_enable
+ * clear LWA when initializing 16-bit counts
 
- Documentation/ABI/testing/sysfs-bus-counter | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+V3:
+ * no changes
 
-diff --git a/Documentation/ABI/testing/sysfs-bus-counter b/Documentation/ABI/testing/sysfs-bus-counter
-index 3e7eddd8aff3..d0498f4a2e4b 100644
---- a/Documentation/ABI/testing/sysfs-bus-counter
-+++ b/Documentation/ABI/testing/sysfs-bus-counter
-@@ -2,7 +2,10 @@ What:		/sys/bus/counter/devices/counterX/cascade_counts_enable
- KernelVersion:	6.4
- Contact:	linux-iio@vger.kernel.org
- Description:
--		Indicates the cascading of Counts on Counter X.
-+		This attribute is deprecated and has no effect. Reading it
-+		returns the last value written. It previously enabled count
-+		cascading, which the driver now handles automatically. The
-+		attribute is kept for backwards compatibility.
+V2:
+ * add struct rz_mtu3_cnt::cascade_counts_enable documentation
+ * move rz_mtu3_set_lwa() call after rz_mtu3_disable()
+ * mention the removed busy check in the message
+
+ drivers/counter/rz-mtu3-cnt.c | 96 +++++++----------------------------
+ 1 file changed, 19 insertions(+), 77 deletions(-)
+
+diff --git a/drivers/counter/rz-mtu3-cnt.c b/drivers/counter/rz-mtu3-cnt.c
+index 0213042525c7..426dcf9c211a 100644
+--- a/drivers/counter/rz-mtu3-cnt.c
++++ b/drivers/counter/rz-mtu3-cnt.c
+@@ -71,6 +71,7 @@
+  * @timer_mode: Cache for timer mode values
+  * @mtclkc_mtclkd: Cache for external input phase clock select value
+  * @direction: Cache for direction values
++ * @cascade_enable: Cache for cascade_counts_enable value
+  */
+ struct rz_mtu3_cnt {
+ 	struct mutex lock;
+@@ -81,6 +82,7 @@ struct rz_mtu3_cnt {
+ 	bool count_is_enabled[RZ_MTU3_MAX_LOGICAL_CNTR_CHANNELS];
+ 	bool direction[RZ_MTU3_MAX_LOGICAL_CNTR_CHANNELS];
+ 	bool mtclkc_mtclkd;
++	bool cascade_enable;
+ };
  
- 		Valid attribute values are boolean.
+ static const enum counter_function rz_mtu3_count_functions[] = {
+@@ -102,44 +104,6 @@ static inline struct rz_mtu3_channel *rz_mtu3_get_ch(struct counter_device *coun
+ 	return &priv->ch[ch_id];
+ }
  
+-static bool rz_mtu3_is_counter_invalid(struct counter_device *counter, int id)
+-{
+-	struct rz_mtu3_cnt *const priv = counter_priv(counter);
+-	unsigned long tmdr;
+-
+-	pm_runtime_get_sync(counter->parent);
+-	tmdr = rz_mtu3_shared_reg_read(priv->ch, RZ_MTU3_TMDR3);
+-	pm_runtime_put(counter->parent);
+-
+-	if (id == RZ_MTU3_32_BIT_CH && test_bit(RZ_MTU3_TMDR3_LWA, &tmdr))
+-		return false;
+-
+-	if (id != RZ_MTU3_32_BIT_CH && !test_bit(RZ_MTU3_TMDR3_LWA, &tmdr))
+-		return false;
+-
+-	return true;
+-}
+-
+-static int rz_mtu3_lock_if_counter_is_valid(struct counter_device *counter,
+-					    struct rz_mtu3_channel *const ch,
+-					    struct rz_mtu3_cnt *const priv,
+-					    int id)
+-{
+-	mutex_lock(&priv->lock);
+-
+-	if (ch->is_busy && !priv->count_is_enabled[id]) {
+-		mutex_unlock(&priv->lock);
+-		return -EINVAL;
+-	}
+-
+-	if (rz_mtu3_is_counter_invalid(counter, id)) {
+-		mutex_unlock(&priv->lock);
+-		return -EBUSY;
+-	}
+-
+-	return 0;
+-}
+-
+ static int rz_mtu3_lock_if_count_is_enabled(struct rz_mtu3_channel *const ch,
+ 					    struct rz_mtu3_cnt *const priv,
+ 					    int id)
+@@ -195,17 +159,19 @@ static bool rz_mtu3_get_direction(struct rz_mtu3_channel *const ch)
+ 	return !!(tsr & RZ_MTU3_TSR_TCFD);
+ }
+ 
++static void rz_mtu3_set_lwa(struct rz_mtu3_channel *const ch, bool enable)
++{
++	rz_mtu3_shared_reg_update_bit(ch, RZ_MTU3_TMDR3, RZ_MTU3_TMDR3_LWA,
++				      enable);
++}
++
+ static int rz_mtu3_count_read(struct counter_device *counter,
+ 			      struct counter_count *count, u64 *val)
+ {
+ 	struct rz_mtu3_channel *const ch = rz_mtu3_get_ch(counter, count->id);
+ 	struct rz_mtu3_cnt *const priv = counter_priv(counter);
+-	int ret;
+-
+-	ret = rz_mtu3_lock_if_counter_is_valid(counter, ch, priv, count->id);
+-	if (ret)
+-		return ret;
+ 
++	mutex_lock(&priv->lock);
+ 	if (priv->count_is_enabled[count->id])
+ 		priv->count[count->id] = rz_mtu3_get_count(ch, count->id);
+ 	*val = priv->count[count->id];
+@@ -220,15 +186,11 @@ static int rz_mtu3_count_write(struct counter_device *counter,
+ 	struct rz_mtu3_channel *const ch = rz_mtu3_get_ch(counter, count->id);
+ 	struct rz_mtu3_cnt *const priv = counter_priv(counter);
+ 	u32 count_val = val;
+-	int ret;
+ 
+ 	if (count->id != RZ_MTU3_32_BIT_CH)
+ 		count_val &= U16_MAX;
+ 
+-	ret = rz_mtu3_lock_if_counter_is_valid(counter, ch, priv, count->id);
+-	if (ret)
+-		return ret;
+-
++	mutex_lock(&priv->lock);
+ 	if (priv->count_is_enabled[count->id])
+ 		rz_mtu3_set_count(ch, count->id, count_val);
+ 	priv->count[count->id] = count_val;
+@@ -347,14 +309,9 @@ static int rz_mtu3_count_ceiling_read(struct counter_device *counter,
+ 				      struct counter_count *count,
+ 				      u64 *ceiling)
+ {
+-	struct rz_mtu3_channel *const ch = rz_mtu3_get_ch(counter, count->id);
+ 	struct rz_mtu3_cnt *const priv = counter_priv(counter);
+-	int ret;
+-
+-	ret = rz_mtu3_lock_if_counter_is_valid(counter, ch, priv, count->id);
+-	if (ret)
+-		return ret;
+ 
++	mutex_lock(&priv->lock);
+ 	*ceiling = priv->ceiling[count->id];
+ 	mutex_unlock(&priv->lock);
+ 	return 0;
+@@ -366,11 +323,8 @@ static int rz_mtu3_count_ceiling_write(struct counter_device *counter,
+ {
+ 	struct rz_mtu3_channel *const ch = rz_mtu3_get_ch(counter, count->id);
+ 	struct rz_mtu3_cnt *const priv = counter_priv(counter);
+-	int ret;
+ 
+-	ret = rz_mtu3_lock_if_counter_is_valid(counter, ch, priv, count->id);
+-	if (ret)
+-		return ret;
++	mutex_lock(&priv->lock);
+ 
+ 	switch (count->id) {
+ 	case RZ_MTU3_16_BIT_MTU1_CH:
+@@ -407,6 +361,7 @@ static void rz_mtu3_32bit_cnt_setting(struct counter_device *counter)
+ 	struct rz_mtu3_cnt *const priv = counter_priv(counter);
+ 
+ 	rz_mtu3_set_phcksel(priv->ch, priv->mtclkc_mtclkd);
++	rz_mtu3_set_lwa(ch1, true);
+ 
+ 	rz_mtu3_8bit_ch_write(ch1, RZ_MTU3_TMDR1,
+ 			      priv->timer_mode[RZ_MTU3_32_BIT_CH]);
+@@ -429,6 +384,7 @@ static void rz_mtu3_16bit_cnt_setting(struct counter_device *counter, int id)
+ 
+ 	if (id == RZ_MTU3_16_BIT_MTU2_CH)
+ 		rz_mtu3_set_phcksel(priv->ch, priv->mtclkc_mtclkd);
++	rz_mtu3_set_lwa(ch, false);
+ 	rz_mtu3_8bit_ch_write(ch, RZ_MTU3_TMDR1, priv->timer_mode[id]);
+ 	rz_mtu3_set_ceiling(ch, id, priv->ceiling[id]);
+ 	rz_mtu3_set_count(ch, id, priv->count[id]);
+@@ -485,6 +441,7 @@ static void rz_mtu3_terminate_counter(struct counter_device *counter, int id)
+ 	if (id == RZ_MTU3_32_BIT_CH) {
+ 		rz_mtu3_disable(ch2);
+ 		rz_mtu3_disable(ch1);
++		rz_mtu3_set_lwa(ch1, false);
+ 		rz_mtu3_release_channel(ch2);
+ 		rz_mtu3_release_channel(ch1);
+ 	} else {
+@@ -552,17 +509,9 @@ static int rz_mtu3_cascade_counts_enable_get(struct counter_device *counter,
+ 					     u8 *cascade_enable)
+ {
+ 	struct rz_mtu3_cnt *const priv = counter_priv(counter);
+-	unsigned long tmdr;
+-	int ret;
+ 
+-	ret = rz_mtu3_lock_if_ch0_is_enabled(priv);
+-	if (ret)
+-		return ret;
+-
+-	pm_runtime_get_sync(counter->parent);
+-	tmdr = rz_mtu3_shared_reg_read(priv->ch, RZ_MTU3_TMDR3);
+-	pm_runtime_put(counter->parent);
+-	*cascade_enable = test_bit(RZ_MTU3_TMDR3_LWA, &tmdr);
++	mutex_lock(&priv->lock);
++	*cascade_enable = priv->cascade_enable;
+ 	mutex_unlock(&priv->lock);
+ 
+ 	return 0;
+@@ -572,16 +521,9 @@ static int rz_mtu3_cascade_counts_enable_set(struct counter_device *counter,
+ 					     u8 cascade_enable)
+ {
+ 	struct rz_mtu3_cnt *const priv = counter_priv(counter);
+-	int ret;
+ 
+-	ret = rz_mtu3_lock_if_ch0_is_enabled(priv);
+-	if (ret)
+-		return ret;
+-
+-	pm_runtime_get_sync(counter->parent);
+-	rz_mtu3_shared_reg_update_bit(priv->ch, RZ_MTU3_TMDR3,
+-				      RZ_MTU3_TMDR3_LWA, cascade_enable);
+-	pm_runtime_put(counter->parent);
++	mutex_lock(&priv->lock);
++	priv->cascade_enable = cascade_enable;
+ 	mutex_unlock(&priv->lock);
+ 
+ 	return 0;
 -- 
 2.56.1
