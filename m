@@ -1,84 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204055;
-	b=ltsD7ptAbQRumx+cXsC1o2YGWJbQSwFNPaSBCUQtY/KavMZsbp9kbPDDCxQxp9aDQJTu
-	 bVb/sDMIP6FN8xRzPNlT+NtcHNx8ECl12rZgNAAY5QiUTapgWJc5TsRb5OYAFt9iPq1Qn
-	 ++gesGyctkWLezHYZRRohq1UW5Y0uioRjXiyUwW3l0SXOLjn3uu1OmTgzuOpKuLraxaiJ
-	 tZ9fg3rdWtQ/fhmwzi/ghvOrOuVezbxHhrSL8Win11mxCBp4Y2QQzh6/GiEB0zMcgnGIY
-	 CYf3bgdBrvNazrPVGPgvgLhOexnsptW52A8DTzJptHyGSNMSFZ833owizplQNMubxqQ==
+	t=1796204056;
+	b=FOWBcslTvrNMJRBHPnEbT+3YHJGKokjkvZi6Af+x1VQBAolet4BtAzRqQj9LigquX2G5
+	 DgrM2GJqDdWCKcrwTs+SojqsEzcniPLsN66VETH0kfHNYsSCOzMBqwqwAquP3xaBaw3io
+	 ccmDdtZH7bsOTWP/PE47uueLEkoFt0zsLKvSj5WGy5W73b1js0ENkwseRNJD5/dvhdXw3
+	 gEsAVB2gXFoVt6/gB+THNgmoHoJjfaJiHM9HT+0cv5ei7MPQkT7RZMGLoIRQl39IPByCk
+	 SDQzxgquWhORHMkSzqNOn/bFkii3mcOlQ/aiuyGJvkfoETf+GeWawvnECKCEVpmohKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204056;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
 	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6+A2m804+JpOlp4bJ4I7VgW6SOTPgTrFeZEl88sW1/A=;
-	b=PY2h98rSr1TZ1kF1TSjEqxKCBj6+MZ0Lk7h8JlQ11z97ExERlFK7eq9bKmflEVxjWwdf
-	 Q5TnUIb9/IdkgoM5zgAUQXGuo4ec6q1VDdrA06f8rg5riOasOaZf3OZp440rJVcH7lty6
-	 bBB7CoWAwyk9vd2pqBRqNaDxsAnYSyimwC4VtoVL2+UmSEzsK6ChiuATWe3Cft994Z9w1
-	 ++Rhd8/rezLyAwTc6Vr/mpdfiuQ7nni+BN39u6/wifLQRNQ3k6GChC72bYuKmy9XiF9tC
-	 q7mn17RTyuCzZsoKTOS+ZV7OpX6n5Jmqk91+V4NUSns4gIMnTXwlf+XwdNpwHG74tJA==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rxohATCYF4xHdORk1yWXcip1nWO5+8hgmJ0riylkRBM=;
+	b=McByR2ZgcyBs8+W98XcfYEWtcgZ34Am48PJ2PDYPvI908l22UTjNOcOVKxUYFYcdbc3o
+	 JHITyE+qNXXizXjjlsAGMadTk3hbNEHpzgv3uxKd5BLKlBC6DvGY/UXYT5xvI3IKaZRV5
+	 tpl0YzRgURp67Y2ybn0IYpocd6yl3deoSS7me6K+tgWqTlR/Sj/cinijG2SWvolNWyCqJ
+	 +A7lf554HvjFXAvkP26IHUCEheROlb+yRROFeIERL50e8+v0jc7/Mf8fncfG419bymqbI
+	 kj84AO3ZbYPcmxSDb5oFrh05rt/9eBZ9Fab3blnRSjo2iS5RpBmeoZYobOioBIoMlQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ptdpy29j;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KK7JNYgL;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3E5606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F49606A333
 	for <linux-renesas-soc@vger.kernel.org>; Wed,  2 Dec 2026 09:34:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E3E5606A331
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04F49606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ptdpy29j
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1425742f8f.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KK7JNYgL
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so18371795e9.1
         for <linux-renesas-soc@vger.kernel.org>; Wed, 02 Dec 2026 01:34:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796204054; x=1796808854; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6+A2m804+JpOlp4bJ4I7VgW6SOTPgTrFeZEl88sW1/A=;
-        b=Ptdpy29jITVS1wJw9H6+Nma/a/HPKktTWhlNKpy8Zt7Z8WrmKt8f4xl/05bEbchJZJ
-         Wsrebt1AZzgM/bfQtBchuNPKLA2Md53Pg+/Pi/mb7iRjNMv6plzfMbgzXlGxsEUYbVRm
-         0mNSr+M5fUs3QwgMU/CZPpTczSg6nIciWnOgIZnYJ7BkaDuEyHfkMD2BnFRfFMySs+Ih
-         IciVCcEUiV8ONGzHqcEFUvEUZJI98CzzZ3dsr6COY8uSFUKjR0qHqGfz8Elcfmq0aBDr
-         f05a/R7r6F6sfmGaIoQPGW/4xMSyJEiMRb6HdQy8GxBKMZABuXWsSohieYvzryQNNBPv
-         rpwA==
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rxohATCYF4xHdORk1yWXcip1nWO5+8hgmJ0riylkRBM=;
+        b=KK7JNYgLNngKPGiIE9k676QljVuuFCQeY9ikxNIWCYyl2RqEZNLX/LTqq1xWTS2UvD
+         KW66KU9ckLuqE1JcsWqrLjFscdCqsp3fKSY32or0fHt0WI6eed2izjHD4WUKzaWHAUy4
+         /dhpsDDCC+uxj8SXBAWvfZfkLQ93zjy6gck5Amsuh5EFze/MKhiMrN0ZO3OEiG9C8iDf
+         Rn2IHfyDqnErvreUk3AjYON/x5DMVIUySw4qD3DJUuoi3yz9x4FavfZa73ThRpmYuiWp
+         TxtVi4goXZWWRH2pARa54Ah3ooifBISnUoOArYJYZ2eJd9CwSwSfIBkY1h4k4L74bON7
+         X0qA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796204054; x=1796808854;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6+A2m804+JpOlp4bJ4I7VgW6SOTPgTrFeZEl88sW1/A=;
-        b=jK+GQfZZobVk6G0D8lgTZrslBDyWakvyMj/2enj/INv1b+oFo3XXRmecZ6XQZS2i+h
-         j9VXTvf7g7wtvKv+hTrmENEEr/XkvQQy/d5dsDXAbVU/Aaa/P/KqWfPxq0VoAe7gnwl0
-         7hSV5hkr2CkWk6N307ecCk/h5JXSvAJB3R8WzbZ7klknOIeF0kXmkiFc4mekLoAEJC00
-         hT9oDAtkLa5m/Fc7bLVRO6iaw4GI3q6EHJhBaEGTIkjsWKF9WCa357uR8A6PgAbMLmML
-         aceJ3ZehCtsM6RGh5qdtaw/qmdcrpntWLjQJ3peIAlx6x2YPxCWzDpl3MVN9nFk90FyX
-         qPGw==
-X-Gm-Message-State: APuU4Z/kV2ACQQ6duW0b4Tw+X/T9HXZPVx3Oyg8Q6UijR4DdSvJGDYqt
-	/VEdyHDBwS497jwirnWuVQ0eLwx15rv3JepjHLiBXsUj0/5DOL+vD5oM
-X-Gm-Gg: AZFdTZeQAJQvljfS2Uo81qxfYZC7gmJV13P535/m1WLwvRuznba9JQNXjC9RGSFgxBn
-	idfQJNNb7pxrWcKzETM8Uz9mX3kATywJJ+X4ir3IzBISOApvjl0n6ss+3i66A62oRkRrmXBML8a
-	HvrOC4VCHY0o1PpM8ECOn26ynb3gsQ8uQP5Xt8PHRoQYxeCl1pMVYZY2Mo92USnHDhTmvmts9M8
-	zWJKLRHcijetP5/qpdt9B++e8v0N3PC3qbD+zV/PwKYhlL88tqMSpgepbnebDNS6EtaW+1LeNBu
-	d8CabU1rKO0m86Ace8fD84PHT82Z7RKAOJT7h9PrS71YWPl3pj44+0hDXWrRBMjALVGQlFvgMKu
-	pqSZg0vZbg89940/cM3nio/vTK/DFJmuP+hPZ4TRcX3gYoD4f1kuKcbdgMgbLarpgQDnp1MEbaT
-	E6QGQIYb8eulLzANs5esOMuHwttSNV8s8Ma+DzywVsVh9Uyj6vCAXsC9At6HtCdCpTsVtyTuc3y
-	J3LCIghDD+gLue/v0NL9dKZxJxKdd1ceTSZmEsb4YDrnp1qJyzcHyBB87ekffnvEVofuROGnSgW
-	qzmvyZNpHLfTRF79j65UQ2Va+hkg/mRmWu8BAe2AUfvLTlqD1cxZje21m7SjZ7SKL8LaoRIBQ0p
-	PnOXMLHejQ74NntveYH6ChtZL1vAARrMIxVSzohdcX6Ek9ubfDbvB5bKKkETZGrgF/+jH/GHUNQ
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rxohATCYF4xHdORk1yWXcip1nWO5+8hgmJ0riylkRBM=;
+        b=Qw/dkWc+H3QI9d3ABacHJe8PTot+B3ZTSegCDHkn3qpGEGtzDfV/NtKTSoxsAB6Otm
+         vmF1Tz30laEkdwu3LTD4qZONiffk+H0XjwNjcVfZMiAnZ3u/DwLmrXgdierb/s41KxLS
+         rgQO0Oq1rOMHAFdDlVjAEK2Owz0nOUhgeHNWJ29ld1iGudqoWk4QLZfv1AlIRdlCGNeM
+         1rSLXEMdMr5UzUg/5g+uqHYhgrZ6sJiK31Ge+qBxZHfYubaZU6wXUU23bO8n/ykJSLy4
+         nsDKI4b+s9OWfTXiUIAI9BtlQYIprQDEVDwUmHI8sEFCtv9S9McnU8WhsgXAorVIgW1Y
+         2Rxg==
+X-Gm-Message-State: APuU4Z/tywr1SZu2EteWKDln4pV4Wvm+1ue09F1lrg4xcLi4UGXwP9Jg
+	ZeM9qk4FkICUWiAPfaBrO2mB6JujNr13BzlpRrWQekf/q7qS32NFThYw
+X-Gm-Gg: AZFdTZfm0aW2BzWkPmKX9T1oMfh57LVpUl4AR5/XAVrK8HZ7C9OHqHaTrBTKOkzx7Li
+	DosZb8YXX11MBgFoQ0tDfJaHPff9RvO7MdN9u4pzDVw7DF9wkVy/XH/U2YvYKJ01BTPm0Q3whmt
+	/JcM78DstXnHLL6Pi+gW2bKfWIk1FH/+WHquweLOf5wOrpArWK48/9qs96MqP+EiUdcvDZxXVyk
+	kytU5cemlSTetXBqYJo0E4Ac18U2HpLUjxEwRDbUpkU72U6Rg+FsuX3V2JiQSiYHDlLYzlYPO0H
+	hkcc/sKLOjwmq2EKUkfYYqK/1qVE+HT+XrSGmiBFeFBK2ZKK9QLNJP7FdEFnwzpC66fJ0jNGiLN
+	gTOvMjFCkdJSjb+d/0HHX6SiQklKzWLVvIrujR/sFzQ9Us1GHimkpYZK7FFZAtbXx4t9k+Yk+ad
+	ag/Du4BT3kzXOur/NemZmIZZ9pGl1+bdFesQ6v8YOZ15c9BeWbWX0IoUiGNLc3yP0QerB7bbPJM
+	mRAiZoSFySOiz6WO/wqaVJGb/NjOLKhQLPkpZKcEH7HiyFaD61L7unMAiqu0OxTXoeT6qRUO+Xa
+	bDt74/WOt7XAWTDopVE+HLIXNaiGRsm0qVSseOrvGhwWvQqO9aFS582eiziOOP56HgfVjsM7w19
+	6Z6vTPR4qFGwZ9QFALV/K8vEjJcdLi3Yr8CDkuLRt3JfwDMZ68hOtkmhP5LL3jbLuk/wzHozy99
 	k=
-X-Received: by 2002:a05:600c:a317:b0:4bb:a5f1:fb56 with SMTP id 5b1f17b1804b1-4bba5f20897mr422443025e9.26.1796204053671;
-        Wed, 02 Dec 2026 01:34:13 -0800 (PST)
+X-Received: by 2002:a05:600c:37c6:b0:4a1:88df:8a2a with SMTP id 5b1f17b1804b1-4bb88812a84mr805903405e9.13.1796204054408;
+        Wed, 02 Dec 2026 01:34:14 -0800 (PST)
 Received: from iku.lan ([2a00:23c8:254f:fd01:46f2:a7e1:88ba:8a31])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm76203121f8f.42.2026.12.02.01.34.12
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm76203121f8f.42.2026.12.02.01.34.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:34:13 -0800 (PST)
+        Wed, 02 Dec 2026 01:34:14 -0800 (PST)
 From: Prabhakar <prabhakar.csengg@gmail.com>
 X-Google-Original-From: Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 To: =?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>,
@@ -104,11 +106,10 @@ Cc: linux-renesas-soc@vger.kernel.org,
 	Prabhakar <prabhakar.csengg+renesas@gmail.com>,
 	Biju Das <biju.das.jz@bp.renesas.com>,
 	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH net-next v6 06/15] dt-bindings: net: dsa: renesas,rzn1-a5psw: Limit port reg values
-Date: Wed,  2 Dec 2026 09:33:47 +0000
-Message-ID: <20261202093357.15693-7-prabhakar.mahadev-lad.rj@bp.renesas.com>
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: [PATCH net-next v6 07/15] dt-bindings: net: dsa: renesas,rzn1-a5psw: Add RZ/T2H and RZ/N2H ETHSW support
+Date: Wed,  2 Dec 2026 09:33:48 +0000
+Message-ID: <20261202093357.15693-8-prabhakar.mahadev-lad.rj@bp.renesas.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
 References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
@@ -121,50 +122,253 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-The A5PSW has four external ports and a CPU management port, using
-port numbers from 0 to 4.
+Extend the A5PSW DSA binding to cover the ETHSW variant used on newer
+Renesas RZ/T2H and RZ/N2H SoCs. ETHSW is derived from the A5PSW switch
+found on RZ/N1 but differs in register layout, clocking and interrupt
+topology, and exposes four ports in total (including the CPU/management
+port) instead of five.
 
-Previously, the patternProperties expression only matched port nodes
-with unit addresses from 0 to 4. This allowed port nodes with other
-unit addresses to bypass the port-specific schema constraints.
+Update the schema to describe these differences by adding dedicated
+compatible strings for RZ/T2H and RZ/N2H.
 
-Update the pattern to match all port nodes and limit their reg values
-to a maximum of 4. This ensures the constraint is applied regardless
-of the unit address.
+Use the RZ/T2H compatible string as the fallback for RZ/N2H, reflecting
+that both SoCs integrate the same ETHSW IP.
+
+Add myself as a co-maintainer of the binding to support ongoing work on
+the ETHSW family across RZ/T2H and RZ/N2H devices.
 
 Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 ---
 v6:
-  - Added reviewed-by tag
-v5: https://lore.kernel.org/all/20261120002549.1908299-7-prabhakar.mahadev-lad.rj@bp.renesas.com/
-  - New patch
+  - No change
+v5: https://lore.kernel.org/all/20261120002549.1908299-8-prabhakar.mahadev-lad.rj@bp.renesas.com/
+  - Rebased the patch due to previous changes in the binding
+  - Replaced the patternProperties expression for ethernet-ports
+  - Set the maximum constraint for reg values on ethernet-ports
+  - Restored the RB tag from Rob
+v4: https://lore.kernel.org/all/20261104182105.1102555-7-prabhakar.mahadev-lad.rj@bp.renesas.com/
+  - Restricted the reg property for ethernet-ports to maximum 3 for RZ/T2H
+  - Added RB tag from Rob
+v3: https://lore.kernel.org/all/20261014131906.990077-6-prabhakar.mahadev-lad.rj@bp.renesas.com/
+  - Added a restriction to disallow port@4
+  - Updated commit message
+v2: https://lore.kernel.org/all/20261001154326.754314-5-prabhakar.mahadev-lad.rj@bp.renesas.com/
+  - Added full names for SoCs
+v1: https://lore.kernel.org/all/20251121113553.2955854-5-prabhakar.mahadev-lad.rj@bp.renesas.com/
 ---
- .../devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml       | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../bindings/net/dsa/renesas,rzn1-a5psw.yaml  | 156 +++++++++++++++---
+ 1 file changed, 134 insertions(+), 22 deletions(-)
 
 diff --git a/Documentation/devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml b/Documentation/devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml
-index 9c477ceb170b..30f25b06d62c 100644
+index 30f25b06d62c..c08729136176 100644
 --- a/Documentation/devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml
 +++ b/Documentation/devicetree/bindings/net/dsa/renesas,rzn1-a5psw.yaml
-@@ -65,10 +65,12 @@ properties:
+@@ -4,43 +4,108 @@
+ $id: http://devicetree.org/schemas/net/dsa/renesas,rzn1-a5psw.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
+ 
+-title: Renesas RZ/N1 Advanced 5 ports ethernet switch
++title: Renesas RZ/N1 A5PSW and RZ/T2H, RZ/N2H ETHSW Ethernet Switch
+ 
+ maintainers:
+   - Clément Léger <clement.leger@bootlin.com>
++  - Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+ 
+-description: |
+-  The advanced 5 ports switch is present on the Renesas RZ/N1 SoC family and
+-  handles 4 ports + 1 CPU management port.
++description: >
++  This binding describes the Ethernet switch IPs used on Renesas SoCs:
+ 
+-allOf:
+-  - $ref: dsa.yaml#/$defs/ethernet-ports
++  - The A5PSW (Advanced 5-Port Switch) found on the RZ/N1 family, which
++    provides 4 external ports and 1 CPU/management port.
++  - The ETHSW (Ethernet Switch) found on the RZ/T2H and RZ/N2H families,
++    which is derived from the A5PSW IP with some register layout
++    differences, additional timestamping support, and a total of 4 ports
++    including the CPU/management port.
+ 
+ properties:
+   compatible:
+-    items:
+-      - enum:
+-          - renesas,r9a06g032-a5psw
+-      - const: renesas,rzn1-a5psw
++    oneOf:
++      - items:
++          - enum:
++              - renesas,r9a06g032-a5psw
++          - const: renesas,rzn1-a5psw
++
++      - const: renesas,r9a09g077-ethsw
++
++      - items:
++          - const: renesas,r9a09g087-ethsw
++          - const: renesas,r9a09g077-ethsw
+ 
+   reg:
+     maxItems: 1
+ 
+   interrupts:
+-    items:
+-      - description: Device Level Ring (DLR) interrupt
+-      - description: Switch interrupt
+-      - description: Parallel Redundancy Protocol (PRP) interrupt
+-      - description: Integrated HUB module interrupt
+-      - description: Receive Pattern Match interrupt
++    oneOf:
++      - items:
++          - description: Device Level Ring (DLR) interrupt
++          - description: Switch interrupt
++          - description: Parallel Redundancy Protocol (PRP) interrupt
++          - description: Integrated HUB module interrupt
++          - description: Receive Pattern Match interrupt
++
++      - items:
++          - description: Switch interrupt
++          - description: Device Level Ring (DLR) interrupt
++          - description: Parallel Redundancy Protocol (PRP) interrupt
++          - description: Integrated HUB module interrupt
++          - description: Receive Pattern Match interrupt 0
++          - description: Receive Pattern Match interrupt 1
++          - description: Receive Pattern Match interrupt 2
++          - description: Receive Pattern Match interrupt 3
++          - description: Receive Pattern Match interrupt 4
++          - description: Receive Pattern Match interrupt 5
++          - description: Receive Pattern Match interrupt 6
++          - description: Receive Pattern Match interrupt 7
++          - description: Receive Pattern Match interrupt 8
++          - description: Receive Pattern Match interrupt 9
++          - description: Receive Pattern Match interrupt 10
++          - description: Receive Pattern Match interrupt 11
++          - description: Switch timer pulse output interrupt 0
++          - description: Switch timer pulse output interrupt 1
++          - description: Switch timer pulse output interrupt 2
++          - description: Switch timer pulse output interrupt 3
++          - description: Switch TDMA timer output interrupt 0
++          - description: Switch TDMA timer output interrupt 1
++          - description: Switch TDMA timer output interrupt 2
++          - description: Switch TDMA timer output interrupt 3
+ 
+   interrupt-names:
+-    items:
+-      - const: dlr
+-      - const: switch
+-      - const: prp
+-      - const: hub
+-      - const: ptrn
++    oneOf:
++      - items:
++          - const: dlr
++          - const: switch
++          - const: prp
++          - const: hub
++          - const: ptrn
++
++      - items:
++          - const: switch
++          - const: dlr
++          - const: prp
++          - const: hub
++          - const: ptrn0
++          - const: ptrn1
++          - const: ptrn2
++          - const: ptrn3
++          - const: ptrn4
++          - const: ptrn5
++          - const: ptrn6
++          - const: ptrn7
++          - const: ptrn8
++          - const: ptrn9
++          - const: ptrn10
++          - const: ptrn11
++          - const: tp0
++          - const: tp1
++          - const: tp2
++          - const: tp3
++          - const: tdma0
++          - const: tdma1
++          - const: tdma2
++          - const: tdma3
+ 
+   power-domains:
+     maxItems: 1
+@@ -52,14 +117,21 @@ properties:
+     unevaluatedProperties: false
+ 
+   clocks:
++    minItems: 2
+     items:
+       - description: AHB clock used for the switch register interface
+       - description: Switch system clock
++      - description: Timestamp clock
+ 
+   clock-names:
++    minItems: 2
+     items:
+       - const: hclk
+       - const: clk
++      - const: ts
++
++  resets:
++    maxItems: 1
+ 
+   ethernet-ports:
      type: object
-     additionalProperties: true
-     patternProperties:
--      "^(ethernet-)?port@[0-4]$":
-+      "^(ethernet-)?port@":
-         type: object
-         additionalProperties: true
-         properties:
-+          reg:
-+            maximum: 4
-           pcs-handle:
-             maxItems: 1
-             description:
+@@ -86,6 +158,46 @@ required:
+   - clock-names
+   - power-domains
+   - ethernet-ports
++  - interrupts
++  - interrupt-names
++
++allOf:
++  - $ref: dsa.yaml#/$defs/ethernet-ports
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: renesas,r9a09g077-ethsw
++    then:
++      properties:
++        interrupts:
++          minItems: 24
++        interrupt-names:
++          minItems: 24
++        clocks:
++          minItems: 3
++        clock-names:
++          minItems: 3
++        ethernet-ports:
++          patternProperties:
++            "^(ethernet-)?port@":
++              properties:
++                reg:
++                  maximum: 3
++      required:
++        - resets
++    else:
++      properties:
++        interrupts:
++          maxItems: 5
++        interrupt-names:
++          maxItems: 5
++        clocks:
++          maxItems: 2
++        clock-names:
++          maxItems: 2
++        resets: false
+ 
+ examples:
+   - |
 -- 
 2.56.1
 
