@@ -1,49 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220065;
-	b=DGz0C31G+ulvlOVW+svMwuxNa/ZgrEa0LwINSCqCLxmpCUl3pX+Lz09eshWMYVv/BkX6
-	 rxTPukTWN1PAt3enY7M2LTulo5bW5Go4NbtkSOEo8LXk8cIDksdxrWo7J55GMZQkW+rh1
-	 tKgME7vPJd7fJ7Ags8QyZYFNJijtTZqjgBRyh0jQ8JLOdK4DNh1b/PfVKfrSeKTutG+vn
-	 y1U0K6ihBzy79YBPOAkLafWkwnnnyrpMvHQR0x7jlQSPJI6QNVvFhh7IhswuOwKmxM2IO
-	 XnrD0ZY4r9rmnf2xZm/UV0rS5ddoFJRS2o4QdigJ44NNlJZutszQlgkYIv+/CarW1lQ==
+	t=1796221242;
+	b=5fgSRqczFfTnw0smnnvA2Y1E23kwMxqBQABRr3sTztMrDlDY25xSwzOzP+M1iN9o3gkg
+	 ObdoRvoWfvgbAa2LfqozWwsWIWyZ+hm+mNd391Ot2DhIsInybiOJruvZA7LYiKCIUR9Ui
+	 PBvWgYq/WIx6F9xHradwfqENaJhQYSvga/DVqevMuRL7lBi8DojhjmTgn86TiqG9epmfM
+	 3uA1QT8j0ZSzFC/aRFBF6+o+PgEeiU8frRBfioB1iU5g6C89Hm5gm+AcV2u1OSNYqM+hZ
+	 VHP09aobp5nmmQeHX49zavIJGDytj5hnS0hAcmkuib2uh8JYsuazJJSCxDHQNoacSVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220065;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=eLw0yBXGBIB1iDsTbIelmsoUF05VZSqFZMkfxX44WoU=;
-	b=YsIizX9qjVawC5TfOwKklcbCCnFob6RU/cDSFbA112WWXvlezHEoLb/ncF1ztRxek5sv
-	 VBLPcbZyihBlF9MMOiY4ETZLCiMNIkzzZ67Os9ZS7s2qnNZ66uK/h3vUXpHUFjeG15bm2
-	 //ipe6RCaBFZUuEouX4a7oGKd7NhdRpsVzuvoaTkHIVxZ5lMXqzEQdh+Iy2I5xiqJNT8S
-	 j5FRjqYzrN4PP3qzo+38KPle3I3PYptfgsz3uBNb0NhozzfNxecObQmN5t6dIJFGqk25R
-	 Ycr3UqnjTRKtuiLlhVUCG+faR0w57ytkxYhPfQIxnRATTvJZSgJfNRJBU7AMHFocA7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221242;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=K8gWjOHAJgKmos0r3nUQYaw7/zsEMthr5GdvdDiGaEg=;
+	b=FGeKdXPvjZrdFPrNiPsLAZuN8zSfvQNg7bAq419M3Fda9DuWDUmOvBAAMAgv2piAqEnA
+	 LIErJG/ftq9DmFJ2X0f26d4R6iiMEN1OdR0txyXlWb9X4/M5KIGYdL9XkX+4Ya6ADZeF4
+	 hQO/HwFAPDLK/QksZFma0B7v5jQ0RN3aJ8RsqDG4nCep7TPNuVb1uFvnqQTXeWmJn1DoS
+	 dNl9StfX/wyAvC3EcelCDN/clYiFjZwbC4o+PLwBKCK2mRf/GJpF1fnPpxBjZKB/TIp5a
+	 o2EohsYh5a8Vfl22pM9LkgOGOF2qkDRjAzo7vcff86a2A98uNnBVvBhvPuzg2Fdf5qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="o5NLle/M";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4250C606A31A;
-	Wed,  2 Dec 2026 14:01:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4250C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L749KHoS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E852606A31A;
+	Wed,  2 Dec 2026 14:20:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=o5NLle/M
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C55411570;
-	Wed,  2 Dec 2026 06:00:58 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1A44C3F7D8;
-	Wed,  2 Dec 2026 06:00:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796220061; bh=5+pev01pM+1VzPLyOyEVSN6Vc5JoSakPW9eGmB3DmdE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=o5NLle/M3qoUtP2y9BglU15y7nKUSJF2L7jNfNojJnKsPcZRSymOS287QXxUyiKKF
-	 Tw60KpP2VJ66iK9kQHeHYDlJSLFNoZmv+ZuQp+SX1PjCfEgvo3iy9XinAnng+KE7v4
-	 HAKnlIuMCweZzMFIzjbjbz1RTg1Ks1yJZY4wg3I0=
-Message-ID: <6ffb6f55-c224-4c1f-941d-48b518a19c0b@arm.com>
-Date: Wed, 2 Dec 2026 14:00:49 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L749KHoS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EA821F0089F;
+	Wed,  2 Dec 2026 14:20:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796221242;
+	bh=K8gWjOHAJgKmos0r3nUQYaw7/zsEMthr5GdvdDiGaEg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=L749KHoSNefoHp3zNzAIRUxUkKQIHDYMfWz+BQREqNkyUuAIvLM+VAJX0zzpXAaOF
+	 pK8YoP+jHBmwcQeaXPAeI0sFSHefEYjgToS8BrHHPMJEoSwpX38CgPCBmsTaEJ4J0k
+	 qfW7XOrI7jV4mB5hlLnGNJ/K+P9A7txFD+HD6hX+34hSRi4FDRpgKXKSp+aTcOUHwA
+	 j6GT6T/7o5plAZ/6Vp0htBLKbHPsygrsn9wNwvdZw2/roMM6+oEABk+eRALlo/seFH
+	 sK0jCYDR3onXcAUEFl84g9FKCDhTki3KR0M2q0XpPQSWpIO/2CZTh770ppngji2wmM
+	 s4JuVcyM9TUnw==
+Date: Wed, 2 Dec 2026 14:20:20 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Eric Curtin <eric.curtin@docker.com>
+Cc: Eric Curtin <ericcurtin17@gmail.com>, linux-kernel@vger.kernel.org, 
+	Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org, 
+	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
+	Alexander Lobakin <aleksander.lobakin@intel.com>, Muchun Song <muchun.song@linux.dev>, 
+	Mike Rapoport <rppt@kernel.org>, David Hildenbrand <david@kernel.org>, 
+	Vladimir Oltean <vladimir.oltean@nxp.com>, Sabrina Dubroca <sd@queasysnail.net>, 
+	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>, Richard Cochran <richardcochran@gmail.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Yixun Lan <dlan@kernel.org>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Russell King <linux@armlinux.org.uk>, 
+	Samuel Holland <samuel.holland@sifive.com>, Chen Wang <chen.wang@linux.dev>, 
+	Inochi Amaoto <inochiama@gmail.com>, Gary Yang <gary.yang@cixtech.com>, 
+	Fugang Duan <fugang.duan@cixtech.com>, 
+	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>, Kiryl Shutsemau <kas@kernel.org>, 
+	Rick Edgecombe <rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jacky Huang <ychuang3@nuvoton.com>, 
+	Shan-Chun Hung <schung@nuvoton.com>, Geert Uytterhoeven <geert+renesas@glider.be>, 
+	Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>, Guo Ren <guoren@kernel.org>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Sumit Semwal <sumit.semwal@linaro.org>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
+	Philipp Stanner <phasta@kernel.org>, linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
+	intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, rust-for-linux@vger.kernel.org, sophgo@lists.linux.dev, 
+	x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
+	bpf@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org, 
+	llvm@lists.linux.dev, linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linaro-mm-sig@lists.linaro.org
+Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
+ selection on arm64
+Message-ID: <axAo7QTXweUmrJry@gremlin>
+References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
+ <aw_jWZ_swp33wzh7@gremlin>
+ <CAPGL-ufCmU_qk=NQqU9irGg1oLvLbexCKcQt5ME1cXihxKCEhQ@mail.gmail.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -53,73 +98,11 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] iommu/ipmmu-vmsa: Keep shared micro-TLBs enabled
- while in use
-To: Koichiro Den <den@valinux.co.jp>, "Joerg Roedel (AMD)" <joro@8bytes.org>
-Cc: Will Deacon <will@kernel.org>, Magnus Damm <damm+renesas@opensource.se>,
- Jason Gunthorpe <jgg@ziepe.ca>, Lu Baolu <baolu.lu@linux.intel.com>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Marek Vasut <marek.vasut@mailbox.org>,
- Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, iommu@lists.linux.dev,
- linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261105024910.1879230-1-den@valinux.co.jp>
- <aw_TgBABUBI3r-GE@z790sl>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <aw_TgBABUBI3r-GE@z790sl>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAPGL-ufCmU_qk=NQqU9irGg1oLvLbexCKcQt5ME1cXihxKCEhQ@mail.gmail.com>
 
-On 02/12/2026 1:24 pm, Koichiro Den wrote:
-> On Thu, Nov 05, 2026 at 11:49:08AM +0900, Koichiro Den wrote:
->> Hi,
->>
->> Removing one PCI function can disable the micro-TLB still used by other
->> functions, causing their DMA to bypass the IOMMU. This series leaves
->> shared micro-TLBs unchanged on device release and cleans them up when
->> their domain's context is destroyed.
->>
->> v2 was retested in the same manner as v1 (with the Linux PCI endpoint
->> framework exposing two functions to an R-Car S4 Spider host, by removing
->> an unused function that shares a micro-TLB with the remaining function.)
-> 
-> Hi Joerg, Robin,
-> 
-> If it looks fine, could you please queue this on renesas/ipmmu for 7.5-rc1?
+Nacked-by: Lorenzo Stoakes <ljs@kernel.org>
 
-Ah, indeed I had looked and thought "yeah, that looks pretty neat now", 
-but it probably helps if I transmit that thought beyond the inside of my 
-head...
-
-Reviewed-by: Robin Murphy <robin.murphy@arm.com>
-
-> 
-> Best regards,
-> Koichiro Den
-> 
->>
->> Best regards,
->> Koichiro Den
->> ---
->> v1->v2 changes:
->>    - Move micro-TLB cleanup from device release to context destruction,
->>      drop per-device reference counting. (Robin)
->>    - Drop v1 patch 2, as it is no longer needed.
->>
->> v1: https://lore.kernel.org/r/20261104162251.1749998-1-den@valinux.co.jp/
->>
->>
->> Koichiro Den (2):
->>    iommu/ipmmu-vmsa: Propagate errors from iommu_fwspec_add_ids()
->>    iommu/ipmmu-vmsa: Keep shared micro-TLBs enabled while in use
->>
->>   drivers/iommu/ipmmu-vmsa.c | 42 ++++++++++++++++----------------------
->>   1 file changed, 18 insertions(+), 24 deletions(-)
->>
->>
->> base-commit: 528280c12a26c9da2449c42c5ab4a5c4fe6dbb9c
->> -- 
->> 2.54.0
->>
-
+--
+Cheers, Lorenzo
