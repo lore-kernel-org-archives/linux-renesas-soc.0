@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796248034;
-	b=4c/uH2KijKEpebmc9eNbTTwTp8alnVJCmUDg/NuKeZF+mZbOm2VXsMUCUIge4Kpj8lvi
-	 cnrGnKAbcTgoxcJVaqTc0hkrOLVrNtxxMXX4YAu0B/vomfA0EjQb5+3H0pJpuomaF/TLX
-	 PS94CB15Mdx6Oq0enxgVrvIS+DGQiA4irWX0D9j6dfAn1Wg130ABreJ3PZzOQOwslAQmm
-	 yxbxV6SLFkING67PCth5YWNGZdl87efB+dH2UAYoyMqDsE9iKYY+sxGknNu0fle5853oJ
-	 EiJPJG0cNWUbOCWT/pJ2eH2EoWJB7e+F2YcXNApY0uZsOX9HllOfHDvhIVgwn2X2QeA==
+	t=1796248044;
+	b=xFw9PfUWJI3s18NQDnbTV6evkjN3M5sJV/lFIQClO8KDIBSnGasUPFuSUwu0KYbxfk/C
+	 The+8PnmPu3wvwIkvUKICekk3C77rO3JmgTrildSnOKaXxkkdaKuLtN808X2hlBNA0ji+
+	 GkuI3Eo12NCRvM+0Hoct87N5CVh6QvUy9KdUqHb1IP+sThAlm2OfqTTfe8p7CT+TP0Wh3
+	 7NF0EI0KwoVaDa5/3p/S6w2cWJ7wo24d3jlBAnw6vx6G6iSVc52DnP/VtBGpZTA9TS3AM
+	 bGRJlzd+xs9C+g0oUddvtjOc0PHyCa9TX4EQSf6u3cEVY6ZhAOuWqgX27BpmYlQ/hag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796248034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796248044;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
 	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=RGADdEwmm+0krCD7sznnunNUlS6ta2LGEpyI89+Bq4Q=;
-	b=siSp57GXK5TMM2tV4d/2IRcK/CBTa7rHz466ZoGK3EN+A1drbttsw8Dtj8AwNepBmsJs
-	 BhgGf1JH5HUL1TbO9Jr4s4siV/z2kXuU3qH6Z95s4+RDv2vsGUUGiH5CHpdSFWM351pUq
-	 GpnAJkm/uRtJU+jDa5n/1Pukh2YMDK45yMZiGqr26W8ZXtRgV45YeG6fzLoe8sZRqPShP
-	 tQMli6E4LQlCMJ+Q8EyxaRiZEKVlrku7uCVILkNN6/8ySHaj+GR11R6SElK6p+k9lHtOs
-	 0tU1Hku52SQwNWS24qGz7mhfQGf40ll54DjMCyPN8Wa1NxCuWtyimI3SrzumAeRCjNQ==
+	bh=hMTEX9GLTROvDfzb3Q/+fA7rAvm8bCS5g4l4FB5qYSI=;
+	b=PHe6uRVUMOUNAjeaHqiYCiGKAls6sPmPK5YcI2b9XoAsY4J2bMzNJmB6bLDaT5ESC9Tx
+	 k+FykurEelg36ecOnLLykeV6WRtUz4jhglRl7adCqRY+8b4wH8VR3xyJj0WJz7aoCvs3x
+	 qyoYre4tu9CeCVUv6AGtsbje/uTlErE8XngnYVyMSRelao3I40qtEvsLsAcGCpmbq9YNq
+	 JrvdTUsL3y4lPC/DHAuNkfMFyOnRyKcLJqFBVpZLF0axLxVUx7UM5B0F1bQNsWDz58NSF
+	 d5320J3t1KXv70Wh7MAEkkmmnMIV6VmowYgRWD0R1nMF5PKEIMZGc3DwXweiiuuZIFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=sang-engineering.com;
 	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=FzoPHEcs;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=knkz2SWY;
 	arc=none smtp.remote-ip=194.117.254.33
 Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 376DB606A6A0
-	for <linux-renesas-soc@vger.kernel.org>; Wed,  2 Dec 2026 21:47:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 376DB606A6A0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F7DD606A684
+	for <linux-renesas-soc@vger.kernel.org>; Wed,  2 Dec 2026 21:47:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F7DD606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=FzoPHEcs
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=knkz2SWY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	sang-engineering.com; h=date:from:to:cc:subject:message-id
 	:references:mime-version:content-type:content-transfer-encoding
-	:in-reply-to; s=k1; bh=RGADdEwmm+0krCD7sznnunNUlS6ta2LGEpyI89+Bq
-	4Q=; b=FzoPHEcshOs7xhzPYPKWAl8vxOe1HM3ipxg9wZuLSo1Ps2pbNeV3nuM/T
-	tpXDo5NXIG9wcjDJhDmXMuhWBiDJg+rfF4nsiQbguHSGMBbxPfsb9dfwesRejlQU
-	ytS79btgdKobp9Ywif5cOVLmN56Y0rlKgr9lyCAVLMpxs8zrygcVpb53kiAFiXdH
-	wZPkyOfn5pTDb0jqNc6QKRs1vqoD9PcHqST1bRCxDvHyEDqHEdUxL728lNgnGwnM
-	uWT+F4c/HFifRBVyv3FHTtPWVwMMLuKgVK3KQfVUzJSH7afN+wju8Ej7XVHA7PMa
-	Qz3m/gayelD9tG+ZLYGT62uKUqX6A==
-Received: (qmail 931955 invoked from network); 2 Dec 2026 22:47:03 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 22:47:03 +0100
-X-UD-Smtp-Session: l3s3148p1@b95Ula1hYrgujnvT
-Date: Wed, 2 Dec 2026 22:47:02 +0100
+	:in-reply-to; s=k1; bh=hMTEX9GLTROvDfzb3Q/+fA7rAvm8bCS5g4l4FB5qY
+	SI=; b=knkz2SWYpXMKr5af9m+d6bBz1QiE+kfT0Dv/t8AjTVHG2X42QS6X4QuJR
+	2LFNHZPVyFozXjWoOI68uoCQHP1gIJ3N1POwoPIlhnk7NH7hYPWoww3KXfTwohnF
+	jIiNAkFvxJX1XKU59RATkIlSMbvmDSJTcu4qtgNFCnKemP/+wdpSgwxcGRj3vJGI
+	0ENw6rr875QeVOiY/8D1zrYZCnavZ0EK8QsMJ88oh/2r8nNabSqM9vV6cCFU8Tpc
+	Ro+wOQqHH8/cjsyCnUM0OmlkCE+UnwUYAKN8XrjIEZCSfdTcSlHB6HN2F5/mGRzE
+	JAJEIUVbcPczQAK4mHbWjT9YA/69A==
+Received: (qmail 932030 invoked from network); 2 Dec 2026 22:47:14 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 22:47:14 +0100
+X-UD-Smtp-Session: l3s3148p1@yhYAlq1hYOsujnvT
+Date: Wed, 2 Dec 2026 22:47:13 +0100
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
 To: Geert Uytterhoeven <geert@kernel.org>
 Cc: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
@@ -59,11 +59,11 @@ Cc: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
 	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: Re: [PATCH v2 03/10] dt-bindings: clock: renesas,r8a78000-cpg: Add
- all PERE clocks
-Message-ID: <axCR1j2CXjWJ-oxP@shikoro>
+Subject: Re: [PATCH v2 04/10] dt-bindings: clock: renesas,r8a78000-cpg: Add
+ all HSCN clocks
+Message-ID: <axCR4aWUet0cvPZx@shikoro>
 References: <cover.1796221861.git.geert+renesas@glider.be>
- <a7421405594a8237d1f6188008d6ee7b9b55021e.1796221861.git.geert+renesas@glider.be>
+ <81fc0d44c5d1549ea80e66a28f39e95ce9549221.1796221861.git.geert+renesas@glider.be>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -76,12 +76,12 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <a7421405594a8237d1f6188008d6ee7b9b55021e.1796221861.git.geert+renesas@glider.be>
+In-Reply-To: <81fc0d44c5d1549ea80e66a28f39e95ce9549221.1796221861.git.geert+renesas@glider.be>
 
-On Wed, Dec 02, 2026 at 03:55:19PM +0100, Geert Uytterhoeven wrote:
+On Wed, Dec 02, 2026 at 03:55:20PM +0100, Geert Uytterhoeven wrote:
 > From: Geert Uytterhoeven <geert+renesas@glider.be>
 > 
-> Add all clocks in the PERE Hierarchy, as listed in "Clock List (PERE)"
+> Add all clocks in the HSCN Hierarchy, as listed in "Clock List (HSCN)"
 > of attachment RCarX5H_TS_015_Clock_Controller_supplement.xlsx in the
 > R-Car X5H 1.0 Series User’s Manual: Hardware Rev.0.72.
 > 
