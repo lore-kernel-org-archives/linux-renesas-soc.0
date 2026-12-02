@@ -1,45 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223351;
-	b=jRJKSIKUhFOyr9cCqsObGd1LtkrJMBhdkg9RERzO7sXAK/CH34SyD/VQldRiqnEOFr7a
-	 TspdVyTm0dkx6layW+oO7XnDQsPVSIYkW3tLzDW3dNW9o4IvOXW09Fk2boeDblxWdAw+7
-	 z4rVUZ0pYrhUi8rmJVDgDmJLR5rxr936Lsw2TTUGI+QvDX2ShCaD439+3vDpYXP+jIsaT
-	 M4iT9g/A/CuzT2tUphtaQkpyAp1pey4PanZFsbXWjukNewSyFdhkuSMubqsDWv3jG1qzu
-	 QYB6oQ1flGSbCdvibjh8i/3/KezB00k4+0wy63nwJrRkEWnGp0fpRlGcWDUUEyuPIuQ==
+	t=1796223355;
+	b=2prISaRZc8aGnPHJ+lL6mRx10TwLX11zfbLub2BW4KupTTnudUH9C0gGYCaAMo8pEXk/
+	 lGYEE6dKcW/VXahoID9zg7UlOK50V22bBOnag1yig0NNvcxqg4W+QuyQfKBT8+eV3osXP
+	 hRMFjB4KdLNpqjtlacNF8ZYgG9BVKx1o0vzEVCzeoK/quG+wRhJ1SUDjbTveGlJTnLuHB
+	 C2rUHcqVuPVPEjwS9SONuFBKYgeRK86w6Kq5YDwkoD9rXgdPN+yLi/kXHgmYhBWyMv6+z
+	 VS7KHNVOpj0W6FvoHTNVAZcs4qZDDx9ZMcpLexT4pBtjxq/Ii7lXIKXTi/JJNMF7k4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223355;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7+XJqfCf1+Jr3f4FUwJ8SwzTpOVg8L3DGrJKlqw3T2c=;
-	b=OaUlKpVI/NYRN2TBUcD1V5AKSFoCukLXK/8l2XJQ3zc8kOZssAUYW0xZUZ+TxaM+W0/f
-	 m103mmttpZq94A2vktJZ7Z3MgNF0WAz3B15/jtf+OHiWuCXL8FcoHp142xUJruSmcBDA9
-	 Jqnq4/HfFfiiUgk7K3FSlKw4k8IGyZSNNOK51AndkyyZL+fgK4iZGif5XfiOn/z/IBJJl
-	 mjgwvrOWobPyEEZxEn6t86wgLssyeu6UTiuAQuHSiaXZhWZdvw7A8Q3gdctOXjGlrN59r
-	 6nSriw6emxgQ9Z/D8XJwQ06V3JG/c4z1xLN9Y59LoDEpBE1JRbGbzGg8tlU0xYvEdSQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=/WrkZ4R0S0L5hoyhqFXb3lEGPlfuFkdOdEI2SjKpxTc=;
+	b=FM9pITrx8r/WsPtB9BL1kzZDxtRksfRzBC20HZ6wOmA8OwtnoztzidUS4+g9Ky5wA4/t
+	 Wo/DAxjINXfOWQgQbPqHN+tazYfRYVGY2SRHaFpaMce3C/cQDudqpE4000QNBvSySRLb+
+	 QYoAqZK7nspsZxDhf1dsHR3FqyFZG98dDHLk18Kiflh2AiilQPEkkpp5DjBlDkO4mM4vd
+	 P1uFCGp2TU/6HcCSARJC7IQN7v1QNoA2LpIQBRtkPKPsnEhmDtXRcuiSRFiQC21aIQOAO
+	 8tMWFz8CUY7bEosK41BrfRBeAuXZOdIXbOoTCRpCLFSPoAUDNU77rXZLrf3jLA2f4bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DR8vPF0F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rs3usBjq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B261606A334;
-	Wed,  2 Dec 2026 14:55:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE751606A31A;
+	Wed,  2 Dec 2026 14:55:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DR8vPF0F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE4D51F000C1;
-	Wed,  2 Dec 2026 14:55:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rs3usBjq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C4C01F0093B;
+	Wed,  2 Dec 2026 14:55:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796223350;
-	bh=7+XJqfCf1+Jr3f4FUwJ8SwzTpOVg8L3DGrJKlqw3T2c=;
+	s=k20260515; t=1796223355;
+	bh=/WrkZ4R0S0L5hoyhqFXb3lEGPlfuFkdOdEI2SjKpxTc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DR8vPF0F1VpV6pncAyGkMscQiD2VxAQDRe2zg7oMIO27J50smy5QURkvMcnkTQ+rj
-	 ePoWU4zGCV+98iv6yZldgwaNo+LqvnWLdKW078IMPHJscs3nQTGtGOWktzzqYnbQjq
-	 Rco1HFtIVoL3lWCT5jWbf8CQDbY7wZ+ryR//4EltYjUi6eDqFSTOXwxPMpFElQnuKk
-	 j05m5fzbKR6rpGn4/9MJQsMu6LutYQXQD7/yJx8xbKw/b4Om6FLouRXHKfIFcKLfDh
-	 HABdXMvAg4Pnj2typamwxvGViEzpvjfefeosLB62rsbyBY1+m0UU+4NbRCmVepQ9Nm
-	 nA52f1xB33pcA==
+	b=Rs3usBjqr3APwyrP659zRQ0oPyKTGvN3D4xxpecmng6j2mKPZCgPWDS/MylE1lqHQ
+	 4u4/wsV07s6WPs9kfhOefpatMDp/rj3lVwBamaFea5GC3e7ewKqATBGQU+SN7H+kIg
+	 f94VDhB47ks6vT5tODg0pKTQ1ABGbaN8jjRuOyej6aB5uxS4MOErx8rTAJf6M81bA8
+	 1xbuX3XKNcOXHPhE7rMWPOzY5fJtJtMnbqxjuLLNfJVXf3vBwrGVqxNSyc9ZMP5Lvt
+	 YivxugpqGC/YvJ7WG43vRMuZ4ipKxLhZhVUkzMIO52MfmUJ6OhFx1DQP2a8kstVNcV
+	 NWT5tnJW9dyAg==
 From: Geert Uytterhoeven <geert@kernel.org>
 To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
 	Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
@@ -53,10 +52,12 @@ To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
 Cc: linux-renesas-soc@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: [PATCH v2 04/10] dt-bindings: clock: renesas,r8a78000-cpg: Add all HSCN clocks
-Date: Wed,  2 Dec 2026 15:55:20 +0100
-Message-ID: <81fc0d44c5d1549ea80e66a28f39e95ce9549221.1796221861.git.geert+renesas@glider.be>
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Linus Walleij <linusw@kernel.org>
+Subject: [PATCH v2 05/10] arm64: dts: renesas: r8a78000: Add GPIO controller nodes
+Date: Wed,  2 Dec 2026 15:55:21 +0100
+Message-ID: <8c10c8bc28b19198326ace2ec1022c9328041b48.1796221861.git.geert+renesas@glider.be>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1796221861.git.geert+renesas@glider.be>
 References: <cover.1796221861.git.geert+renesas@glider.be>
@@ -69,132 +70,197 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Geert Uytterhoeven <geert+renesas@glider.be>
+From: Marek Vasut <marek.vasut+renesas@mailbox.org>
 
-Add all clocks in the HSCN Hierarchy, as listed in "Clock List (HSCN)"
-of attachment RCarX5H_TS_015_Clock_Controller_supplement.xlsx in the
-R-Car X5H 1.0 Series User’s Manual: Hardware Rev.0.72.
+Add device nodes for the General-Purpose Input/Output Ports (GPIO) on
+the Renesas R-Car X5H (R8A78000) SoC.
 
-Some of these are consumed by the GPIO modules.
-
+Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+Co-developed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+Reviewed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 ---
-v2:
-  - Add all HSCN clocks, instead of just the one we need for GPIO.
----
- .../dt-bindings/clock/renesas,r8a78000-cpg.h  | 98 +++++++++++++++++++
- 1 file changed, 98 insertions(+)
+v2
+  - Add Reviewed-by,
 
-diff --git a/include/dt-bindings/clock/renesas,r8a78000-cpg.h b/include/dt-bindings/clock/renesas,r8a78000-cpg.h
-index 9855630495609f3d..708a8fbc2bd2001d 100644
---- a/include/dt-bindings/clock/renesas,r8a78000-cpg.h
-+++ b/include/dt-bindings/clock/renesas,r8a78000-cpg.h
-@@ -237,4 +237,102 @@
- #define R8A78000_CPG_CL16M_PERE_MAIN		194
- #define R8A78000_CPG_SASYNCCK_UFS_PERE_MAIN	195
+Changes compared to Marek's original:
+  - Use hardware clocks/power-domains/resets instead of direct SCMI
+    references,
+  - Drop gpio-ranges properties for now, as upstream lacks Pin Function
+    Controller (PFC) support.
+---
+ arch/arm64/boot/dts/renesas/r8a78000.dtsi | 155 ++++++++++++++++++++++
+ 1 file changed, 155 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/renesas/r8a78000.dtsi b/arch/arm64/boot/dts/renesas/r8a78000.dtsi
+index 28555fa7566fb608..af2c13c1b1e7c59d 100644
+--- a/arch/arm64/boot/dts/renesas/r8a78000.dtsi
++++ b/arch/arm64/boot/dts/renesas/r8a78000.dtsi
+@@ -1095,6 +1095,161 @@ stcm_transport: sram@c1060000 {
+ 			/* actual transport nodes must be set per board file */
+ 		};
  
-+/* HSCN Hierarchy */
-+#define R8A78000_CPG_S0D1_HSCN_OTHER		196
-+#define R8A78000_CPG_S0D2_HSCN_OTHER		197
-+#define R8A78000_CPG_S0D4_HSCN_OTHER		198
-+#define R8A78000_CPG_S0D8_HSCN_OTHER		199
-+#define R8A78000_CPG_S0D12_HSCN_OTHER		200
-+#define R8A78000_CPG_S0D16_HSCN_OTHER		201
-+#define R8A78000_CPG_S0D24_HSCN_OTHER		202
-+#define R8A78000_CPG_ZS_HSCN_OTHER		203
-+#define R8A78000_CPG_ZT_HSCN_OTHER		204
-+#define R8A78000_CPG_ZTR_HSCN_OTHER		205
-+#define R8A78000_CPG_POSTCK_HSCN_OTHER		206
-+#define R8A78000_CPG_CLK_IOSC0_HSCN		207
-+#define R8A78000_CPG_RCLK_HSCN_OTHER		208
-+#define R8A78000_CPG_CBFUSA_HSCN_OTHER		209
-+#define R8A78000_CPG_CL16M_HSCN_OTHER		210
-+#define R8A78000_CPG_HOCO_DIV20_HSCN		211
++		gpio0: gpio@c1080110 {
++			compatible = "renesas,gpio-r8a78000",
++				     "renesas,rcar-gen5-gpio";
++			reg = <0 0xc1080110 0 0xc0>;
++			interrupts = <GIC_SPI 0 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cpg R8A78000_CPG_SCPBUSD16_SCP_MAIN>;
++			power-domains = <&mdlc_aon R8A78000_MDLC_PD_AON 0x20>;
++			resets = <&mdlc_aon 0x20>;
++			#gpio-cells = <2>;
++			gpio-controller;
++			#interrupt-cells = <2>;
++			interrupt-controller;
++		};
 +
-+#define R8A78000_CPG_S0D1_HSCN_PCI4		212
-+#define R8A78000_CPG_S0D2_HSCN_PCI4		213
-+#define R8A78000_CPG_S0D4_HSCN_PCI4		214
-+#define R8A78000_CPG_S0D8_HSCN_PCI4		215
-+#define R8A78000_CPG_S0D12_HSCN_PCI4		216
-+#define R8A78000_CPG_S0D16_HSCN_PCI4		217
-+#define R8A78000_CPG_S0D24_HSCN_PCI4		218
-+#define R8A78000_CPG_ZS_HSCN_PCI4		219
-+#define R8A78000_CPG_ZT_HSCN_PCI4		220
-+#define R8A78000_CPG_ZTR_HSCN_PCI4		221
-+#define R8A78000_CPG_POSTCK_HSCN_PCI4		222
-+#define R8A78000_CPG_RCLK_HSCN_PCI4		223
-+#define R8A78000_CPG_CBFUSA_HSCN_PCI4		224
-+#define R8A78000_CPG_CL16M_HSCN_PCI4		225
-+#define R8A78000_CPG_USBSSPCLK_HSCN_PCI4	226
++		gpio1: gpio@c1080910 {
++			compatible = "renesas,gpio-r8a78000",
++				     "renesas,rcar-gen5-gpio";
++			reg = <0 0xc1080910 0 0xc0>;
++			interrupts = <GIC_SPI 4 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cpg R8A78000_CPG_SCPBUSD16_SCP_MAIN>;
++			power-domains = <&mdlc_aon R8A78000_MDLC_PD_AON 0x20>;
++			resets = <&mdlc_aon 0x20>;
++			#gpio-cells = <2>;
++			gpio-controller;
++			#interrupt-cells = <2>;
++			interrupt-controller;
++		};
 +
-+#define R8A78000_CPG_S0D1_HSCN_USB		227
-+#define R8A78000_CPG_S0D2_HSCN_USB		228
-+#define R8A78000_CPG_S0D4_HSCN_USB		229
-+#define R8A78000_CPG_S0D8_HSCN_USB		230
-+#define R8A78000_CPG_S0D12_HSCN_USB		231
-+#define R8A78000_CPG_S0D16_HSCN_USB		232
-+#define R8A78000_CPG_S0D24_HSCN_USB		233
-+#define R8A78000_CPG_ZS_HSCN_USB		234
-+#define R8A78000_CPG_ZT_HSCN_USB		235
-+#define R8A78000_CPG_ZTR_HSCN_USB		236
-+#define R8A78000_CPG_POSTCK_HSCN_USB		237
-+#define R8A78000_CPG_RCLK_HSCN_USB		238
-+#define R8A78000_CPG_CBFUSA_HSCN_USB		239
-+#define R8A78000_CPG_CL16M_HSCN_USB		240
-+#define R8A78000_CPG_USBSSPCLK_HSCN_USB		241
++		gpio2: gpio@c1081110 {
++			compatible = "renesas,gpio-r8a78000",
++				     "renesas,rcar-gen5-gpio";
++			reg = <0 0xc1081110 0 0xc0>;
++			interrupts = <GIC_SPI 8 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cpg R8A78000_CPG_SCPBUSD16_SCP_MAIN>;
++			power-domains = <&mdlc_aon R8A78000_MDLC_PD_AON 0x20>;
++			resets = <&mdlc_aon 0x20>;
++			#gpio-cells = <2>;
++			gpio-controller;
++			#interrupt-cells = <2>;
++			interrupt-controller;
++		};
 +
-+#define R8A78000_CPG_S0D1_HSCN_RSW3_MFWD	242
-+#define R8A78000_CPG_S0D2_HSCN_RSW3_MFWD	243
-+#define R8A78000_CPG_S0D4_HSCN_RSW3_MFWD	244
-+#define R8A78000_CPG_S0D8_HSCN_RSW3_MFWD	245
-+#define R8A78000_CPG_S0D12_HSCN_RSW3_MFWD	246
-+#define R8A78000_CPG_S0D16_HSCN_RSW3_MFWD	247
-+#define R8A78000_CPG_S0D24_HSCN_RSW3_MFWD	248
-+#define R8A78000_CPG_POSTCK_HSCN_RSW3_MFWD	249
-+#define R8A78000_CPG_RSWSUBD1CK_HSCN_RSW3_MFWD	250
-+#define R8A78000_CPG_RSWSUBD2CK_HSCN_RSW3_MFWD	251
-+#define R8A78000_CPG_RSWCORECK_HSCN_RSW3_MFWD	252
++		gpio3: gpio@c0800110 {
++			compatible = "renesas,gpio-r8a78000",
++				     "renesas,rcar-gen5-gpio";
++			reg = <0 0xc0800110 0 0xc0>;
++			interrupts = <GIC_SPI 12 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cpg R8A78000_CPG_S0D24_PERE_MAIN>;
++			power-domains = <&mdlc_pere R8A78000_MDLC_PD_APL 0x30>;
++			resets = <&mdlc_pere 0x30>;
++			#gpio-cells = <2>;
++			gpio-controller;
++			#interrupt-cells = <2>;
++			interrupt-controller;
++		};
 +
-+#define R8A78000_CPG_S0D1_HSCN_RSW3_MAIN	253
-+#define R8A78000_CPG_S0D2_HSCN_RSW3_MAIN	254
-+#define R8A78000_CPG_S0D4_HSCN_RSW3_MAIN	255
-+#define R8A78000_CPG_S0D8_HSCN_RSW3_MAIN	256
-+#define R8A78000_CPG_S0D12_HSCN_RSW3_MAIN	257
-+#define R8A78000_CPG_S0D16_HSCN_RSW3_MAIN	258
-+#define R8A78000_CPG_S0D24_HSCN_RSW3_MAIN	259
-+#define R8A78000_CPG_POSTCK_HSCN_RSW3_MAIN	260
-+#define R8A78000_CPG_RSWSUBD1CK_HSCN_RSW3_MAIN	261
-+#define R8A78000_CPG_RSWSUBD2CK_HSCN_RSW3_MAIN	262
-+#define R8A78000_CPG_RSWCORECK_HSCN_RSW3_MAIN	263
++		gpio4: gpio@c0800910 {
++			compatible = "renesas,gpio-r8a78000",
++				     "renesas,rcar-gen5-gpio";
++			reg = <0 0xc0800910 0 0xc0>;
++			interrupts = <GIC_SPI 16 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cpg R8A78000_CPG_S0D24_PERE_MAIN>;
++			power-domains = <&mdlc_pere R8A78000_MDLC_PD_APL 0x30>;
++			resets = <&mdlc_pere 0x30>;
++			#gpio-cells = <2>;
++			gpio-controller;
++			#interrupt-cells = <2>;
++			interrupt-controller;
++		};
 +
-+#define R8A78000_CPG_S0D1_HSCN_RSW3_AES		264
-+#define R8A78000_CPG_S0D2_HSCN_RSW3_AES		265
-+#define R8A78000_CPG_S0D4_HSCN_RSW3_AES		266
-+#define R8A78000_CPG_S0D8_HSCN_RSW3_AES		267
-+#define R8A78000_CPG_S0D12_HSCN_RSW3_AES	268
-+#define R8A78000_CPG_S0D16_HSCN_RSW3_AES	269
-+#define R8A78000_CPG_S0D24_HSCN_RSW3_AES	270
-+#define R8A78000_CPG_POSTCK_HSCN_RSW3_AES	271
-+#define R8A78000_CPG_RSWSUBD1CK_HSCN_RSW3_AES	272
-+#define R8A78000_CPG_RSWSUBD2CK_HSCN_RSW3_AES	273
-+#define R8A78000_CPG_RSWCORECK_HSCN_RSW3_AES	274
++		gpio5: gpio@c0400110 {
++			compatible = "renesas,gpio-r8a78000",
++				     "renesas,rcar-gen5-gpio";
++			reg = <0 0xc0400110 0 0xc0>;
++			interrupts = <GIC_SPI 20 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cpg R8A78000_CPG_SGD32_PERW_BUS>;
++			power-domains = <&mdlc_perw R8A78000_MDLC_PD_APL 0x30>;
++			resets = <&mdlc_perw 0x30>;
++			#gpio-cells = <2>;
++			gpio-controller;
++			#interrupt-cells = <2>;
++			interrupt-controller;
++		};
 +
-+#define R8A78000_CPG_S0D1_HSCN_RSW3_TSN		275
-+#define R8A78000_CPG_S0D2_HSCN_RSW3_TSN		276
-+#define R8A78000_CPG_S0D4_HSCN_RSW3_TSN		277
-+#define R8A78000_CPG_S0D8_HSCN_RSW3_TSN		278
-+#define R8A78000_CPG_S0D12_HSCN_RSW3_TSN	279
-+#define R8A78000_CPG_S0D16_HSCN_RSW3_TSN	280
-+#define R8A78000_CPG_S0D24_HSCN_RSW3_TSN	281
-+#define R8A78000_CPG_POSTCK_HSCN_RSW3_TSN	282
-+#define R8A78000_CPG_RSWSUBD1CK_HSCN_RSW3_TSN	283
-+#define R8A78000_CPG_RSWSUBD2CK_HSCN_RSW3_TSN	284
-+#define R8A78000_CPG_RSWCORECK_HSCN_RSW3_TSN	285
++		gpio6: gpio@c0400910 {
++			compatible = "renesas,gpio-r8a78000",
++				     "renesas,rcar-gen5-gpio";
++			reg = <0 0xc0400910 0 0xc0>;
++			interrupts = <GIC_SPI 24 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cpg R8A78000_CPG_SGD32_PERW_BUS>;
++			power-domains = <&mdlc_perw R8A78000_MDLC_PD_APL 0x30>;
++			resets = <&mdlc_perw 0x30>;
++			#gpio-cells = <2>;
++			gpio-controller;
++			#interrupt-cells = <2>;
++			interrupt-controller;
++		};
 +
- #endif /* __DT_BINDINGS_CLOCK_RENESAS_R8A78000_CPG_H__ */
++		gpio7: gpio@c0401110 {
++			compatible = "renesas,gpio-r8a78000",
++				     "renesas,rcar-gen5-gpio";
++			reg = <0 0xc0401110 0 0xc0>;
++			interrupts = <GIC_SPI 28 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cpg R8A78000_CPG_SGD32_PERW_BUS>;
++			power-domains = <&mdlc_perw R8A78000_MDLC_PD_APL 0x30>;
++			resets = <&mdlc_perw 0x30>;
++			#gpio-cells = <2>;
++			gpio-controller;
++			#interrupt-cells = <2>;
++			interrupt-controller;
++		};
++
++		gpio8: gpio@c0401910 {
++			compatible = "renesas,gpio-r8a78000",
++				     "renesas,rcar-gen5-gpio";
++			reg = <0 0xc0401910 0 0xc0>;
++			interrupts = <GIC_SPI 32 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cpg R8A78000_CPG_SGD32_PERW_BUS>;
++			power-domains = <&mdlc_perw R8A78000_MDLC_PD_APL 0x30>;
++			resets = <&mdlc_perw 0x30>;
++			#gpio-cells = <2>;
++			gpio-controller;
++			gpio-reserved-ranges = <16 10>;
++			#interrupt-cells = <2>;
++			interrupt-controller;
++		};
++
++		gpio9: gpio@c9b00110 {
++			compatible = "renesas,gpio-r8a78000",
++				     "renesas,rcar-gen5-gpio";
++			reg = <0 0xc9b00110 0 0xc0>;
++			interrupts = <GIC_SPI 36 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cpg R8A78000_CPG_S0D24_HSCN_OTHER>;
++			power-domains = <&mdlc_hscn R8A78000_MDLC_PD_APL 0x50>;
++			resets = <&mdlc_hscn 0x50>;
++			#gpio-cells = <2>;
++			gpio-controller;
++			#interrupt-cells = <2>;
++			interrupt-controller;
++		};
++
++		gpio10: gpio@c9b00910 {
++			compatible = "renesas,gpio-r8a78000",
++				     "renesas,rcar-gen5-gpio";
++			reg = <0 0xc9b00910 0 0xc0>;
++			interrupts = <GIC_SPI 40 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cpg R8A78000_CPG_S0D24_HSCN_OTHER>;
++			power-domains = <&mdlc_hscn R8A78000_MDLC_PD_APL 0x50>;
++			resets = <&mdlc_hscn 0x50>;
++			#gpio-cells = <2>;
++			gpio-controller;
++			#interrupt-cells = <2>;
++			interrupt-controller;
++		};
++
+ 		cpg: clock-controller@c1320000 {
+ 			compatible = "renesas,r8a78000-cpg";
+ 			reg = <0 0xc1320000 0 0x10000>;
 -- 
 2.43.0
 
