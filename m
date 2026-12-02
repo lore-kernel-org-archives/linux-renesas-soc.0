@@ -1,126 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231533;
-	b=ciQC8o37lfnriH8UigbvJ81BJKE4wpWl9vn1MB7o49YQNHpl+jItF9ExZfu+6gH5YdCd
-	 ZygzsYVwDiRAihbhr07SGbqFmRtXO20O9ZnoispVRgVG2lWZnN5g0Fj8woi81sWYOyKpM
-	 JYRBJTFUXsG7yi8vr7uNbKzI92eUpTLgu/kPEGPuqCGa+lhhKOkJsCdJFm8VC86EDG6MB
-	 9fYNyop2GHO73MG79RtFsmO18XbkRC1BaI1HPFWTw8dqL/knc9uF4S/kGviiTD49MwDOx
-	 uekNt1/vdLwlMOMPUru/GdBcyUwEPNBDeLcKUO2hfxkYiWyYRmx+SGPU+jEYekrdnlQ==
+	t=1796236918;
+	b=JNwwtvjxvv6SFXOGJtzt5OoGWCsIfFHaXYiwTSZnrGxoBmBJb6lha7teZbyNrIKK2ePL
+	 cvdlshyde7Uk8N/jM+YGM3PCjc0xd/TsqGApmQHHJ+riYPHqbj/Tl8JGWwXUB1BA+MXsK
+	 VK3VSz79lf9LDTZcpnHOf0ONy0QVvvJHSKBTjnCcPPedKMM7H/+4tPk4/ScngAKAt0pot
+	 pxIVNQAC6oWJ/GScfKOycLtvTs1l4nrldDPXwt8pVTK5bQGztuYfutIcPOvl6rKMIVU4T
+	 YprPp4d7kJeHkP0t7iC4sqwpCCVp4LZHQv+S9IZjX6QiY0wr9NZTsYcY/qUxgN+1s3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231533;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=+RzQKURtoKYHKvINU/3qYfhbpP/MdYAKt61SI6hv2Pw=;
-	b=vZGE0tStZPBFAfzoGTN4b5sI2SuA4mjTCaNfG3pRcWrddfTVDAJ2Z1J18EsbDmvasIFp
-	 8Dtv2vUecs3YD8680esIhCEQGFpjm+IrgrqD7VGm0Rrfi3S7zP7+1eEnUY4cDjJTQ/LcF
-	 TpleZ4gZmP9IrHhTZ2erOWHwfhWtdzrNOVGywmBDc/xnFjmHtv1XGJFsIrH6Kiyvlu9Iy
-	 EDgTIOvyaN/CPZTBfDv04DhdyscvvPM/XREEuDaWgAKaChJLVzMqrVyuOAWWmDvvjfbFc
-	 Pg0htAYhq+OoTP1yjJd2U9j7Zc66xXKIaUFea+MSh+7MWhsBjCvfjWY21WBpTB4obnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236918;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=vv2zo8z+nH+YLHI8SJtNWVzOlgw15zz2hDYPUU5nHjM=;
+	b=C0XolU11U0n+byiDMpDCW1CVpE4dWFT0Db4XgzPZJUVzV197+T2SuwYdyjt2PTJ1aUqx
+	 l7nkIshm5b4JZMdhBOuA8TvtBzQVxGv0Eloleztu5cpOA6lbih3DFvXn0AU1DW0kGdHCV
+	 9uBzrwBSSsuvMdkaHJ0NpTv3a0DT2j72WpnPnk4mW1FqnvpHGhkIhtHjNqwBd9BdP1cP6
+	 XhzVTA9AoAtHZgmk/z9h0VEuYqHAq5NiFrYS3ztnxtjyCErCtaISplPwdUXN1icNuJrP1
+	 E5jSf5kR7RLF0+WlC3tPaxp+4R47fI6gOQdpJMASGIOT5fEMajC7wqkLz4IF3cbs0JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=Qq2Kp8jk;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=GxP4IDvx;
-	arc=none smtp.remote-ip=103.168.172.156
-Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mQ5DkA9s;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE2F606A337
-	for <linux-renesas-soc@vger.kernel.org>; Wed,  2 Dec 2026 17:12:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BE2F606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5392C606A6B1
+	for <linux-renesas-soc@vger.kernel.org>; Wed,  2 Dec 2026 18:41:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5392C606A6B1
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=Qq2Kp8jk;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=GxP4IDvx
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 64FAF140005D
-	for <linux-renesas-soc@vger.kernel.org>; Wed,  2 Dec 2026 12:12:12 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Wed, 02 Dec 2026 12:12:12 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796231532;
-	 x=1796317932; bh=+RzQKURtoKYHKvINU/3qYfhbpP/MdYAKt61SI6hv2Pw=; b=
-	Qq2Kp8jkL6ZSiEx5Z8JTTssiKu0maJkS9kCE/QnfABPU3J/lIRVP0ONs4W9766Sn
-	qvIZ+RGvrEtLAhJunYe0vrWIgiBr1eE2+i6wzzkf703GB1sbkX4bBkellrynNO1J
-	521zTQqVOXTpqeI4IFMYCMyYGIiegsNcW8FUaOoc5Dm5VknzAdbAi0SLbGas1ivc
-	0o1uToF/55iyfrAkrWeQgqQYrRF3vwKV6GqQSK/ft8XxIKJOdxhak4tdPi9fTMIW
-	jqDRrs7VcmU9F0AWlo7tDmaHajEhQc5hB4gU7TgmStQ3y/AQqDfw/3Ko5Pr40tik
-	gHYte0lHwZK90SoputyY0A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796231532; x=
-	1796317932; bh=+RzQKURtoKYHKvINU/3qYfhbpP/MdYAKt61SI6hv2Pw=; b=G
-	xP4IDvxNDsE/rIKWthO5gn4ZuCWV5TU91RlE0W1GPu4qwThMqZ6H6RsZSr7cKjr/
-	lZViHwZjImSWWsWdKu9euaMgR3KkET86PcM3PSxDQHVD4yVxZ1les/D7rc525pVE
-	9AyrRYPenEw5Xvxag9WgGfnv6+iYwv2fFw4s+fz5amXfNdJJcQqzKL84IC/68wup
-	NR5JBaS+apMiaEuDo739rLkzvRiC6HzT6a7hcJVK7Z1+bxSJUYYc/PpS3WO26rKe
-	c/vQTJ2pXjNTjNVi3bWf5wJpDiMgoO0djYsldiAMaSxRy9jp+9fOt3pN8uKjcUMN
-	jH20FkHVmf7PPTUNSq9QA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796231532; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm2:rsa-sha256:wWiQ9Pcb8J2X4C0bE1U3kwLLr/Wb/t9cP5HR7RzJpB4jf7O
-	i7Jxn8lTHPMYlZdRj90rbZC1g5FomGRd1sBiWZ4t9Tz1JdyqouL6bpkkJvHBTLLZ
-	VluqE0/+GRfOMy6GYhNQJdJz74b8W/pxb0IR+Sr3pZXdrhuLlvKHjxl9XxUwXhqG
-	opf4J/VXpiMaZ0QCYOMRdfxXLHalYmKUyP714y1VkdbVUlNKV3jdgPnO74SfRPZB
-	7sWXbe+rRDbViKVQYl6HsiCm2aBfLHHCWVE/8ThGwXB6bhaVAUUruaPaZ1Yz/TvG
-	RAFG43uFGzvsj5o5Dtjx4p8z12DtvnyVC8vh+iQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:hV4/VWGM0v1GH6V1utHW4ojyM1PjADZRUFJyZtX5lHg=:l6a5vvMacVwEdhde0alX+1ZFy20VtdORLUNuK8yEE4U=;
-X-ME-Sender: <xms:bFEQayKjjNu8Pg_c-7COWjKUUamWJ2hpSPsnVA4TFhAvcMjCP2UALg>
-    <xme:bFEQa8vhfedMsw9Seelf0TuZ1-JhRaXAHP0e-4HI4ZZSWrNxcBiqQA60pPUvqa3Vr
-    Hs8Qcj3NrSHBwnDR_jMgJd1y2GQxXGjx3BAldyfuitjWbjr8dl0lQNp3Q>
-X-ME-Received: <xmr:bFEQa2Vat2E5aH-H27TSzv9R82JgLx_-nB-ccvEzw9zdTNTQEJQL4XTMsCRS5yVqxMmmpei09eDwW5cmip1uZC7NPkLC09g>
-X-ME-Proxy-Cause: dmFkZTEyR3BBHaDRoJZBC1ZMPm+nSJ9PrQokUNrlk41yVueE6pK2v/6R8wyyj3pKr8Jz6b
-    DxnJ3HRHgBigM+3eXTB4kkDQMJXGkp+IJft4d2mpv9MU/LRF/tbgdkPACjF/oUOjIlTlRK
-    nKSo6mGJIzhAfF0wadsBVxnUhJ46BljaNKNzs+FKt61C5jSLgEUnw1glkCCO9wp5VSUSnt
-    M8vytDKxB/XUKly/QzSow/b6lUEroagfDsZ0EEv0KU6iEKbDTaBVJv3XecI8UzV7sdkqAn
-    wgwKk3iAQOJLtX9G2JzT9j2ehgJsklG73mpIq8f5t+XEMEXV4nlSfcP2GePyDCMKxH/dK3
-    QAoHVVa+7+bEu0woP41HRu5SNliZQkzZ5sC+EMcofB85hGQEP8gW2Gs4b96sPqlVywLyPQ
-    h/valCSSTp/M2srlDL8MTv5VazA65f6kk7eP92SSQACHjPm9HGvc2myXBBkF//24107SgA
-    ZKu+969BeHiEQrq6YwQLKga3Fq+GjZK3W9AmFDWdKAEbLIeehsdUKDrE1xhWuSlpi/Puqz
-    5OA5yieUEBD0XUw5B+iUfnarT0iVxC5A1PUcaz5r858dRh4cdvZ3eoo4KcKyk7/XA/66Jv
-    fxm5OCNBDcDWa5qP0mYFk38UiucN1xSeDCPRk5CgbcXrY5kDBvmGQC1yJevw
-X-ME-Proxy: <xmx:bFEQa3jw8E7MKAy98cXkd4l_sQQLXkPt8xbmMlcMVs0VU0a7idGbTA>
-    <xmx:bFEQa-piwlTlnoKHgbgB4xK8va6MkoPTUzz9wsM99lDrDDk4PxDW6w>
-    <xmx:bFEQa9EP_OjlgoxPPorjX9S_BOljVseEfBFR6qEk9afmwEu1PUVRaw>
-    <xmx:bFEQaz5-O0VRsY6AfMAHweqVRnL-dtAcl7aib0B30bB_skBEFgWK6g>
-    <xmx:bFEQa_2gBqlCUtDz55aEwrYAJz5bR9by7_WK1TjFl4AccirHcEOToh6y>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 12:12:11 -0500 (EST)
-Date: Wed, 2 Dec 2026 18:12:10 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-To: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] media: rcar-isp: Account for the header in the
- ConfigDMA bounds check
-Message-ID: <20261202171210.GM3157946@ragnatech.se>
-References: <20261202164342.GI3157946@ragnatech.se>
- <20261202165205.749426-1-hyeonjunhong330@gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mQ5DkA9s
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 23631C01338;
+	Wed,  2 Dec 2026 18:42:01 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0D3DA6075F;
+	Wed,  2 Dec 2026 18:41:50 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 417C811EA1D21;
+	Wed, 02 Dec 2026 19:41:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796236908; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=vv2zo8z+nH+YLHI8SJtNWVzOlgw15zz2hDYPUU5nHjM=;
+	b=mQ5DkA9sR3LK3vRNg6iGPiBNigMZzJOsJ6hBQ6HAALGUIew+ugfPv6s35mazlRd8I1pgZP
+	4PXwWOXkxLMh+pkV5clKZT9S99cw4Su0iSF9DRiBEoeSrOlQOdWY82WRQTBdktiDdAmveV
+	+E8EyCrTr56oFFI/40mrk6RFD8YyxfyUMXYJ28ntNSfBJIXKctjdIvIJM1FlxvDb/QoHIh
+	tSgKCN0R6+p7DUXAwboVhWlbLzw5LL3cS5yy8J6D2Oud0DKBhtbXeXoREsNNeztRJcelDL
+	uGCUWIUJnq5jCRjaKE3bsSlspBUBo5cfE96NTUFGPzWqg+IYKyz0IIalp9hH/g==
+Message-ID: <9d384234-57e1-4ddd-9019-50448e1f6a4f@bootlin.com>
+Date: Wed, 2 Dec 2026 19:41:43 +0100
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -130,39 +62,84 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261202165205.749426-1-hyeonjunhong330@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] net: stmmac: Advertise TX checksum offload only
+ when supported
+To: Prabhakar <prabhakar.csengg@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Corinna Vinschen <vinschen@redhat.com>
+Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-renesas-soc@vger.kernel.org,
+ Prabhakar <prabhakar.csengg+renesas@gmail.com>,
+ Biju Das <biju.das.jz@bp.renesas.com>,
+ Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
+ Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+References: <20261124132802.2003605-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261124132802.2003605-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 2026-12-03 01:52:05 +0900, Hyeonjun Hong wrote:
-> Hi Niklas,
-> 
-> On 2026-12-02 17:43:42 +0100, Niklas Söderlund wrote:
-> > d00h this should have been / 16, not / 8. Maybe add a define for that
-> > too, RISP_IO_PARAMS_PAIR_SIZE and use that ;-)
-> 
-> Sure, I will add RISP_IO_PARAMS_PAIR_SIZE, and a patch that makes
-> risp_core_job_prepare() use RISP_IO_PARAMS_MAX_PAIRS.
-> 
-> One thing I would like to double check with you, since you know the
-> hardware and I only have the code to go by. I may well be misreading
-> it, but a pair looks like 8 bytes to me: risp_conf_dma_prepare() stores
-> two u32 per pair, and vsp1_vspx.c transfers "pairs * 2 + 2" 32-bit
-> words. The check in risp_core_job_prepare() is the only place I found
-> that counts 16.
+Hi,
 
-Good catch, and really shows why it should have been a defined. A data 
-pair is two 32-bit words, so 8 bytes. Disregard my correction of to / 
-16.
-
+On 11/24/26 14:28, Prabhakar wrote:
+> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 > 
-> Either value fixes the overflow, 16 just gives 1023 pairs instead of
-> 2047, so I am happy to go with whichever you prefer.
+> stmmac unconditionally adds IPv4 and IPv6 TX checksum offload to
+> hw_features and copies the resulting features to vlan_features. When
+> tx_coe is false, for example in threshold DMA mode on hardware with a
+> capability register, stmmac_fix_features() removes the flags from the
+> active features at registration, but vlan_features retains them.
 > 
-> Thanks for the quick replies,
-> Hyeonjun
+> DSA user ports inherit vlan_features and can therefore advertise TX
+> checksum offload even though the conduit cannot perform it.
+> 
+> Only add NETIF_F_IP_CSUM and NETIF_F_IPV6_CSUM to hw_features when
+> tx_coe is enabled. This prevents the unsupported features from being
+> propagated to DSA user ports and reports them as fixed off on the
+> conduit.
+> 
+> The issue was discovered while using stmmac as the DSA CPU port on
+> RZ/T2H and RZ/N2H EVKs. The fix was tested with ethtool on the switch
+> ports of both EVKs.
+> 
+> Fixes: 6b2c6e4a938f ("net: stmmac: propagate feature flags to vlan")
+> Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
--- 
-Kind Regards,
-Niklas Söderlund
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+
+Maxime
+
+> ---
+> v2:
+>   - Added fixes tag
+>   - Updated commit message
+>   - Targetted the patch to net instead of net-next
+> v1: https://lore.kernel.org/all/20261119185016.1789843-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index a685ce4638f61..d32d3e7b1b8c6 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -8147,8 +8147,9 @@ static int __stmmac_dvr_probe(struct device *device,
+>  	ndev->xdp_metadata_ops = &stmmac_xdp_metadata_ops;
+>  	ndev->xsk_tx_metadata_ops = &stmmac_xsk_tx_metadata_ops;
+>  
+> -	ndev->hw_features = NETIF_F_SG | NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM |
+> -			    NETIF_F_RXCSUM;
+> +	ndev->hw_features = NETIF_F_SG | NETIF_F_RXCSUM;
+> +	if (priv->plat->tx_coe)
+> +		ndev->hw_features |= NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM;
+>  	ndev->xdp_features = NETDEV_XDP_ACT_BASIC | NETDEV_XDP_ACT_REDIRECT |
+>  			     NETDEV_XDP_ACT_XSK_ZEROCOPY;
+>  
+
