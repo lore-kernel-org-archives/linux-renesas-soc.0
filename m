@@ -1,125 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796227981;
-	b=zP/AYYij5F2NaFLZoQsmpobYU/BrdY9N7BttxePPk1WJd/nBs4KPP1lnoba+um3qbWF/
-	 +zFhPDpEnOHoW5HqlC6BXAEsxgjfv1wKqdK7xnt0lrOEg+R+O2hfdoPuviT8XQ/Tp1Wxd
-	 o5DBCRFsNYdw13mOMIr46fVRPXaB6MKrKXJckxSR4oT5SrxTg8UqnTcX6UrEO1As7GT3E
-	 19jIMovoS9z5oQZxNKE063FDATj9SH8rVfpTWIttxBv08Wc4pNSqLkE4wyvX8nIJWtN0e
-	 iwoxIjuGnuyv4xhYf5kBV6TCJnKmYcGsDYmf97M5dcWbFZcF1R+ssTSGlToU31j5Q+w==
+	t=1796228404;
+	b=q0Ty6VduRveKMytDk21Nt+kx6CiPpQmbrJrvLAuCL58WkFZCzHJ6ggc4YPzA1Sk2bZza
+	 FdzyU05E3N4HbJlMSFI6CHlx9UmtGSxbjkWnKGGoPtdsEhe5hXevo0xHt0mNgGvDp0w7P
+	 jQ4Kt4RR6jCL2pDWuLKDGegs3CQLaHcPeSJj6chaTb5oPq7qROmLK6FfuwWgV72BHGKpr
+	 lum6r/qomSavD1YnIcjLDf2iAmQy/rJt86WHo/KcA33NlodCSNtJRZTevfy/kman7RNJY
+	 0u1MCSYpFRxMUtRQvP1urXufQRLqbswUyUn2DncJA6Yt1A9aXeG3gAnORFjuFEZa8HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796227981;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=TLivhJpbftO/PPWyuwyUJSk0UMDBdZwNL0m4rCEh528=;
-	b=SMgsZA5tWPqbLbYqz7IMyxH7XzhYpvrTvbM4RwRUFIrfzebct4ObkFzenf67gdoUCU4W
-	 S2fwWiyXwyBBufd3bAq5B1tYrJHKCxYTTsPVYXOzw4MPnlcKQfb1QXbmd2JHaXaRpQsaq
-	 /nzinnw9SrkteirvLw3pKLCtwNID6ktyARTsEWC+0Au3rF7ilQbDmWDkZYHFOL+2B1xmC
-	 YZZPA1vD2wedaaT4tBtQ+yfZ7TfXPeJR/5XgCVpS1DH0SjB5fK1dHdjQjRPmtT6QEhCDt
-	 WJsqEm/RQsnsuYWQDMnJR4py0I5YUCY2jHj0zpfnuu/AnFuZa4lzt8qfQrz5sCJKtPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228404;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=RYBW/0qT5gsSVT57rPturEhLPcin6bg7fir1hBPW7Uw=;
+	b=ynhC0jYwxQvyKseufGbuQYI9E2yKA76e9u8YF6Tbn/Ht0Fjqtj9wVWW18eMUCJQvTpMe
+	 Qn/F8ty8N4cp/1l1D4Y5JJDjjyiRp1RuMVHkeK5ORr5QrXbTlgv0sVoJwuP1U1PwVhGfX
+	 v80Jxg6o+6i7BZOlrnRlrq281GOBSe4rI7pcHvnM3lXfxY71fxG3yllPByRhHL8LEWAVH
+	 LR0h2jtoCs+C7YU1sG+pdWCI1IJEislF7pp2y/aj2JvUAXSjlpQKyRRczC78WTm9iu8bC
+	 DtCsi4ALeAN1b5L0v4J65ywwrFMXDHwF0ECLN0vt32hfVX93uTxj2Dpep+KZDvZs5OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=DQzHdMNF;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=enngiYI9;
-	arc=none smtp.remote-ip=103.168.172.144
-Received: from fout-a1-smtp.messagingengine.com (fout-a1-smtp.messagingengine.com [103.168.172.144])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.221.173
+Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC19C606A325
-	for <linux-renesas-soc@vger.kernel.org>; Wed,  2 Dec 2026 16:12:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC19C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=DQzHdMNF;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=enngiYI9
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id A4741EC1160
-	for <linux-renesas-soc@vger.kernel.org>; Wed,  2 Dec 2026 11:12:54 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Wed, 02 Dec 2026 11:12:54 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796227974;
-	 x=1796314374; bh=TLivhJpbftO/PPWyuwyUJSk0UMDBdZwNL0m4rCEh528=; b=
-	DQzHdMNFzTIf5+BU1wrMRr8IXzcRLzgsdUAMdatVVRlHORkG+S5D2IWdaT0jfiVz
-	J3pDgM7GcR4R19l2/LnZSO2nfUlUWb0kmn74IAJBEkiEyOGJ0J/M+Gnr37m/q/yj
-	kCeDsGn9kMFUf41/fMeszOk86W7ayrD9UbK9Yh9X5b6SJ7AETj+3ugqsi6tWwzEP
-	voyqYOqJn96ga4MKwllcQ+Jq5ViSdG4dY701+JzUdeW3+7yzP1okPlcfFrtnDVB6
-	n1rYx+Y6acJONnnhaRcj4d0pmvFwwXZRjul9oajIhAHkvraXeACSdxujA6ydO26G
-	HMXRz/kT9SViOoF8NeKeiA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796227974; x=
-	1796314374; bh=TLivhJpbftO/PPWyuwyUJSk0UMDBdZwNL0m4rCEh528=; b=e
-	nngiYI95Obd2WT2PKsMyoWZiBTxSJHlQu39K7elZHkUxhcCZGpNEXQICCGGoBDum
-	xqKip/bex7nNvhMUFCRFg+PHlWyxV9qaLGrfe/f7cY90crTc4MdIaKrlpXHtsUVO
-	WiVZOgEDqfIPCBU5vNhdZYTuhpxI2fGaLIRDEIgxT1WuTfmpbEFErbEHbUmvSjdG
-	a06efEPOZNTkx42vH8KpA6e7RhUkz9lvwvhKSKdA275kP0rdefACSTD1DOrYptXP
-	WfHe5m01gZnh99BgfYbvmOZjpxrslvcpvvmzXlHoMFwbiAYzUbxqVzbN25DwEoCg
-	WQi7xy2vYqdtylU0ScizQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796227974; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm2:rsa-sha256:j5eX/SPAb4EgjCcYoLufrhj2Oc/98VOGmGjFAuV3XjX85QJ
-	Hx9Z+9vV0bS8X8y1qj45CKsK5cxZMtY7VCQ07vzgLpt8edb7HETlmiHJIL/0n1iw
-	hyDUrEuT4Jm4ay3PZGe5JQUuLE1+RxgSsHBacKHFjKFLjLUJ1qsDa8rnE2MwqJ+y
-	rdm5i/5l1MIHqog8kphG2LBfmrq72vmCeKrf5TDP0Zpdgl4KZEg/Tcurdt5IMdSm
-	NxpvxMZkIqg8qrdZTYGPHoeHhexyz4drlizZjcVQkcnWR5WSqL+u+gyy/0g6+sOr
-	5L03IOddDS0XqfHMaIugsZcDwJLUxSMGDJ29O5A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:YSE23UA20PmVl2hDu7AyrAa5refUF8UFKEIKeafGvcA=:+g3JP8zpc1AinZM4mfTPs/UQFi8UVhLXeXl4nkt2zyI=;
-X-ME-Sender: <xms:hkMQa2OiAqfTwhQz17RbWmKv1tt5OJB9z4zqXT-oWz9tJsMK42kq8w>
-    <xme:hkMQax3rZY5GMVozJjcBL1lUdIVyqU57elwuHM_oXdxBmOpOKuQS9hV98-KC6spco
-    o7Sx9zGabbYJIbm35EJ0qpZSXqGf5chMJCuBqjsrUa4RkK0kD3k3tk>
-X-ME-Received: <xmr:hkMQa9De6SSOm7VhfVxLmNUw_fFRLphGSgdsi8tyuCFd9WZgLfMDvTFKimI8fnFA1dB0Q6IRWoKnpyYWtpbdklHSvfnib4E>
-X-ME-Proxy-Cause: dmFkZTEMRn4V6wBvdbSCSo8AB6bx0YUIWgKA+lSYCs6mUXYfdV/xKf46L5Kcxf6HCvrFIY
-    84VHQIkz+pDxM73fRZ2EVNMpdMHDBN4okks59e81MjcaNyAx2e661wRMVeyvS5T+rvywpv
-    C4z+DAjZN8FhsUCwS4z5DNVtxfIUXz9BP63iDPyDj4PRosIDGqdIg/9V4tNa1HP13+4jnE
-    JWMbYn37EPsv7Ez0LuHaai5Gn2lVlnVHOQRUPZ5ABN/rR7BrzB8HZ29gmOEXi1xqgY1sUS
-    rw0BfbLp+gj1wSC8RY30Z6eeR7AtQjqBijIGzEWY5QYLFWBkmrs8dpkow/H0zmlFUdyOEG
-    W4vNiAwVrQ7HFG3FcHsKT3RukYMcB59OjlQ9L+7J+KouxookC5fNJAtjdZ4vfLqzx06YEH
-    em4AiFkM6pLNaVu2PA+MdUBMOqVUWTEm5pMQeroWoMYkUlAHFYq3YB8tRIOWEgEWx0LXZE
-    WdsRqfaZug5FyuO28WEFLpNg/Bnuxu/T/1TyzTtYJnZyTTCEWYFPsdpmjgNPJwq9tJabTG
-    sB6OtqnsEqLG1qUBq6Sx8SrZgspKzk9qP3HLl2NnbEBntlO0nw67h8+MDaXR06uAX8lOUd
-    Li3+BfZBjfWcDAH/wrF+EPnrt6jIxLKoSS5VrnvwfsOHeJbLnjn2EKrmw26A
-X-ME-Proxy: <xmx:hkMQa2LuAh-PYmtGgNoxxS9_LlWljFI8njmKzejDqFwcvft5iBNEEw>
-    <xmx:hkMQa-lBZab3eR4a7szwfVyG9Q8CMFKzqquP_eJ39e-hIcnrn1eVTA>
-    <xmx:hkMQa3ZiJ2wJ6E6TbtmQHzPeKJy6QqoI5NdYqFKxcOS_puUOnuAClg>
-    <xmx:hkMQay_Xzv_WSjxgChnRwD12bKpIibfsV_rQYN0xPb2qmHK1F21CzA>
-    <xmx:hkMQa6mg9vMtUeeMn0x3BkbYs0kBENjnUsRcVBINk3EfS7kMVzZOtAIl>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 11:12:53 -0500 (EST)
-Date: Wed, 2 Dec 2026 17:12:51 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-To: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-Cc: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>,
-	Jai Luthra <jai.luthra+renesas@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] media: rppx1: Validate and process a copy of the
- parameters buffer
-Message-ID: <20261202161251.GF3157946@ragnatech.se>
-References: <20261202153137.701735-1-hyeonjunhong330@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D27A0606A32D
+	for <linux-renesas-soc@vger.kernel.org>; Wed,  2 Dec 2026 16:20:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D27A0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5ee3e658c72so7185188e0c.1
+        for <linux-renesas-soc@vger.kernel.org>; Wed, 02 Dec 2026 08:20:03 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796228403; x=1796833203;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=RYBW/0qT5gsSVT57rPturEhLPcin6bg7fir1hBPW7Uw=;
+        b=BIpVvY40j2Bnt0LC309uFeNSnP1IDnEz8fvfMqRtE6bs1NySLRyRQQgZsP+60j7mob
+         CYQLOaiUPXnj93sxB43d43RKnMo3EoqSWj24J7H6qcDxZK1zHlDu+hG5bb2EWOKI25g+
+         RHntQrg0k6ySnz7jZfpemArZbMM7KVFiZhw5HvTMhcbhxALRYbKf4o4hH0rOhPwTP1KP
+         igKuveR2BmRymngKU8lLRTqGT+4VV6lK3wa3vyPZXOgZ3H1rYJKkN4d7ofhdi0FuNm4N
+         yNRFXJzXQIE1oY7dcQ8FTuaNMo0nnvP/GzZibGtjpytesDVvGipb9QQFWZSCQxOzUtwF
+         ylIg==
+X-Forwarded-Encrypted: i=1; AL+hErG8gzcJaZNuVDBsVMyE6CuJxct3htabee2Y6Y52KwiLNir5Gj94nQ1+DYPpOCYJmwoUnoCJ3Yfu37hnvmhvLn0Tfw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+VMyk7PfFB/ks+DIUgdliuCQ4oqZEmUrgz4rfBuWX+AFguQns5
+	zeDatOv+CX1VRKpwcC5/jDP4yitcAtzcsMiC2FiwAXjrCDZKjyJNTyBla/DoQut9
+X-Gm-Gg: AZFdTZd5dV3UwMCXACdOy/llVlwwllYePvhrgTZukYhx9xDOt8D0FkNb6f/wCniNR0N
+	Vm7dIKZYcP4/yoIZZTbz2iJ/5th1mlfYW9XwSzx/poyK/WlzCgzAFXoon67M1kLqp7cMS5+aF+Y
+	ScHQe5rBZzFWXBzREtCreQzeZB5sJr2mW1KcVz8DfAnMk3Ui1v7ZiOMunnOkVuRq1WiHapSVgKr
+	SY8u/io1g38aKJz3AK+EYn0cqC1q8IuGH1AXidH4f3oKq+PpqdPueHpRkweMgRvLEvKswe2jAFJ
+	4otnh3KtIPDzedQ7Yf2lAQccFiPGuk+PynBofeOE8lD4SE4iojPGx/uUnG1N4aXEiU0FRqgC1Ws
+	qWiGctu7Hf9P/yxb3AKWA2YbxGKjgflZklsGc8hPQTdF1Wkkl5J0EZaun7ACPb2sE/cVGT42iTb
+	sgVnUIHJXKdtS1fiadTop2iT3I7IyYkIPyDRxYGFZPSQ5ZMHUfBu6Si55h30z3BjXeNeMWnK713
+	JiHu16WQKCmnUladg0349uj2L98f01u7H5VeZUJDBrn/nEAogCdKjr+jrRM2WIE81FnW1ckRClB
+	wYqW0qLZfShJMHW24BcJyk8lb0W5v22xa7mW6UeDzkjI8kaFZzUeNtxz7u8gstY62UloRvU8/3P
+	oMQ==
+X-Received: by 2002:a05:6122:288b:b0:5ec:d5e1:ee47 with SMTP id 71dfb90a1353d-5ee8aec1ab3mr31493295e0c.5.1796228402634;
+        Wed, 02 Dec 2026 08:20:02 -0800 (PST)
+Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com. [209.85.221.173])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5ee8b555147sm39520463e0c.6.2026.12.02.08.20.01
+        for <linux-renesas-soc@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 08:20:01 -0800 (PST)
+Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5eac319a6c2so8883139e0c.0
+        for <linux-renesas-soc@vger.kernel.org>; Wed, 02 Dec 2026 08:20:01 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEAlOqflP6BSdgk+3hhL8W34Tmfe/yhKsftEdPRWlNLt0HIfQGeARb8506ZrbIb7C3v2DMg3rSuk26fVFKO3GOujA==@vger.kernel.org
+X-Received: by 2002:a05:6122:3c52:b0:5ea:e179:326a with SMTP id
+ 71dfb90a1353d-5ee8af0e017mr27488647e0c.12.1796228401302; Wed, 02 Dec 2026
+ 08:20:01 -0800 (PST)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -129,139 +81,41 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261202153137.701735-1-hyeonjunhong330@gmail.com>
+References: <20260929124829.237997-1-prabhakar.mahadev-lad.rj@bp.renesas.com> <20260929124829.237997-2-prabhakar.mahadev-lad.rj@bp.renesas.com>
+In-Reply-To: <20260929124829.237997-2-prabhakar.mahadev-lad.rj@bp.renesas.com>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Wed, 2 Dec 2026 17:19:49 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdVGrokudqa=xrKH=c8gS-yQ6ZT+M1pL9MpyEtD4Fh4EOg@mail.gmail.com>
+X-Gm-Features: Aa3M54rDJs6uQxMtPscoTdnUDSq8OwonMS6-D4pLEVGrzgyEurR7s5I7gSZKZ4c
+Message-ID: <CAMuHMdVGrokudqa=xrKH=c8gS-yQ6ZT+M1pL9MpyEtD4Fh4EOg@mail.gmail.com>
+Subject: Re: [PATCH 1/4] arm64: dts: renesas: r9a09g057: Add ADC node
+To: Prabhakar <prabhakar.csengg@gmail.com>
+Cc: Magnus Damm <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>, linux-renesas-soc@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Prabhakar <prabhakar.csengg+renesas@gmail.com>, Biju Das <biju.das.jz@bp.renesas.com>, 
+	Fabrizio Castro <fabrizio.castro.jz@renesas.com>, 
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Hyeonjun,
+On Tue, 29 Sept 2026 at 14:48, Prabhakar <prabhakar.csengg@gmail.com> wrote:
+> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+>
+> Add the ADC device node to the RZ/V2H(P) SoC DTSI.
+>
+> Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-Thanks for your work.
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+i.e. will queue in renesas-devel for v7.5.
 
-On 2026-12-03 00:31:37 +0900, Hyeonjun Hong wrote:
-> rppx1_params() validates the parameters buffer in place and then walks
-> it again to process the blocks. The buffer comes from a vb2 queue that
-> supports VB2_MMAP and VB2_DMABUF, so userspace can keep a mapping and
-> modify the content while the driver is using it.
-> 
-> Everything that was validated can therefore change before it is used.
-> The loop in rppx1_params() reads data_size again on each iteration and
-> advances by a header.size that it reads again, so a larger data_size
-> makes the driver read past the end of the buffer, and a header.size of
-> 0 in a block that is not handled keeps the loop from advancing.
-> v4l2_isp_params_validate_buffer() itself reads data_size more than once.
-> 
-> The other users of the v4l2-isp helpers, rkisp1, mali-c55 and c3-isp,
-> copy the buffer first and only use the copy. Do the same here.
+Gr{oetje,eeting}s,
 
-Can't this be fixed in the v4l2-isp helpers instead of fixing every 
-user?
-
-> 
-> Fixes: b562e72bdb98 ("media: rppx1: Add framework to support Dreamchip RPPX1 ISP")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-> ---
-> How this was found and tested:
-> 
-> - Found by comparing the callers of the v4l2-isp helpers, with the help
->   of an LLM (Claude). Same review pass as
->   https://lore.kernel.org/all/20261202151718.694973-1-hyeonjunhong330@gmail.com/
->   but independent of that series.
-> - I do not have R-Car hardware. Tested only in a userspace model that
->   compiles the unmodified function bodies of rppx1_params() and the
->   v4l2-isp validation helpers with AddressSanitizer, while a second
->   thread flips data_size in the shared buffer.
->   Before: heap-buffer-overflow READ of size 2 right after the buffer,
->   in v4l2_isp_params_validate_buffer(), within the first second. I
->   could only reproduce it at -O0; at -O1 the compiler merges the reads.
->   I have not checked how many reads the arm64 kernel build ends up
->   with.
->   After: 400 million iterations without a report.
-> - Compile tested for arm64 with W=1.
-> - Not tested on hardware.
-> 
-> This conflicts with "[PATCH 0/7] Introduce v4l2-isp reset buffers",
-> which changes the same function. I can rebase on top of it if that
-> series goes in first.
-> 
-> The copy is allocated per call to keep the fix local to rppx1_params().
-> The other drivers allocate it once in buf_init; that would need a
-> change in how rcar-isp and rppx1 share the buffer, which I can do in a
-> follow-up if preferred.
-> 
->  .../platform/dreamchip/rppx1/rpp_params.c     | 21 ++++++++++++++-----
->  1 file changed, 16 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/media/platform/dreamchip/rppx1/rpp_params.c b/drivers/media/platform/dreamchip/rppx1/rpp_params.c
-> index 44b0c2e673b7..241b92366a9d 100644
-> --- a/drivers/media/platform/dreamchip/rppx1/rpp_params.c
-> +++ b/drivers/media/platform/dreamchip/rppx1/rpp_params.c
-> @@ -5,6 +5,8 @@
->   * Copyright (C) 2026 Ragnatech AB
->   */
->  
-> +#include <linux/slab.h>
-> +
->  #include <media/v4l2-isp.h>
->  #include <media/videobuf2-v4l2.h>
->  
-> @@ -49,13 +51,20 @@ int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
->  	if (ret)
->  		return ret;
->  
-> -	cfg = vb2_plane_vaddr(&vbuf->vb2_buf, 0);
-> +	/*
-> +	 * The buffer is shared with userspace, which can modify its content
-> +	 * at any time. Validate and process a copy.
-> +	 */
-> +	cfg = kmemdup(vb2_plane_vaddr(&vbuf->vb2_buf, 0),
-> +		      vb2_get_plane_payload(vb, 0), GFP_KERNEL);
-> +	if (!cfg)
-> +		return -ENOMEM;
->  
->  	ret = v4l2_isp_params_validate_buffer(rpp->dev, vb, cfg,
->  					      rppx1_ext_params_blocks_info,
->  					      ARRAY_SIZE(rppx1_ext_params_blocks_info));
->  	if (ret)
-> -		return ret;
-> +		goto out_free;
->  
->  	/* Walk the list of parameter blocks and process them. */
->  	block_offset = 0;
-> @@ -63,7 +72,6 @@ int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
->  		const union rppx1_params_block *block =
->  			(const union rppx1_params_block *)&cfg->data[block_offset];
->  		struct rpp_module *module;
-> -		int ret;
->  
->  		block_offset += block->header.size;
->  
-> @@ -107,13 +115,16 @@ int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
->  			dev_err(rpp->dev,
->  				"Error processing RPPX1 block type: 0x%04x\n",
->  				block->header.type);
-> -			return ret;
-> +			goto out_free;
->  		}
->  	}
->  
->  	/* Trigger update of shadowed registers after frame is done. */
->  	write(priv, RPPX1_RPP_HDR_UPD_REG, RPPX1_RPP_HDR_UPD_REGS_GEN_CFG_UPD);
->  
-> -	return 0;
-> +out_free:
-> +	kfree(cfg);
-> +
-> +	return ret;
->  }
->  EXPORT_SYMBOL_GPL(rppx1_params);
-> 
-> base-commit: 62dfd7c0e599b6f02392b117ee77a070796ad765
-> -- 
-> 2.34.1
-> 
+                        Geert
 
 -- 
-Kind Regards,
-Niklas Söderlund
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
