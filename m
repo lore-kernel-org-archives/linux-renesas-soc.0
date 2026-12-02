@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204063;
-	b=oZCyl6bxnkAbpkR+KXBNGEM1iwh3oPGuUMGtqqmvgAfJIf3DAQntxVM+paVMw1+AuHxK
-	 P9+aCHw4wlJq2yVMngne3jAsmiGgp4938LDwaDzYCW1qMpmkc0gL0YoVsXPXZxr73Pa2M
-	 oRPG2dT3riskzrOf9kFfUB9o4IMJNU0I1Msp/geNywpH+oRfmdquKmSXkl2o6sUrXVg7f
-	 6KHEo0MYGsBXpqPOOi9uAcuYphUcAOOICwRu/g3nLXmljsYAV3Ucr1BvBK1jVWwZdH8lx
-	 iAsG6MmEqKOLHE7zFEUKjyzQZNEWbzn6izWI3KjNE7VcpfdXbMu5BUpRKaHij5p0KXw==
+	t=1796204064;
+	b=UJaV4B8ptuVE6ExO1iFnwHH+yJZISNgwIQOoPe6fHs6DYFxcIS1h4EFBWyozqWAr8tJA
+	 W317TAsDpBhgA0nxzH1wcBU2EIXs3Begzf9MZRrL1ujt0p4TGxj0t/ryYm//ZZAvXcvpi
+	 nLsRESGiEkF3+6gkYOv/7tRHlq3jdQ2hC58RSV8t4m6ztlhVTMfk+h0sZDL2NP/BsUp8L
+	 9LjBGoowPlHgPytYzFMrTNov3oOlffYfOh1Dc2NT6Eg1uJ8tu+cb5j/efNygVsXy2BF2W
+	 5PdrWuNAzSCwe2JSTcPDc2Jb6K+lbNzznKpl+moub1D4/rENX4plGWiEGzbCimrsQSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204064;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
 	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0PGnyP/+jE2q9PopFSsnYebnEzoWs7jK3x/nqZCVizk=;
-	b=waclwaNsrTSVxLBiroHFTq+p6Fb37K039ahtdQg/Z9oGG/P/DJbEA4Jivojizkzh01p7
-	 SmWkuXjkhTDLZc/uk+optFvSenYjbc9BRZNq7vsQV3pxQ8lIM3ZYjFYp3dGS6Kz+hu4Kx
-	 MWdNUYjURlYlLO+xYA0pJZYNQNNN4gYBti8CbJhy7ay3qBnHUSF8Qy1dYw0lgDMN94qaP
-	 C9B8LRlK7YmNFpOZ7lYatWoxUMEuzn013beBwTpvPM4SF6WS0Xm63RZidE0CDpmF+QQfv
-	 u5+mP3y3ht/fxMwWpJ2fGdq3x4YtQ6NPugaEmwGxIWPBqIrxuGd6lQOE5qslw7J5BEw==
+	bh=U+Jr4OE9iqgoDj/wGFskgLC84kReXNPB1c1yg5li7cE=;
+	b=XeSMDAmULVCXQaB5UvQrIsyfYgFXU+bM2fhgJt5gE7uS/m3UVI/UdMQhFkVkWI8Vvn2/
+	 e5Yzpc8kEhSLtvXEgBPTTksndJseC7yug+JJvA4Hv5jC1Zt0K96rmmC1jh1/HR7hQVXff
+	 zWvFY039Tt84TzyFTC28gouHvCjeZQO+6ggcmEpwtH3brg1tPX+FxnpN1A//fMy5gGaeV
+	 exy1h5+wEBHqyGR3uXmxkYznNoutsvP6/caqW+r5qPw96xBPyxzq2awoAogfk3n3JRyr3
+	 4Rafls1WCAjvS+ppqPD7wJqtdfH8ibu3izh0XbJkwLvQoaEQSDy5shePz/OiWUhnY/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BV46WghT;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ViI7+j2+;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3498D606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B90606A69E
 	for <linux-renesas-soc@vger.kernel.org>; Wed,  2 Dec 2026 09:34:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3498D606A682
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7B90606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BV46WghT
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso11221100f8f.0
-        for <linux-renesas-soc@vger.kernel.org>; Wed, 02 Dec 2026 01:34:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ViI7+j2+
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso11414114f8f.2
+        for <linux-renesas-soc@vger.kernel.org>; Wed, 02 Dec 2026 01:34:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796204062; x=1796808862; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0PGnyP/+jE2q9PopFSsnYebnEzoWs7jK3x/nqZCVizk=;
-        b=BV46WghTViLzrt6SYy+GYvdPs2E2W3SbIWv1Psc/fhK2Abtqc92T7vHn0o8IhmIVUv
-         BLv+dxlGyG8djFdxh79KRAjxUshCwGGdj0saQ3ary7qMvfSqPapmDhIabhz4/2kvv+nx
-         Wzb9KEVwbAddTqFgazbWKgwhVhdXFb1QXKOBdgecNeNOI89fWd4sQpaNGUdG9Fu9rhPr
-         bAnBbuvCe5db3cRXW+wsuEx7ihwghmvwZRbZDb278om5G+PDlD3SdU21f9nc9DRJPkWN
-         BJfuxGWMPcAoys3Fe33b1diYHxr1ndbDrYKw/8WrFBbx7YiDL6R0BG/qwWcXURhBDFzM
-         v+ZA==
+        bh=U+Jr4OE9iqgoDj/wGFskgLC84kReXNPB1c1yg5li7cE=;
+        b=ViI7+j2+rfHTAkHOrwclp4GK4Q/Nn+bLAU7E65IGEzS7u/J1BZqvM+sSewcLTAFSLw
+         xGtMmvUx2xtWLsffyQsun2NA2TTqtJHhaz6hK0OUBB7dJbcyCDtgmuEkObBTqi+wjjok
+         Z3kk2mqNmgsRjDl9+f+5wDB1rEyYxHHVTcukxYMW6fUyRaIG6YVGQ0zlKgazR3gdVF5s
+         7HHouXWGZGRSAFrtTX/XhbN6ag3gqoYTtcZdPkY/uyR08TNxojuiT0Sbr25b8NfrxkX/
+         T3kzo+IgtKP2O5fPElxu3fPsou5Cbc1gmwy2+NaZwABCwjI5kr69QcaWDd0xEqp4xujZ
+         yUBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796204062; x=1796808862;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0PGnyP/+jE2q9PopFSsnYebnEzoWs7jK3x/nqZCVizk=;
-        b=Y2T1NouSREVxXP2wvm73cyy9WvDmk/q0f7Cimm42pZMuXwqPKMrQ4RGkkdYloIe6DJ
-         37fcPQxWXeWvYEU66LuH2tFpX1EUjaZs5MYP1f64U/P03jiY48wafQbjjr84E5IZnNKk
-         w9FraNK5HMSSsZdEmfzXq/gKD0sCyoXdHoK33obLcQiCdDhz364GFf8g0EooQrXT/udY
-         IMXb8QmO+UooqGEUy6ichi1i0j3r1PrVzl+L9ndG1DIQURzRbLPjj0sy0Y4r5DsJLfOK
-         v/3bfTwkTRvP937I4MyC3nQRTGBQo57kxMucxeGClFBYWBvmB0JgUnwi8jTwvr/obqBL
-         vDkA==
-X-Gm-Message-State: APuU4Z9DesDKcQ+JFEGualifUc5IEm7ne+sShOh6DxdxJS9CC9Zp6G/a
-	QgQXFDfVgtzZdvq/Jfp1XY14/V8bpXzClRPU2/OAolbJNgVtL6arzncT
-X-Gm-Gg: AZFdTZcB3dE/yW6yId0Wu+d5KypdIAGMQfLXdpmZWvc90s/a4TMo6i/GvloVcWcAkqp
-	gkJ2Ug8HKQ003WbPwAW8hjELINW/teTAhsBfe2bAHUD70oIVYm0I3mIYs/pK5XaTWq5t9vfzxgu
-	D1MhKgA7B4Kp/Kmke3rsLEn4FifPFQaw0ZOQGnOu+9aLwI0etMqCgX5/MplgEA7vmAez3uVuaBO
-	rJX1JGPr1ynituZf8157BUS+7mR5zT/6RrSl7WU6DTXeCEuDBx1i0iEZgs43CNCRybLhSzw6g1j
-	g2h0PvzCE98oGFvGpMHYdAJbmVePo7jNegV1T+Ip4e/xkartsI8SmN38yUwiKZDmi6c7HegfgJu
-	3utFu4vCpTAPG/fFKVh6z0unJ8CfI//+slOVoOW/YN34Njj/eOklOavezV99sFNlKLJxR0b0wZv
-	7mbvgRIunCKbks6Tb+Vrvm7Z7IcqhUG6evJUuHwtQsV/jmshp+D6LYRP+fAhZuZUySB4ZQm6oOk
-	M0kqsiMcqU4JvUPkJVvS+araOcDFQfWpRjHpApGQal6wV+L0+MrJfohF87byJDlkOY+Gghu3dsF
-	a/QyQRi0+PcxlcwgNOrDC3F8QXnxGMgiGlcEBxnsN+lzimIjGOKC9wG4hqOtq1WstcGHTP9/EqM
-	1vkiNJXteGFENRGW3LJ5A0T81Z2ISKdN7iDJaRS1PZZDEWsvAOefmgZnWeKImoFa6Ag/iZ/yb4B
-	pY5ejiEkPncHmrJ2YZBEtS
-X-Received: by 2002:a5d:5d0d:0:b0:4b7:66fb:b098 with SMTP id ffacd0b85a97d-4b766fbb5abmr59189117f8f.20.1796204061515;
-        Wed, 02 Dec 2026 01:34:21 -0800 (PST)
+        bh=U+Jr4OE9iqgoDj/wGFskgLC84kReXNPB1c1yg5li7cE=;
+        b=IRrpVFUdFa9iOSA6j8dmMjNHfW3pLyV+OZqerEgvH7xOpS75iAaX9gnDZgKPUdjF6X
+         wxk4E4DjrLxx3FwWWNF31M2JwOvtvdrRor2/ju8K8/DXnp4P9jmoJWsjO/8D7l66iOza
+         2WbGUcJi/N+rgaXwTFC/I/AW+x2C0pM+y0LYZ8kUDlxfc8CutwYAZAa0dm3oRje2fAJ0
+         jK00xH7JsMux9qM6oyWOclMj3AI+EtUxzmgyeN65c8XSI5Mp8RuXmyvVfuHwd7Gcroo1
+         /UFcMOErlBwy4/U5cB+/2cocvewooeuXRlJ5CZs+Tk+O/id+FFEKgeaS9M4pPtECZA/w
+         NYdA==
+X-Gm-Message-State: APuU4Z+UkuhdYXu536gBon0IhxR1f2a31b24LruIWvYioV0eJhkF1Jy0
+	Ii+KVR6NbAJn+DGTnExBmO/KjRauHLVHzAEhx/x+Su9RCqixAyTmt4+j
+X-Gm-Gg: AZFdTZeJxvdIv8daXP+B8MvrtYBDjF8pl8+uWCBkMwcJUTKu/15j5TcPJQIdYbeY1tK
+	Dly0cx9lsexM1qUTtsZHf4eHmq0LG/KazvYL2kfqmS6cP5JjMV02cLgDXVGrZYvO0QM31S1Ov0U
+	LoSA3teRAWCRpJSboX7cb0hMHYmW3TJYU78pwNWrpNSz+aNLBWmLwW+UjwwDD5+FkjwsVVTt+oc
+	HvWG9lb8u/VJ97ECHovGJ/VTwp4bTK9JKXG+DngbAgJu8YIf91dNI05t/++YJzV6DtumBI8xhM1
+	FB4xdofiV/mUm350gtQ5guciKACzo7k3fUvC6twhxFMlSPGVbfGFVyasnt2RtMCgbYl4bnOz7ug
+	SPy56veQPzG0uLlJfOWnleD+3OzjoBs1bVaquX3kOhAPL59JTsLal1Oj2qg8Ik3RcWhWPW8S2YK
+	WSsTW3lqrt+ZqxpznZhIgjZXSCkzeZdV2peuzDJlb89GC/GBU2+SlTfjVqAbPan62qBWYMdEOVl
+	UzYA0+3Yhc63tLdMAa2xhOiEqHeTkjBoFSaramQVjVR/7JvBEIb1QOudms0GDXxoOnHiy5eaFxI
+	NDsO3elOnAZvVhYE4n0M393bo4aIzuqCnSPc3f3x8BCnNkk/PqTJBXxD1CjVGsMOlwprba/WW77
+	yLjMrJjJXob66JI97/VpistWL2XdWEbAZofd3nqJrnetuzO9MfhqqoeHmtVhJcMjmxL0lJRNxe+
+	c=
+X-Received: by 2002:a05:6000:2b92:b0:493:8847:841b with SMTP id ffacd0b85a97d-4abb400bc12mr48536532f8f.19.1796204062305;
+        Wed, 02 Dec 2026 01:34:22 -0800 (PST)
 Received: from iku.lan ([2a00:23c8:254f:fd01:46f2:a7e1:88ba:8a31])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm76203121f8f.42.2026.12.02.01.34.20
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm76203121f8f.42.2026.12.02.01.34.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:34:21 -0800 (PST)
+        Wed, 02 Dec 2026 01:34:22 -0800 (PST)
 From: Prabhakar <prabhakar.csengg@gmail.com>
 X-Google-Original-From: Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 To: =?UTF-8?q?Cl=C3=A9ment=20L=C3=A9ger?= <clement.leger@linux.dev>,
@@ -105,9 +105,9 @@ Cc: linux-renesas-soc@vger.kernel.org,
 	Biju Das <biju.das.jz@bp.renesas.com>,
 	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
 	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Subject: [PATCH net-next v6 14/15] net: dsa: rzn1-a5psw: Keep MAC TX enabled on RZ/T2H
-Date: Wed,  2 Dec 2026 09:33:55 +0000
-Message-ID: <20261202093357.15693-15-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: [PATCH net-next v6 15/15] net: dsa: rzn1-a5psw: Add support for RZ/T2H Ethernet switch
+Date: Wed,  2 Dec 2026 09:33:56 +0000
+Message-ID: <20261202093357.15693-16-prabhakar.mahadev-lad.rj@bp.renesas.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
 References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
@@ -124,217 +124,114 @@ Content-Transfer-Encoding: 8bit
 
 From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-The RZ/T2H and RZ/N2H hardware manual requires
-COMMAND_CONFIG_Pn.TX_ENA to remain set. Clearing this bit during
-link-down handling or indirectly through CMD_CFG.SW_RESET during
-setup violates this restriction.
+Add OF match data for the Ethernet switch (ETHSW) found on the Renesas
+RZ/T2H SoC. The ETHSW is based on the same A5PSW IP as the RZ/N1, but
+has a different port configuration and register layout.
 
-Keep the MAC TX enable bit set and use PORT_ENA.TXENA to gate port
-transmission instead. During setup, explicitly set TX_ENA while
-disabling RX_ENA, so the invariant does not depend on the hardware
-reset value. Account for both the administrative/STP state and link
-state when updating PORT_ENA.TXENA, so that a link-up event does not
-re-enable transmission on a port blocked by STP. Keep the CPU port
-independent of link state.
+Configure the driver for the RZ/T2H variant with:
+- 4 ports (3 external and 1 management), with the management port
+  at port 3.
+- DSA_TAG_PROTO_RZT2H_ETHSW tagging protocol.
+- A fixed management port frame length of 0x3fff.
+- Pattern matcher register offsets of 0x3f00 and 0x3f40.
+- VLAN_RES fields using VLANID[15:4] and PORTMASK[3:0].
+- 4096 lookup table entries.
+- Keep MAC TX enabled, gating transmission through PORT_ENA.TXENA.
 
-Avoid CMD_CFG.SW_RESET during setup, as it also clears TX_ENA.
-Since SW_RESET is also responsible for clearing the statistics
-counters, pulse the switch reset line during probe to ensure the
-hardware starts from a clean state.
+Add the renesas,r9a09g077-ethsw compatible string to the OF match
+table. The RZ/N2H SoC uses this compatible as a fallback.
+
+Update the Kconfig prompt and help text to reflect support for the
+RZ/T2H and RZ/N2H ETHSW variants.
 
 Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 ---
 v6:
-  - Added comment about TX_ENA being kept set on RZ/T2H
-    of patches
-  - In a5psw_setup, explicitly set TX_ENA while disabling RX_ENA
-v5: https://lore.kernel.org/all/20261120002549.1908299-23-prabhakar.mahadev-lad.rj@bp.renesas.com/
-  - New patch
+  - Squashed patches #21 and #24 to limit the number of patches in the series
+  - Updated commit message
+v5: https://lore.kernel.org/all/20261120002549.1908299-24-prabhakar.mahadev-lad.rj@bp.renesas.com/
+    https://lore.kernel.org/all/20261120002549.1908299-25-prabhakar.mahadev-lad.rj@bp.renesas.com/
+    https://lore.kernel.org/all/20261120002549.1908299-22-prabhakar.mahadev-lad.rj@bp.renesas.com/
+  - No change
+v4: https://lore.kernel.org/all/20261104182105.1102555-14-prabhakar.mahadev-lad.rj@bp.renesas.com/
+  - No change
+v3: https://lore.kernel.org/all/20261014131906.990077-13-prabhakar.mahadev-lad.rj@bp.renesas.com/
+  - No change
+v2: https://lore.kernel.org/all/20261001154326.754314-12-prabhakar.mahadev-lad.rj@bp.renesas.com/
+  - Added reviewed-by tag
+v1: https://lore.kernel.org/all/20251121113553.2955854-11-prabhakar.mahadev-lad.rj@bp.renesas.com/
 ---
- drivers/net/dsa/rzn1_a5psw.c | 87 +++++++++++++++++++++++++++++++-----
- drivers/net/dsa/rzn1_a5psw.h |  8 ++++
- 2 files changed, 83 insertions(+), 12 deletions(-)
+ drivers/net/dsa/Kconfig      |  9 +++++----
+ drivers/net/dsa/rzn1_a5psw.c | 20 ++++++++++++++++++--
+ 2 files changed, 23 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/net/dsa/Kconfig b/drivers/net/dsa/Kconfig
+index d62f0cccf13d..5af8bc1a4dce 100644
+--- a/drivers/net/dsa/Kconfig
++++ b/drivers/net/dsa/Kconfig
+@@ -103,13 +103,14 @@ source "drivers/net/dsa/xrs700x/Kconfig"
+ source "drivers/net/dsa/realtek/Kconfig"
+ 
+ config NET_DSA_RZN1_A5PSW
+-	tristate "Renesas RZ/N1 A5PSW Ethernet switch support"
+-	depends on OF && (ARCH_RZN1 || COMPILE_TEST)
++	tristate "Renesas RZ/N1 A5PSW and RZ/{T2H,N2H} ETHSW Ethernet switch support"
++	depends on OF && (ARCH_RENESAS || COMPILE_TEST)
+ 	select NET_DSA_TAG_RZN1_A5PSW
+ 	select PCS_RZN1_MIIC
+ 	help
+-	  This driver supports the A5PSW switch, which is embedded in Renesas
+-	  RZ/N1 SoC.
++	  This driver supports the Advanced 5-Port Switch (A5PSW) found on
++	  Renesas RZ/N1 SoCs, and the Ethernet Switch (ETHSW) found on
++	  Renesas RZ/T2H and RZ/N2H SoCs.
+ 
+ config NET_DSA_KS8995
+ 	tristate "Micrel KS8995 family 5-ports 10/100 Ethernet switches"
 diff --git a/drivers/net/dsa/rzn1_a5psw.c b/drivers/net/dsa/rzn1_a5psw.c
-index 03d7f928e3e6..e4fd4425f52e 100644
+index e4fd4425f52e..3114268e009c 100644
 --- a/drivers/net/dsa/rzn1_a5psw.c
 +++ b/drivers/net/dsa/rzn1_a5psw.c
-@@ -133,11 +133,20 @@ static void a5psw_set_learncount(struct a5psw *a5psw, u32 mode)
- 			 FIELD_PREP(A5PSW_LK_LEARNCOUNT_MODE, mode));
+@@ -272,8 +272,9 @@ static void a5psw_phylink_get_caps(struct dsa_switch *ds, int port,
+ 	config->mac_capabilities = MAC_1000FD;
+ 
+ 	if (dsa_is_cpu_port(ds, port)) {
+-		/* GMII is used internally and GMAC2 is connected to the switch
+-		 * using 1000Mbps Full-Duplex mode only (cf ethernet manual)
++		/* GMII is used internally and the conduit GMAC (GMAC2 on RZ/N1,
++		 * GMAC0 on RZ/T2H and RZ/N2H) is connected to the switch using
++		 * 1000Mbps Full-Duplex mode only (cf ethernet manual)
+ 		 */
+ 		__set_bit(PHY_INTERFACE_MODE_GMII, intf);
+ 	} else {
+@@ -1410,6 +1411,20 @@ static void a5psw_shutdown(struct platform_device *pdev)
+ 	platform_set_drvdata(pdev, NULL);
  }
  
--static void a5psw_port_tx_enable(struct a5psw *a5psw, int port, bool enable)
-+/* Must be called with reg_lock held */
-+static void a5psw_port_tx_update(struct a5psw *a5psw, int port)
- {
- 	u32 mask = A5PSW_PORT_ENA_TX(port);
--	u32 reg = enable ? mask : 0;
-+	u32 reg;
- 
-+	reg = a5psw_reg_readl(a5psw, A5PSW_PORT_ENA) & ~mask;
-+	if (a5psw->tx_allowed & a5psw->link_up & BIT(port))
-+		reg |= mask;
-+	a5psw_reg_writel(a5psw, A5PSW_PORT_ENA, reg);
-+}
++static const struct a5psw_of_data rzt2h_of_data = {
++	.nports = 4,
++	.npcs = 3,
++	.cpu_port = 3,
++	.tag_proto = DSA_TAG_PROTO_RZT2H_ETHSW,
++	.management_port_fixed_frame_len = 0x3fff,
++	.rxmatch_config_base = 0x3f00,
++	.pattern_ctrl_base = 0x3f40,
++	.vlan_res_vlanid = GENMASK(15, 4),
++	.vlan_res_portmask = GENMASK(3, 0),
++	.lk_table_entries = 4096,
++	.keep_mac_tx_enabled = true,
++};
 +
-+static void a5psw_port_tx_enable(struct a5psw *a5psw, int port, bool enable)
-+{
- 	/* Even though the port TX is disabled through TXENA bit in the
- 	 * PORT_ENA register, it can still send BPDUs. This depends on the tag
- 	 * configuration added when sending packets from the CPU port to the
-@@ -146,18 +155,38 @@ static void a5psw_port_tx_enable(struct a5psw *a5psw, int port, bool enable)
- 	 * This allows to implement STP support when ports are in a state where
- 	 * forwarding traffic should be stopped but BPDUs should still be sent.
- 	 */
--	a5psw_reg_rmw(a5psw, A5PSW_PORT_ENA, mask, reg);
-+	spin_lock(&a5psw->reg_lock);
-+
-+	if (enable)
-+		a5psw->tx_allowed |= BIT(port);
-+	else
-+		a5psw->tx_allowed &= ~BIT(port);
-+
-+	a5psw_port_tx_update(a5psw, port);
-+
-+	spin_unlock(&a5psw->reg_lock);
- }
- 
--static void a5psw_port_enable_set(struct a5psw *a5psw, int port, bool enable)
-+static void a5psw_port_link_set(struct a5psw *a5psw, int port, bool up)
- {
--	u32 port_ena = 0;
-+	spin_lock(&a5psw->reg_lock);
- 
--	if (enable)
--		port_ena |= A5PSW_PORT_ENA_TX_RX(port);
-+	if (up)
-+		a5psw->link_up |= BIT(port);
-+	else
-+		a5psw->link_up &= ~BIT(port);
-+
-+	a5psw_port_tx_update(a5psw, port);
- 
--	a5psw_reg_rmw(a5psw, A5PSW_PORT_ENA, A5PSW_PORT_ENA_TX_RX(port),
--		      port_ena);
-+	spin_unlock(&a5psw->reg_lock);
-+}
-+
-+static void a5psw_port_enable_set(struct a5psw *a5psw, int port, bool enable)
-+{
-+	u32 rx_mask = BIT(port + A5PSW_PORT_ENA_RX_SHIFT);
-+
-+	a5psw_reg_rmw(a5psw, A5PSW_PORT_ENA, rx_mask, enable ? rx_mask : 0);
-+	a5psw_port_tx_enable(a5psw, port, enable);
- }
- 
- static int a5psw_lk_execute_ctrl(struct a5psw *a5psw, u32 *ctrl)
-@@ -283,6 +312,15 @@ static void a5psw_phylink_mac_link_down(struct phylink_config *config,
- 	int port = dp->index;
- 	u32 cmd_cfg;
- 
-+	if (a5psw->of_data->keep_mac_tx_enabled) {
-+		if (dsa_port_is_user(dp))
-+			a5psw_port_link_set(a5psw, port, false);
-+
-+		a5psw_reg_rmw(a5psw, A5PSW_CMD_CFG(port),
-+			      A5PSW_CMD_CFG_RX_ENA, 0);
-+		return;
-+	}
-+
- 	cmd_cfg = a5psw_reg_readl(a5psw, A5PSW_CMD_CFG(port));
- 	cmd_cfg &= ~(A5PSW_CMD_CFG_RX_ENA | A5PSW_CMD_CFG_TX_ENA);
- 	a5psw_reg_writel(a5psw, A5PSW_CMD_CFG(port), cmd_cfg);
-@@ -312,6 +350,9 @@ static void a5psw_phylink_mac_link_up(struct phylink_config *config,
- 		cmd_cfg &= ~A5PSW_CMD_CFG_PAUSE_IGNORE;
- 
- 	a5psw_reg_writel(a5psw, A5PSW_CMD_CFG(dp->index), cmd_cfg);
-+
-+	if (a5psw->of_data->keep_mac_tx_enabled && dsa_port_is_user(dp))
-+		a5psw_port_link_set(a5psw, dp->index, true);
- }
- 
- static int a5psw_set_ageing_time(struct dsa_switch *ds, unsigned int msecs)
-@@ -993,9 +1034,24 @@ static int a5psw_setup(struct dsa_switch *ds)
- 	dsa_switch_for_each_port(dp, ds) {
- 		port = dp->index;
- 
--		/* Reset the port */
--		a5psw_reg_writel(a5psw, A5PSW_CMD_CFG(port),
--				 A5PSW_CMD_CFG_SW_RESET);
-+		/* Gate TX on link state only for user ports */
-+		if (!a5psw->of_data->keep_mac_tx_enabled || !dsa_port_is_user(dp))
-+			a5psw->link_up |= BIT(port);
-+
-+		/*
-+		 * Writing CMD_CFG = SW_RESET also writes TX_ENA as 0, which
-+		 * must never happen on some SoCs. Their switch is reset through
-+		 * its reset line in probe, so the statistics are already
-+		 * cleared; only disable the MAC receive path and make sure
-+		 * TX_ENA is set.
-+		 */
-+		if (a5psw->of_data->keep_mac_tx_enabled)
-+			a5psw_reg_rmw(a5psw, A5PSW_CMD_CFG(port),
-+				      A5PSW_CMD_CFG_RX_ENA | A5PSW_CMD_CFG_TX_ENA,
-+				      A5PSW_CMD_CFG_TX_ENA);
-+		else
-+			a5psw_reg_writel(a5psw, A5PSW_CMD_CFG(port),
-+					 A5PSW_CMD_CFG_SW_RESET);
- 
- 		/* Enable only CPU port */
- 		a5psw_port_enable_set(a5psw, port, dsa_port_is_cpu(dp));
-@@ -1293,6 +1349,13 @@ static int a5psw_probe(struct platform_device *pdev)
- 		goto free_pcs;
- 	}
- 
-+	/* The bootloader may have used the switch, start from reset state */
-+	ret = reset_control_reset(reset);
-+	if (ret) {
-+		dev_err(dev, "Failed to reset switch: %d\n", ret);
-+		goto free_pcs;
-+	}
-+
- 	mdio = of_get_available_child_by_name(dev->of_node, "mdio");
- 	if (mdio) {
- 		ret = a5psw_probe_mdio(a5psw, mdio);
-diff --git a/drivers/net/dsa/rzn1_a5psw.h b/drivers/net/dsa/rzn1_a5psw.h
-index fd523fe7bf47..3ff76c32e5a4 100644
---- a/drivers/net/dsa/rzn1_a5psw.h
-+++ b/drivers/net/dsa/rzn1_a5psw.h
-@@ -240,6 +240,9 @@ union lk_data {
-  * @vlan_res_vlanid: VLANID field mask of the VLAN_RES registers
-  * @vlan_res_portmask: PORTMASK field mask of the VLAN_RES registers
-  * @lk_table_entries: Number of entries in the lookup table (power of 2)
-+ * @keep_mac_tx_enabled: The MAC transmit path (CMD_CFG.TX_ENA) must never be
-+ *   disabled, so ports are not reset with CMD_CFG.SW_RESET. Port transmission
-+ *   is instead gated through PORT_ENA on link down.
-  */
- struct a5psw_of_data {
- 	unsigned int nports;
-@@ -252,6 +255,7 @@ struct a5psw_of_data {
- 	u32 vlan_res_vlanid;
- 	u32 vlan_res_portmask;
- 	unsigned int lk_table_entries;
-+	bool keep_mac_tx_enabled;
+ static const struct a5psw_of_data rzn1_of_data = {
+ 	.nports = 5,
+ 	.npcs = 4,
+@@ -1423,6 +1438,7 @@ static const struct a5psw_of_data rzn1_of_data = {
  };
  
- /**
-@@ -268,6 +272,8 @@ struct a5psw_of_data {
-  * @stats_lock: lock to access statistics (shared HI counter)
-  * @lk_lock: Lock for the lookup table
-  * @reg_lock: Lock for register read-modify-write operation
-+ * @tx_allowed: Mask of ports with TX allowed by the port and STP state
-+ * @link_up: Mask of ports whose link is up, or which are not link gated
-  * @bridged_ports: Mask of ports that are bridged and should be flooded
-  * @br_dev: Bridge net device
-  */
-@@ -282,6 +288,8 @@ struct a5psw {
- 	struct dsa_switch ds;
- 	struct mutex lk_lock;
- 	spinlock_t reg_lock;
-+	u32 tx_allowed;
-+	u32 link_up;
- 	u32 bridged_ports;
- 	struct net_device *br_dev;
+ static const struct of_device_id a5psw_of_mtable[] = {
++	{ .compatible = "renesas,r9a09g077-ethsw", .data = &rzt2h_of_data },
+ 	{ .compatible = "renesas,rzn1-a5psw", .data = &rzn1_of_data },
+ 	{ /* sentinel */ }
  };
 -- 
 2.56.1
