@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236918;
-	b=JNwwtvjxvv6SFXOGJtzt5OoGWCsIfFHaXYiwTSZnrGxoBmBJb6lha7teZbyNrIKK2ePL
-	 cvdlshyde7Uk8N/jM+YGM3PCjc0xd/TsqGApmQHHJ+riYPHqbj/Tl8JGWwXUB1BA+MXsK
-	 VK3VSz79lf9LDTZcpnHOf0ONy0QVvvJHSKBTjnCcPPedKMM7H/+4tPk4/ScngAKAt0pot
-	 pxIVNQAC6oWJ/GScfKOycLtvTs1l4nrldDPXwt8pVTK5bQGztuYfutIcPOvl6rKMIVU4T
-	 YprPp4d7kJeHkP0t7iC4sqwpCCVp4LZHQv+S9IZjX6QiY0wr9NZTsYcY/qUxgN+1s3g==
+	t=1796245773;
+	b=ZJqxRbUITonAuIEw+7x16EtVWAyTVb+IYJr24Ty53Wq4jcnoOrwwvxuPuEBf5zK4mjFO
+	 1TuzCTro/045rjZLMZanpw5RkPB+WklvutR0GAvbk7ZKPyMOEKgM8bt/m+8YkarUzf5xx
+	 E9++66+UOGYHXI1qKaXpzBT7tVBKGguW5ubIP/oIBmsaeTLCOEpnQc9O1OUsa6zezqOpq
+	 I1VtoPx53GhRUtWGv1vWEDQN+Dkp0iZJwZEswWzCrOOFB204tf6a2S1VHjx++lWT+lvc6
+	 bpff0UihvE8+Ha6O7ve2rjhgmfSf7lW9nD26pFa3GSbDPr6ulDbq9sdHgd3mJhNYWJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236918;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=vv2zo8z+nH+YLHI8SJtNWVzOlgw15zz2hDYPUU5nHjM=;
-	b=C0XolU11U0n+byiDMpDCW1CVpE4dWFT0Db4XgzPZJUVzV197+T2SuwYdyjt2PTJ1aUqx
-	 l7nkIshm5b4JZMdhBOuA8TvtBzQVxGv0Eloleztu5cpOA6lbih3DFvXn0AU1DW0kGdHCV
-	 9uBzrwBSSsuvMdkaHJ0NpTv3a0DT2j72WpnPnk4mW1FqnvpHGhkIhtHjNqwBd9BdP1cP6
-	 XhzVTA9AoAtHZgmk/z9h0VEuYqHAq5NiFrYS3ztnxtjyCErCtaISplPwdUXN1icNuJrP1
-	 E5jSf5kR7RLF0+WlC3tPaxp+4R47fI6gOQdpJMASGIOT5fEMajC7wqkLz4IF3cbs0JQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245773;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=CmOKdKbnM3tygXUmn7X28HzBWcIjA1Cdd2aF37k2bPw=;
+	b=ChaPCQh+wpu98aXsEoGZX89fgSfC8rm6wVpN/aQzVEXNWqsGrDnzSPnAFIfUX9Rtud8N
+	 +9VJv7ciNbr2vgcPzpk3RA1oe33B5iXP/q1MaJQ8xJzuO5MqoWM787YMyifkj519E7fcN
+	 tedxTrolhoV+g088g0xdRKnnGd2kPpgTJqJWzIOl5FYZqYCcxGmctrFCCRmLwcLtVoeDz
+	 +VYHW3Qf0Q36DXPnm25XCpicZ678V8VykZYIq2y5EqLzChZtF8HlAZJ04XLJ9LcoJPCqH
+	 owAUJrHqTLFz3diLuQMKzuuxqZWVwNORgHGFE/KqATel8+JS46iVcsTnazWOaYdVpdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mQ5DkA9s;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=MASOl0++;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5392C606A6B1
-	for <linux-renesas-soc@vger.kernel.org>; Wed,  2 Dec 2026 18:41:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5392C606A6B1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C658606A32C;
+	Wed,  2 Dec 2026 21:09:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C658606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mQ5DkA9s
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 23631C01338;
-	Wed,  2 Dec 2026 18:42:01 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0D3DA6075F;
-	Wed,  2 Dec 2026 18:41:50 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 417C811EA1D21;
-	Wed, 02 Dec 2026 19:41:43 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796236908; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=vv2zo8z+nH+YLHI8SJtNWVzOlgw15zz2hDYPUU5nHjM=;
-	b=mQ5DkA9sR3LK3vRNg6iGPiBNigMZzJOsJ6hBQ6HAALGUIew+ugfPv6s35mazlRd8I1pgZP
-	4PXwWOXkxLMh+pkV5clKZT9S99cw4Su0iSF9DRiBEoeSrOlQOdWY82WRQTBdktiDdAmveV
-	+E8EyCrTr56oFFI/40mrk6RFD8YyxfyUMXYJ28ntNSfBJIXKctjdIvIJM1FlxvDb/QoHIh
-	tSgKCN0R6+p7DUXAwboVhWlbLzw5LL3cS5yy8J6D2Oud0DKBhtbXeXoREsNNeztRJcelDL
-	uGCUWIUJnq5jCRjaKE3bsSlspBUBo5cfE96NTUFGPzWqg+IYKyz0IIalp9hH/g==
-Message-ID: <9d384234-57e1-4ddd-9019-50448e1f6a4f@bootlin.com>
-Date: Wed, 2 Dec 2026 19:41:43 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=MASOl0++
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jfr3s4fc9z8swK;
+	Wed, 02 Dec 2026 22:09:29 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796245769;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CmOKdKbnM3tygXUmn7X28HzBWcIjA1Cdd2aF37k2bPw=;
+	b=MASOl0++Qs4bPnIvoyOK7l5Xa4xdg1hzAGRVSySNzn7nB2aP6+gxThSOmUkHImw49A0Hpr
+	Fpu4ZDGnYZ4HHGiQQEFwvwIY/JsuZs1pUWMApNkp9vlSRc72HJNukpj5jlf4DYdY1hN/FQ
+	Nx2lKL2s++J7KN4GF9D7lOZZcCR5UZ7GPohyvfBuBkF9Ft7xPCemhhwojNPZpt63/2QOWS
+	gWwiRt+dVPIK1qSY/qkO2SlHM5UVdv9WrQPLCSQFRm7mNp/bT7Orh7V/4UuefdDUHWsBl8
+	oe1zXbMBv6Qa2+iZeOsLG8ZDSm90f0zm83v8G9NsuYuHsqAFePk84nsVi6nwpw==
+Message-ID: <50c4e389-1664-4fc1-9034-f59b8351aa64@mailbox.org>
+Date: Wed, 2 Dec 2026 21:12:41 +0100
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -63,83 +63,81 @@ List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] net: stmmac: Advertise TX checksum offload only
- when supported
-To: Prabhakar <prabhakar.csengg@gmail.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Corinna Vinschen <vinschen@redhat.com>
-Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-renesas-soc@vger.kernel.org,
- Prabhakar <prabhakar.csengg+renesas@gmail.com>,
- Biju Das <biju.das.jz@bp.renesas.com>,
- Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
- Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-References: <20261124132802.2003605-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Subject: Re: [PATCH] PCI: rcar-gen4: Set SRIS mode in
+ rcar_gen4_pcie_common_init()
+To: Koichiro Den <den@valinux.co.jp>
+Cc: linux-pci@vger.kernel.org, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?=
+ <kwilczynski@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Magnus Damm <magnus.damm@gmail.com>, Manivannan Sadhasivam
+ <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+ linux-renesas-soc@vger.kernel.org
+References: <20261129154135.277882-1-marek.vasut+renesas@mailbox.org>
+ <aw0wuZd7GEyuH6R1@z790sl> <acc0d399-cb0f-4dc0-833f-ec64315266aa@mailbox.org>
+ <aw_hWjIxZp3WoNhw@z790sl>
 Content-Language: en-US
-In-Reply-To: <20261124132802.2003605-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-Content-Type: text/plain; charset=UTF-8
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <aw_hWjIxZp3WoNhw@z790sl>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-MBO-RS-META: d6n63hgadrczuzm7kea37co3wqhrbj3e
+X-MBO-RS-ID: 81808cceaa46c814957
 
-Hi,
+On 12/2/26 3:54 PM, Koichiro Den wrote:
+> On Wed, Dec 02, 2026 at 04:10:57AM +0100, Marek Vasut wrote:
+>> On 11/30/26 9:34 AM, Koichiro Den wrote:
+>>> Hi Marek, thanks for informing me via cc.
+>>
+>> Hello Den-san, gladly, thank you for your good feedback.
+>>
+>>> On Sun, Nov 29, 2026 at 04:40:52PM +0100, Marek Vasut wrote:
+>>>> Except for R-Car S4 variant of this controller, all other variants of
+>>>> this PCIe controller set PCIEMSR0 APP_SRIS_MODE bit as part of their
+>>>> .link_up callback. Simplify this, introduce .sris_mode flag in driver
+>>>     ^^^^^^^^
+>>> nit: is this a typo for .ltssm_control?
+>>
+>> This should have been .start_link , which yes, invokes ->ltssm_control .
+>>
+>>>> data and set it for all but R-Car S4 controller, and then set PCIEMSR0
+>>>> APP_SRIS_MODE bit based on this flag in rcar_gen4_pcie_common_init()
+>>>> already. Removes one read-modify-write round. No functional change.
+>>>
+>>> For R-Car Gen5 PCIe4, is this really no functional change? If not, would it be
+>>> better to split the Gen5 change into a separate patch?
+>> Looking at the input from Niklas, I think this entire patch will be
+>> superseded by something even better.
+> 
+> Since I believe this was meant as a clean-up, I agree we can wait for the
+> generic binding to settle. Thanks!
 
-On 11/24/26 14:28, Prabhakar wrote:
-> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-> 
-> stmmac unconditionally adds IPv4 and IPv6 TX checksum offload to
-> hw_features and copies the resulting features to vlan_features. When
-> tx_coe is false, for example in threshold DMA mode on hardware with a
-> capability register, stmmac_fix_features() removes the flags from the
-> active features at registration, but vlan_features retains them.
-> 
-> DSA user ports inherit vlan_features and can therefore advertise TX
-> checksum offload even though the conduit cannot perform it.
-> 
-> Only add NETIF_F_IP_CSUM and NETIF_F_IPV6_CSUM to hw_features when
-> tx_coe is enabled. This prevents the unsupported features from being
-> propagated to DSA user ports and reports them as fixed off on the
-> conduit.
-> 
-> The issue was discovered while using stmmac as the DSA CPU port on
-> RZ/T2H and RZ/N2H EVKs. The fix was tested with ethtool on the switch
-> ports of both EVKs.
-> 
-> Fixes: 6b2c6e4a938f ("net: stmmac: propagate feature flags to vlan")
-> Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Likewise, thank you for keeping an eye on these patches!
 
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> P.S. Just thinking out loud about S4 and Niklas's RFC v2...
+> As you might remember, I've got two Spiders connected at a remote site, one as
+> RC and the other as EP. Going by the schematic (around R377/R378 marked "Do not
+> stuff"), I'd expect each board to use its own REFCLK in the stock configuration.
 
-Maxime
+I was always wondering whether you modified those S4 Spiders somehow, or 
+whether you simply connected them with an Oculink cable. I have multiple 
+M.2-to-Oculink adapters here now, but I never got around to figuring out 
+what to do about the clock lane, especially on the EP end.
 
-> ---
-> v2:
->   - Added fixes tag
->   - Updated commit message
->   - Targetted the patch to net instead of net-next
-> v1: https://lore.kernel.org/all/20261119185016.1789843-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
-> ---
->  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index a685ce4638f61..d32d3e7b1b8c6 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -8147,8 +8147,9 @@ static int __stmmac_dvr_probe(struct device *device,
->  	ndev->xdp_metadata_ops = &stmmac_xdp_metadata_ops;
->  	ndev->xsk_tx_metadata_ops = &stmmac_xsk_tx_metadata_ops;
->  
-> -	ndev->hw_features = NETIF_F_SG | NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM |
-> -			    NETIF_F_RXCSUM;
-> +	ndev->hw_features = NETIF_F_SG | NETIF_F_RXCSUM;
-> +	if (priv->plat->tx_coe)
-> +		ndev->hw_features |= NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM;
->  	ndev->xdp_features = NETDEV_XDP_ACT_BASIC | NETDEV_XDP_ACT_REDIRECT |
->  			     NETDEV_XDP_ACT_XSK_ZEROCOPY;
->  
+> The link still comes up with the S4 driver effectively following the "Common
+> REFCLK" branch in Figure 104.5 of the S4 UM. The same figure shows a single
+> "Separate REFCLK" branch for both SRNS and SRIS. The host can supply REFCLK at
+> the OcuLink connector (pls see c588e1c9846b for the GPIO control). Since a
+> different endpoint may use that clock, I'd imagine we'd leave refclk-mode
+> unspecified in the stock Spider host DTS with the binding as proposed in v2.
 
+For Spider, I agree. Also, I think we might need to model the oculink 
+connector in DT, with its clock (control) property to enable/disable the 
+PCIe clock on the connector ?
+
+[...]
+
+-- 
+Best regards,
+Marek Vasut
