@@ -1,111 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796208037;
-	b=CwucIw8lcKoifj6SAmCAApdgRHzKiMrS3/L38lzxOwHkUXowkOcEXkKE/zQ8wj/lmM9Y
-	 Pv21VImdUL1UdMrcqp+rQQouUF0nAG/KrbYNxXgLdbpoWX+rLNaA6WQ0BKFNELGJvXBzn
-	 JVfqHEnznARH/txjTpLBnI/cJrRifASpeV8sCj2NitVjiJ8JegwtVIIba1r17i/U5vkGc
-	 /9Lu06HIM+IOn8kvJvs05N88G430GFf0d2kCUOQ7yJu0f45NSkUp5K+hxIz7qqn7EoFjE
-	 vWS0gnyUapF5vr08oxHp3DwO3b+V0TzXoAOvNyR83DEJY8KRsTN1z+9PEPpQvj/7gLw==
+	t=1796208119;
+	b=o4YZFstskXge7jecyiiPRyiSimql9qN0+iEI6aMvTBuvMLFjK7S6ACnqUSrZP9pqRvvs
+	 ARlGUERoIdf2JsZp/BExM4ZXvx0lz4m8oiCbOxtiIRpKO1IUc5rCPdjU/qKTpEtlxtM16
+	 +IUWUrxlTjdz0eZcfuVrrXWx1GApMhN7CHDPSabZvcfz14nyDWdIDKYCjJbVWfU365toQ
+	 dCRn/jehri2Y3KptPcg4hIpCZrvKtASMkUVI+k+RQy/XNASz1k21nBmBuwTh75GIS/53n
+	 txYwLjBV3e9i+B7gC9onhSR2SVJZ2OsTXHEUD/sQMRLbuIthtMrom4xMIGM+rDLJb5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208037;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=SlCO3xSEMBnni+580JEskU0jki++m5kPtEfX/9+6FO8=;
-	b=lTyuobvWeoA13i0Hnh8F5/hkkzff2I3CzZkTn0DMGzBa/KaTQUfDjiBsQiawoKlBEGXX
-	 KaU8GQUMbgBOvuoL0S9SURcywxgnp0DJjgiFA3wgM1I+X7MAi5y23n5E3/PkLDO+uC1cu
-	 jXuKSu/banyq2CmdD/BzuQ/QArG1EIhd3ca7YSGbVlIbYlnF4e6nhN3l8NTpHvjgTnoow
-	 CAP5zsHgoAdjrG5S5gsbR8fKg4P+e22DC+mU1dz77gnSZIaHDYzdHJXFGORsmopkr+Q7l
-	 IjMpYPckRhl4s9N7c5yzWvtUmdJ90GpNmbh48U6MoXQQfnhRHNsM5NgZdEwythnX0MA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208119;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=g4WJflX+VXb5phh2NYJDm4hHXT+agwyfTIRMJ891xks=;
+	b=wWv0OU12dLGPC97tmXuhjcT9fQCVvEPjYDXs2GfDHaHC6P0fwnDC5toGxu4wNyYYBZlX
+	 q2CzVBBoDQg12UnMxGV6reSHsC66I5Oq3TpSTsVAvAqRDRHlbaAlIv+D1FNLFWUAuDDwy
+	 3gP2lrJ0QglvEqEUSDsmqnVNS2Lge2020Qfp9xHJNxAseJJ6FKD0vvUvpBjuPibztihNd
+	 5Aam9Rsrsz5ddpn5I4B4ErDsGDDlZE98aGBWtcWHFWE9jRyMD9gN7QW6kG1f6SrTofwfK
+	 wG7RULhA6CkrlMloT40zwhxoIfvUERTo4YDHb2Il83xIg1I6joV8+Q7Kvr2cLTVqnMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=fJiloDm4;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=DnY2twrf;
-	arc=none smtp.remote-ip=103.168.172.138
-Received: from flow-a3-smtp.messagingengine.com (flow-a3-smtp.messagingengine.com [103.168.172.138])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HoTkzr+w;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C318606A688
-	for <linux-renesas-soc@vger.kernel.org>; Wed,  2 Dec 2026 10:40:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C318606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60824606A683;
+	Wed,  2 Dec 2026 10:41:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=fJiloDm4;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=DnY2twrf
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 9A623138014D
-	for <linux-renesas-soc@vger.kernel.org>; Wed,  2 Dec 2026 05:40:32 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 05:40:32 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796208019;
-	 x=1796211619; bh=SlCO3xSEMBnni+580JEskU0jki++m5kPtEfX/9+6FO8=; b=
-	fJiloDm4RyS7KuxLMfLDOM65fIikHK2xTfD1THuDM9Jf0j3hQGZ8jceHW1w9Jk8o
-	I79Tww0H+Pc5pc+Yg7kxQ6tiahKsBVdEst4fxoVv3dQ7bEucLp+vA69Ao2s7RTk+
-	1X5uulqUHO59F34bZBZRqQL/3T7m1N0tET2d//VltOyrXnWYiEF2G8krziEuwXUh
-	I+RatuA5Y6AzIJCwahiJdLqttqZ9KXICMsZlpOVeDACz+RPYuMKZX/eooDhPIarw
-	C6OFaMVUfnSBWiLpp9WEa4ntVz++wKeONuYnxOE2tU8qmL2XH7RkqujTczKgUTVQ
-	bQXYPY7RNkjBuJR6Z1KjcA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796208019; x=
-	1796211619; bh=SlCO3xSEMBnni+580JEskU0jki++m5kPtEfX/9+6FO8=; b=D
-	nY2twrfDSqonhbKUC+EUdt8v0epobJBtkYA26UNA5i0HAa0bGuL3V3ahmP8rRA1s
-	/dGaUelZYFv2Pqejzqb/AhU6A6nPaW/sPKv4tbCK5/ExeXJ4Fl1U0ajI/ZCUcQJj
-	30gQO4lKd3eDPDhzNrROurXVk8p+5a7ZCGJ3TFCFGlLueuAJ81CC48Id/60vdMbw
-	H/2QL+quPX/tFNCy7sR1LzhRN8yzZdPgr1H4aGmPU/nizdYzJpluKtNgVZxldDU2
-	SE4cmjIC9maXqq4r6JYHUoIOO0UqGmZI1nmY9TwKrDo4ORbNjUYGAZG/8t/pWV9J
-	UrNyQU3vAqunQZewzx+3w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796208019; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:FMBAcaCK7slzB204dQtz2tC+IZe4kaA4/3f/Xbrog1zmp9G
-	qtJLJ6SrfNtoafrk+ojmxj25ACdWf0gx3LLyNmA0BqH468TY1S9GSnrUSWDD1m5G
-	2LI5Lu+5Ny+c5RA/o2PFuI2/Y2eTazSxKD4gtF/9Uc8ioAXXW8iiVaZVlHDfKOe/
-	Wh8KPQpZhiRvSMs5Me5VISkM9IqAjNLcrbo+20Ok5yrIMzO1RH1uG3f893SvUEUN
-	EGppTaTu5zE6Zgyj5YUeVF/sgjbLmD4f57BtTGhmTCS25xmJdYn5nuqK56+ZA/hM
-	BIbaaoUYE0yekoKoZxTs4YudOAfrZVQfdtfnrxw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ht1DFNkJFZZz4Wld7e0xZ4oatmsgQqonQd3fLgAVkqs=:Qe4lUw4WB3tZH1aMAy4VPqIqpiI1IdkVh+rlo54zrH8=;
-X-ME-Sender: <xms:ivUPa7H6RxaKJZCiRZMdnaE9imenxGWKNHK5TgGWBQ8KimArgXqZ5Q>
-    <xme:ivUPazKXm5z8CFAkTpBefVJvbEqE0nFGSSYDl0X-Hqg4BIxO-2tg0A9kwNU9sbWPf
-    jpetzSJb7ZRC_eEUmKFhd7Thec9AN_ULRRxiOxo5xkyVzVjL_qmaGk>
-X-ME-Proxy-Cause: dmFkZTEcMJmWPFFjS4u2HbnEJ9xwwjAvj7KLpy4DUxEPwuLoTX6da37Y7rt5ltjIipIGB1
-    olJjbIzb1CZZ7e/i8S/pSuYGsDUJsumVB9av7QkBrwIdp2aWENuJ2u6ja9fgRwy4IxYk1q
-    ErpO4sCRRH+GaOnriXWvO0ygAkmkvXXBnbdFBQjnJINuI1L0MGihy09yNpVleMyxXID9v8
-    MB25K8HdQpnz+ZhVL6sGZ4ZipTgDVqt/NoXQ0f0BGdOhWLDTJo860blLh6oPr0mY20L422
-    PgMfwk23NDdNYDjdETDpIvgizFqpI977gsecMrhtFCZ58or8d+rLdbtj/x33m4C4mTjZUI
-    w1qkbexPqEo+2jwU/NYyVLRGEK0/GQILAMNUhAzcIV3/KbFD/sOpCGhFwrPxgpQb8mALd6
-    0I2IFgU0FsJ58hxyHt/Cdwq1uJpvf5eY+bzaQ+XWpDwYz0U64FGu+QlBpBM1J0YDyh95YT
-    /u1MxsjTX2l0oOqDR6FlA1oVLrvspiFqSPqMW7h/24y9usM4An6tdfwHtpKz83rE5cNemI
-    bRxUxjr9j7M/W89gWu+isn6BEzpptGCaLPsEIW3OXWCfeTsh25UKH1XpLi9SwA9GjSq4mU
-    SIsAx/GRplu0E5g1DTTc63Eb0Rd6OfUz1BYC+BPEigu9Fv/fy0GfpYMBC5dg
-X-ME-Proxy: <xmx:jvUPa7of6xNHB3bCqqOwZOjpl_O2pS_z5qkmC78rtXxqQo-HfUrQBQ>
-    <xmx:jvUPa1OI0CmVtozmgArDT8I4rbv02kFZxZtLqbY_nf4ET-VQOkLS5w>
-    <xmx:jvUPaxkhFEsa7Fhms5D2Ch5vyvTUo8au3aHwxSWykifsnBgeDWYnMg>
-    <xmx:jvUPa3v1v2q3b-6jRskgtqXdi-s6Y3lUXkoP5R_aIK4P5FLqIMImQQ>
-    <xmx:kvUPay-DUKw4_pVWcX1WyDq1I_biSGxMxLJbZmSuWkZjHpMucZDZ5swp>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id B005DF8009C; Wed,  2 Dec 2026 05:40:10 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HoTkzr+w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE7E21F000C1;
+	Wed,  2 Dec 2026 10:41:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796208119;
+	bh=g4WJflX+VXb5phh2NYJDm4hHXT+agwyfTIRMJ891xks=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=HoTkzr+wUnsDqpb81I3oAlMTj+6dLJ7axvtTydk2d5+TdaX/Dn/cZ+jvFINfKUjwv
+	 oZdsRiEZjceiHAnh+NxULkgLq2sjo8NUd6N8U/ieLPKUXVOa95SI4wmJyhOvZlxUHE
+	 blm6idfG8HjYzt3cDFalAuAr84rmDkZg5XdMCZau0REU1jfFcY2u5auZCVSQcMkKNz
+	 U42KLKlGli3ad4MxBsRoZNyBvcaic9OSJZWsz64Ef3dJfPXZnxYbLVJU/meA29oa6L
+	 GwdQQaA5wT70kpySM61c+0ID1GVLTK8aRrcwjNaek3MqgffJ0uPz1CKI/L3Pw1K7V9
+	 22FgbilU1x+NA==
+Message-ID: <b5130a29-2423-4f52-93b7-3a5ba81d368d@kernel.org>
+Date: Wed, 2 Dec 2026 12:41:54 +0200
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -115,103 +51,77 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AKN9Nm8pr6Uk
-Date: Wed, 02 Dec 2026 11:39:48 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Ulf Hansson" <ulfh@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- "Sudeep Holla" <sudeep.holla@kernel.org>,
- "Laurent Pinchart" <laurent.pinchart+renesas@ideasonboard.com>,
- "Vinod Koul" <vkoul@kernel.org>,
- "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>,
- "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
- "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Rafael J . Wysocki" <rafael@kernel.org>,
- "Marek Vasut" <marek.vasut+renesas@mailbox.org>,
- "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>,
- "Kevin Hilman" <khilman@baylibre.com>,
- "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
- "Philipp Zabel" <p.zabel@pengutronix.de>,
- "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>,
- =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?= <clegoffic@baylibre.com>,
- "Paul Elder" <paul.elder+renesas@ideasonboard.com>,
- "Cristian Marussi" <cristian.marussi@arm.com>
-Message-Id: <c4947487-7e17-4ef5-a782-8772b2d090ec@app.fastmail.com>
-In-Reply-To: <cover.1796043912.git.geert+renesas@glider.be>
-References: <cover.1796043912.git.geert+renesas@glider.be>
-Subject: Re: [PATCH v7 00/14] R-Car X5H Ironhide CPG/MDLC SCMI remapping support
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 02/14] PCI: rzg3s-host: Fix runtime PM handling in the
+ NOIRQ suspend/resume phase
+To: Geert Uytterhoeven <geert+renesas@glider.be>,
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>, Magnus Damm <magnus.damm@gmail.com>,
+ claudiu.beznea@tuxon.dev, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, stable@vger.kernel.org,
+ Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+References: <20261019065025.2146539-1-claudiu.beznea@kernel.org>
+ <20261019065025.2146539-3-claudiu.beznea@kernel.org>
+ <179562477303.5580.355686478965853081.b4-reply@b4>
+ <f4805e08-06ac-4668-a081-668b180422f2@kernel.org> <aw0ilS-KC-QhAx9T@debian>
+ <30b8a78e-6c0a-4c82-9992-82db173fda1b@app.fastmail.com>
+Content-Language: en-US
+From: Claudiu Beznea <claudiu.beznea@kernel.org>
+In-Reply-To: <30b8a78e-6c0a-4c82-9992-82db173fda1b@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi Ulf,
+Hi, Geert, Mani,
 
-On Mon, Nov 30, 2026, at 14:12, Geert Uytterhoeven wrote:
-> From: Geert Uytterhoeven <geert+renesas@glider.be>
->
-> 	Hi all,
->
-> TL;DR:
->
->     Describe hardware in DT, and perform mapping to abstractions offered
->     by SCMI in Linux.
+On 11/30/26 11:59, Geert Uytterhoeven wrote:
+> Hi Mani,
+> 
+> On Mon, Nov 30, 2026, at 08:18, Manivannan Sadhasivam wrote:
+>> On Thu, Nov 26, 2026 at 07:04:28PM +0200, Claudiu Beznea wrote:
+>>> Genpd should also enable the power domain before this driver's probe().
+>>> Genpd calls genpd_power_on() through platform_probe() but the clock power
+>>> domains implemented for the devices that uses this driver [1], [2], don't
+>>> implement genpd .power_on()/.power_off().
+>>>
+>>> On platform drivers probe:
+>>>
+>>> platform_probe() ->
+>>>    dev_pm_domain_attach() ->
+>>>      genpd_dev_pm_attach() ->
+>>>        __genpd_dev_pm_attach(dev, dev, 0, 1, true) ->
+>>>          if (power_on) {
+>>>            genpd_lock(pd);
+>>>            ret = genpd_power_on(pd, dev, 0);
+>>>            genpd_unlock(pd);
+>>>          }
+>>>
+>>>
+>>> pm_runtime_resume_and_get() calls genpd_start_dev(), which is, for [1] and [2]:
+>>>
+>>> genpd->dev_ops.start = pm_clk_resume;
+>>>
+>>> This enable the clocks for us and is what genpd calls on its own though resume.
+>>
+>> Ah, this looks like a broken design. A genpd power domain must power on all
+>> resources required for the consumers to work in its power_on callback.
+> 
+> You are talking about powering the domain, through the
+> 
+>      generic_pm_domain.power_o{ff,n})(struct generic_pm_domain *domain)
+> 
+> callbacks.
+> 
+> Claudiu is talking about starting the device, through the
+> 
+>      generic_pm_domain.gpd_dev_ops.st{art,op}(struct device *dev)
+> 
+> callbacks, which are called from Runtime PM.
 
-[...]
+That's true!
 
-> This series consists of four parts:
->   A. Patches 1-5 prepare and add SCMI remapping support to the R-Car X5H
->      CPG clock driver,
->   B. Patches 6-9 fix and add new interfaces needed for remapping in the
->      R-Car X5H MDLC pmdomain driver,
->   C. Patches 10-13 prepare and add SCMI remapping support to the R-Car
->      X5H MDLC pmdomain driver,
->   D. Patch 14 enables more SCMI protocols on R-Car X5H Ironhide.
->
-> Dependencies and merge strategy:
->   - A targets the renesas-clk tree,
->   - C depends on B, so both target the pmdomain tree,
->   - D depends on A, B, C, and out-of-tree SCMI quirks, so needs to be
->     postponed.
-
-Are you happy to take patches 6-13 through the pmdomain tree?
-Thanks a lot!
-
-> Geert Uytterhoeven (14):
->   clk: renesas: r8a78000: Merge debug prints in r8a78000_clk_get()
->   clk: renesas: r8a78000: Replace sentinel by explicit ID map size
->   clk: renesas: r8a78000: Shrink IDs to 16 bits
->   clk: renesas: r8a78000: Add clk_hw to clk_map
->   clk: renesas: r8a78000: Add SCMI remapping support
->   reset: Extract __reset_control_get_from_provider()
->   reset: Add reset_control_get_from_provider_exclusive()
->   pmdomain: Make genpd_get_from_provider() return -EPROBE_DEFER
->   pmdomain: Make genpd_get_from_provider() public
->   pmdomain: renesas: r8a78000: Drop MDLC name comment
->   pmdomain: renesas: r8a78000: Replace sentinel by explicit ID map size
->   pmdomain: renesas: r8a78000: Shrink IDs to 16 bits
->   pmdomain: renesas: r8a78000: Add SCMI remapping support
->   arm64: dts: renesas: ironhide: Enable SCMI devpd, sys, clock, and
->     reset
->
->  .../boot/dts/renesas/r8a78000-ironhide.dts    |  19 +
->  drivers/clk/renesas/r8a78000-cpg.c            | 254 ++++++++--
->  drivers/pmdomain/core.c                       |  26 +-
->  drivers/pmdomain/renesas/r8a78000-mdlc.c      | 478 ++++++++++++++++--
->  drivers/reset/core.c                          | 115 +++--
->  include/linux/pm_domain.h                     |   7 +
->  include/linux/reset.h                         |   8 +
->  7 files changed, 753 insertions(+), 154 deletions(-)
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+Thank you for clarifying,
+Claudiu
