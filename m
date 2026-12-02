@@ -1,51 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211024;
-	b=rxKp49UdOyp7t65VInBcRMbP8mGflqaNuSbmayDXXYZv3zsyellDVN/DJOQPxnkLbAzs
-	 yqxjUo2ISU9j6Wrba/Sq4TMfNW5odBzgZxbJsmKltufs5rhMW15rIy5Opf5tv15YuTzey
-	 17Mla+GabvoHjxVh2LgaHkfPLTkvSHiGMP82+5BJm8hGxcwK5vpb0ZFdYI1YReMxjQtEb
-	 QVOML9ShAjyuY/5MAt1nai7jPH0k2BbwGofAC2X4EnsD50vc/VgXaUedb+1CFIthCWBOL
-	 Pt8Dvo0oSfJSKrkdHmMnrAH+py7WeDaJJqlXle5ZnxurcIVd4r0/NHEUehtScqcHSOA==
+	t=1796212519;
+	b=olN/ox+7JSEe49KSwTzgNror/kO990Xjfh2fV/e8RwjKxiF9qp50ulipvos3vMvLUVxr
+	 rZ0i7goK/qmWIp36PUCAVJ+6yqgw6qnTEkrgOg5Q4nZPdWp395tTNlZsnSb951tyJzAR1
+	 4+97Dg6P4lTILYqQEzvyIUjtdUNNFjJFAMo702eTTb/7hxC/hNFinH/vaV8vQi/7/whMP
+	 Nf6pj3AyXj9EppP75zd8cdG/Kjz1RwtPIGJwGZoCAZVXk9FFzM+WEl/uf2IABEXrHfZAZ
+	 ReUxfRp5kDtXOeE/z2+rI6Db+xbmYBpVpmPtgB2S4tfR7oleHEGJ8OyL5TrC2Cirm9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211024;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=QuwO0s8BgVexfuluFVKgHtSb7ChcXJgSOVeOyiQislQ=;
-	b=vMyVY74PxSXbbpNaydoCgs/JB7G/xcHH3SBKFcRkKkDBzENG1TJPfN2SHj7bw5xdypcL
-	 3nWctQ8eYUga4C/dW8eYBbot7idaIzRIAKXTDEpQDLYI/OSdMj5qmxj+egkVz8Jvlgkbk
-	 CjzzHSVMKjBTE4OVXgW8C6r7wNryjrYcCJStDb+QJPgbK0uMy/r0StblAzXRG8QfCYAhz
-	 qsSnn+TUJaMB+UOr8nNcwtvNgtYRsDT1MC7g9qorTcpYYcpx2TCCzouxxyaY4Hp69kDhp
-	 E0nropoLFZgpctXR7kHU57yHOYgFiy6111uIqtH2G7JzQ6QTxbAySTlR77EiKkvzK0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212519;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=3HvlnIWK/mXGSOPBvlbGEtx2wqoP4czMhk6Z88HNQ7w=;
+	b=vUP6hu2JgFQV7iGqE8GkmI9/mxNEavSfyOsynIrBMaQIw4/qJrjLmapZ2efrnbE2vnQB
+	 yI6lCzW8lE51CedpkB91brVqiYIHzZ1VKRs948ciPPvErfMmpe2ceut7fEdz5wNuB9EEm
+	 P9v9x4J4iqUkgS+qqEDxzxxLvfWBeouNIu9gGW6pav/K3zwl1UMN1BYgCyP4i17+ExrOX
+	 infiPjP1m6wlhWRkuVkQb+zPxkBG5uvUto6Epi6opNn46tlzKVB4I0N4JxeYbS+LKDOWz
+	 BYjB5w2o1h+fgXwpnymUHdsbPez5eCndqGuRqHWcuW+B5nhVBLqP2mlC6kbeX+4CM0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Es9s1SQb;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBLlioi+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB0B8606A329;
-	Wed,  2 Dec 2026 11:30:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB0B8606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F64E606A31A;
+	Wed,  2 Dec 2026 11:55:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Es9s1SQb
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 56d4c0588;
-	Wed, 2 Dec 2026 19:30:19 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: tglx@kernel.org
-Cc: radu@rendec.net,
-	prabhakar.mahadev-lad.rj@bp.renesas.com,
-	linux-kernel@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Subject: [PATCH] irqchip/renesas-rzv2h: Fix potential stale state on probe failure
-Date: Wed,  2 Dec 2026 19:30:18 +0800
-Message-ID: <20261202-85cdeb22ca-irqchip-renesas@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBLlioi+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 689F31F00919;
+	Wed,  2 Dec 2026 11:55:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796212518;
+	bh=3HvlnIWK/mXGSOPBvlbGEtx2wqoP4czMhk6Z88HNQ7w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=oBLlioi+kZeI6TfaGi6Wjrf8iXYvUg4hvZLKOd7tqLFOXrZyV6Tt+Cgg9jQfk2KJf
+	 X5fzq46HurThshM8jubxhNq71SRyZeRx/jZpLSoVo75EA0VBHIT2xKDhFqW/la1zDz
+	 bvXN7oq63QLty9Bt0WfFoOfBEbhTQn7+33jQYcvO2quX5hFdP7g19usUuK/ghFAk4V
+	 dX6JnQfvEozzQCZuUiNZi6HMEOEZEu42LiPUHSo3+vjHQD/1jMf4IcoBO5dGQyI2RX
+	 8NSNwHyeyW4nwOVqPtDVu8VZNth8Vl/Xi4FTAWnNL73YYdsXDtWSCjn7B5t/2F6N54
+	 EeIt2QrrL8Zpg==
+Message-ID: <f00374bc-e734-4341-a84c-f496ca5d5c6a@kernel.org>
+Date: Wed, 2 Dec 2026 13:55:13 +0200
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -55,99 +51,69 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa236850f7503a1kunmbf6c278f57fbb6
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTkhOVktLGEIYQ0tPHU9NTVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=Es9s1SQbOJhBVz/k94PJfbqh5m09pRcNXBqFR0VrkJZlHHVC+ieteWz26drr1UNRasYyjyj3017h0A+6GCCdRtpfVoeSUmbomFobzFiJa65fRWORH6d4UFfgRTT1r5tzuA7FFb52HGS0TUwTjqZA10zebLHZtPb/sWPt+cliP7c=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=QuwO0s8BgVexfuluFVKgHtSb7ChcXJgSOVeOyiQislQ=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 05/14] PCI: rzg3s-host: Initialize the IRQ domains
+ after the IRQs are masked
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: lpieralisi@kernel.org, kwilczynski@kernel.org, mani@kernel.org,
+ robh@kernel.org, bhelgaas@google.com, p.zabel@pengutronix.de,
+ geert+renesas@glider.be, magnus.damm@gmail.com, claudiu.beznea@tuxon.dev,
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org,
+ Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, stable@vger.kernel.org
+References: <20261019065025.2146539-1-claudiu.beznea@kernel.org>
+ <20261019065025.2146539-6-claudiu.beznea@kernel.org>
+ <179562538809.5580.13436039230126479202.b4-reply@b4>
+Content-Language: en-US
+From: Claudiu Beznea <claudiu.beznea@kernel.org>
+In-Reply-To: <179562538809.5580.13436039230126479202.b4-reply@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-An IRQ setup failure releases the managed controller data but leaves its
-domain and syscore callbacks registered. Partially created IRQ mappings
-also retain controller pointers.
 
-Dispose of each mapping after its managed handler is released, then
-remove the domain. Register the syscore callbacks only after IRQ setup
-succeeds.
 
-This issue was found by our static analysis tool under development.
+On 11/25/26 18:49, Manivannan Sadhasivam wrote:
+> On 2026-10-19 09:50 +0300, Claudiu Beznea wrote:
+>> From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+>>
+>> The IRQ domain initialization requests the interrupts and installs the
+>> chained handlers before rzg3s_pcie_irq_init() masks the controller
+>> interrupt sources. An interrupt left enabled (e.g. by the bootloader,
+>> or latched from a previous controller state) could therefore fire
+>> before the controller initialization is complete and be handled on
+>> half-initialized state.
+>>
+>> Move the IRQ domain initialization after rzg3s_pcie_irq_init(), so that
+>> all the interrupt sources are masked by the time the handlers are
+>> installed.
+>>
+>> Fixes: 7ef502fb35b2 ("PCI: Add Renesas RZ/G3S host controller driver")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+>> ---
+>>
+>> Changes in v7:
+>> - none, this patch is new
+>>
+>>   drivers/pci/controller/pcie-rzg3s-host.c | 31 ++++++++++++------------
+>>   1 file changed, 15 insertions(+), 16 deletions(-)
+>>
+>> diff --git a/drivers/pci/controller/pcie-rzg3s-host.c b/drivers/pci/controller/pcie-rzg3s-host.c
+>> index cc985020d962..94345d6f0bee 100644
+>> --- a/drivers/pci/controller/pcie-rzg3s-host.c
+>> +++ b/drivers/pci/controller/pcie-rzg3s-host.c
+>> @@ -1418,7 +1418,10 @@ static int rzg3s_pcie_host_init_port(struct rzg3s_pcie_host *host)
+>>   	return ret;
+>>   }
+>>   
+>> -static int rzg3s_pcie_host_init(struct rzg3s_pcie_host *host)
+>> +static int
+>> +rzg3s_pcie_host_init(struct rzg3s_pcie_host *host,
+> 
+> This split seems unnecessary.
+This is here to avoid "CHECK: Alignment should match open parenthesis" from 
+checkpatch.pl and at the same time keep the line 80 chars long as previously 
+requested by Bjorn on this driver.
 
-Fixes: 61adc4813d67 ("irqchip/renesas-rzv2h: Add CA55 software interrupt support")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
- drivers/irqchip/irq-renesas-rzv2h.c | 28 ++++++++++++++++++++++++++--
- 1 file changed, 26 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/irqchip/irq-renesas-rzv2h.c b/drivers/irqchip/irq-renesas-rzv2h.c
-index 806be528b6d4..d9b9d82e44c2 100644
---- a/drivers/irqchip/irq-renesas-rzv2h.c
-+++ b/drivers/irqchip/irq-renesas-rzv2h.c
-@@ -793,6 +793,16 @@ static irqreturn_t rzv2h_icu_swint_irq(int irq, void *data)
- 	return IRQ_HANDLED;
- }
- 
-+static void rzv2h_icu_remove_domain(void *data)
-+{
-+	irq_domain_remove(data);
-+}
-+
-+static void rzv2h_icu_dispose_mapping(void *data)
-+{
-+	irq_dispose_mapping((unsigned long)data);
-+}
-+
- static int rzv2h_icu_setup_irqs(struct platform_device *pdev, struct irq_domain *irq_domain)
- {
- 	const struct rzv2h_hw_info *hw_info = rzv2h_icu_data->info;
-@@ -815,6 +825,11 @@ static int rzv2h_icu_setup_irqs(struct platform_device *pdev, struct irq_domain
- 					     "failed to create int-ca55-%u IRQ mapping\n", i);
- 		}
- 
-+		ret = devm_add_action_or_reset(dev, rzv2h_icu_dispose_mapping,
-+					       (void *)(unsigned long)virq);
-+		if (ret)
-+			return ret;
-+
- 		ret = devm_request_irq(dev, virq, rzv2h_icu_swint_irq, 0, dev_name(dev),
- 				       (void *)(uintptr_t)i);
- 		if (ret)
-@@ -844,6 +859,11 @@ static int rzv2h_icu_setup_irqs(struct platform_device *pdev, struct irq_domain
- 	if (!virq)
- 		return dev_err_probe(dev, -EINVAL, "failed to create icu-error-ca55 IRQ mapping\n");
- 
-+	ret = devm_add_action_or_reset(dev, rzv2h_icu_dispose_mapping,
-+				       (void *)(unsigned long)virq);
-+	if (ret)
-+		return ret;
-+
- 	ret = devm_request_irq(dev, virq, rzv2h_icu_error_irq, 0, dev_name(dev), rzv2h_icu_data);
- 	if (ret)
- 		return ret;
-@@ -901,14 +921,18 @@ static int rzv2h_icu_probe_common(struct platform_device *pdev, struct device_no
- 		goto pm_put;
- 	}
- 
--	rzv2h_icu_data->info = hw_info;
-+	ret = devm_add_action_or_reset(dev, rzv2h_icu_remove_domain, irq_domain);
-+	if (ret)
-+		goto pm_put;
- 
--	register_syscore(&rzv2h_irqc_syscore);
-+	rzv2h_icu_data->info = hw_info;
- 
- 	ret = rzv2h_icu_setup_irqs(pdev, irq_domain);
- 	if (ret)
- 		goto pm_put;
- 
-+	register_syscore(&rzv2h_irqc_syscore);
-+
- 	/*
- 	 * coccicheck complains about a missing put_device call before returning, but it's a false
- 	 * positive. We still need dev after successfully returning from this function.
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+Thank you,
+Claudiu
