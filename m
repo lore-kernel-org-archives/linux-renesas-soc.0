@@ -1,77 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228404;
-	b=q0Ty6VduRveKMytDk21Nt+kx6CiPpQmbrJrvLAuCL58WkFZCzHJ6ggc4YPzA1Sk2bZza
-	 FdzyU05E3N4HbJlMSFI6CHlx9UmtGSxbjkWnKGGoPtdsEhe5hXevo0xHt0mNgGvDp0w7P
-	 jQ4Kt4RR6jCL2pDWuLKDGegs3CQLaHcPeSJj6chaTb5oPq7qROmLK6FfuwWgV72BHGKpr
-	 lum6r/qomSavD1YnIcjLDf2iAmQy/rJt86WHo/KcA33NlodCSNtJRZTevfy/kman7RNJY
-	 0u1MCSYpFRxMUtRQvP1urXufQRLqbswUyUn2DncJA6Yt1A9aXeG3gAnORFjuFEZa8HQ==
+	t=1796228641;
+	b=nN7Fkx0tNyatebgoq0HBJF3nF6a1OwD7Pvi6wh/vDZq4Temqm6ohCKFfj9ZLuq4WJPxU
+	 lqfIqEgmfEFBZHujSybsI8MYETxE1jYG/Xwwdf5wSEUspKywlfALjwPU3EIKir6rGp8QS
+	 bkQ1VPCIpUIuhqehkCuE6SXg9kJkaIKXVIRG8kTCKmPbdAjhIjbTvF4vohVY+KQE40mKF
+	 08hIPB+V9kbJh9m9YfRBbQqG3miNzsgGu22PRx4XYkafVlPtG2WIHaeKAd4Tg49Od3zqj
+	 ksJhDFBnma+gU3OzeAgkc7BgD2OK1WPDk40IQK71e+keXRpmevEcWGNEKI/okJvH3tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228641;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
 	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type;
-	bh=RYBW/0qT5gsSVT57rPturEhLPcin6bg7fir1hBPW7Uw=;
-	b=ynhC0jYwxQvyKseufGbuQYI9E2yKA76e9u8YF6Tbn/Ht0Fjqtj9wVWW18eMUCJQvTpMe
-	 Qn/F8ty8N4cp/1l1D4Y5JJDjjyiRp1RuMVHkeK5ORr5QrXbTlgv0sVoJwuP1U1PwVhGfX
-	 v80Jxg6o+6i7BZOlrnRlrq281GOBSe4rI7pcHvnM3lXfxY71fxG3yllPByRhHL8LEWAVH
-	 LR0h2jtoCs+C7YU1sG+pdWCI1IJEislF7pp2y/aj2JvUAXSjlpQKyRRczC78WTm9iu8bC
-	 DtCsi4ALeAN1b5L0v4J65ywwrFMXDHwF0ECLN0vt32hfVX93uTxj2Dpep+KZDvZs5OA==
+	bh=7gIWfH8hvPP7Iu5Rolb4KTUZQCi9VaJurtasPD8NyPM=;
+	b=Asb52+bMjSgE16XOM9JGjPwA0DX/CniNioUM4po/oe658bBsV7DtOB2aJzFuYIqc5jI5
+	 w53VY79lb+aarHULWJG3FqqtE5aX3DUeFyKxYuGo7w+VH0FAnl+qQc5LKD2LOFn0un8I9
+	 weRX11ihmvRplMw4zxcdohJPo+/3qGinxGeXb+5uIR42Df58MNGXj9t3dhz7yMF1s9DeJ
+	 Mzbu1d2vcNUMYOQbJxp1/ux0TudrFoKnKeBPWRbKZGb8R51sypY2CW/JhZPgrLSybYRHG
+	 HwUMQSwZw7B+ActXcHISGbMgBz9kUnFFz5TvK5jGdo0H1x+ZwxPT/z+klzOkfQARfcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=linux-m68k.org;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.173
-Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
+	arc=none smtp.remote-ip=209.85.217.44
+Received: from mail-vs1-f44.google.com (mail-vs1-f44.google.com [209.85.217.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D27A0606A32D
-	for <linux-renesas-soc@vger.kernel.org>; Wed,  2 Dec 2026 16:20:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D27A0606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E009B606A323
+	for <linux-renesas-soc@vger.kernel.org>; Wed,  2 Dec 2026 16:24:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E009B606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5ee3e658c72so7185188e0c.1
-        for <linux-renesas-soc@vger.kernel.org>; Wed, 02 Dec 2026 08:20:03 -0800 (PST)
+Received: by mail-vs1-f44.google.com with SMTP id ada2fe7eead31-7d88baba78dso4011904137.1
+        for <linux-renesas-soc@vger.kernel.org>; Wed, 02 Dec 2026 08:24:00 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796228403; x=1796833203;
+        d=1e100.net; s=20260707; t=1796228640; x=1796833440;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=RYBW/0qT5gsSVT57rPturEhLPcin6bg7fir1hBPW7Uw=;
-        b=BIpVvY40j2Bnt0LC309uFeNSnP1IDnEz8fvfMqRtE6bs1NySLRyRQQgZsP+60j7mob
-         CYQLOaiUPXnj93sxB43d43RKnMo3EoqSWj24J7H6qcDxZK1zHlDu+hG5bb2EWOKI25g+
-         RHntQrg0k6ySnz7jZfpemArZbMM7KVFiZhw5HvTMhcbhxALRYbKf4o4hH0rOhPwTP1KP
-         igKuveR2BmRymngKU8lLRTqGT+4VV6lK3wa3vyPZXOgZ3H1rYJKkN4d7ofhdi0FuNm4N
-         yNRFXJzXQIE1oY7dcQ8FTuaNMo0nnvP/GzZibGtjpytesDVvGipb9QQFWZSCQxOzUtwF
-         ylIg==
-X-Forwarded-Encrypted: i=1; AL+hErG8gzcJaZNuVDBsVMyE6CuJxct3htabee2Y6Y52KwiLNir5Gj94nQ1+DYPpOCYJmwoUnoCJ3Yfu37hnvmhvLn0Tfw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+VMyk7PfFB/ks+DIUgdliuCQ4oqZEmUrgz4rfBuWX+AFguQns5
-	zeDatOv+CX1VRKpwcC5/jDP4yitcAtzcsMiC2FiwAXjrCDZKjyJNTyBla/DoQut9
-X-Gm-Gg: AZFdTZd5dV3UwMCXACdOy/llVlwwllYePvhrgTZukYhx9xDOt8D0FkNb6f/wCniNR0N
-	Vm7dIKZYcP4/yoIZZTbz2iJ/5th1mlfYW9XwSzx/poyK/WlzCgzAFXoon67M1kLqp7cMS5+aF+Y
-	ScHQe5rBZzFWXBzREtCreQzeZB5sJr2mW1KcVz8DfAnMk3Ui1v7ZiOMunnOkVuRq1WiHapSVgKr
-	SY8u/io1g38aKJz3AK+EYn0cqC1q8IuGH1AXidH4f3oKq+PpqdPueHpRkweMgRvLEvKswe2jAFJ
-	4otnh3KtIPDzedQ7Yf2lAQccFiPGuk+PynBofeOE8lD4SE4iojPGx/uUnG1N4aXEiU0FRqgC1Ws
-	qWiGctu7Hf9P/yxb3AKWA2YbxGKjgflZklsGc8hPQTdF1Wkkl5J0EZaun7ACPb2sE/cVGT42iTb
-	sgVnUIHJXKdtS1fiadTop2iT3I7IyYkIPyDRxYGFZPSQ5ZMHUfBu6Si55h30z3BjXeNeMWnK713
-	JiHu16WQKCmnUladg0349uj2L98f01u7H5VeZUJDBrn/nEAogCdKjr+jrRM2WIE81FnW1ckRClB
-	wYqW0qLZfShJMHW24BcJyk8lb0W5v22xa7mW6UeDzkjI8kaFZzUeNtxz7u8gstY62UloRvU8/3P
-	oMQ==
-X-Received: by 2002:a05:6122:288b:b0:5ec:d5e1:ee47 with SMTP id 71dfb90a1353d-5ee8aec1ab3mr31493295e0c.5.1796228402634;
-        Wed, 02 Dec 2026 08:20:02 -0800 (PST)
-Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com. [209.85.221.173])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5ee8b555147sm39520463e0c.6.2026.12.02.08.20.01
+        bh=7gIWfH8hvPP7Iu5Rolb4KTUZQCi9VaJurtasPD8NyPM=;
+        b=WaG6BQNHQtxie8Wg/dgZFKoVpKcF7oh0LHUvR3RMY8shco4u+PKMZZOBbWrrnQhTCX
+         ElC9+ti17sxVHmijxYAGM9NpZtAETAb3GXBVLJm5SNE42X5FxsQgnoiKvONB1p+Lzv1k
+         ITLsnom+gK4ilwclxCEYi5nY2Ds/KStB4jm6SL8RL6NU0wWfi42Cr7a3nFpDBUItBRCw
+         DZCnHUFaQ4+Rt++wWCKqXTTL/g+v1YbbfAZI2bPJEzQBW1JfgrEu0EIMS67J8DlvQ7C8
+         xt2j+B99g1G+1TJ2rcHZTMtkO/b1p48uV6Lii6WshxhffR9ZAe4MT4duP2uS+J2+tiQ7
+         OW0g==
+X-Forwarded-Encrypted: i=1; AL+hErFEGay8mhpTAWiakd2/xzTueqSs/GskrsVkgeKWexk3iIg2XWdUASsbeiQG52hGZCvia9XN9aPmaL5bPCBIKSsp7w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/0lgUskAKvzZX9xQ8xy4rnJ+m2s+5Q6pSb/pDcMyZ0gpwDw5il
+	oRqna2ntnsokCsFrWkGZh9i1E5AmPeQWoM6u51UWD6/LZuB2jtQtuah5mV4Xw/L0
+X-Gm-Gg: AZFdTZfsjgKZ+jCC7tZu9VtNixLn+SmxE4SwMfXHWIjkrsZB50H9bbTRQ/gqWAxEYIU
+	iyokFk4aMbrledbVIxuC+A3nWBBT5AleXFTQx9N/aVT3jCywLOB3og7YF7XTThdbTB1l/QGEbZs
+	8SsMXdlEF/NyjRhQ8Izn9Cxw5GXaAA4gZ9FOrjatya5xU8y5MBEKwvjqfyGKyJTJAR0yyTRsyLn
+	RgkTt5IXKhd5okqJf/Vi00JzvEAaamrNTPBrKuwdWvYjtI9TaK6H8847dxjK4PrbPVXmnLjfwqa
+	qJqrZ0fOOHJ3YijKj7oWlx/N/Bj1wHXlobDArI2VElnkxSUuu90I1Zxe+a0IFIG9ALiZXWtO1jW
+	bT4LuGwmkrwKWv5r7bY/S09xO9P6e+TumR9KS/GvfB3XPZbEs4Oiv7v9gdrwy7iOtsGFz5/QJny
+	XD0yR+o7gxk+M7t5wpqWEJltoBQml0Isrv6QzwYre4XVia/xmz5vYLBYOoLGOEmCWnDjt/SBhuG
+	4wUREJHOD0+tqty95z75x85MB3f/H4E6bLEuakkqGO7c+4PoWMC9ZVqXMPgD5yqQ7LsyIwH9LCV
+	FhoJHIwfB1KggJTnw8A2t2xu5cZ9Ik1fOdgr+gnOn4/ycNOAXNIksk5cq5R9NKg2Xw==
+X-Received: by 2002:a05:6102:3911:b0:7d2:9cb2:88 with SMTP id ada2fe7eead31-7d7396948a0mr25541974137.32.1796228639833;
+        Wed, 02 Dec 2026 08:23:59 -0800 (PST)
+Received: from mail-ua1-f43.google.com (mail-ua1-f43.google.com. [209.85.222.43])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7d6e7f3d819sm42855387137.3.2026.12.02.08.23.59
         for <linux-renesas-soc@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 08:20:01 -0800 (PST)
-Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5eac319a6c2so8883139e0c.0
-        for <linux-renesas-soc@vger.kernel.org>; Wed, 02 Dec 2026 08:20:01 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEAlOqflP6BSdgk+3hhL8W34Tmfe/yhKsftEdPRWlNLt0HIfQGeARb8506ZrbIb7C3v2DMg3rSuk26fVFKO3GOujA==@vger.kernel.org
-X-Received: by 2002:a05:6122:3c52:b0:5ea:e179:326a with SMTP id
- 71dfb90a1353d-5ee8af0e017mr27488647e0c.12.1796228401302; Wed, 02 Dec 2026
- 08:20:01 -0800 (PST)
+        Wed, 02 Dec 2026 08:23:59 -0800 (PST)
+Received: by mail-ua1-f43.google.com with SMTP id a1e0cc1a2514c-99b49d6a5caso4146222241.2
+        for <linux-renesas-soc@vger.kernel.org>; Wed, 02 Dec 2026 08:23:59 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFaUmSrEPvCFbrQyz4XOpZ4sQYCm29wUYF7B5GdWPfu8zM5E2R8mTJC2JXodSsTDgRimz80hQzMfPTX3/IUZn88eA==@vger.kernel.org
+X-Received: by 2002:a05:6122:546:b0:5ea:e196:272b with SMTP id
+ 71dfb90a1353d-5ee8af58aacmr27461533e0c.19.1796228639056; Wed, 02 Dec 2026
+ 08:23:59 -0800 (PST)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -81,14 +80,14 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260929124829.237997-1-prabhakar.mahadev-lad.rj@bp.renesas.com> <20260929124829.237997-2-prabhakar.mahadev-lad.rj@bp.renesas.com>
-In-Reply-To: <20260929124829.237997-2-prabhakar.mahadev-lad.rj@bp.renesas.com>
+References: <20260929124829.237997-1-prabhakar.mahadev-lad.rj@bp.renesas.com> <20260929124829.237997-3-prabhakar.mahadev-lad.rj@bp.renesas.com>
+In-Reply-To: <20260929124829.237997-3-prabhakar.mahadev-lad.rj@bp.renesas.com>
 From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Wed, 2 Dec 2026 17:19:49 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdVGrokudqa=xrKH=c8gS-yQ6ZT+M1pL9MpyEtD4Fh4EOg@mail.gmail.com>
-X-Gm-Features: Aa3M54rDJs6uQxMtPscoTdnUDSq8OwonMS6-D4pLEVGrzgyEurR7s5I7gSZKZ4c
-Message-ID: <CAMuHMdVGrokudqa=xrKH=c8gS-yQ6ZT+M1pL9MpyEtD4Fh4EOg@mail.gmail.com>
-Subject: Re: [PATCH 1/4] arm64: dts: renesas: r9a09g057: Add ADC node
+Date: Wed, 2 Dec 2026 17:23:48 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdUCfhgLT19hyARVdQMkpv-=5ULPpaG4=631NXDoYxCz6w@mail.gmail.com>
+X-Gm-Features: Aa3M54pghTErl44MDbl5_4PcQka_GjKHxrf99C-3QPYwU0jt60U2X6sHTuCNehw
+Message-ID: <CAMuHMdUCfhgLT19hyARVdQMkpv-=5ULPpaG4=631NXDoYxCz6w@mail.gmail.com>
+Subject: Re: [PATCH 2/4] arm64: dts: renesas: r9a09g056: Add ADC nodes
 To: Prabhakar <prabhakar.csengg@gmail.com>
 Cc: Magnus Damm <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
@@ -99,15 +98,44 @@ Cc: Magnus Damm <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>,
 	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 Content-Type: text/plain; charset="UTF-8"
 
+Hi Prabhakar,
+
 On Tue, 29 Sept 2026 at 14:48, Prabhakar <prabhakar.csengg@gmail.com> wrote:
 > From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 >
-> Add the ADC device node to the RZ/V2H(P) SoC DTSI.
+> Add the three ADC device nodes to the RZ/V2N SoC DTSI.
 >
 > Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-i.e. will queue in renesas-devel for v7.5.
+Thanks for your patch!
+
+> --- a/arch/arm64/boot/dts/renesas/r9a09g056.dtsi
+> +++ b/arch/arm64/boot/dts/renesas/r9a09g056.dtsi
+> @@ -626,6 +626,150 @@ wdt1: watchdog@14400000 {
+>                         status = "disabled";
+>                 };
+>
+> +               adc0: adc@11c00000 {
+
+Please preserve sort order.
+
+> +               adc1: adc@11c02800 {
+> +                       compatible = "renesas,r9a09g056-adc", "renesas,r9a09g057-adc";
+
+> +                       dmas = <&dmac0 0x25b5>, <&dmac1 0x25b5>, <&dmac2 0x25b5>,
+> +                              <&dmac3 0x25b5>, <&dmac4 0x25b5>;
+
+
+> +               adc2: adc@11c02c00 {
+
+> +                       dmas = <&dmac0 0x25ba>, <&dmac1 0x25ba>, <&dmac2 0x25ba>,
+> +                              <&dmac3 0x25ba>, <&dmac4 0x25ba>;
+
+I can't find the MID/RID values for the second and third instance.
+Largest DkRQ_SELn value documented in Table 4.7-22 ("DMA Transfer
+Request Detection Operation Setting Table") is 0x1b4?
+
+The rest LGTM to me.
 
 Gr{oetje,eeting}s,
 
