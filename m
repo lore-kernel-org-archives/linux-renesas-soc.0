@@ -1,49 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298606;
-	b=PxnCBxl/L062BIYjp4FaQunTe+KFYY2XorlRVNI2mG4oIu4y4FnFVokSdQNG9ikwPrdo
-	 HbVu/oHfbZg0Ug/bRjYBhK4MUyWUqYeTOnt/DLvcCQUcw+mul/4u7rvjYQu2hiYti15rz
-	 ir41WvkmBav1M2C0cREXVF41qVb7P3iKjpYAwf0FE6H2QRKHBMMU2KNQFlsEzZ/3mRiVs
-	 BUkgVVmCC+XkKfhIpwMzXsL5yEDp3EdN3kkkG+b3x3cvA/VA+1bwqtKlpkLq4FZC8M6YO
-	 wxalo30QRQ6nij8QVlLO3RdvPlkXNOCxItAxSgNJTyMeBuHAxIRsmDRwOiq1avT3WRA==
+	t=1796300019;
+	b=SxPTm6GJ1CHtB2RpMvnjqX/dM5hQgQqoMw5Va1AyFidXMsuYI5NPC5kXoQs7bQLOZyJn
+	 P2X/Au2qEMHU/1FFGL6sb76AeeCIrWNQ6hozQOlMrD1dBhy6PEoeySpT6rWhLMSFOsO8w
+	 7rNbWzwhK+IZW5AYhujCNV9mL3iqdwV4ui5kFHg8ZBs6mD/LnhGMR86aN4qMVO3wOdGcN
+	 5uocfX/XVWAdgZj4pMQluETRBlZtDB+kEdXjVtU35miJkcRGLZgrP1ry7NKYpkB9lutkn
+	 piaru1H8wazBTJs75WOxrsnGYeAekpDecvCz6W4z7HaiLZZPZ2R/Cq4FP3tdGKyDJNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298606;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=QTfNW6PVuM1n9dVFgUH2FMIbbFnEoTyRoR6vHVRoB4c=;
-	b=LdOH5D/EE8hqdIVvw9s3vltUPBf4ANlRY3XGVG+FwSqg0HU96iIXYPmDDsQMaK4oWK9U
-	 wl/DnUq24xRAoanPGfsCHBcJxZ2bRB7o/vYOKUQXMJsfg0cX/fWMBgZUHZllDfr3K3125
-	 EeSeZWiAWQxa07b8wmpwVow2qIlI70Tp7a2fSspNduNgsWVSRrz6gR9nv6ImmAGEc0vG2
-	 zhHYAm90zqUfZLS9SkBZJ7XlcfxGzje/DGpJs5NUMGrNdER59X4U3Hj3R5InX2Yjl6yHI
-	 ZEWKH5fsG2wsgAgZ/CsWS/Br/9X70V5Bpykj5JwwtHnxfiQ5CLy9KCxw8BiZhP2PtGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300019;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ajzHNE2APO5UqPcPfiGHZZP7gPHYRH78AQh9PefCK8U=;
+	b=gsRMG2EHl4EhzD/CCoa7TMZDy3KTJ1KG9N3MXO6t3IilgkSLH4LAZYKAaW/M98ncoPq4
+	 JMFdv8S0Cs7T9rIZc2YajG5BTKqNbBBpVRtMSlXlMX0BNLmOANw9+z3MSx7bRqOQypJCP
+	 5slXeqcnj11G0A6DCCnIc0AKPrer1ximwl37D5pouTrgtomeXrYRqTJz+2bf0mV08vun/
+	 sk27EqeXcChaeF5aYJkIbLjUs0SSFGeX/8uxyMzUnkQNi7vBiicbDb8m2rI0i5MDwQg/k
+	 xg8lxXYjLWj8BEps9C4+nPtBUdB9gdJBTuqE+HYebQewST6yGc5zTvAGW3+jETI2ARA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNeXubAV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=kzsFeVWS;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A418D606A322;
-	Thu,  3 Dec 2026 11:50:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4236B606BCED
+	for <linux-renesas-soc@vger.kernel.org>; Thu,  3 Dec 2026 12:13:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4236B606BCED
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNeXubAV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CE231F000C1;
-	Thu,  3 Dec 2026 11:50:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796298606;
-	bh=QTfNW6PVuM1n9dVFgUH2FMIbbFnEoTyRoR6vHVRoB4c=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=iNeXubAVrf+5Uwm4ADZAj9ew4jwrKdhE+24DQD2glFLJBI3YQpbBq0YYuSuoM4ewz
-	 qXah4mdgeoVZQv52SKyxApD9NvWO1HqeCZeyzbM2HResA+oWBWDIvUYOnJiKLSd/a/
-	 FIG+wkIs7isK42WlNY2sE9nh+MgE3TvuvEBB+pyHCuNzMqJMUg8ROHUxdYAqdFAH4M
-	 n6AlrnWlXxmh5+Eap/oR2nVMXlMDzKPzReKTGf0x2kp/Zpo4khuaHBddcDrMC6MMQs
-	 Py6Vcb5jZEB5Sapv5maIO5JCQ1tFrqrBBd0/gMibSDOUgXkvGy78WMNBXF9+W9udPd
-	 uQZItz0cRX3Qw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 7186238068C0;
-	Thu,  3 Dec 2026 11:50:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=kzsFeVWS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=ajzH
+	NE2APO5UqPcPfiGHZZP7gPHYRH78AQh9PefCK8U=; b=kzsFeVWSHjB2/rxTjRRI
+	kXSaoUHLRqlKFg3PSZgcl14+z/06nLsIkK5D2GETQhJjZE1xvHpcDJ9+y7vPF1Kv
+	DxEyrE8oqw1WwhV88nxRmemF5h6uEnE8e9Nurfg5guV8swzsKGcqq6gg/EOROWxp
+	TCGhE0t0f0JEL7lXPqRVEbUe6nlmkbDvELfUB+y/gGAVP0kn5ipkflqTm2tzPXbc
+	gcj7s0HEMqIfD0q5snxuDdy/wW8z5X0wju4r+x0UeIP7wKijZyKWr6AAIip4T38S
+	DpOG2mzd58QtNGhnveyMxMOA7g3IRAxndXT0BCnZhcblCKkl8VC5IB4nhP1DtaFj
+	Mw==
+Received: (qmail 273731 invoked from network); 3 Dec 2026 13:13:33 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 3 Dec 2026 13:13:33 +0100
+X-UD-Smtp-Session: l3s3148p1@U6QwsLlhO4ZUhszu
+Date: Thu, 3 Dec 2026 13:13:31 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: linux-renesas-soc@vger.kernel.org,
+	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>, linux-i3c@lists.infradead.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: i3c: renesas,i3c: add R-Car Gen5 support
+Message-ID: <axFc6yjgw9IR9ehe@shikoro>
+References: <20261201095257.4446-4-wsa+renesas@sang-engineering.com>
+ <20261201095257.4446-5-wsa+renesas@sang-engineering.com>
+ <aw84UZfBtDJ1j15E@lizhi-Precision-Tower-5810>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -53,50 +72,25 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: stmmac: Advertise TX checksum offload only
- when
- supported
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179629860525.2558949.16644116840572287577.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 11:50:05 +0000
-References: <20261124132802.2003605-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-In-Reply-To: 
- <20261124132802.2003605-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-To: Lad@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org,
-	Prabhakar <prabhakar.csengg@gmail.com>
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, vinschen@redhat.com,
- netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-renesas-soc@vger.kernel.org,
- prabhakar.csengg+renesas@gmail.com, biju.das.jz@bp.renesas.com,
- fabrizio.castro.jz@renesas.com, prabhakar.mahadev-lad.rj@bp.renesas.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw84UZfBtDJ1j15E@lizhi-Precision-Tower-5810>
 
-Hello:
 
-This patch was applied to netdev/net.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
-
-On Tue, 24 Nov 2026 13:28:02 +0000 you wrote:
-> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+> > +      - items:
+> > +          - enum:
+> > +              - renesas,r8a78000-i3c # R-Car X5H
+> > +          - const: renesas,rcar-gen5-i3c
 > 
-> stmmac unconditionally adds IPv4 and IPv6 TX checksum offload to
-> hw_features and copies the resulting features to vlan_features. When
-> tx_coe is false, for example in threshold DMA mode on hardware with a
-> capability register, stmmac_fix_features() removes the flags from the
-> active features at registration, but vlan_features retains them.
-> 
-> [...]
+> not sure why need this fallback? if new soc coming, should fallback to
+> renesas,r8a78000-i3c
 
-Here is the summary with links:
-  - [net,v2] net: stmmac: Advertise TX checksum offload only when supported
-    https://git.kernel.org/netdev/net/c/1c7d06746474
+We tried this ages ago and concluded that family-compatibles match our
+chips best. See, e.g.:
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Documentation/devicetree/bindings/i2c/renesas,rcar-i2c.yaml
+Documentation/devicetree/bindings/mmc/renesas,sdhi.yaml
+Documentation/devicetree/bindings/spi/renesas,sh-msiof.yaml
 
+I could list many more...
 
