@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288935;
-	b=OSQzSVy18QFeuA/GS2/VsTESQbec8qq8SJkCR7+ZbXdruxQZcKJjaSh7PLPSvpuz0qnl
-	 leVSqLCGgSm8n9bGQ/XqXfT17TI2YtOg3NmZ4lVfHx1mI6qocpTn1tCNYXbmG4mxq/pG1
-	 S93HubsmCy7pWe2+0bH/2Mg0o8ZgS2ID704OGT+EP3rkKMC+r6H2Ng76lTom5N7+vUT18
-	 p1oJLFWlEMa786eEW0Ks4S9xAIKRaZ0Bbo9ZGqeV/eUDw4mlUkK1NTQ7hbHhrAAwnb9Or
-	 skZnKEEs/BQfNfQV5IYVOuUfrPr2RauyCqAKtnrygwIfv2jXw2LbkN+pQLfqXbfGYgA==
+	t=1796290353;
+	b=N7qoLu7W4cxKLqkzw9y0iMhkFHYqV0zm5z6Wn88qp46ksjZN8z6ob8ebcGrNUIkXlPZf
+	 GjPCXyc3u+0lN+9nnIlDRjxIop69TKgHZY0BmUTfytS3qGghXwzC0EJ210xnrXOCRR27R
+	 qzbtiZdBny6+Ia/QGwo5o+EL4ubTVS9xs8V5FOpGF+vXDBRwTY3OnZBDJBAFzddjeu/3W
+	 TdCcbpdMexLQy96PchdqFRBqCYKo74EKPrrNUVGqqBLgYj5wG+ZaTiL/S+/jdfl64R8Gw
+	 d68d43g8uOWf0Dd8PKzt6QAoJ33jjIqQNc3n0SxvgAA3/bJcbN316fus2mDGKXzFYLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290353;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gyZCLAETV/P4P30Tui2V9hopC8Je8QwpvE7Hsym9D2w=;
-	b=MkD/PEIRk1gmP0T69J6DJnRP8fUGYaSSlPMQQ10YsG6RjdRCS4fZtvZAoDG+qsItLryz
-	 qLzvpyfwahQhdadIGA0QrMK64jp1KMlGAdFaL1dZMXonumEnhTvXv3jiCsWVB45WgOelv
-	 X4feHuQCamVPwrCMN1B14goUKS4dysNrTs7Ja3eCxty9VstHnv03/ggkCpIp66PT5DLXS
-	 yXUUWwrA4kaRyrqm6ii3GEML5JmhbCzs+inZvWCQxFSwlATLpVQUa+fsCU4RKkUH9/xsS
-	 LbdBDI3UoUX2ujDJurPC6aPOyOzWepWYKWwfs6BKQ18ygDBDYEVXqbEH5zv2rx69gug==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=1WEXr6vdQbCoVFaN/kflF7RGYSS2Ku+VJ4jyWD888bI=;
+	b=jM5OJKwH+pgpuIbVSG3a6pBrtnkYzpDMtpW+yYVDSg46mqq9JkuUyIND7MzY0MMFiEt/
+	 3ftre6Kwuk14Mi4C+zTCP3QfLijz73L0oJ68K8F/1E16bZH5tfVbe0Q1K3K95Ph+ONdcl
+	 m3gaFk3D5MwvB+k4JOQuXcg2ML87ni09uVtoNN6rNYpPZMHPkbNpMPMiFjoWjrRSNmEUf
+	 EHdkFZIYlMRZd8hiDvyGyyadJB9xx+FGg8CoI5WEPXhqwco/npRYi7zpYW+TQmwuehnV5
+	 lyo9dGrZi8wfIczxtPFkHag+xA/ZvyHfvEwMv7utQrhVZWoDJqdX/AJMQQpXhom4VLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVnCCuw7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DznEFdkF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 386AD606A32D
-	for <linux-renesas-soc@vger.kernel.org>; Thu,  3 Dec 2026 09:08:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D24B8606A333;
+	Thu,  3 Dec 2026 09:32:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVnCCuw7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8EEF1F00896;
-	Thu,  3 Dec 2026 09:08:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DznEFdkF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 244151F00893;
+	Thu,  3 Dec 2026 09:32:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796288934;
-	bh=gyZCLAETV/P4P30Tui2V9hopC8Je8QwpvE7Hsym9D2w=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lVnCCuw7WNV8573NFRNUNnjVUNI4OUVqXPgIQ2qaG6frAf/sW9iyQOW8c7P33ZDXA
-	 uVS8H35PGCK2H808n3lSEJaU+ydLbh6B4Fc+8akwcqavdow2vba0NdrGU6fMvOTimk
-	 r+wFMpLLrn7nCDIc5oRjvxgC9sLhoT3rNYL1Yp2t66PAYTuxckiVsQYTd5d8/9sPde
-	 J3kR3B+84iW0u+i/CHGubTO4kuei9HJs1kE1i08B0ZqjUiMlHrsqJsH2l/ZPMuYk+t
-	 3wPLfcCtDVlIlczCqpk1byHr5DSC9yNeID/mdmmy8KGMh6/pWIlpuyQlztS4MvT+A3
-	 AaREbBypBydIg==
-From: Geert Uytterhoeven <geert@kernel.org>
-To: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	Fabrizio Castro <fabrizio.castro.jz@renesas.com>
-Cc: linux-renesas-soc@vger.kernel.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: [PATCH 2/2] arm64: dts: renesas: r9a09g057: Move wdt1 node
-Date: Thu,  3 Dec 2026 10:08:40 +0100
-Message-ID: <ee1efc9190f143d47ba85e969d6880c4b44ac8ca.1796288797.git.geert+renesas@glider.be>
+	s=k20260515; t=1796290353;
+	bh=1WEXr6vdQbCoVFaN/kflF7RGYSS2Ku+VJ4jyWD888bI=;
+	h=From:To:Cc:Subject:Date;
+	b=DznEFdkFwBCGcWKE3joAdMDR45KeqnbXyxZM4+y6htQAR0eDAMHCIbeELVJ5rlziH
+	 EIWqP5vGYlbuZXdyqRyAJ963UzExix0xihj8gonbA3UHUI+WV2zoMHRCX2bl21EPpR
+	 20LQZ9zXKA/lN9lHagEcKZFJJWEQCH6orouvieUAlkaAH7cQJ3hWllRlwxsTj0kBd6
+	 Nfrym9pfQkKWf/kt245b+Uf34qxoMt4AxwA5jBBtNKczsRRnMdClSTy3uQjDUaV3w/
+	 S/d/plIF19u/wi06L6wSxj2Yk6ItLmu/P5fkMWDM99HGDmXeZnKj1c3SJqx3T5p03y
+	 cDQbzRaol52gA==
+From: Claudiu Beznea <claudiu.beznea@kernel.org>
+To: lpieralisi@kernel.org,
+	kwilczynski@kernel.org,
+	mani@kernel.org,
+	robh@kernel.org,
+	bhelgaas@google.com,
+	p.zabel@pengutronix.de
+Cc: claudiu.beznea@tuxon.dev,
+	linux-pci@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+Subject: [PATCH 0/6] PCI: rzg3s-host: Fixes
+Date: Thu,  3 Dec 2026 11:32:18 +0200
+Message-ID: <20261203093224.247349-1-claudiu.beznea@kernel.org>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796288797.git.geert+renesas@glider.be>
-References: <cover.1796288797.git.geert+renesas@glider.be>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -61,56 +65,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Geert Uytterhoeven <geert+renesas@glider.be>
+From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 
-Removing the wdt[023] nodes left wdt1 unsorted.
-Move wdt1 to restore sort order (by unit address, but nodes of the same
-type grouped together).
+Hi,
 
-Fixes: a3f34651de428713 ("arm64: dts: renesas: r9a09g057: Remove wdt{0,2,3} nodes")
-Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
----
- arch/arm64/boot/dts/renesas/r9a09g057.dtsi | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+This series adds fixes for the Renesas rzg3s-host PCIe controller driver,
+identified while working on support for handling link up/down events [1].
 
-diff --git a/arch/arm64/boot/dts/renesas/r9a09g057.dtsi b/arch/arm64/boot/dts/renesas/r9a09g057.dtsi
-index 3a8d1e0aef5c6b4c..0bd43e6d134adb54 100644
---- a/arch/arm64/boot/dts/renesas/r9a09g057.dtsi
-+++ b/arch/arm64/boot/dts/renesas/r9a09g057.dtsi
-@@ -598,16 +598,6 @@ ostm7: timer@12c03000 {
- 			status = "disabled";
- 		};
- 
--		wdt1: watchdog@14400000 {
--			compatible = "renesas,r9a09g057-wdt";
--			reg = <0 0x14400000 0 0x400>;
--			clocks = <&cpg CPG_MOD 0x4d>, <&cpg CPG_MOD 0x4e>;
--			clock-names = "pclk", "oscclk";
--			resets = <&cpg 0x76>;
--			power-domains = <&cpg>;
--			status = "disabled";
--		};
--
- 		rtc: rtc@11c00800 {
- 			compatible = "renesas,r9a09g057-rtca3", "renesas,rz-rtca3";
- 			reg = <0 0x11c00800 0 0x400>;
-@@ -1181,6 +1171,16 @@ pcie_port1: pcie@0,0 {
- 			};
- 		};
- 
-+		wdt1: watchdog@14400000 {
-+			compatible = "renesas,r9a09g057-wdt";
-+			reg = <0 0x14400000 0 0x400>;
-+			clocks = <&cpg CPG_MOD 0x4d>, <&cpg CPG_MOD 0x4e>;
-+			clock-names = "pclk", "oscclk";
-+			resets = <&cpg 0x76>;
-+			power-domains = <&cpg>;
-+			status = "disabled";
-+		};
-+
- 		i2c0: i2c@14400400 {
- 			compatible = "renesas,riic-r9a09g057";
- 			reg = <0 0x14400400 0 0x400>;
+The patches were previously part of [1]. Following the discussion there,
+they were split out into this series.
+
+This series also includes Ovidiu's patch, as suggested by him, since it
+is needed for our testing.
+
+Please let me know your feedback.
+
+Thank you,
+Claudiu
+
+[1] https://lore.kernel.org/all/20261019065025.2146539-1-claudiu.beznea@kernel.org
+
+Claudiu Beznea (5):
+  PCI: rzg3s-host: Follow hardware manual clock/reset initialization
+    order
+  PCI: rzg3s-host: Fix runtime PM handling in the NOIRQ suspend/resume
+    phase
+  PCI: rzg3s-host: Create the INTx IRQ domain before setting the chained
+    handlers
+  PCI: rzg3s-host: Initialize the IRQ domains after the IRQs are masked
+  PCI: rzg3s-host: Drop read-modify-write approach for the R/W1C
+    registers
+
+Ovidiu Panait (1):
+  PCI: rzg3s-host: Fix NVMe resume errors after s2idle
+
+ drivers/pci/controller/pcie-rzg3s-host.c | 122 +++++++++++++----------
+ 1 file changed, 68 insertions(+), 54 deletions(-)
+
 -- 
 2.43.0
 
