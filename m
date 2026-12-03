@@ -1,111 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316777;
-	b=ht4TiSNyzccTwxpc+SMVEzjcT8YhAnTRqHS7LewVM+1QzOeqh+OMU3rHUz03WTFXGogk
-	 ENKGGShUGhY86u3T/RTvAf+BMm5DSQfwjrx8cqi7J/P0pJFE4Sjzg++M7mz3x0bhfgCu7
-	 juodMvmysBjyzDBz5tMYtDtie4NO/6cBnih2HjfeCchMW/qQyXCcsiDCNPr6B9JIgNsUR
-	 COdZIAzkABNyJ0EvoQKxRNPeTby/BzhPTCXASa66qZlMs7V2Z9laTk8fupRwdokj7bbRI
-	 KEw+qvdX3CXprfa/vfyf7Y00AZcik3ww6GHuTB70D4rw1ttw9fOEzmHScNizNr47+wA==
+	t=1796316784;
+	b=BGxmB+eojgHVbmQck4GFM6tgvn1En+G9+mFLVQDitHyi0fPd0pwcIW2FZsiN/UTW/kn6
+	 gt3ao08JdYaArGWDVlkAmhHk305UsSzbXIVDpk5YBtPxM5yuxtECFX/CcOuyays0OEg0B
+	 5zaTZNP00b2+/KIX6yPPY4xMb85oCE69PSaxyJ7/Djs2Klcw6fmX6HcW8rhY86AdG/jXn
+	 nUK6jEaQIySwmN/ZJr/fAjq5YyRqaTI0GGFTmMAKCO8Cqbkr9lqnYfwCSK6/PBcglAJ29
+	 W9TiL3HAqwAA+XyNfqil3WMF/rEoWvV5jYMyknxzdRkdSeCmz/DAaQiSFDqSXgPmhrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316777;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=ts0o5TyrJBijVuX568WeL+buGjmtD1XnMr10IFlJzBA=;
-	b=zqEA6M5N1lfY7f3/mh7shR+3M1H8YlXTu35OBI6bhXD30vO2lm90IzSCpd3ZekRElsrk
-	 aV7bHD22VVT+2OFPsri5HuRVwoJHyD0jY+H7Mg9ylg/M1jPhDCy/qefubN88CVKfTifpR
-	 OXOgCaFfMLu3T0QXKb13/appKyX67UVg7tkRlBRa5DA+hQOUpnibhKPgxO+pz8LVXezNh
-	 o/JpWHQH68Gk3iy6yDVFQRhSr3n5+rluXCFN4BI6oms+qSx/J7TVpQdGeMkQbFo89EJl/
-	 emtzhEoPI9WwY0FrK0uWO3PGsjfI5UpM0Fjdn84ze3BGjsD3FOR2zlyrRWEqBjzj0fQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316784;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=ZtxUAK90aCRVhE56MHT1k+U7fGenYGq6G7UAHeiA6Tg=;
+	b=GWxdPWKPARLnRBS9bSpVO+Z5Rg5qbOh6gZ6SmMUmen0/kkb9zWBeQqvUekf8pjsHA1+/
+	 qAWpjvfN14vXvQ2qKTNNdp25QarOTn2uqrHM72mLibEiTW6uJFHpXwD6DZdjGr6PUn+Wk
+	 +ddHEPerwvANzXYCw8w814po3TxaHN2Ttbk07IIhmSxw3gxKVUtGEtmp+UnjhBj0U0utJ
+	 dR3YSHUKeczwXBA0UcwMH9lUehuvG869OQDNC0Nqy6UE83oYHzVDneM47ApRza5bCglJ9
+	 XYFncmOCqU8wWMBHQXs/M8di8+QkCoiHbbLASJ9gVLw4uhqD1UAtVKF3rqalrSAL+LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=EnLSCWQS;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=vXlonQ8g;
-	arc=none smtp.remote-ip=103.168.172.143
-Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iF8Ol5rE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C79606A32D
-	for <linux-renesas-soc@vger.kernel.org>; Thu,  3 Dec 2026 16:52:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71C79606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9447A606A32F;
+	Thu,  3 Dec 2026 16:53:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=EnLSCWQS;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=vXlonQ8g
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 72B8D138007C
-	for <linux-renesas-soc@vger.kernel.org>; Thu,  3 Dec 2026 11:52:56 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Thu, 03 Dec 2026 11:52:56 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796316763;
-	 x=1796320363; bh=ts0o5TyrJBijVuX568WeL+buGjmtD1XnMr10IFlJzBA=; b=
-	EnLSCWQSwZAE+DO6Ws2UrM3FNbv40eFmjGLqf98tmxerfR5+HHQ4OKNHC4ve2uaG
-	oTzMBWMOQJunF9lSOIgcGdspOeoCPIR9kEuy5ku7gWiRU6voVACKMJiK0RRoqr4p
-	K6CeJgD2FmZYjdkuJ0J5cDZqThhT4CkjifJxRuvE9VajVPBhuIY3cyogoj4VetIP
-	hBzaHnKHu89ELnBiXfDJUDaw/FuFik1ahQfYkjB793KPyWDHvCiboq53KNNnsKDO
-	z/7JCeonUrgncD9gqsveYwRhyfsiy2FsIqVOsMHgT9wKYRBK5HseqWySY4UHbkai
-	8aCrnbXa59T2862XXqA32Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796316763; x=
-	1796320363; bh=ts0o5TyrJBijVuX568WeL+buGjmtD1XnMr10IFlJzBA=; b=v
-	XlonQ8gSAvVjFw1magjXlhswN4X0gJF6nQi9t0zuoz14XYYTzDYbaWBB2XQTkuFq
-	HdDdKN2G2HbXkdJ1cf5LaUR3/J9avUFMRHZUaI+Pe3aljmOhFxwls6LOYyNd9HSW
-	CbSchvZDZNHF04xbf/LUwbCwpwZZLzQ2C55d21jsc8jqkiIAzxCpZ9sDiGCY93x4
-	uZ84S8DBlOpV3Zw0FCF/vj3eV8vTu1dizDxb5c66Ke32a8lhASWUPv6n3s+FQmmQ
-	5/8qZvh0mhllnF7KJ6yW/CMy+tVlIfT981Z6lx3sedRp5kEPq7PuNOPgwWrEVA+7
-	TH4p4tIyuS3OvXnHAJXIQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796316763; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:UzM6jyoCbYo/sbd47KgVAmcM3M723L5qE0SliH4WtgoMu5Q
-	iXtW2GhV7vVOjk01BF7uXnIyB2Dfe4+ZDixm1X39/9vQfov3jc0rHk9lzNurYBKN
-	2f4vv4zDGV6+rFvM5/5pXV4DYYCVDvFLw2KhSBD4GzG5JHncQCyHxiSQVFFIf3RP
-	wrusxofeqNwLhEJhqrklJLZ/UVxaGfuycF6AipBY3ril66cQs+FVIGnNSX7KmSdt
-	T/nixanT49YFUkz5emS8Isk4b6bVhDKvYoVc23ARpjEkKoXJj1nKBmiM/uN3UhPT
-	KBD1h82P1dFkZr4lIb+/celJNJZIWlhP2E4kXFQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:AIMNFGTctraCDECSS/N/FwJgB8JBqEVAcrz+5ZUUUUg=:sBBx2j4w0SbHmBZy0VtPXp6HNcTySQszWqBvYubR6no=;
-X-ME-Sender: <xms:U54Razaq2QwYnlRMD5KjkinPcLHW_ZXfuRHpnD85cQGPmZIVlnwcxQ>
-    <xme:U54Ra9PQ8KCdKUbMvPmTaLle1gobQGUQIPtlYza3vJbF9TMjdZ2wuCCPb8BwfV3Dw
-    mq2x0gsQ9GFZhnMBjTuxvkrZX9zqDa2pTxW7rSvspG0cIiGZuKLIEy5>
-X-ME-Proxy-Cause: dmFkZTEH7NCzc8dxVj5aI1tEGlRTxCqv9NdeSr8OJDZABVtxTddkHCZHOMW0ZuZxMtHGFr
-    Oy+4Z9DmQLDNAGSq6oS4mG2kdEDvG40YYwtsrLlkfNL7glzZp50JrFKv+zEipwXzzBzwQX
-    o6rKqy1HfVfGuBr/xSo0PTi67Bve+uETa0LxoFQyX9A8QqHK5PW3ibRV94a9cd2CwXmAiA
-    eIXee+Inrnvrl9bElC7tD4QEeZBssU1mGAxhQa6plZYWIhiaq/9DRW06c12O9RhX+bqb73
-    5idn4nlA+CrsJzLm9qnLh2GRMD9nKq0v+lAxtEbDxn2Ur/VpfL/nA5ubZLk+P3FUjkO4TN
-    DXGPYJMNpRh+sz+EsqtcoWiXGoE2xTL5UY7CyK95H9dU5s49E3/5pbPG77e6m0tV5+6cCG
-    ipcjKzaMRLx1BRp44IIcHk9viO2gum5Rk1UyKZpmS75cTn/l7O/MbhvuPMuIY4quhxGUr8
-    p7ep3el3OHI1AZIM1XqO+ZX0/aUUcg9EeyjrR+f7y4FANf0PPKBF1xcXcOFqwFPJhy1WXs
-    efbvN0zRniyTbABjgvhmvvDn8B0fr89m/0MYSrdj7AtFnKt7YNHrNwq+l6Bl4+8b2suA7C
-    cdC+9nbPaPvxVppZSXdq22izNIK7xCRg6txTW8JXWq3aCiAp/1xuJWFBeRXQ
-X-ME-Proxy: <xmx:V54Ra7BlopKpSA9OWqY5ZAauZf5wMzD2FiUr7RMGk4LfiVF0KEDqTw>
-    <xmx:V54Rayu_5PEwFeg5Gu6hLjSc2Xuu_ccdIWZBTR-N5KG2x6lz58U7cA>
-    <xmx:V54Ra3DxhOxT5yxZc8RSmNfCpxBdS3MBhCn00GhaTNf0l4jBPOxF5w>
-    <xmx:V54Ra3LwEFWx2Kn9zo988Y8oz-1m3T6FUsYkjzdFk6Qql_6-kn8iMw>
-    <xmx:W54Ra3ribcRfMmDwKBC1RL9cacrNROS9wqKse6ApeNrTNp7BLZbLTfOE>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id A5172F8009C; Thu,  3 Dec 2026 11:52:35 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iF8Ol5rE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C6C11F00893;
+	Thu,  3 Dec 2026 16:53:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796316784;
+	bh=ZtxUAK90aCRVhE56MHT1k+U7fGenYGq6G7UAHeiA6Tg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iF8Ol5rEpwsbRQBdtNa5ydojPZSCIBeXkC+HhczQhT4+9205y7rGAIG9sCwk2zrNS
+	 XDasLk35hc7T0GAzmSu8IBFIuUJ2gYDxfM1j4zy11IODzFNussFxtK9pVO73plMmoZ
+	 OoYdYfEtCJ3Vn+jNQHf7GribzMgv63Jx6XPg+/UnhOC/SdK7xfHk08BHxazQHPMyOf
+	 7CryMzqPrsRcF4WuO6ZmJ4+K/FSMKiVB2HDcc+FeO9ZpC4i3suU8xdLEN4R2VjE+Wf
+	 BkV+94HlwdkNQl/bAUUfygreShD5RKkOgvkI6uyO8h7HaHi0YGTnCTi6IG9ZRXp+1a
+	 uZJ1Nbr5+frIw==
+Date: Thu, 3 Dec 2026 17:52:59 +0100
+From: Niklas Cassel <cassel@kernel.org>
+To: Koichiro Den <den@valinux.co.jp>, Rob Herring <robh@kernel.org>
+Cc: Marek Vasut <marek.vasut@mailbox.org>, linux-pci@vger.kernel.org,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH] PCI: rcar-gen4: Set SRIS mode in
+ rcar_gen4_pcie_common_init()
+Message-ID: <axGea-ozOExpmTNX@ryzen>
+References: <20261129154135.277882-1-marek.vasut+renesas@mailbox.org>
+ <aw0wuZd7GEyuH6R1@z790sl>
+ <acc0d399-cb0f-4dc0-833f-ec64315266aa@mailbox.org>
+ <aw_hWjIxZp3WoNhw@z790sl>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -115,62 +68,113 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AKN9Nm8pr6Uk
-Date: Thu, 03 Dec 2026 17:52:15 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
- "Ulf Hansson" <ulfh@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- "Sudeep Holla" <sudeep.holla@kernel.org>,
- "Laurent Pinchart" <laurent.pinchart+renesas@ideasonboard.com>,
- "Vinod Koul" <vkoul@kernel.org>,
- "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>,
- "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
- "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>,
- "Rafael J . Wysocki" <rafael@kernel.org>,
- "Marek Vasut" <marek.vasut+renesas@mailbox.org>,
- "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>,
- "Kevin Hilman" <khilman@baylibre.com>,
- "Philipp Zabel" <p.zabel@pengutronix.de>,
- "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>,
- =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?= <clegoffic@baylibre.com>,
- "Paul Elder" <paul.elder+renesas@ideasonboard.com>,
- "Cristian Marussi" <cristian.marussi@arm.com>
-Message-Id: <49bf6352-311b-47ac-bdbe-18785a5e7c8e@app.fastmail.com>
-In-Reply-To: <aw_55_fD-XbwhzjA@ninjato>
-References: <cover.1796043912.git.geert+renesas@glider.be>
- <c4947487-7e17-4ef5-a782-8772b2d090ec@app.fastmail.com>
- <aw_55_fD-XbwhzjA@ninjato>
-Subject: Re: [PATCH v7 00/14] R-Car X5H Ironhide CPG/MDLC SCMI remapping support
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <aw_hWjIxZp3WoNhw@z790sl>
 
-On Wed, Dec 2, 2026, at 11:58, Wolfram Sang wrote:
->> > Dependencies and merge strategy:
->> >   - A targets the renesas-clk tree,
->> >   - C depends on B, so both target the pmdomain tree,
->> >   - D depends on A, B, C, and out-of-tree SCMI quirks, so needs to be
->> >     postponed.
->> 
->> Are you happy to take patches 6-13 through the pmdomain tree?
->> Thanks a lot!
->
-> Agreed, these patches are good-to-go from my side as well!
+Hello Koichiro,
 
-FTR, I have queued patches 1-5 in renesas-clk for v7.5 (with a few
-more r8a78000_cpg_-prefixes added where it made sense).
+On Wed, Dec 02, 2026 at 11:54:51PM +0900, Koichiro Den wrote:
+> P.S. Just thinking out loud about S4 and Niklas's RFC v2...
+> As you might remember, I've got two Spiders connected at a remote site, one as
+> RC and the other as EP. Going by the schematic (around R377/R378 marked "Do not
+> stuff"), I'd expect each board to use its own REFCLK in the stock configuration.
+> The link still comes up with the S4 driver effectively following the "Common
+> REFCLK" branch in Figure 104.5 of the S4 UM. The same figure shows a single
+> "Separate REFCLK" branch for both SRNS and SRIS. The host can supply REFCLK at
+> the OcuLink connector (pls see c588e1c9846b for the GPIO control). Since a
+> different endpoint may use that clock, I'd imagine we'd leave refclk-mode
+> unspecified in the stock Spider host DTS with the binding as proposed in v2.
 
-Gr{oetje,eeting}s,
+Well, it depends.
 
-                                                Geert
+The normal case, e.g. for a PC, is that the the RC is running in common
+clock mode, with spread. For an add-in card that sources the clock from
+the slot, that is fine as the PC's spread would hit both ends the same
+way and be harmless. (Sometimes you can disable the clock spread in BIOS.)
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+The problem comes when the endpoint uses its own clock.
+(E.g. RK3588 in EP mode cannot source the clock from the slot.)
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+
+For RK3588 specifically (with the help of LLM parsing the TRM):
+
+What rxX_cmn_refclk_mode = 1 does on the RK3588 PCIe3 PHY. The TRM says
+that in this mode the elastic buffer runs in its "lowest latency mode",
+and that "SKP symbol manipulation is disabled". The reason given is that
+with a common refclk the local and recovered clocks have the same frequency,
+so nothing needs compensating. The reset value is 1, so the PHY assumes a
+common clock by default.
+
+What goes wrong if the clocks are actually separate. Two independent 100 MHz
+oscillators may differ by up to 600 ppm, ±300 ppm each. Even at 100 ppm, the
+buffer gains or loses a symbol roughly every 10,000 symbols, which at 8 GT/s
+is about every 10 µs. With SKP manipulation disabled, nothing corrects that,
+so the buffer quickly overflows or underflows. The result is corrupted data,
+errors and link recovery, or a link that doesn't work at all.
+
+
+With an ordinary M.2 SSD, the SSD uses the refclk the RC board drives onto
+the slot. That's a common clock, so the default mode is correct, and gives
+the lowest latency.
+
+With the second ROCK 5B as the endpoint, that board uses its own oscillator,
+but the RC board can't see this. Its PHY stays in common mode with SKP
+manipulation off, while the two oscillators drift apart, and the link breaks.
+
+rk3588-rock-5b-pcie-srns.dtso sets rockchip,rx-common-refclk-mode = <0 0 0 0>,
+which turns SKP manipulation back on. The RC receiver can then absorb the
+offset using the SKPs the endpoint sends.
+
+
+
+I don't know if the PHY on the S4 also disables SKP manipulation when running
+in common clock mode. If it does not, then it is fully possible that you can
+run the RC in the default (common clock) mode, and only modify the EP to run
+in SRNS or SRIS mode. (Because the normal SKP Ordered Set rate already covers
++/- 300 ppm per side.)
+
+Do you see any correctable errors on that Link?
+
+
+
+If you have a S4 RC connected to S4 EP, then selecting SRIS or SRNS even on the
+RC side is clearly more correct (assuming that S4 EP cannot run in common clock
+mode), even if it happens to work when you configure your S4 RC in common clock.
+Because, it really is a property of the link.
+
+E.g. to run in SRNS mode, clock spread must be disabled on both sides
+(otherwise the link will not be stable).
+If either side spreads, then the link is SRIS, and e.g. for RK3588 you need to
+enable SRIS using a specific register write (regardless of RC / EP mode).
+
+This is the proper link DT configuration when using two ROCK 5Bs (or two S4):
+
+ ┌────────────┬──────────┬──────┬───────────────────────────────────────┬─────────────────────────────────────┐
+ │ Host clock │ EP clock │ Link │ Host DT                               │ EP DT                               │
+ ├────────────┼──────────┼──────┼───────────────────────────────────────┼─────────────────────────────────────┤
+ │ no SSC     │ no SSC   │ SRNS │  refclk-mode = "srns"                 │  refclk-mode = "srns"               │
+ ├────────────┼──────────┼──────┼───────────────────────────────────────┼─────────────────────────────────────┤
+ │ SSC        │ no SSC   │ SRIS │  "sris" , plus the host's SSC setting │  "sris"                             │
+ ├────────────┼──────────┼──────┼───────────────────────────────────────┼─────────────────────────────────────┤
+ │ no SSC     │ SSC      │ SRIS │  "sris"                               │  "sris" , plus the EP's SSC setting │
+ ├────────────┼──────────┼──────┼───────────────────────────────────────┼─────────────────────────────────────┤
+ │ SSC        │ SSC      │ SRIS │  "sris" , plus the host's SSC setting │  "sris" , plus the EP's SSC setting │
+ └────────────┴──────────┴──────┴───────────────────────────────────────┴─────────────────────────────────────┘
+
+
+"SSC setting" means DT property 'assigned-clock-sscs' on whichever clock
+does the spreading.
+
+With a common refclk (e.g. the endpoint uses the refclk the host supplies
+on the slot), it doesn't matter whether that clock spreads.
+
+Not sure if I should somehow add the above table in the RFC,
+or try to document it more clearly in the DT binding.
+It is already mentioned with words, but sometimes an table is easier
+to understand.
+
+
+Kind regards,
+Niklas
