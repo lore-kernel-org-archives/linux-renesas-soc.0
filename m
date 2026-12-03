@@ -1,123 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294809;
-	b=pUaIBlyO55RxHdFgggu2sQDWu2HVgjFcj8JX1/CK2qLrfQ9FA26KQawyyjOnerLlfrp2
-	 pGKvwXIQnIqIBf81qJWMr2GcPIGIUnYMNinhWWObHhfh8kNI/q5qmI2Z6YbhUY5I4cd4L
-	 4c7DPHfONVnUGaNX6N5Hn7nFVe/TtXupqbieWBRnHQDLQ2RjQZVxu9zV6KbhCLYWLivw+
-	 Pb/iBt3d1/NHMWFLmg+oxiNjRJm0O3zVPc2jCfrX50UAZp9sUacSCUwYgyKbFV4MkTTnP
-	 B+8dPYFWjT4MPc1sfgZjRw02kFSphXju1f2BLImkn8ArF+TCcT21eXD+5KvsdmrsW+w==
+	t=1796295040;
+	b=AAGw9iPQsVuS0PiltxoUuWYa4jt+tffiadwHjzxVQuxFSzzpMFFFkH/EsdVXBPaV4yIx
+	 +h+9Zb/XjJ4qEBf8paiUak0SVa9YzIcs5AfiHmSmxuGF8nDxMoxsAz6vjvU0VrHVqHRoY
+	 GLEqkljtcSe8tcmB9mLwRL8pzzDTJ3UNSmp0AUykJpjG9/ecSqRXizkAus82XlEjz5bHW
+	 XpjSVcsTZOGGUfknBuKKuortWkZHeo1YqCbEtZ6YqwyZZC3wpCaDjCf2A5t2rCIzBz1cR
+	 h035KgqUbup7wltOrJGXtlkynvwM/WajZb0Z2ZPdcBJNia6XVu4kIAr8yKNAhvzAh1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294809;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=FXFIt1ZcNiolGFAfGp2fXz1N2/eeEFstnTi03NpC18A=;
-	b=hsGjT226Myn4ol3qY6ugIteUaQSMIgSkBpQWWM9gaZ1XtWx+Wwg1WZCLzRm8W1KcHc6b
-	 yMXystdM/5Qoyq30/8gjK3v2WEFoYkVHpMCJ/fUyXlzabZqSJBPzkhXJfnleiCai6096R
-	 cee9G8NP3myw5w1ey3ksyh8+bUlNO6ZUqQ0cCEeoPckwly3TwuoDrNwe0S4eiSmQGNy6E
-	 sg9FfbzRYNcfPiYm+jQ0SDqA+PmncQL7ZB5tFlp/Useiw/bKB85CyBoZySHfD622xJpvM
-	 jfSZwnzdVb28zFmxZ7UFwgJFe2mBR4X4Pvjzszhj4Tt1HCUSkR8zOY17z0Tn0vmuOig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295040;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=Du4/jftMRPc9EAggf+3JOh6qzXImwjVGAi5vJxO2qgw=;
+	b=MX1weZi6fmbd7mwwnb6Q++/MyIWt/iEjHuGb5cheZ7XAFHPF5wJdqHXa0PeR5Dp1bdbb
+	 utgvIKwG1pcKv20gtQTsDc8I1Ao2ffGlobs5wxf0wqTGaKwDDKA2T5rRzzwFkW5oxDhpP
+	 Wg7XSpKNXUiKVycCXCyWIdD+IJSLdUyWuk6BmJdplsE4IU5LxT4W1lLwz56SeQNAGziYW
+	 9kcQmg7qSSDjmCxi20Jj2t+qN3gPuwbxj/9J3eKY6ujw9iL/NNXNpLdwDXJiGpF+rSvq+
+	 O0FT2mL1ThkYrOdd9xFkaxynSCqbzfvpmLK0PFqQwqhYRFT0SApl8/St8Vhre4HaiVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UybTi4ef;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=SYIYnYU0;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=U8O2BMJd;
+	arc=none smtp.remote-ip=103.168.172.137
+Received: from flow-a2-smtp.messagingengine.com (flow-a2-smtp.messagingengine.com [103.168.172.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 350EF606A339;
-	Thu,  3 Dec 2026 10:46:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 350EF606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1C1B606A32C
+	for <linux-renesas-soc@vger.kernel.org>; Thu,  3 Dec 2026 10:50:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1C1B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UybTi4ef
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id E3DBCC0133F;
-	Thu,  3 Dec 2026 10:46:56 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 665A660767;
-	Thu,  3 Dec 2026 10:46:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CC87211EA04BD;
-	Thu, 03 Dec 2026 11:46:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796294801; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=FXFIt1ZcNiolGFAfGp2fXz1N2/eeEFstnTi03NpC18A=;
-	b=UybTi4eflF4xsfECjYh6vCkjYLQITA5rta8x3XuKmefafr+0DD8i3a5/1hP5waYHwFfSXB
-	zh7uzunl54rxPvCZPlhu5/GvAMJ0nK0nr56uWH5rqLB8DEbhXHiB19T8b/f7JnOx+E13jx
-	KwWYuOyQS+zAwP1GD/yLI6eQIbP+gJVQUE1/9w88M6IGhkmE5cNJbV6N9l6pGpl4H0qH9b
-	LUpbIkJU2J0EtIGjjYyoWZCEOfVUl/fA+xi/y8MdkamEfi18CXqWNGJI80bI74Q+GkRgus
-	qM+dK7QcFIgUlLQ/NV2+tS+6OtPaNb/iPe8yR2voeFPEnHvVS0Npmn/rzFbPDA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
- <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
-  linux-kernel@vger.kernel.org,  Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>,  Srinivas Kandagatla <srini@kernel.org>,
-  Tze Yee Ng <tze.yee.ng@altera.com>,  Richard Cochran
- <richardcochran@gmail.com>,  Jonathan Lemon <jonathan.lemon@gmail.com>,
-  Vadim Fedorenko <vadim.fedorenko@linux.dev>,  Yuqiang Sun
- <izaiahsun@gmail.com>,  Amit Kumar Mahapatra
- <amit.kumar-mahapatra@amd.com>,  Luca Ceresoli
- <luca.ceresoli@bootlin.com>,  Bernhard Frauendienst
- <kernel@nospam.obeliks.de>,  "Gustavo A. R. Silva"
- <gustavoars@kernel.org>,  Kees Cook <kees@kernel.org>,
-  linux-hardening@vger.kernel.org,  Arseniy Krasnov
- <AVKrasnov@sberdevices.ru>,  Boris Brezillon <bbrezillon@kernel.org>,
-  Brian Norris <computersforpeace@gmail.com>,  Jernej Skrabec
- <jernej.skrabec@gmail.com>,  linux-arm-kernel@lists.infradead.org,
-  linux-sunxi@lists.linux.dev,  Samuel Holland <samuel@sholland.org>,
-  Chen-Yu Tsai <wens@kernel.org>,  David Woodhouse <dwmw2@infradead.org>,
-  Thomas Gleixner <tglx@kernel.org>,  Vitaly Wool <vitalywool@gmail.com>,
-  David Woodhouse <David.Woodhouse@intel.com>,  Russell King
- <rmk+kernel@arm.linux.org.uk>,  Mike Rapoport <rppt@kernel.org>,
-  Alexandre Torgue <alexandre.torgue@foss.st.com>,  Christophe Kerello
- <christophe.kerello@st.com>,  Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-  Jason Roberts <jason.e.roberts@intel.com>,  Boris Brezillon
- <boris.brezillon@collabora.com>,  Michal Simek <michal.simek@amd.com>,
-  Mason Yang <masonccyang@mxic.com.tw>,  Ramuthevar Vadivel Murugan
- <vadivel.muruganx.ramuthevar@linux.intel.com>,  Lucas Stach
- <dev@lynxeye.de>,  Dmitry Osipenko <digetx@gmail.com>,  Jonathan Hunter
- <jonathanh@nvidia.com>,  linux-tegra@vger.kernel.org,  Stefan Agner
- <stefan@agner.ch>,  Thierry Reding <thierry.reding@kernel.org>,
-  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-  Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>,
-  linux-mediatek@lists.infradead.org,  Matthias Brugger
- <matthias.bgg@gmail.com>,  Heiko Stuebner <heiko@sntech.de>,
-  linux-rockchip@lists.infradead.org,  Yifeng Zhao
- <yifeng.zhao@rock-chips.com>,  Alexandre Belloni
- <alexandre.belloni@bootlin.com>,  Claudiu Beznea
- <claudiu.beznea@tuxon.dev>,  Nicolas Ferre <nicolas.ferre@microchip.com>,
-  Keguang Zhang <keguang.zhang@gmail.com>,  linux-mips@vger.kernel.org,
-  Shan-Chun Hung <schung@nuvoton.com>,  Jacky Huang <ychuang3@nuvoton.com>,
-  Fabio Estevam <festevam@gmail.com>,  Frank Li <Frank.Li@nxp.com>,
-  imx@lists.linux.dev,  Pengutronix Kernel Team <kernel@pengutronix.de>,
-  Sascha Hauer <s.hauer@pengutronix.de>,  Han Xu <han.xu@nxp.com>,
-  linux-renesas-soc@vger.kernel.org,  Wolfram Sang
- <wsa+renesas@sang-engineering.com>,  Jerome Brunet <jbrunet@baylibre.com>,
-  Kevin Hilman <khilman@baylibre.com>,  Liang Yang
- <liang.yang@amlogic.com>,  linux-amlogic@lists.infradead.org,  Martin
- Blumenstingl <martin.blumenstingl@googlemail.com>,  Neil Armstrong
- <neil.armstrong@linaro.org>,  linux-arm-msm@vger.kernel.org,  Manivannan
- Sadhasivam <mani@kernel.org>,  Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,  Kamal Dasu
- <kamal.dasu@broadcom.com>,  Piotr Wojtaszczyk
- <piotr.wojtaszczyk@timesys.com>,  Vladimir Zapolskiy <vz@mleia.com>,
-  Harvey Hunt <harveyhuntnexus@gmail.com>,  Paul Cercueil
- <paul@crapouillou.net>,  Maxim Levitsky <maximlevitsky@gmail.com>
-Subject: Re: [PATCH v5 00/58] mtd: rawnand: retain chip and controller state
- across removal
-In-Reply-To: <CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
-	(James Hilliard's message of "Sat, 21 Nov 2026 13:41:14 -0700")
-References: <20261115-submit-rawnand-retained-handle-lifetime-v1-v5-0-cbc49c5c5e74@gmail.com>
-	<87v75tc7i5.fsf@bootlin.com>
-	<CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 03 Dec 2026 11:46:07 +0100
-Message-ID: <878q26k5g0.fsf@bootlin.com>
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=SYIYnYU0;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=U8O2BMJd
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id EF6C513803B0
+	for <linux-renesas-soc@vger.kernel.org>; Thu,  3 Dec 2026 05:50:38 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Thu, 03 Dec 2026 05:50:39 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796295035;
+	 x=1796298635; bh=Du4/jftMRPc9EAggf+3JOh6qzXImwjVGAi5vJxO2qgw=; b=
+	SYIYnYU0xw/JfngnqxKo9m5hIGRY47so+pjRuEGpO17XC/s8enMfGXWxJcLTgpuW
+	HA1TDYL08oBlBrdXdXWLZ99PkZkXVFeOUL0PHGcdn/GfnTqBKjUJWsK2uncpwAWv
+	ocBHAgm9WmhgttKRW7TLEAJkavveY6/HUlVrB5oaiCeoUKTrM6BH8B5SH0OJU2IR
+	XibJ2dQ0172lUigt6nz3+i0q22yECrHd6MDHfsoQ5Zfetwqyyru3+OgU8cJ0Fmkh
+	MkRNy8KNPHCeoD6jPZ+ZwqNdD0kaDNexKmzG9OgMCLYc/E7MQMq6s/CJCujk/knx
+	RLdUIBfOIQ6yswNvS2Yh9Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796295035; x=
+	1796298635; bh=Du4/jftMRPc9EAggf+3JOh6qzXImwjVGAi5vJxO2qgw=; b=U
+	8O2BMJdSxXdralZ4zcgUOZ60pKeaPQ5gPUcXudTMwY4seKaSyStGLoBNL4jxqJmC
+	TAS+xRvjdrEH5U5ZXAa4X/KdkqMjSSFSR81QUFbTnqCVfAOUHXLmbCHaD0Xk8ziN
+	krMbvXVf72/FuzB0i9cIX4T3tWWVRFT3IX2zQzA3PCfhtaD4UkbVrJU5UHxVUOxO
+	EEv9f08z1R4GcRKxNEXbGBf75IKzfkab4rG/0dzqfo3tq5y+zrW323M6Lo3FY5uy
+	OoCJHOKY4lvorwXrxOafCs7J0vMXaLaa8e/Vj/5ajcmymubjfl75yPaZ4PWCOZJV
+	VSVEavwVT/VWqd4UJCfBQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796295035; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:NXznuQ1frsbxLE7RoXohW9g/R9yrUYa3e3HMT+Z7WXGpt2k
+	k00AdFBoKFu26NCEqhR5aiGzZmKNQG/rJa/FW/XaUpKJ4q/UE1r6qolPMrs4d80B
+	qTXSJ/DxlVDyfb0gmnLeBMAuroZBU1+OL3Bsyv2i2NjBV/dTY1dtfr5jTUJsQuJf
+	tyoaPtUcR7FqIb97y1kefRf+gPN4g1fWtP5wjGEVEW53SgvW22DcaZVtl5ucYPVV
+	9WccbCTCk5+96EtRMmE+rVk0pzfVB5JbY8gadhJbGKe2qfSVcx8O84DBNQdTwErS
+	jcIBWdetLoLf16Ta040VZwgsmeQZe+aZ5wTXbxw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:NGu6pWiuXxmyQ3hhcBgUZ8KBPGwwkTL+kRxBXZcOyIg=:GIIURp2+mNHtgGDiCAiDsT2Q2EtCZnN9RMgpUT8lMn4=;
+X-ME-Sender: <xms:eEkRay5nXabfCRQ7FsL1JJNCSXdevZEUSVoyRsF-wil_fyJHilrLQA>
+    <xme:eEkRa2sWb54FZZ7cbxvyJ7r6mErz1U-TRgOHSaM4p7KY2i64x7eWEkabJaHrKoAlt
+    iWE6wwyq6pB8y8HdyyMwQapuVv7ywaZf0tbQWabvxdd_PEPvWb9Z1I>
+X-ME-Proxy-Cause: dmFkZTELPM7D1kfFWYou7ksvmCEYUAYHzoS3Up0o1/LGLuKm4C6cUPiKnt9fvZ/s5ZFljO
+    wCPVVMkIOWNAkkwYeuQe+RJouCrjR7C0j8U+x/h368xa8r/XrIweBfNDyQFwjVQ3hzIjZn
+    pDfqmwXEaCC0JpckDDE/hPbd8nDVb82er/ZFPKynkVW3gq3g0AzQLg8cIFNqolVZ9y4CI6
+    zsSsYL0RtKmerqhQnXcIw+gZ2fhBqTDJBcv12ujYxRXn9ksrAk2Lbk0BK0gz3wcdJh04LJ
+    jxa7qwkBVpjOyTPy9Dt3chiSWHVIBFFdPtEKvl7y3uRHsYh4uMt1bHtX9Rg7rzABnE8PG4
+    DsQWzDl0A53bLNl8bYsDQpjl3s0vhTLFuuVjdXwORvejoz22UGdlR5szGKxaZOmXAJ3zMM
+    afiOsIh3Gy2mkcvG1mScEVRFrSMXMkIuCsAWpib5GTiEqofj24vRUYoP4IfpD9ndL/C/JU
+    IXudWPY/mHU51ZDRFJEU1qSdOV/umZgRQF6zjg8Mb26HA2s5kZUOZ8wklFegporE4Bt+MO
+    0jh2O0/g/OLLe5QQvCaudXOcV63RNhVkNaJN/fXJNL/SSjTf4FCjtki9DnnEpXuzEzRqNu
+    bc93Nnm5ESMC2dsenn/z86PgYjiilZOn43RusnucaAEml3tvAp9UBz5Xchtw
+X-ME-Proxy: <xmx:ekkRawyJnQ1EE5mwWmOFDSdmyhSQnzvdN4AmreyoQQt6HxEM3IOhUA>
+    <xmx:ekkRa0-Q86JVZPh4LwuzhEoQwaOtaRmupnlXproYztejdM1B3jVPgg>
+    <xmx:ekkRawhA5AcjCEHGcpD76dunCd_6Lt2XGQFbsLbDfhg_r5SlLWapJg>
+    <xmx:ekkRazHTY7dZ-vdgNXR-HPAAOjVPh7KLnFyU95V3Qtm9gQlao-LIyA>
+    <xmx:e0kRa-rvMfAD5AQMuFRqeQORd25ViKmZq0rka3meXa2SfL3igQ2woFkS>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id BBB71F8009E; Thu,  3 Dec 2026 05:50:32 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -127,63 +115,84 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+X-ThreadId: AMCgp8ttXXCJ
+Date: Thu, 03 Dec 2026 11:50:12 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>
+Cc: linux-renesas-soc@vger.kernel.org, linux-gpio@vger.kernel.org,
+ "Biju Das" <biju.das.jz@bp.renesas.com>, tomm.merciai@gmail.com,
+ "Linus Walleij" <linusw@kernel.org>
+Message-Id: <d0a2e244-1eb5-4d7a-8b7d-fc5ea4ccad5f@app.fastmail.com>
+In-Reply-To: <20261126-tm-oscbyps-v1-1-c9eb905c83a7@bp.renesas.com>
+References: <20261126-tm-oscbyps-v1-1-c9eb905c83a7@bp.renesas.com>
+Subject: Re: [PATCH] pinctrl: renesas: rzg2l: Add suspend/resume support for OSCBYPS
+ registers
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi,
+Hi Tommaso,
 
->> Maybe the problem is MTD refcounting? Maybe the problem is the devm_
->> orderging? I don't know, I haven't looked in depth at all the
->> patches. But the current approach is clearly not acceptable.
+On Thu, Nov 26, 2026, at 17:10, Tommaso Merciai wrote:
+> Renesas RZ/G3E supports a power-saving mode where power to most of the
+> SoC components is lost, including the PIN controller. Save and restore
+> the OSC Bypass Mode Switching Register contents to ensure the
+> functionality is preserved after a suspend/resume cycle.
 >
-> The issue is what the MTD reference owns. The change in [1] defers MTD
-> core cleanup until the last reference is dropped. In raw NAND, though,
-> the mtd_info is embedded in the nand_chip. An MTD reference doesn't
-> keep the driver's allocation containing that chip alive. Reordering
-> devres cleanup can't protect a close that happens after detach.
+> Signed-off-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+
+Thanks for your patch!
+
+> ---
+>  drivers/pinctrl/renesas/pinctrl-rzg2l.c | 9 +++++++++
+>  1 file changed, 9 insertions(+)
 >
-> One way to keep the fix in the core would be to give consumers an MTD
-> object whose storage is separate from the chip. At unregister, the core
-> could disconnect that object from the driver and drain operations that
-> already have access to it, much like NVMEM does for provider operations
-> [2]. The driver could then free its private state. Reads and writes on
-> the old file would return -ENODEV, and close would drop the reference
-> without calling the driver. The main change for raw NAND is that it
-> could no longer recover the chip from the consumer's mtd_info by
-> assuming one is embedded in the other.
+> diff --git a/drivers/pinctrl/renesas/pinctrl-rzg2l.c 
+> b/drivers/pinctrl/renesas/pinctrl-rzg2l.c
+> index ca2f36c46c39..3b58f55da76f 100644
+> --- a/drivers/pinctrl/renesas/pinctrl-rzg2l.c
+> +++ b/drivers/pinctrl/renesas/pinctrl-rzg2l.c
 
-We already have helpers (nand_to_mtd, mtd_to_nand) doing that, so the
-transition could be rather smooth. But storing the framework device in
-the driver data is very common practice, so there must be another way to
-handle the problem.
+> @@ -404,6 +406,7 @@ struct rzg2l_pinctrl_pin_settings {
+>   * @other_poc: OTHER_POC register cache
+>   * @qspi: QSPI registers cache
+>   * @i3c_set: I3C_SET register cache
+> + * @oscbyps: OSCBYPS register cache
+>   */
+>  struct rzg2l_pinctrl_reg_cache {
+>  	u8	*p;
+> @@ -424,6 +427,7 @@ struct rzg2l_pinctrl_reg_cache {
+>  	u8	other_poc;
+>  	u8	qspi;
+>  	u8	i3c_set;
+> +	u32	oscbyps;
 
-> The other way to free the chip at removal is to keep the current layout
-> and have every consumer drop its MTD pointer at unregister.
+Please keep all u32 members together, to avoid holes.
 
-There is already an mtd_unregister* call, so that would be pretty self
-contained.
+>  };
+> 
+>  struct rzg2l_pinctrl {
 
-> That could
-> work for mtdchar, but it would also have to cover in-kernel consumers
-> such as UBI. Fixing the close path alone wouldn't be enough.
->
-> A shared allocation helper or a per-provider reference, as proposed for
-> SPI NOR [3], would keep the allocation until the last put. That's not a
-> permanent leak, but an idle file could still pin driver-private memory
-> indefinitely.
+> @@ -4009,6 +4017,7 @@ static const struct rzg2l_hwcfg rzg3s_hwcfg = {
+> 
+>  static const struct rzg2l_hwcfg rzv2h_hwcfg = {
+>  	.regs = {
+> +		.oscbyps = 0x3c00,
+>  		.pwpr = 0x3c04,
+>  		.oen = 0x3c40,
+>  	},
 
-What's the problem? Isn't that normal behavior? If there is an user,
-there is an user. I don't get why that's a problem.
+I have mixed feelings about this: Linux never wrote to this register
+before. Hence if the value differs between boot-time and resume-time,
+that means the firmware treats it different for boot and resume?
+Shouldn't the firmware be fixed instead?
 
-> Waiting for the last put during removal would instead let
-> the same file block removal indefinitely.
->
-> Would it make sense to pursue the core-owned MTD object, so an open
-> file can survive removal without keeping any driver-private memory
-> alive?
+Gr{oetje,eeting}s,
 
-You can try, but I will definitely discard v1's idea.
+                                                Geert
 
-Thanks,
-Miqu=C3=A8l
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
