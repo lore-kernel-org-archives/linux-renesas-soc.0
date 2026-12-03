@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288926;
-	b=5kTjiIYwcztV8M231higM/U5VHWv6XGsPxfdqDGzJxUOSzrTBtIF3fEpUnscd4wl0U6f
-	 G4yhqsPr017SIuSQdOmFWTuwXUK8NPcJNnlL2gYW+RZVgeauy6jzS0A60BCe0nZIpNM+K
-	 xLs9fCI4YbqXuQMokvbYFhKJ1CyILVM/YJdc7nsclO8agVObGleyZBdYQKXourFv7oj9y
-	 MfDDDMocz6aqdf9agYhYG1DTR7tN7I7d2ZCIKth4uf/yuVwzaafN+B2kIL0DA+dY2rIBq
-	 STFKJD30I2+U/Bfqfj3SatudQGIujaquElf6DLCOBy4TNTWAsGBzSElucQMLmePoCHg==
+	t=1796288932;
+	b=u64C4GjgYm/tYTHwlLYH6H0oprXL6SsSGpRXpvWTPPD6LIY71ebCBjBIrMH3stMX2APX
+	 8KoeJcz8e2aIVn6to/jcWr7uP2nNnlKsXghRwXxky3DEUzEAmtHMSBYp4eWl4T5RxRCFA
+	 nR/AZ1cVHmK75hqCneo0MwglvIApFymc0HfOFUB2git+GfBkHw4vcg2lHkJRapPugu/Z/
+	 7ZmwKln3K5OyBV27j/0G2FNTezu0V896AZk5FLRGhUQqyHR6iu8a6TV4iPVFutLJ47GeN
+	 6nEE1U7bBJ+x8YbP030cQbGakJbuRQuADycTpb9FrLf4mZZkbHOXgmDF0HAoR95Uj2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288932;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+YVh4LPnmYdChtZzzpVNBHKZpV10BpCqn2Ys8wZZhUQ=;
-	b=BqlCeFDR/dcwvQhBUSaDV41HHtnZSFrWgzvev3CQCJi/zsT+3BGQsNuak1RsUunbTyEO
-	 Vh+46DTcYfY7/tGXv++tcWw6WAjA4NJMH38o4jMGMYLt0Wu1uG6HWjzUYMkBQGRFrFa4o
-	 IjYMS2FNWbxOfzwPcRq1fn9SH6CIhJHElPegMLkIFm2IK30Y08k+T60wqXKGr3CE55q9e
-	 T6gEDWPKpCGb2EUOrcrC969muj6QaXrA/EFR+bQs2cd5KmSlTsKV7pK2aIGfXf626vnJB
-	 y+ry7Tr0jVge9nMprOUE2sWB3aFejBnTtwdKbH++fTOCrbwzoOguhAf1MmHcWupzLPg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=0xPUwtbaS5x9kOA8eeDO9VfqZ22cO7ERlM/QAsKcZBk=;
+	b=dotnTosMq3QBFjH/L2EE8HqoBOFcWXy+sxQ0BksceHMoOE1TJB21p4Wh60TY0J0fVlv2
+	 38dOMFWfCbaMJPlotKi+1k5c0GN7wAGxZQvtuONNsUSX709EhvGmQoVvFeIrTECPHsbN3
+	 BCzGSBM7pu9C+5I9P59DBfKBmBKSjWIvFvUoSCGUYQCu3xjZi/0YPGP8bxfZMD6Xb1lfj
+	 ucZh0hm0VsAfsumWr4OY5Jy4JE7F8P14wfOY6vLU9kf+9ETlHwepcr/4Nq/kH1jdsdj3r
+	 KNJfxdmnVzDIn/LznVCo3CaaKRmgJ6aQ7/o3O/J1RLQIVYuw16wbq3KrpVCtEsznBzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQGM7Oi6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bfsyjni5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5613A606A322
-	for <linux-renesas-soc@vger.kernel.org>; Thu,  3 Dec 2026 09:08:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68FD4606A322
+	for <linux-renesas-soc@vger.kernel.org>; Thu,  3 Dec 2026 09:08:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FQGM7Oi6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 216051F000C1;
-	Thu,  3 Dec 2026 09:08:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bfsyjni5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4801F00893;
+	Thu,  3 Dec 2026 09:08:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796288926;
-	bh=+YVh4LPnmYdChtZzzpVNBHKZpV10BpCqn2Ys8wZZhUQ=;
-	h=From:To:Cc:Subject:Date;
-	b=FQGM7Oi617oo2J7zhmAwGiiyObmH0NxxRIVdwtcU58JehBp04slZLX7sI6b4LsRTB
-	 wbko2aHJ5j2a+lfcOgnfxVi/rNcoONJli6sNbxR+cnIToicbXBbhCCYTFEnj210MVI
-	 yw3fLWIZYub1F6GKTN4vznSu9GPUg2jw2wdKq+t4f+DB7UKJ0vPYZ2xSBoz0iwHJdg
-	 A49+8T0wULw97UO//t90I318fhsxQttrh1HsRFJ4ysGJEZpI19caS4MbBYhwQP3blL
-	 tE12cn+Qyc8ac+wUpq3XHR3weJ0UGg0khrySiEfR7L1b9pWJbZOGVRmdoA2WvKIBd9
-	 CLcel83GF9wSA==
+	s=k20260515; t=1796288932;
+	bh=0xPUwtbaS5x9kOA8eeDO9VfqZ22cO7ERlM/QAsKcZBk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bfsyjni59mFqtRmuJVH14WQnjLdjZGlYtmLkko8mMuTXuLsd9SGMkJXxpP/5x7rs8
+	 WXWkMrbDSRAAPujl9G8MXX7ruPPU3zaRQfbyYddSP7hgmbOKf3onQqyaRF65XnKl4F
+	 xfWtDeBIuNbdFwZooglaUMIRMdHgAnMjDn6DcSFIBys7xiD3M7qxCPxqNyL0wMnQic
+	 UTnvYh92n83Bex2N32E2iBvhPpDqX1S3iT568YDlGWUIkveOg4L7h5ig01HsG+VoEx
+	 mcJqoFZFnUo/QKisuru722SiQc7i8tbPizmk4Cb/ZVXwms+cAdC+m2WWBZqilVu7d/
+	 HXPvvv4ylEjWQ==
 From: Geert Uytterhoeven <geert@kernel.org>
 To: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
 	Fabrizio Castro <fabrizio.castro.jz@renesas.com>
 Cc: linux-renesas-soc@vger.kernel.org,
 	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: [PATCH 0/2] arm64: dts: renesas: r9a09g05[67]: Move wdt1 nodes
-Date: Thu,  3 Dec 2026 10:08:38 +0100
-Message-ID: <cover.1796288797.git.geert+renesas@glider.be>
+Subject: [PATCH 1/2] arm64: dts: renesas: r9a09g056: Move wdt1 node
+Date: Thu,  3 Dec 2026 10:08:39 +0100
+Message-ID: <250bc2535f4f451e91a1c06d61b80dff2a106bed.1796288797.git.geert+renesas@glider.be>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796288797.git.geert+renesas@glider.be>
+References: <cover.1796288797.git.geert+renesas@glider.be>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -61,32 +63,54 @@ Content-Transfer-Encoding: 8bit
 
 From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-	Hi all,
-
 Removing the wdt[023] nodes left wdt1 unsorted.
 Move wdt1 to restore sort order (by unit address, but nodes of the same
 type grouped together).
 
-To be queued in renesas-devel for v7.5.
-
-Geert Uytterhoeven (2):
-  arm64: dts: renesas: r9a09g056: Move wdt1 node
-  arm64: dts: renesas: r9a09g057: Move wdt1 node
-
+Fixes: 830558b4aabac59d ("arm64: dts: renesas: r9a09g056: Remove wdt{0,2,3} nodes")
+Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+---
  arch/arm64/boot/dts/renesas/r9a09g056.dtsi | 20 ++++++++++----------
- arch/arm64/boot/dts/renesas/r9a09g057.dtsi | 20 ++++++++++----------
- 2 files changed, 20 insertions(+), 20 deletions(-)
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
+diff --git a/arch/arm64/boot/dts/renesas/r9a09g056.dtsi b/arch/arm64/boot/dts/renesas/r9a09g056.dtsi
+index f4bc722d139ea5b5..5dc2cb08d0402696 100644
+--- a/arch/arm64/boot/dts/renesas/r9a09g056.dtsi
++++ b/arch/arm64/boot/dts/renesas/r9a09g056.dtsi
+@@ -616,16 +616,6 @@ ostm7: timer@12c03000 {
+ 			status = "disabled";
+ 		};
+ 
+-		wdt1: watchdog@14400000 {
+-			compatible = "renesas,r9a09g056-wdt", "renesas,r9a09g057-wdt";
+-			reg = <0 0x14400000 0 0x400>;
+-			clocks = <&cpg CPG_MOD 0x4d>, <&cpg CPG_MOD 0x4e>;
+-			clock-names = "pclk", "oscclk";
+-			resets = <&cpg 0x76>;
+-			power-domains = <&cpg>;
+-			status = "disabled";
+-		};
+-
+ 		rtc: rtc@11c00800 {
+ 			compatible = "renesas,r9a09g056-rtca3", "renesas,rz-rtca3";
+ 			reg = <0 0x11c00800 0 0x400>;
+@@ -1129,6 +1119,16 @@ pcie_port0: pcie@0,0 {
+ 			};
+ 		};
+ 
++		wdt1: watchdog@14400000 {
++			compatible = "renesas,r9a09g056-wdt", "renesas,r9a09g057-wdt";
++			reg = <0 0x14400000 0 0x400>;
++			clocks = <&cpg CPG_MOD 0x4d>, <&cpg CPG_MOD 0x4e>;
++			clock-names = "pclk", "oscclk";
++			resets = <&cpg 0x76>;
++			power-domains = <&cpg>;
++			status = "disabled";
++		};
++
+ 		i2c0: i2c@14400400 {
+ 			compatible = "renesas,riic-r9a09g056", "renesas,riic-r9a09g057";
+ 			reg = <0 0x14400400 0 0x400>;
 -- 
 2.43.0
 
-Gr{oetje,eeting}s,
-
-						Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-							    -- Linus Torvalds
