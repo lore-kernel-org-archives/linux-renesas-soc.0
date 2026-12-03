@@ -1,67 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310424;
-	b=JTStmq5DCGmaC51t3BypPCaGyfnM7izXzkHAM3u7UJPR1DpVzR/FozRXqH8sg799s9xk
-	 xpGU4e0BFuElMSvtAGaQx+lQvSTMWVK6qPp/S6lDp1iXIep2hOlf33OCN/b1JoohmFwhR
-	 AIMvjJOcCbNWgSarclETMBys96sxWWmpY/uH5A/XdQCvvVFSJlPDpS19uECPkM4jbis9o
-	 lFJOhz9+ZOWRj9MzZfZCYiAnZnXgRgYwl8GrFuvjkkF5Uf26hLXpGuH/NkJGlCIxfjhOu
-	 Kz5+ct0lsfAG53SGITXjvfhtKIDMpmWXbwUzSljP3yY46tKSvof6pL/2sp5kqpIMw1Q==
+	t=1796314405;
+	b=j7KizmWoWa6ksdci61rVz58HIwRbQf/i9ewWE2pD7Xpba5CdmHVKjrXtf5JvZ6W6AfAk
+	 qFCd76kNvyj/AKFVV3cpttIEdX32OfBsRpnwgBT4tts5VGZciNSTlchkp9Ncsgq6wv1NX
+	 JVG6vU2t7m4QY54y6tkZn3ZlHf2LWXuyF81j1sscuu8UDO3RTkZib/gYDJWnhsp1YUOHr
+	 aYlPDsnBARfP80f79SVWkgTdVmLqzuAc0K4gKEKlASxmjwxyAE+jJI8q8SsGxwA/kelIo
+	 gaOq/Djgzngr4gMfvzwg9XPowd6sRZzapujHenC8avyGbaxSYz58t6q/D1RIacSdeVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310424;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ns3CsV3My4OflnJo8Kh5YFSFuVxZg2U7qi+WYBKNN6o=;
-	b=F4313Du9YttArxyNcfOv4NneKQn/RwArN5niRvZb5RqkaRNI8eKm4IKmiVkuYLBXgxi1
-	 eMIPtyTX5t9/Hzm1XKzGOFJH4RgGZATmSbnXbgX/9w7fC4/IAj+MHHfpDc8BpIj95ceOj
-	 121ZKX7Ilcycv2A/ur4IShv57cc6zbVfvLHRH5DFEY04NkwjBA7Tni75WgA8dqdr/YnVG
-	 cXes5w/8vcA6Ow0VgXDKYnZSq0X9r3SLqHq2sXNv36VZ0HWk9w7sLFfM7QcsAdu7txIKu
-	 OJ+HU3u2x0JlXxilq30YTabGGE2YtruzVAplatefWglNS+mzAcnCBRmS3Wf84IPOmfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314405;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=KB4ce++DABWsobk9KPHOeqRkNiK5nHLF1K+f+0JmNE0=;
+	b=Dgjp5L3gwfxAiGAZFpR4xHSARTHiw8CJLNdw3zGEm6+TgT1acnmvBf6SSgxsC7ETfLSZ
+	 d25WrJGLMzwf4A0d9k9Whg7dXX4lltYSiydoQUP2KturyejpbseDcGNeyPwj5YnOq/RCR
+	 2yiKAMaGqM4h6Dz+rMVMj1itk5miHsCKUaCuTB1Rv8jftNMcnD4KqBRek0MCPkKLeIObf
+	 BHHDtHMh7Oi7UcySmyz73yy8002qgz0TKD3Pr+HD9nBTpb6sGc9C6UZegeYVQLwzCum1Q
+	 Nt5QJHMZ3QZ0sT/txRfT31/j6VDPIq3CtqpgQQizwcckmj/C1IkJ4Czs9QwNrUCNCUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSZy8iPP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Kd5V4ZBz;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 502C2606A322;
-	Thu,  3 Dec 2026 15:07:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D155A606A322
+	for <linux-renesas-soc@vger.kernel.org>; Thu,  3 Dec 2026 16:13:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D155A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hSZy8iPP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0751F000C1;
-	Thu,  3 Dec 2026 15:07:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310424;
-	bh=ns3CsV3My4OflnJo8Kh5YFSFuVxZg2U7qi+WYBKNN6o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hSZy8iPPqbhIfNXolQVgZEPFX/A/9RWZ14sO3xx5AYw8QrMljwZZOvJ32a4sNz8pl
-	 CWGiAQnp38gPB3zB285IZPWRypU+mBGntvsI2V5HTzonwqktbebA6l0qmj4I4A9oyY
-	 1TGppCK27Zjjxu+dMfHlw+ge/YVc87CQyNwgpbwwpjwlv9KkRESblen7RolqAQsT+H
-	 4sbIG0vHMZi8Hq3BJal6F3ZWEtWR3aaUXmye3wd7d3YZx8O58/wLmhPCQ3q8M1ZE4E
-	 aYw2nZHJFoKj3iwvXLnQkjal8lP2UU5DjT52QXqFBw4Uzr/nrcKPBHu6gAEiqfgCqf
-	 pGCo3crQB21sg==
-Date: Thu, 3 Dec 2026 16:06:58 +0100
-From: Niklas Cassel <cassel@kernel.org>
-To: Marek Vasut <marek.vasut@mailbox.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Koichiro Den <den@valinux.co.jp>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH] PCI: rcar-gen4: Set SRIS mode in
- rcar_gen4_pcie_common_init()
-Message-ID: <axGFkpOWUik3ahLm@ryzen>
-References: <20261129154135.277882-1-marek.vasut+renesas@mailbox.org>
- <aw3a7iOx369PG8Ge@ryzen>
- <e96af57d-1c17-4530-9f75-2ef69e441f49@mailbox.org>
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Kd5V4ZBz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=KB4c
+	e++DABWsobk9KPHOeqRkNiK5nHLF1K+f+0JmNE0=; b=Kd5V4ZBz3/V5A75o+/Ud
+	QjCRjb8mCDB0HwsDEm1cV8gM22zfcMwxGtH6BPmQrKC5Qu9zu5juNVwNQyE7mLGb
+	H4mpdNGS6lLrQCfCIHGORqEJmkja0x6xXn0fZ9LEJfd6im/N1pL9sbN6JU6o51ak
+	gJvZV3u4WjEcVFJ+AFo/8fGIizJ8kA8w7Sj+btan6Zh1hjBIItJ3DfG9VA7FYgyl
+	hbHPBMwnjfcpgmTK+yQuS2fCKxy3L/LMngW3FVNotCtesOYJG3R9T5idNkDZFWEJ
+	AgZ6fYm1XWhfoN0vugAUhoRXkJFcBYn1Xe9/Rt+71e9zWaH7EZb7prJG7KuagdWm
+	Mw==
+Received: (qmail 360324 invoked from network); 3 Dec 2026 17:13:19 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 3 Dec 2026 17:13:19 +0100
+X-UD-Smtp-Session: l3s3148p1@vWetCb1hdoEujnuT
+Date: Thu, 3 Dec 2026 17:13:19 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Mathieu Poirier <mathieu.poirier@linaro.org>,
+	Marek Vasut <marek.vasut@mailbox.org>
+Cc: =?utf-8?B?TMOqIFZp4buHdCDEkOG7qWM=?= <levietduc0712@gmail.com>,
+	linux-renesas-soc@vger.kernel.org, geert+renesas@glider.be,
+	linux-remoteproc@vger.kernel.org
+Subject: Re: R-Car V4H remoteproc and RPMsg support
+Message-ID: <axGVGtUN8744vafx@ninjato>
+References: <CAFQZb6JXZPg3Ku2y5bKPFfJRD+qdR7Th5sUa01+t6FB41mYRuA@mail.gmail.com>
+ <CANLsYky79gbFQ0Ogf6fN_7zZjN6grgvTWXprBW_y4N8LLgofSQ@mail.gmail.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -71,28 +66,68 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="4CWjVl9hL/esx0AW"
+Content-Disposition: inline
+In-Reply-To: <CANLsYky79gbFQ0Ogf6fN_7zZjN6grgvTWXprBW_y4N8LLgofSQ@mail.gmail.com>
+
+--4CWjVl9hL/esx0AW
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <e96af57d-1c17-4530-9f75-2ef69e441f49@mailbox.org>
-
-On Wed, Dec 02, 2026 at 09:15:34PM +0100, Marek Vasut wrote:
-> On 11/30/26 9:22 PM, Niklas Cassel wrote:
-
-(snip)
-
-> > So rather than adding more per-SoC hardcoding, I would much prefer if
-> > we could finally agree on a generic DT property for this. At least
-> > Tegra, Qcom, Rockchip and S32G would benefit from such a property as
-> > well.
-> 
-> I agree with this as well. I think "[RFC PATCH v2 0/3] PCI: Describe the
-> reference clock architecture of a Link" is the proposal ?
-
-Yes.
-
-I can send a RFC v3 or a non-RFC version, but I would like some feedback
-from DT maintainers first.
+Content-Transfer-Encoding: quoted-printable
 
 
-Kind regards,
-Niklas
+> > I've recently been working on IPC between Linux and Zephyr on the
+> > R-Car V4H Sparrow Hawk board.
+> >
+> > So far, I have managed to get RPMsg communication working between the
+> > Cortex-A76 and Cortex-R52 (RT0) using MFIS, shared memory and OpenAMP.
+> > I've also run some stress tests, including virtqueue rollover and
+> > backpressure handling, with good results.
+> >
+> > Currently, I use U-Boot to start the R52 firmware and Linux to attach t=
+o it.
+> >
+> > While looking through the mainline Linux source, I noticed that
+> > rcar_rproc.c currently only supports Gen3, while the MFIS driver
+> > already supports V4H.
+> >
+> > I'm interested in extending the existing remoteproc driver to support
+> > V4H, starting with attach-mode support and reusing the MFIS mailbox
+> > driver.
+> >
+> > Before going further, I'd like to check if anyone is already working
+> > on this or has plans to support it. Also, do you think extending the
+> > existing rcar_rproc.c would be a reasonable approach?
+> >
+>=20
+> Extending is always better than re-inventing.  We can revisit that
+> approach in time if need be.
+
+I asked Marek the same question at ELCE in Prague and IIRC his answer
+was that enabling cores on V4H needs to go via firmware from Linux.
+
+Marek, do I remember this correctly?
+
+
+--4CWjVl9hL/esx0AW
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsRlRsACgkQFA3kzBSg
+KbZTXw/+JE0Fr7wapXN7BQ5BUV8tt+zLXfLnwfT1rNpbI1VSXc+C9d1RIX+p/dfx
+67tChcYOJYAUB8Cf9wg3MEDDYWceB2hqG0wLjupARqwjPl5FZqTzA3t2X7bHkoA1
+OAbBwUWHuUBGUCFlbghtLOiQF+ZvkcRTjmk+kjj1M9tXe8So50O0j3ZoG+eJlkFZ
+m9/glrxYRxNUohQpzyqAmBq42Kn/r///MJWwOW5PpSr9bOQy2u8TOQjotS7DbZX9
+jCecNrsphqkosauCpuTwD/6QoQwSfHwvhqBa7IQZclLoUJSv9GI1WiXQjFrHjpqm
+hagw4STETW8sdH1uvCdYr4+3rpYDkZj40gHWEkf8i5JMjOpg6ZaOQgeRv80Bk0M/
+9dvqOiO+3pR9FowcoCzwW7W5D4y9tUDPNVzjcwoMxFSGmIuVc6UFeADPqBwa+0sG
+4C8ldHmRcGUe6KzzFVShG0XVGtvi07ZQSNYe/2pSQqUMitkp2DM6e9driDsxF8Br
+L/Ht8oo2plW0A5YmHCDfvt9b0PbPiY7FFPsntiUxQAjrSF5qMnBJX/1tVY5KmrAL
+41t2hh1dsmD7IYsODRqhLbwMxKRoTw18WXDqaprgglC/3SPTAVWiWj/ZvFEHJmH7
+O/X2PleRAbcjGJeUjb8jTUlB9/p3ZZfUjNEfW4u0n5G/llrMywI=
+=syQu
+-----END PGP SIGNATURE-----
+
+--4CWjVl9hL/esx0AW--
