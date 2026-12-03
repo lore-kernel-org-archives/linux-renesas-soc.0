@@ -1,64 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316784;
-	b=BGxmB+eojgHVbmQck4GFM6tgvn1En+G9+mFLVQDitHyi0fPd0pwcIW2FZsiN/UTW/kn6
-	 gt3ao08JdYaArGWDVlkAmhHk305UsSzbXIVDpk5YBtPxM5yuxtECFX/CcOuyays0OEg0B
-	 5zaTZNP00b2+/KIX6yPPY4xMb85oCE69PSaxyJ7/Djs2Klcw6fmX6HcW8rhY86AdG/jXn
-	 nUK6jEaQIySwmN/ZJr/fAjq5YyRqaTI0GGFTmMAKCO8Cqbkr9lqnYfwCSK6/PBcglAJ29
-	 W9TiL3HAqwAA+XyNfqil3WMF/rEoWvV5jYMyknxzdRkdSeCmz/DAaQiSFDqSXgPmhrQ==
+	t=1796318251;
+	b=G5eQY7sYK4W/2xS82Het1/Mt6E2CAs+KjzgUDjIZPamIRDN8UoPvCXrKYhmgU7C9tV3C
+	 uo4e894BHhA4745rTzLuoxhaAQcPUQcL9IrV2eTP+pHbvUSRHnounIVhc8SiVNu+SH6y+
+	 w4d70wLhOsTPrr1fzMpevTmX2cjn20lundCXjGpd2G2OzwlrhIsuuDAO8gI2ipf13dI78
+	 UfcUyLDSmQGYOQ8kaDb0s3pjOdgsHjEcubHnDpvuEROfATHJT5X0/DEqLCzX1Th+lLeFj
+	 AKPuvl/GI20KXJEjNryOglzxBGjB8eY5WJ3wJMZV+m8WZOmjklVdaqhcMju5bMxDphQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316784;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=ZtxUAK90aCRVhE56MHT1k+U7fGenYGq6G7UAHeiA6Tg=;
-	b=GWxdPWKPARLnRBS9bSpVO+Z5Rg5qbOh6gZ6SmMUmen0/kkb9zWBeQqvUekf8pjsHA1+/
-	 qAWpjvfN14vXvQ2qKTNNdp25QarOTn2uqrHM72mLibEiTW6uJFHpXwD6DZdjGr6PUn+Wk
-	 +ddHEPerwvANzXYCw8w814po3TxaHN2Ttbk07IIhmSxw3gxKVUtGEtmp+UnjhBj0U0utJ
-	 dR3YSHUKeczwXBA0UcwMH9lUehuvG869OQDNC0Nqy6UE83oYHzVDneM47ApRza5bCglJ9
-	 XYFncmOCqU8wWMBHQXs/M8di8+QkCoiHbbLASJ9gVLw4uhqD1UAtVKF3rqalrSAL+LA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318251;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=ceiyIKv0Dot+eIkBd/ep/JxEI+VFsj1x0/mAJySljYA=;
+	b=a32VOoUWPtmR3n0c9KnEOOHvBMgx+P2g8VnUvbWGwOCIUZzyXtbLOfMiVGjqHxskEt3K
+	 TAEZSgDagV758W89tWcrd6LlkLsHiGWhcLI46cYNSuSMFn5PjFWFIr96GfOB+vrCn9tLQ
+	 T9D1GFy3hzLlc0IEdFcGnYqO5EtlB2DrdLmcAjbNEpWsfqG9KCIPfvqquY+6G06OzFY3m
+	 lkhg/nNVeb3wzhDnZtaAM426uL57XV6hfnakiAWOx3wsMxVjfKkec1kOm6V53JRDySf68
+	 U1hbE/TaZ51hMeWxnLJsdh9l06ooGRUmNud9OKH0hntdVQUGWZtgpJJ5ZODLtnPKVBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iF8Ol5rE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GO3KWahh;
+	arc=none smtp.remote-ip=209.85.160.72
+Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9447A606A32F;
-	Thu,  3 Dec 2026 16:53:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59264606A691
+	for <linux-renesas-soc@vger.kernel.org>; Thu,  3 Dec 2026 17:17:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59264606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iF8Ol5rE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C6C11F00893;
-	Thu,  3 Dec 2026 16:53:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796316784;
-	bh=ZtxUAK90aCRVhE56MHT1k+U7fGenYGq6G7UAHeiA6Tg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iF8Ol5rEpwsbRQBdtNa5ydojPZSCIBeXkC+HhczQhT4+9205y7rGAIG9sCwk2zrNS
-	 XDasLk35hc7T0GAzmSu8IBFIuUJ2gYDxfM1j4zy11IODzFNussFxtK9pVO73plMmoZ
-	 OoYdYfEtCJ3Vn+jNQHf7GribzMgv63Jx6XPg+/UnhOC/SdK7xfHk08BHxazQHPMyOf
-	 7CryMzqPrsRcF4WuO6ZmJ4+K/FSMKiVB2HDcc+FeO9ZpC4i3suU8xdLEN4R2VjE+Wf
-	 BkV+94HlwdkNQl/bAUUfygreShD5RKkOgvkI6uyO8h7HaHi0YGTnCTi6IG9ZRXp+1a
-	 uZJ1Nbr5+frIw==
-Date: Thu, 3 Dec 2026 17:52:59 +0100
-From: Niklas Cassel <cassel@kernel.org>
-To: Koichiro Den <den@valinux.co.jp>, Rob Herring <robh@kernel.org>
-Cc: Marek Vasut <marek.vasut@mailbox.org>, linux-pci@vger.kernel.org,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH] PCI: rcar-gen4: Set SRIS mode in
- rcar_gen4_pcie_common_init()
-Message-ID: <axGea-ozOExpmTNX@ryzen>
-References: <20261129154135.277882-1-marek.vasut+renesas@mailbox.org>
- <aw0wuZd7GEyuH6R1@z790sl>
- <acc0d399-cb0f-4dc0-833f-ec64315266aa@mailbox.org>
- <aw_hWjIxZp3WoNhw@z790sl>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GO3KWahh
+Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-49dd26d6f07so59071fac.0
+        for <linux-renesas-soc@vger.kernel.org>; Thu, 03 Dec 2026 09:17:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796318249; x=1796923049; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ceiyIKv0Dot+eIkBd/ep/JxEI+VFsj1x0/mAJySljYA=;
+        b=GO3KWahhRNNj7OYQyg+w2KOnf8cVaVKrKY4BH83K5/J1ZJTIn/pl48sfT1/mMAIOmz
+         y1XWy5RY9p77tnM1Dp11xBXw9VnAv7v+NJ5/hVzsbdreIfKyKTHgeQteSo5GSKzFewEU
+         XLyQRM/Zh80+7AS8VwYAsN7cKWulaVXFGvkXKstDn+vJCb35YOWdG3sryYpXq1aB85TJ
+         DDWoyE9uXg412K6MxWHbsDVZc6FWFWbk3BEXiX9UmWhNNdhBPjKOfkZa/Sp5nNwCzxOn
+         sLXfe8ExoaG+G/wud9HSGunh9s7QCWFtGKT9U3j+vcPycBbQq2EI/BzyolBhZj2wDM3l
+         X0AQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796318249; x=1796923049;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ceiyIKv0Dot+eIkBd/ep/JxEI+VFsj1x0/mAJySljYA=;
+        b=ihudjl5pFk4yfqn8C0vfEsvu9uSJDMq0svEf+Vyt+DeTcydn6lTFSjlQJNXpsiBoDP
+         bK73T5/aubcvG0ya483XkISqlbhSgbfazie5hLSyYehs6hh/ABduVObpUjNADVOc0Z13
+         O4RBtVEmjlyAVNhnICv13MGY9Cec6UW34SE0Y6SklygoKjXycB+j7aOUKhlZeyc0yHu8
+         r7pEkXvF/QY6nQL7rH/N6MmaU8QwmScrdWWvyMb48BbhlYWLczvPFPPY4LSSlL1pz3S+
+         oYvwSnrI/drt3YQ2Hg7bn6FajlqXG7EqPcbui8SpYW39yY87ZNHlaR/siMAFmS04UYAW
+         KSQA==
+X-Forwarded-Encrypted: i=1; AL+hErHz0ZGzvtgM2XpP1PNwTKcpY2jJyAvLnyj14D59eCUZQcsIHD8m3T2da75ppcv4/IhG+E9ZAlIztjdu+x2PSVrM/w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+pUjYTMJP2QB7IxKie9pyMq401k2Hea0Agl9BE29HaSxZJh5JI
+	CizVLGwr66ML+TAxDx4ZxFt0tLL/kOndrOFA3wv6ROmpckOr/dvErldjN87dOZg8FUxEa9hACPb
+	WSiIBzNDx0w==
+X-Received: from otbek7.prod.google.com ([2002:a05:6830:7107:b0:826:a87e:af1b])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:441a:b0:71a:f498:3048
+ with SMTP id 006d021491bc7-71b394384c4mr34060941eaf.25.1796318249042; Thu, 03
+ Dec 2026 09:17:29 -0800 (PST)
+Date: Thu,  3 Dec 2026 09:16:41 -0800
+In-Reply-To: <20261203171642.440891-1-irogers@google.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -67,114 +78,102 @@ List-Subscribe: <mailto:linux-renesas-soc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <aw_hWjIxZp3WoNhw@z790sl>
+Mime-Version: 1.0
+References: <20261203171642.440891-1-irogers@google.com>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261203171642.440891-3-irogers@google.com>
+Subject: [PATCH 2/2] PCI: endpoint: Set .owner = THIS_MODULE in remaining pci_epc_ops
+From: Ian Rogers <irogers@google.com>
+To: Manivannan Sadhasivam <mani@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	"=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?=" <kwilczynski@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>
+Cc: Rob Herring <robh@kernel.org>, Nathan Chancellor <nathan@kernel.org>, linux-pci@vger.kernel.org, 
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Ian Rogers <irogers@google.com>, Jingoo Han <jingoohan1@gmail.com>, 
+	Marek Vasut <marek.vasut+renesas@mailbox.org>, 
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
+	Shawn Lin <shawn.lin@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
+	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hello Koichiro,
+pcie-designware-ep, pcie-rcar-ep, and pcie-rockchip-ep are currently
+bool Kconfig options (where THIS_MODULE is NULL), so omitting .owner in
+their struct pci_epc_ops definitions does not affect runtime module
+reference counting today.
 
-On Wed, Dec 02, 2026 at 11:54:51PM +0900, Koichiro Den wrote:
-> P.S. Just thinking out loud about S4 and Niklas's RFC v2...
-> As you might remember, I've got two Spiders connected at a remote site, one as
-> RC and the other as EP. Going by the schematic (around R377/R378 marked "Do not
-> stuff"), I'd expect each board to use its own REFCLK in the stock configuration.
-> The link still comes up with the S4 driver effectively following the "Common
-> REFCLK" branch in Figure 104.5 of the S4 UM. The same figure shows a single
-> "Separate REFCLK" branch for both SRNS and SRIS. The host can supply REFCLK at
-> the OcuLink connector (pls see c588e1c9846b for the GPIO control). Since a
-> different endpoint may use that clock, I'd imagine we'd leave refclk-mode
-> unspecified in the stock Spider host DTS with the binding as proposed in v2.
+Initialize .owner = THIS_MODULE in all three for consistency across all
+struct pci_epc_ops definitions and to prepare for annotating
+pci_epc_ops::owner with Clang's require_explicit_initialization
+attribute.
 
-Well, it depends.
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ drivers/pci/controller/dwc/pcie-designware-ep.c | 2 ++
+ drivers/pci/controller/pcie-rcar-ep.c           | 2 ++
+ drivers/pci/controller/pcie-rockchip-ep.c       | 2 ++
+ 3 files changed, 6 insertions(+)
 
-The normal case, e.g. for a PC, is that the the RC is running in common
-clock mode, with spread. For an add-in card that sources the clock from
-the slot, that is fine as the PC's spread would hit both ends the same
-way and be harmless. (Sometimes you can disable the clock spread in BIOS.)
+diff --git a/drivers/pci/controller/dwc/pcie-designware-ep.c b/drivers/pci/controller/dwc/pcie-designware-ep.c
+index e6060bb0bbbd..d5223597b5c9 100644
+--- a/drivers/pci/controller/dwc/pcie-designware-ep.c
++++ b/drivers/pci/controller/dwc/pcie-designware-ep.c
+@@ -8,6 +8,7 @@
+ 
+ #include <linux/align.h>
+ #include <linux/bitfield.h>
++#include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/overflow.h>
+ #include <linux/platform_device.h>
+@@ -949,6 +950,7 @@ static const struct pci_epc_ops epc_ops = {
+ 	.get_features		= dw_pcie_ep_get_features,
+ 	.get_aux_resources_count	= dw_pcie_ep_get_aux_resources_count,
+ 	.get_aux_resources	= dw_pcie_ep_get_aux_resources,
++	.owner			= THIS_MODULE,
+ };
+ 
+ /**
+diff --git a/drivers/pci/controller/pcie-rcar-ep.c b/drivers/pci/controller/pcie-rcar-ep.c
+index e33c66caa1a6..b9df4699178c 100644
+--- a/drivers/pci/controller/pcie-rcar-ep.c
++++ b/drivers/pci/controller/pcie-rcar-ep.c
+@@ -7,6 +7,7 @@
+  */
+ 
+ #include <linux/delay.h>
++#include <linux/module.h>
+ #include <linux/of_address.h>
+ #include <linux/of_platform.h>
+ #include <linux/pci.h>
+@@ -463,6 +464,7 @@ static const struct pci_epc_ops rcar_pcie_epc_ops = {
+ 	.start		= rcar_pcie_ep_start,
+ 	.stop		= rcar_pcie_ep_stop,
+ 	.get_features	= rcar_pcie_ep_get_features,
++	.owner		= THIS_MODULE,
+ };
+ 
+ static const struct of_device_id rcar_pcie_ep_of_match[] = {
+diff --git a/drivers/pci/controller/pcie-rockchip-ep.c b/drivers/pci/controller/pcie-rockchip-ep.c
+index a20536d50c9c..4a6c9dfeab83 100644
+--- a/drivers/pci/controller/pcie-rockchip-ep.c
++++ b/drivers/pci/controller/pcie-rockchip-ep.c
+@@ -14,6 +14,7 @@
+ #include <linux/iopoll.h>
+ #include <linux/kernel.h>
+ #include <linux/irq.h>
++#include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/pci-epc.h>
+ #include <linux/platform_device.h>
+@@ -704,6 +705,7 @@ static const struct pci_epc_ops rockchip_pcie_epc_ops = {
+ 	.start		= rockchip_pcie_ep_start,
+ 	.stop		= rockchip_pcie_ep_stop,
+ 	.get_features	= rockchip_pcie_ep_get_features,
++	.owner		= THIS_MODULE,
+ };
+ 
+ static int rockchip_pcie_ep_get_resources(struct rockchip_pcie *rockchip,
+-- 
+2.56.1.839.g22a8290db9-goog
 
-The problem comes when the endpoint uses its own clock.
-(E.g. RK3588 in EP mode cannot source the clock from the slot.)
-
-
-For RK3588 specifically (with the help of LLM parsing the TRM):
-
-What rxX_cmn_refclk_mode = 1 does on the RK3588 PCIe3 PHY. The TRM says
-that in this mode the elastic buffer runs in its "lowest latency mode",
-and that "SKP symbol manipulation is disabled". The reason given is that
-with a common refclk the local and recovered clocks have the same frequency,
-so nothing needs compensating. The reset value is 1, so the PHY assumes a
-common clock by default.
-
-What goes wrong if the clocks are actually separate. Two independent 100 MHz
-oscillators may differ by up to 600 ppm, ±300 ppm each. Even at 100 ppm, the
-buffer gains or loses a symbol roughly every 10,000 symbols, which at 8 GT/s
-is about every 10 µs. With SKP manipulation disabled, nothing corrects that,
-so the buffer quickly overflows or underflows. The result is corrupted data,
-errors and link recovery, or a link that doesn't work at all.
-
-
-With an ordinary M.2 SSD, the SSD uses the refclk the RC board drives onto
-the slot. That's a common clock, so the default mode is correct, and gives
-the lowest latency.
-
-With the second ROCK 5B as the endpoint, that board uses its own oscillator,
-but the RC board can't see this. Its PHY stays in common mode with SKP
-manipulation off, while the two oscillators drift apart, and the link breaks.
-
-rk3588-rock-5b-pcie-srns.dtso sets rockchip,rx-common-refclk-mode = <0 0 0 0>,
-which turns SKP manipulation back on. The RC receiver can then absorb the
-offset using the SKPs the endpoint sends.
-
-
-
-I don't know if the PHY on the S4 also disables SKP manipulation when running
-in common clock mode. If it does not, then it is fully possible that you can
-run the RC in the default (common clock) mode, and only modify the EP to run
-in SRNS or SRIS mode. (Because the normal SKP Ordered Set rate already covers
-+/- 300 ppm per side.)
-
-Do you see any correctable errors on that Link?
-
-
-
-If you have a S4 RC connected to S4 EP, then selecting SRIS or SRNS even on the
-RC side is clearly more correct (assuming that S4 EP cannot run in common clock
-mode), even if it happens to work when you configure your S4 RC in common clock.
-Because, it really is a property of the link.
-
-E.g. to run in SRNS mode, clock spread must be disabled on both sides
-(otherwise the link will not be stable).
-If either side spreads, then the link is SRIS, and e.g. for RK3588 you need to
-enable SRIS using a specific register write (regardless of RC / EP mode).
-
-This is the proper link DT configuration when using two ROCK 5Bs (or two S4):
-
- ┌────────────┬──────────┬──────┬───────────────────────────────────────┬─────────────────────────────────────┐
- │ Host clock │ EP clock │ Link │ Host DT                               │ EP DT                               │
- ├────────────┼──────────┼──────┼───────────────────────────────────────┼─────────────────────────────────────┤
- │ no SSC     │ no SSC   │ SRNS │  refclk-mode = "srns"                 │  refclk-mode = "srns"               │
- ├────────────┼──────────┼──────┼───────────────────────────────────────┼─────────────────────────────────────┤
- │ SSC        │ no SSC   │ SRIS │  "sris" , plus the host's SSC setting │  "sris"                             │
- ├────────────┼──────────┼──────┼───────────────────────────────────────┼─────────────────────────────────────┤
- │ no SSC     │ SSC      │ SRIS │  "sris"                               │  "sris" , plus the EP's SSC setting │
- ├────────────┼──────────┼──────┼───────────────────────────────────────┼─────────────────────────────────────┤
- │ SSC        │ SSC      │ SRIS │  "sris" , plus the host's SSC setting │  "sris" , plus the EP's SSC setting │
- └────────────┴──────────┴──────┴───────────────────────────────────────┴─────────────────────────────────────┘
-
-
-"SSC setting" means DT property 'assigned-clock-sscs' on whichever clock
-does the spreading.
-
-With a common refclk (e.g. the endpoint uses the refclk the host supplies
-on the slot), it doesn't matter whether that clock spreads.
-
-Not sure if I should somehow add the above table in the RFC,
-or try to document it more clearly in the DT binding.
-It is already mentioned with words, but sometimes an table is easier
-to understand.
-
-
-Kind regards,
-Niklas
