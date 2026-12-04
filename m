@@ -1,65 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354610;
-	b=5iv7h45GbsGDw9i8pMeQDFTeJLfmFk2wrdUbaaN6/+l0QkjaWrj9OA/KsLoMoRNCg+2C
-	 GiXN5YxjnOtv6UsA2Nfb2meSPubefSfxLzzeKlDfEcBL+xLag5VlvLXGcyuym8im3YqfO
-	 gbKlsV/TuTVoyq6OGMiOv0lP0WuA3sQM27LT4fBfrQJCzms++3fJpQY8vdnhMQlHZKDuj
-	 gt38wFeSXpSpmGhJU6kjqhFRXr4V3vb9jYrBLFsxVrJzTzWAxqzG+58kMXx+bXVR1ZGs0
-	 HbPxrR/5+CskzpbdsDU/VIR5yDUOHf5eKWnT6Tvp8oDufgPwzAPrXF/OSQyDSJrjSEw==
+	t=1796363709;
+	b=x1k5LtvuVoIMdNRfAPY+fOmMK9H6kLY+//LzoFLrJ3BB+22FVf+GhksqMJSJ6LaaUnR8
+	 Cd4yeoGoRV2hCoGsMLePey8bBBLbXT0Cb4S5jAWr8CmuS8wK6zYIu5TakGshlGntxauAU
+	 5ZZB7glv0S91LgtjdE6GC6QVTP/0UqDYy4qBXPXuspQ0EgSwwGRROlF+PniUYfz3DA2NT
+	 QGYCZybFaG9HXI/2usaj4FPQy5QKFCqjKzd0t6Sb4JikiLKW6iWQmiPxe7g8OXwHKeVD6
+	 TOYhHFJKcXDfuhG7ll0PdIgonHKBoUNznXzDB3wcGkiX0/Fafb5qQqoBgRnu67XZFnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354610;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WlrQTRjigag9JxaHPeA+NfObzFCX7BMQRIcbmrSKSQ8=;
-	b=A5owl8nF0B9opyXLs+2AglwG42vo4N1qvkq6HboRqO8k5nsGy3hVJt/B2E3VDkfBnSse
-	 iifouJCB03aXVyjxIZh8MMQUHuVBgHuKN4KCJipndEwdq79p4wAxCGWZ5iS8yGRmfPYWi
-	 U97c7XNNlw13O+NAUMEjEiXV0LS4KUp+QYM9N9CoKroW+gzArvzun4ESgrEnvy/FFVuye
-	 D/VMii9toewMC4Djye3SMq/LeT1d7mdCxeW3hUmQLoLgthnGRueA6nUvgCnbbWp6MOitg
-	 FJHyTJe4JMxjKo4vX5FhO3iG/nsVUANIJmy0r24TPQPg8GpgJm7iQ+WdwhfIp8NJ6zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363709;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=WB2wAHPEHuhaQhi738tTfXBoK+ZZ+wJmkze1WRWO6T0=;
+	b=V854pJJWG1N5Ha8u6H/oTSCKiYwHi5Ga4Fu1CGMe6QJBkmMeRjjY49zJTYQCITxrTCeU
+	 sqxT0J72oqzPxsXHp2jb4/6O1TFr18ZQNraQWhb7Iyj0KSy3F4dn3G2yGUTmS0UvldluR
+	 uIBko+DFIbBQOFAdCU1Fc1Hr/ucO4mnu3XLdPgQQ5d6gxhiawF7mWad3SCeOZSUD+oO2Z
+	 p79PrQJET5QFvZP/9GDK6PdKu1UxLz3yJpVdXPBqwz9wUa8cS9rxcy+Dn7xCleIRX/D8g
+	 5fhiHzXRpfgKw6aRUg2libiz2AqShIFmjGYqFyUUjXxd8MOF/nXXL9urROMfFhPPr2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DvL7FsGP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A1D606A322;
-	Fri,  4 Dec 2026 03:23:30 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b="NONTJ/CJ";
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 432CB606A32C;
+	Fri,  4 Dec 2026 05:55:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 432CB606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DvL7FsGP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84A421F000C2;
-	Fri,  4 Dec 2026 03:23:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796354610;
-	bh=WlrQTRjigag9JxaHPeA+NfObzFCX7BMQRIcbmrSKSQ8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DvL7FsGPUXMkK8UKmvKptcrLdNtDCP0c7QsekvmxYPcajxSLP22r4uRMNe6gx77Os
-	 xs3cDIXzByXHHdeXcGFuWrc+muZu6hBdKjBZOsi6bXhfZVUh4RWDzAW0iMQbobdWd2
-	 hI+kKC+TZrirVPdS6YwqUkaIJrDVolFDwkp/XKbU=
-Date: Thu, 3 Dec 2026 18:51:43 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Rob Herring <robh@kernel.org>
-Cc: Josua Mayer <josua@solid-run.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Benjamin Bara <benjamin.bara@skidata.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	Jon Nettleton <jon@solid-run.com>,
-	Mikhail Anikin <mikhail.anikin@solid-run.com>,
-	Yazan Shhady <yazan.shhady@solid-run.com>,
-	linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v10 03/11] dt-bindings: usb: cypress,hx3: make peer-hub
- property optional
-Message-ID: <2026120339-capillary-undergrad-5959@gregkh>
-References: <20260928-rzg2-sr-boards-v10-0-91752ea39cbc@solid-run.com>
- <20260928-rzg2-sr-boards-v10-3-91752ea39cbc@solid-run.com>
- <20261102191628.GA834063-robh@kernel.org>
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=NONTJ/CJ
+Received: from [10.94.176.68] (unknown [52.172.102.222])
+	by linux.microsoft.com (Postfix) with ESMTPSA id AAE1220B7166;
+	Thu,  3 Dec 2026 21:54:47 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com AAE1220B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796363707;
+	bh=WB2wAHPEHuhaQhi738tTfXBoK+ZZ+wJmkze1WRWO6T0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=NONTJ/CJHDRxjy5NNjdQpDDib4Ec2i7gBAmilysEO+17ZjD6qNJm+4VNfAeceAXYV
+	 ztc8ZzIeIE8+yFwBZsYvuZ29K3WwA8DKir7FJGaHOE0BCd+jHZmmBGDj28ANJZHagI
+	 /py57qnr1XqyIIFBFtGVeOtYzuz1J08eyf6VJg18=
+Message-ID: <8e395964-db20-464e-92e9-6e350a702202@linux.microsoft.com>
+Date: Fri, 4 Dec 2026 11:24:45 +0530
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -69,27 +53,134 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261102191628.GA834063-robh@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 01/14] mailbox/zynqmp, cpu/hotplug: Update name &
+ callbacks to match their hotplug states
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
+ Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
+ Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+ Anup Patel <apatel@ventanamicro.com>,
+ Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
+ <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Herve Codina <herve.codina@bootlin.com>,
+ Chris Packham <chris.packham@alliedtelesis.co.nz>,
+ Markus Stockhausen <markus.stockhausen@gmx.de>,
+ Sander Vanheule <sander@svanheule.net>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Christian Loehle <christian.loehle@arm.com>, Anup Patel
+ <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
+ =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
+ Sumit Garg <sumit.garg@kernel.org>,
+ Etienne Carriere <etienne.carriere@linaro.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Zqiang
+ <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>,
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org,
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
+ Saurabh Sengar <ssengar@linux.microsoft.com>,
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
+ <20261204-fix-cpuhp-state-names-v1-1-32e62361ce1d@csail.mit.edu>
+Content-Language: en-US
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-1-32e62361ce1d@csail.mit.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 02, 2026 at 01:16:28PM -0600, Rob Herring wrote:
-> On Mon, Sep 28, 2026 at 07:33:54PM +0200, Josua Mayer wrote:
-> > Cypress HX3 Hubs are combined USB-2.0 and USB-3.0 devices, and should be
-> > described by one node per speed and linked by peer-hub property.
-> > 
-> > It is however possible to install this Hub to a USB-2.0-only host, in
-> > which case the USB-3.0 peer has no place in device-tree.
-> > 
-> > Remove peer-hub from required properties.
-> > 
-> > Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> > Signed-off-by: Josua Mayer <josua@solid-run.com>
-> > ---
-> >  Documentation/devicetree/bindings/usb/cypress,hx3.yaml | 1 -
-> >  1 file changed, 1 deletion(-)
+
+
+On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
+> The SGI setup registers its CPU hotplug callbacks at
+> CPUHP_AP_ONLINE_DYN, but names the state "mailbox/sgi:starting".
+> This is misleading because the 'starting' suffix denotes the earlier,
+> interrupts-disabled STARTING section, and not the ONLINE section.
 > 
-> Applied for 7.4-rc as the .dts change has already been applied, and 
-> Greg seems a bit behind.
+> Rename it to "mailbox/sgi:online", following the naming convention
+> documented in Documentation/core-api/cpu_hotplug.rst.
+> 
+> Also, rename the registered CPU hotplug startup and teardown callbacks
+> to match the states that they are associated with.
+> 
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
+> 
+> Fixes: 6ffb1635341b ("mailbox: zynqmp: handle SGI for shared IPI")
 
-thanks!
+This change doesn't introduce any functional change and doesn't fix a 
+bug. Why "Fixes: " is added here, is it intentional? I have same 
+question for all changes in this series.
+
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> ---
+>   drivers/mailbox/zynqmp-ipi-mailbox.c | 8 ++++----
+>   1 file changed, 4 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/mailbox/zynqmp-ipi-mailbox.c b/drivers/mailbox/zynqmp-ipi-mailbox.c
+> index 2b81bedf0653..5492c2e49f6d 100644
+> --- a/drivers/mailbox/zynqmp-ipi-mailbox.c
+> +++ b/drivers/mailbox/zynqmp-ipi-mailbox.c
+> @@ -775,7 +775,7 @@ static int versal_ipi_setup(struct zynqmp_ipi_mbox *ipi_mbox,
+>   	return 0;
+>   }
+>   
+> -static int xlnx_mbox_cpuhp_start(unsigned int cpu)
+> +static int xlnx_mbox_cpu_online(unsigned int cpu)
+>   {
+>   	struct zynqmp_ipi_pdata *pdata;
+>   
+> @@ -786,7 +786,7 @@ static int xlnx_mbox_cpuhp_start(unsigned int cpu)
+>   	return 0;
+>   }
+>   
+> -static int xlnx_mbox_cpuhp_down(unsigned int cpu)
+> +static int xlnx_mbox_cpu_offline(unsigned int cpu)
+>   {
+>   	struct zynqmp_ipi_pdata *pdata;
+>   
+> @@ -863,8 +863,8 @@ static int xlnx_mbox_init_sgi(struct platform_device *pdev,
+>   	irq_set_status_flags(pdata->virq_sgi, IRQ_PER_CPU);
+>   
+>   	/* Setup function for the CPU hot-plug cases */
+> -	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "mailbox/sgi:starting",
+> -			  xlnx_mbox_cpuhp_start, xlnx_mbox_cpuhp_down);
+> +	cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "mailbox/sgi:online",
+> +			  xlnx_mbox_cpu_online, xlnx_mbox_cpu_offline);
+>   
+>   	return ret;
+>   }
+> 
+
+The change looks good to me.
+
+Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
