@@ -1,104 +1,151 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.68
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.1
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796378339;
-	b=PFGDy6oUENjUDXfGIZFEZVipeHt2vhRLb6OJ3hTIXRviydBB/SdDM78rtPfk2RMsHGSi
-	 sB41as0NFeIZ3+FB6NyFv7hFgSE9q/6i+URs0JpRxpqVxYt642p+B9cuuV7/d66ojesc0
-	 32IAgjrZl8j7o061DJ5ZkUoshE5sHs//nv/9VH03adPQtiSU/0cQoiLNjiFk/DZvXXUgq
-	 0c0VAujET8o1HK9036uFRAlp7KKlcR15IBS/+hkT06H0VGvCTq8jb9LgPvNzCSEj3jJcA
-	 BlqZ9Vw+Q+dZYbnwFAXroDD/TWV8tyWSR46DXpS7+IaAz0y0HQTaRi10U1384D1FokA==
+	t=1796378737;
+	b=kDKlQ+b404349SnMKYbiUAqjZsjMulUPC1gyQxthzuwiF1ExAq/t+NEj8+2xcCt5xBN/
+	 3IVhE2wA9D9Pnsg1tgBwX7WauUBylcDn2dUg7im+atvNAztgu6TgK37pq1mmWcERLHR8H
+	 0zgmpzHP5sXbW+q6CR8xZsbQmE2RxmGKZ70xrmx5HXYzlewYAh/08ys3N1Zb8LZasVloO
+	 8hkXz9RUFI5pgoRuyd2Z/3wN0/uZwSHPEcOsNBAmXesNSgW0kePNEgsoBWrUq41D8s6tE
+	 wCASLVpYu/0TTZ5pGy3lVdflwIimAsW+CQTRBr0paQFq2IFWz7quz83j3Dq8siAJh4Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378339;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796378737;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=d8/pBhBarwdkYh2lFO4/JZuAYWTfXOfCkkLHEMaRUik=;
-	b=PzmIHrgBuSYIm2FXpGZwhsvHSsLUDVH/AUkxDo2Te6Y5bcmpH6lDEiubvY2C/nMQylT6
-	 LTnPaen1H0EqGRLlkCoVxdVD+7j2M6JK9VuJNGs5CXrvOKcgYSH4BX+t7ioQxVot3Z2dQ
-	 e4jdKiz0TqPUPhuXnuvK0HLvLcVgAzCdOazBiARr6F5+bpLWw06hepYd8X2yoKD+HEVA/
-	 P3irbqh0tizrgKiCYn7Chi3FKJU2Att6bbA0yAoFP7nn+x5tKCUk0e5QV9Op8aHzTfECs
-	 aIXBKtHRZYEiGJRfPWGHttOX4X1ZrvlKlyWPFUSsGAVV354NfHh2UnRxsHNrtjir2Rg==
+	bh=IejT+JPzhe7d0w8UKOdxuZIG9CE2X8ExJAkQg4rB+pI=;
+	b=kSr8rU3f1IyvTBgVRpd7/cEB3z9wuNW6Ayaf22nEZEbsulISxjoJNBcsr6cJBIEdoHbv
+	 7dChNS+BaFqmhwXO6n+5KJ4Klc+awKhE035WwgzTdUowF4k1LaUssptCH89PiLj7ofB+C
+	 +4gbm3ziSghx9WAOHPaKLkmHY37Ki2z/CKf9K8M8AWc/opqLsao3DEYmIbcqd7osnqUwL
+	 HsTvcspi3Puf5Cx8TBc1r31SliadSWcUKBRXtiE43xbQm0Vh/c23Gq48RG3Pa3nl49jCc
+	 SF8ixjmVij3HjNROLnmAWCQlBl1ciAGR5q6gB7K4oWm8od5a2JMjvI2OmJVk8NAJiMQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bp.renesas.com;
 	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=hh9YtRIg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.68
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010068.outbound.protection.outlook.com [52.101.229.68])
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=KxSE3G5F;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.1
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010001.outbound.protection.outlook.com [52.101.229.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F6F606A322;
-	Fri,  4 Dec 2026 09:58:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16F6F606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45C2D606A338;
+	Fri,  4 Dec 2026 10:05:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45C2D606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=hh9YtRIg
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=KxSE3G5F
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=OaPcXbxVpR1DRPnuu04gR/qQrlpOFS78Yeiz1KUiH3keeVkoaeg4dp43oeuQ9O2lQry7W32iLgGfng/5blc7s0pOvr7xlykEzJ55Itk/Xhh99QBC03ZjoiecS03FiOBByccp23/Osd1C6X7TJvxsiYEa1ENwG4E/fdio7QJ9Ku0vIueT4V3AOfyjWf3K2o67MB4Pn+0xhX0g53pTSuKcFv+thOcc158KD+NwLGxKyWWkj94n2osY2Y4I59xbmvKohd55FF94MtTSefFtdxH2R1JyA0dV6pU//pAEvq8g57mjdg1EWrwYm64yZ5gdxJhjEmZpTSYiTekBcOsobSKAjA==
+ b=b8tdSsSOCixJsbwVvp2DUtj0WZP1g1Q1JGnGwsFvVrEZWYPlyZXdz0cz+USDQBsvg4qHLk6zPTrjjOG25Co0+dskccfw3/+sLysrQhAM9ini1T+jwPv+Ei2fPn5ahI0ZwZgKi9Qy0jqvtyP+Nv2JuuYDdMvIaCaTP8vYm6iQdH8W8XKRPmyCu4h1wVEQvg2p4Vcg2ZLUgUwxVd9/fj6jnrrqn7uQh0JrZEmrK2fSrdBIi1lcK6b/SsCcEdOy/yFGJvnCBkd5hi98v1mgXpG3JfSfl2GPf8aBgw+pQE1+VUUxm2+Z8TbcG1zxqjNlPlSAl45Oru0yoaS1f3Kq3XjydA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=d8/pBhBarwdkYh2lFO4/JZuAYWTfXOfCkkLHEMaRUik=;
- b=gjSualz32v/sBR2cM5XSMubkCiSbi2iXyJIG46G3t2s9zaJql9mW6vmaACUsQCwavWl1V22Ne4/lq2rcaNe/8ataMMevAHgu9zfa1sDe4vARKzI1SDpF41cpn4Oujw3JrbXwf+f4iu/ylRU7PQNjowbANxaVd3Z/wb7wsybBNI8E75Meem/PQCXcALryju8W/mszttLhVR7r/oScrbnqTFBOW+tpGrB8dValCLeA0zacwKSI2H0ZhHciXZba5O2cWiTcaMPWsuz6gp4LKTQbOoudeZ6qksX1aCXnROmxIuS8sfcWr8RvCPyAKulIAD0g37/xab4G6csrgm3AdYCpug==
+ bh=IejT+JPzhe7d0w8UKOdxuZIG9CE2X8ExJAkQg4rB+pI=;
+ b=dIT2KkxmoweNJXCNeznwjdhf5bKf21BAm2V1EVA33/4/2kzbuJsI68f+TnxjixIj55+cWk7btaA9WFfRyWSKA1Yxnb3so+epMeR4QeRC3Q7fFjDi6I/RcW+P3G/0zsJ+lZuz0bI2zozTBQ2Mp/2ZnI+ikHla8yWDVLw9qM7gNsekrwlQ/8YGqrcIguhm8FWvLtCXm/g1uoTk92V7juVP15OUNy/YNs4nGw4J2hmvqZLaHYF1d08GZ3LbM4g6ieIIo3odHn5Ura1kCUqAErEQhmTWRUbPfRWE3JjBBX3WYufuXkjR4CTycQtTDvK9md9gSWgoAMsFQ3VUPBiga40nXw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
  header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=d8/pBhBarwdkYh2lFO4/JZuAYWTfXOfCkkLHEMaRUik=;
- b=hh9YtRIgm5ccxJVFFwWbRL69LAo60jtB1QBdLKhcBrseOiroiDViejF5b8792bFE8RHFqdCPmhWsx4QZU57d8XHt9QbGm9udUKryFOo3KJfi7Fb56/FRWDtXnnbYl8ghYBI8kXzYwMndE8hIvr9Gz6+Ffh+glHfK7Qdf1yyqLgs=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15) by OS9PR01MB17480.jpnprd01.prod.outlook.com
- (2603:1096:604:44d::17) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 09:58:56 +0000
-Received: from OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180]) by OSOPR01MB295138.jpnprd01.prod.outlook.com
- ([fe80::4f0e:fd0e:ff2b:b180%7]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 09:58:56 +0000
-Date: Fri, 4 Dec 2026 10:58:36 +0100
-From: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-To: Prabhakar <prabhakar.csengg@gmail.com>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	Prabhakar <prabhakar.csengg+renesas@gmail.com>,
-	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Subject: Re: [PATCH 0/4] clk/drm: renesas: Improve RZ/V2H(P) MIPI DSI PLL
+ bh=IejT+JPzhe7d0w8UKOdxuZIG9CE2X8ExJAkQg4rB+pI=;
+ b=KxSE3G5FoYa2dCelKmbAWo+CS7nSt2Evxui4jXIC1y2HoJrPhzXRWM0fy3Ub93Elb314pNmf0Ob96WeXJbVdfWbtD2iPuBuraJZrgveEtgdXDz6lD5QV3UD/eRNAY9uyoxEFJxc63tKcthMcEZGOHf9w7os74Ff7ZvVIXyDlK34=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by TY4PR01MB13524.jpnprd01.prod.outlook.com (2603:1096:405:1db::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
+ 2026 10:05:32 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 10:05:29 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: Prabhakar <prabhakar.csengg@gmail.com>, Geert Uytterhoeven
+	<geert+renesas@glider.be>, Stephen Boyd <sboyd@kernel.org>, Brian Masney
+	<bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Maarten
+ Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+CC: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+	"linux-clk@vger.kernel.org" <linux-clk@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+	Prabhakar <prabhakar.csengg+renesas@gmail.com>, Fabrizio Castro
+	<fabrizio.castro.jz@renesas.com>, Prabhakar Mahadev Lad
+	<prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: RE: [PATCH 0/4] clk/drm: renesas: Improve RZ/V2H(P) MIPI DSI PLL
  parameter selection
-Message-ID: <axKOzHdCMC3_omj7@tom-desktop>
+Thread-Topic: [PATCH 0/4] clk/drm: renesas: Improve RZ/V2H(P) MIPI DSI PLL
+ parameter selection
+Thread-Index: AQHda7e5GYMaJfVyzEGcpc65aBFgpbdM1ibg
+Date: Fri, 4 Dec 2026 10:05:29 +0000
+Message-ID:
+ <TYYPR01MB66039B90CDBDAD324AA72170864A2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
 References: <20261103172057.617203-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 In-Reply-To: <20261103172057.617203-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-X-ClientProxiedBy: FR4P281CA0445.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:c6::18) To OSOPR01MB295138.jpnprd01.prod.outlook.com
- (2603:1096:604:521::15)
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TY4PR01MB13524:EE_
+x-ms-office365-filtering-correlation-id: fabecaac-1d9c-4c90-dc22-08df51ee2037
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|921020|38070700021|56012099006|261021121427099003|10067099003|261022075727099003|261028144727099003|261022105027099003|261026140227099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|3023799007;
+x-microsoft-antispam-message-info:
+ 5t7Ie8xVIaISIIKZSWfWs3dsDu1StQjtq+KdvMjK/2d4zNO/5vuCzS4i0+xzBpysbovuP5tam/WUOBg2XGWuTccX0H2HTWAnR9mAhvwPUXA2Ep/p5eNNK2sAa3pfbEnoQVyk1xMcoUJEpO6xbCs3zi3a5dBrvEiRxlYM3Cq7DWp8Eyv4XeG1vKWXlbKuV2F6GRcgK6fNjRgkmsQzhtz3OzrVHxIkb1Me0JhkRTaSzM0BX4vOvpmQMsZhvByOoG/nZhnY9Z8NFKnzeRgnvGJXw/+2all6jix7hmbdLAi+T2Sk8Oiqfb+t37GL195x0AsXzLdBESAt2c1wX/vfFctXEiLrOg6Lw+BQT6NvfxbXHE9mnM9IbYcvwih4J2cRK/zxCWnmrkrkjOj34etK3XIiT3XYoB/NSt8Yp94K1mnaa2EsGHU9BXkZX7OiilZN2DS5/4f0TvdFo9cVtFRqqvT/oTQaVTqj5XK8Fs6wtw75VGlRjhWanIXyIRyMLs0vwtYUKrzGBQaqhWLy+Rn0qMmBCBiBzn1Rrr1cQixanvcKcnUzgRvSHnoep5BEZQaUCSOTCoyf74AV7Vk9BBK9dQtD4IsOMpL5RPSvtSABeMyKmAyuq0XlMDhCW6/O5BQ2vRsmKnXeXE52IwGjPpOXUz3ItFr8Xex6xBjjsXX/Ji+cky3oam0WZQhUP1JH23d6GHMM
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(921020)(38070700021)(56012099006)(261021121427099003)(10067099003)(261022075727099003)(261028144727099003)(261022105027099003)(261026140227099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?75cfdtZDjZwRGTdq4xV2V95u+ZGZkfFVSeFxFVSzTaWR9fbzVicW9Pblt2Q4?=
+ =?us-ascii?Q?qjqeQhC/ckR9lnbwnwhivKzozBntpWl2EaJe0K+fDPY5lnx2+le5DQ+nyyVT?=
+ =?us-ascii?Q?IFkgsPK3/IRpf2EtyzRnmLK1ZptkkXjilqWI1mMJmO6z+Yd2/bwKv4mZ2h3h?=
+ =?us-ascii?Q?cGXK0KM6j1EjkqmbP6duPMAbWxDbSQGQhD5hoKHoEGSpDMI9/YeFNXma7Wfc?=
+ =?us-ascii?Q?GUzbNNVhILP06LgC42d8/7GvD8r5dC/fBgypP1B/rfNEWHU3/Bp/G9ckR4di?=
+ =?us-ascii?Q?q0+4ENK42FyQSNxGR3SBNfa1O58fIKjZObRCPo8ow9Zgony3QxT6iMY/Re1V?=
+ =?us-ascii?Q?xh3YgDaZl5mVVvUbN/REzfCCbGX2QO9ROdLcnWRIQ7thYfnXUkHwrdKu3wRa?=
+ =?us-ascii?Q?K3wSncGCpsTzjYSLa95Nr6DMMq9FETIitAyZYKcdbAfYvwFfatOGiZq9toe5?=
+ =?us-ascii?Q?hPwQCnUW9cGdFtS2iIHHG/TnWXzkieOIpTXcxIktvtYT3PYc3Tv6Dw8ut39u?=
+ =?us-ascii?Q?plu80+B1/f5ZfR1mD4QcRuXa/9k4P5tgwxG/a2oZoEfgzlvLdMZ+hIXnIMvS?=
+ =?us-ascii?Q?3kgGZXnvMiNnsKw44AWLiW+/Hn+ZiFvH1bZBASvjk6GgNJe81wYN1Z3fOWsc?=
+ =?us-ascii?Q?pGp6KjHrJSvHF9IAeKnClunf77g5Cy12N6uDB+qP79ViCs7szRKPnSzKr0X1?=
+ =?us-ascii?Q?0U6GfVDjmNemQaNzEBDftVwIvVGOMV5hu/2tmczXUg5ZG0XoYbC5ossdokRU?=
+ =?us-ascii?Q?A+eN8IVMz/NdhoEVAT0wc7O0e9CXhzbdkxbMLtjiMtr42nzzEJ9OB+V0WHV+?=
+ =?us-ascii?Q?Sah/THI+bjDcG+9NVVMIe3WnacFm6qpUYha3NX8ZE8u8gWcN8/wHHgryiQym?=
+ =?us-ascii?Q?LyAnULnT+rBYyh14VQHaNZlYxIUxK0HIsM6zgTnuS4xSuC2b+EmmJOB92vIN?=
+ =?us-ascii?Q?LRjnlzxNXCmldve/iWxvci5pOsfV4I+OtD0fqkKQOhK5YKw0rT+WTYgNCaZd?=
+ =?us-ascii?Q?Pyf/O4vjm2ttT5kUE9xhrzOzdPhyvM0v7Be+yt06a1akdm6OMnIKpH2hawXo?=
+ =?us-ascii?Q?rF9a22CL5ToDRV40L3JPKrr//fbG5OhR4Do1q/sDsqOoUU9ds4x8dJlyRElL?=
+ =?us-ascii?Q?W0YZ5JbA1JA3OC3ulMhrrzUE/IlurpSKJO5O/yVEqtrehw/vgO/BIBSo79Zg?=
+ =?us-ascii?Q?1JlYiA9M9fj+Sw+PXnGzgtYn1aF3ybhdHxQ2oWHnXqFt0ipJN9hPts5bkgC7?=
+ =?us-ascii?Q?LpKKNyqyaoq9YUFNc0GtTa9XSe+kbVE+H93ONNtY3TohDh4ULRfKapVZr9gx?=
+ =?us-ascii?Q?+NbG8FrlV9I1QwHXx9CMHZj3CIF+WaDCtp2oPp2nzqO/LD9DejAxI8YMhJlv?=
+ =?us-ascii?Q?TRE0YHq/eSlVW/trQjeOcqDEd2GPEcEDDGPDkoIOVMm8MTUOUAYl5hp5MYWL?=
+ =?us-ascii?Q?c7Cf6rQ9MiTF9kOx3I2iP+0If9CWbzo7ws0ibGt2fknpFxgFXFr6+cKg1/8b?=
+ =?us-ascii?Q?mCOPs8EStDPgt5WIicmKdxup+naW3pZz7QUBSCW3jIVbcVfaEesULDElnz9f?=
+ =?us-ascii?Q?suWq7Iw3dXZx9eTP6M1E+JOwA4uYAb3BV8g8cjz0r92PnuTLKQL7vj+jR7ZG?=
+ =?us-ascii?Q?pFosrtHQdl+0gUIc/y+o1nEBQ2w9KVSc/UR/y9lb3zMMYsExYTQtm85YzRCd?=
+ =?us-ascii?Q?SVDdVffNk8/8yDSnHDKJts23EVG5CjPPU0kv3DNjlZMal96LmJbhqmyPtuFF?=
+ =?us-ascii?Q?/mn6DgGfdw=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -108,76 +155,40 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSOPR01MB295138:EE_|OS9PR01MB17480:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7dc54f6d-dec9-47b1-433d-08df51ed359f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|52116014|376014|7416014|366016|1800799024|23010399003|11063799006|261009223027099003|22082099003|18002099003|3023799007|56012099006|261022075727099003|261026121527099003|261102123227099003|10067099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|38350700014;
-X-Microsoft-Antispam-Message-Info:
-	vW6ffGKKHkgVZlMDQdgEvJoob2NvDxx27p9oMUDoPh72i3fp0vPMbeb2WLzClhMIYjZxNJazY/Ax8PVb0ixBpLpx9LdPzRvmYS2SqifarpSz5r9mT89U2ICNDZWaK7N8z2HDQHnEHFsdnM0mav58qjD1ocpc/pdyT8AkODa9IjcMeW6Hq9YQ2d9BhR+k0RJXI6mE+kzBVuGzD5//ovKcT00bpGz2rVGH2Xo5+E8/lPVUF9iyfJeLE8iKJBStGa5ldyNKivmYFTGTdrCkGOI7Mc+R4zxMntFg/RV44SpFQsIrKsOMe457u69t90j9sXdwFKdZaB2ymHXUN+QdL6fHu2fnHOb0NvJ4YpVhzPb5f+6q11jdD9ExwJ82nBW+wzuVNxEla1K/FyshQHWfigKA4wI6aVQhIr4BcQEEA4m36Gh0YEn661vPiKeY8o37rBrV6qjQLZQu86wJLiXKBgI6DA4nRA81qhcwPiI/yzW0M5rpGSbws4fq3qQgUALx4p/9d2ApgYcqxQGRbn4RrrZeIawqRKi+X99IMwedBHRjV8t+FOyUhr2G4GbnrXDIkpzYrVvuN+o2NqvI0jKZeBUUocWbVJ+XFHKDCyZlCAdciZlNayZwi1ri/oKvAcdr+kD4U2QAePKrMlMM+bCzX0md9Snuv2rH1MZabZJCUjJ1N2q1ADeeXUsmewBEwABeaEXp
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB295138.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(52116014)(376014)(7416014)(366016)(1800799024)(23010399003)(11063799006)(261009223027099003)(22082099003)(18002099003)(3023799007)(56012099006)(261022075727099003)(261026121527099003)(261102123227099003)(10067099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(38350700014);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?lgzNA7tH+upTtqs0SBvG4tv/kqudLerNkndsmuzhRN4f7nS45AwsV6U70OFs?=
- =?us-ascii?Q?80ejSH4DVszZl9MoeMTA9QmwRs8VrB1VLZqZt/p0Taf+pE4A70YLOyzqOabr?=
- =?us-ascii?Q?E1ciaA625651RlEJUZn+zSNMCF1wy5dYBanHyYduEeuBoSgOXikKh/EWYgAa?=
- =?us-ascii?Q?La1VyoHW7BCCXZp6keDgfX/6bsRdU9Il0ZO0moaXiT8Vz3eIYHVB6GulxVo1?=
- =?us-ascii?Q?tcEvKEjIlL4J+kt5QCbr380MOaXeBQz5mwDDmRVQNXvz6oWPUN8HqBVEOcGh?=
- =?us-ascii?Q?l/ZBDwekex/PTrXbvZT/dqvaMX+I6hvFfiBPrnGToDHJ5Vl9zvLAcFkqgApS?=
- =?us-ascii?Q?yfKZdShV6QmW0YOLEDre+WG4iJl9cQhJjsYawZ6WGryzZlWopVwjspbeYOlQ?=
- =?us-ascii?Q?ZkAlX95bUH+/NJCBxnhc8PlTIE1/Ux/LG7eod6BLUQ5lOEeFAmJLUDr/NvjA?=
- =?us-ascii?Q?nA2l3i47SDttCPXTt4YJe9HZDBFAx47xNh7W0XTe/CjjObvoLa8HN8IfEZ5G?=
- =?us-ascii?Q?/lComf1VWSDOGyCyVanTgcqDkMsTA7Un6mzujnl3kwFB98/rhQzYPeHEOgRs?=
- =?us-ascii?Q?prjYvggyjX6amDidPvpmYus0reQyr7vC5QF1rOQC5vwsPISy0jNvHmjrbp1o?=
- =?us-ascii?Q?h0odmfFZ6wlgGj/eJAMUAlwHhxcVLGIHkIsQb8V8ZIoOd1QzUDGUeDT9xRfN?=
- =?us-ascii?Q?sGP3GVqkAAdYdwaF2B35PKI1CE9+VjNpBAjlUA6gyZPkfBoNwyMglKQ6MpAL?=
- =?us-ascii?Q?FYIqPgqJ2UGjvfXFNrXwcb/6M+SPDAjSAXnm5ChC7FwYLkLrQTKX/NAbLoav?=
- =?us-ascii?Q?9nqrVR5nUdUzeIzNCPYWC+f24fOEpxLrnHcAu6R9mQZUpqqUGC4/2y/P/m2B?=
- =?us-ascii?Q?0RpZXdh6JY03sXe9i3czjvuoR+rYmRAhuY0fQGONp+HnnbvHECnMSyZprxSR?=
- =?us-ascii?Q?rnGHEyEoV779+cXj/BnywlhVRxSuo9EB17zQ55TC0BTsOO6ISSfmeVz1AQM6?=
- =?us-ascii?Q?hpIhXRDctdkUjn9D5kOGcKXp4izXjXiNo7dAMiVmVddvce2iEgstn9SH2lyR?=
- =?us-ascii?Q?iIuf6AUogFSar6RTLj/tMzzIYm2vL7PqY8vPwzC58/r4enBoe/hj9GfeXxog?=
- =?us-ascii?Q?ZfmgM2dyMjuo1EGkaJB9e1TSh+pcrhpHLvidsJdEDV4JJHYzY1aOI3BgQ7bc?=
- =?us-ascii?Q?WhrxMiHSMpXuV9r5HP9Eas/sMOZb8BKZdTryBW2gviVTpFn561k7GCSh1UD+?=
- =?us-ascii?Q?BWiGm7scDZlBtdEHPPOKJsUG9zeBZ6MZvyHuZ0qLyGnUgYs76D+aodzLrHkv?=
- =?us-ascii?Q?wvJq5S9VysAVNaGofR2+6NCAaTpWl98MwoHz6voAzE9WjyJ2jYTfThhKaXM1?=
- =?us-ascii?Q?ksWGrp/hsMaRdawm/3g2qim7N1ACW5xWDmU9pAJ5yN2BfGgooSUAeooC+mPF?=
- =?us-ascii?Q?EJHfSpkOS8aXACcAVJjaQtlYwiqt0xkkZXIMmGJWjb4VKs2dU/6mWCXgUCBE?=
- =?us-ascii?Q?+7LiVt7jmss6/ZDO2hHPsUZDGnHD5YCuK7HKumVIQZ0RF/44iI2sunvaQuai?=
- =?us-ascii?Q?bpXCHmKjKKrzNbsTCCXDFT655DkkSyxTItimFMPpMmvkxoBzkkEj+fhQ2WY/?=
- =?us-ascii?Q?0Hb22bvRgqFPfEDHCA5TMz74Xn9hHx8knfuANSGwjnlvLhRkRlnYSywdvFN3?=
- =?us-ascii?Q?6XDAdQaimNw/iuilke4G9urnsWFDDVkq4HWk5zmjFkER6dNVVZ3SvTpLd2kt?=
- =?us-ascii?Q?mSYkQNXi26Fx4DBedgMSiXXs1TOupiS31H1nsvr3EA+xynSCJZcF?=
 X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7dc54f6d-dec9-47b1-433d-08df51ed359f
-X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB295138.jpnprd01.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 09:58:56.0929
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fabecaac-1d9c-4c90-dc22-08df51ee2037
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 10:05:29.4400
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: bA30gON+Gp4slOacnk/WS8sATci7E9AlWN9q4pUSSlEw/xd5cfaT6FjA92dbUcoz+cRqkHcZ+nmmmpSS9ynKpaObJNxEsFppZjWid1qPRzCaH7X+GfAqAhkr2BlUUzNB
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9PR01MB17480
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 51+J98Nd/AVcCLitZIolzfmUr9vGLKQNkfc+5EJpOuyAXqlpXj1XgMlwGr0JiGuXwECn0yId+fCBrG9VsplmNboBP6DWRzoLC3wgW8OEb3I=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4PR01MB13524
 
-Hi Prabhakar,
-Thanks for your series.
+Hi,
 
-On Tue, Nov 03, 2026 at 05:20:53PM +0000, Prabhakar wrote:
+> -----Original Message-----
+> From: Prabhakar <prabhakar.csengg@gmail.com>
+> Sent: 03 November 2026 17:21
+> Subject: [PATCH 0/4] clk/drm: renesas: Improve RZ/V2H(P) MIPI DSI PLL par=
+ameter selection
+>=20
 > From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-> 
+>=20
 > Hi all,
-> 
-> On RZ/V2H(P) and RZ/V2N the DSI HS clock is derived from the pixel clock
-> produced by the CPG PLLDSI and its divider (HS clock = pixel clock *
-> bpp / lanes), and the PLL in the DSI block has to reproduce it to within
-> 0.5 Hz. A display mode is usable only if a single set of CPG parameters
-> satisfies both the CPG and the DSI PLL constraints, but the two were
-> checked one after the other instead of together:
-> 
+>=20
+> On RZ/V2H(P) and RZ/V2N the DSI HS clock is derived from the pixel clock =
+produced by the CPG PLLDSI
+> and its divider (HS clock =3D pixel clock * bpp / lanes), and the PLL in =
+the DSI block has to reproduce
+> it to within
+> 0.5 Hz. A display mode is usable only if a single set of CPG parameters s=
+atisfies both the CPG and the
+> DSI PLL constraints, but the two were checked one after the other instead=
+ of together:
+>=20
 >  - Mode validation took the CPG parameters with the smallest frequency
 >    error and only then checked the DSI PLL. A divider that lost on CPG
 >    error alone was never tried against the DSI PLL, so modes were
@@ -185,10 +196,10 @@ On Tue, Nov 03, 2026 at 05:20:53PM +0000, Prabhakar wrote:
 >  - The PLLDSI divider's .determine_rate() runs its own search when the
 >    clock is set, so it can pick parameters other than the ones the DSI
 >    driver validated.
-> 
-> The first two patches add the clock-side support, the last two make the
-> DSI driver use it:
-> 
+>=20
+> The first two patches add the clock-side support, the last two make the D=
+SI driver use it:
+>=20
 >  1. Let the DSI driver cache the CPG divider parameters it validated,
 >     per PLLDSI instance, and have .determine_rate() reuse them when the
 >     requested rate matches.
@@ -204,18 +215,19 @@ On Tue, Nov 03, 2026 at 05:20:53PM +0000, Prabhakar wrote:
 >     output and gives a DSI HS clock error below 0.5 Hz. 50 Hz is at most
 >     2 ppm of the 25 MHz minimum PLLDSI output, so the pixel clock error
 >     stays negligible.
-> 
-> The cache in patch 1 is indexed by PLLDSI instance and shared by all CPG
-> instances, as the DSI driver only knows which instance it targets. If
-> there is a cleaner way to hand the parameters over to the CPG, I am
-> happy to rework it.
-> 
+>=20
+> The cache in patch 1 is indexed by PLLDSI instance and shared by all CPG =
+instances, as the DSI driver
+> only knows which instance it targets. If there is a cleaner way to hand t=
+he parameters over to the
+> CPG, I am happy to rework it.
+>=20
 > Testing
 > -------
 > "modetest -c" on [RZ/V2H EVK] (DSI -> ADV7535 -> HDMI, 4 lanes,
-> [monitor]) lists 27 modes instead of 21. No mode is lost, and these are
-> the newly usable ones:
-> 
+> [monitor]) lists 27 modes instead of 21. No mode is lost, and these are t=
+he newly usable ones:
+>=20
 >   mode        refresh   pixel clock
 >   1920x1080   59.94 Hz  148352 kHz
 >   1280x720    59.94 Hz   74176 kHz
@@ -223,125 +235,29 @@ On Tue, Nov 03, 2026 at 05:20:53PM +0000, Prabhakar wrote:
 >   640x480     60.00 Hz   25200 kHz
 >   640x480     59.94 Hz   25175 kHz
 >   720x400     70.08 Hz   28320 kHz
-> 
+>=20
 > Dependencies
 > ------------
-> Based on next-20261102 plus two patches from Tommaso that are not in
-> that tree:
-> 
+> Based on next-20261102 plus two patches from Tommaso that are not in that=
+ tree:
+>=20
 >   [1] clk: renesas: rzv2h: Forward PLLDSI mux rate requests to the parent
->   [2] clk: renesas: rzv2h: Report the DSI duty cycle from the LVDS divider
-> 
-> [1] https://lore.kernel.org/all/20261029-tm-ssgrlpcsrc-2083-v5-clk-duty-fixes-v1-1-47f23de6bdb1@bp.renesas.com/
-> [2] https://lore.kernel.org/all/20261029-tm-ssgrlpcsrc-2083-v5-clk-duty-fixes-v1-2-47f23de6bdb1@bp.renesas.com/
-> 
-> Geert, Biju: I would suggest taking everything via renesas-clk
-> with an Ack from the DRM side, or providing an immutable branch with
-> patches 1-2 for the DRM tree. Please let me know which you prefer.
+>   [2] clk: renesas: rzv2h: Report the DSI duty cycle from the LVDS divide=
+r
+>=20
+> [1] https://lore.kernel.org/all/20261029-tm-ssgrlpcsrc-2083-v5-clk-duty-f=
+ixes-v1-1-
+> 47f23de6bdb1@bp.renesas.com/
+> [2] https://lore.kernel.org/all/20261029-tm-ssgrlpcsrc-2083-v5-clk-duty-f=
+ixes-v1-2-
+> 47f23de6bdb1@bp.renesas.com/
+>=20
+> Geert, Biju: I would suggest taking everything via renesas-clk with an Ac=
+k from the DRM side, or
+> providing an immutable branch with patches 1-2 for the DRM tree. Please l=
+et me know which you prefer.
 
-I tested this series on my RZ/G3E display tree, where I have also DSI
-support. Test was done using the following display pipeline:
+Acked-by: Biju Das <biju.das.jz@bp.renesas.com>
 
-	DU0 | DU1 -> DSI
-
-All 29 modes of my display are working fine.
-Here my results:
-
-=== CRTC 45 (index 0, profile dsi)  .plldsi0 -> .plldsi0_csdiv -> .smux2_dsi0_clk -> dsi_0_vclk1, DU dot clock lcdc_0_clk_d ===
-
-IDX MODE               REQUESTED[Hz]  plldsi0[Hz]  plldsi0_csdiv[Hz]  smux2_dsi0_clk[Hz]      dsi_0_vclk1[Hz] ERROR[Hz]  RESULT
-  0 1920x1080-60.00        148500000    297000000          148500000           148500000            148500000         0    OK
-  1 1920x1080-59.94        148352000    890111999          148352000           148352000            148352000         0    OK
-  2 1920x1080-50.00        148500000    297000000          148500000           148500000            148500000         0    OK
-  3 1680x1050-59.88        119000000    238000000          119000000           119000000            119000000         0    OK
-  4 1600x900-60.00         108000000    216000000          108000000           108000000            108000000         0    OK
-  5 1280x1024-75.02        135000000    270000000          135000000           135000000            135000000         0    OK
-  6 1280x1024-60.02        108000000    216000000          108000000           108000000            108000000         0    OK
-  7 1440x900-59.90          88750000    177500000           88750000            88750000             88750000         0    OK
-  8 1280x800-59.91          71000000    142000000           71000000            71000000             71000000         0    OK
-  9 1152x864-75.00         108000000    216000000          108000000           108000000            108000000         0    OK
-10 1280x720-60.00          74250000    148500000           74250000            74250000             74250000          0    OK
-11 1280x720-59.94          74176000    445056000           74176000            74176000             74176000          0    OK
-12 1280x720-50.00          74250000    148500000           74250000            74250000             74250000          0    OK
-13 1024x768-75.03          78750000    157500000           78750000            78750000             78750000          0    OK
-14 1024x768-70.07          75000000    150000000           75000000            75000000             75000000          0    OK
-15 1024x768-60.00          65000000    130000000           65000000            65000000             65000000          0    OK
-16 832x624-74.55           57284000    114568001           57284001            57284001             57284001          1    OK
-17 800x600-75.00           49500000     99000000           49500000            49500000             49500000          0    OK
-18 800x600-72.19           50000000    100000000           50000000            50000000             50000000          0    OK
-19 800x600-60.32           40000000     80000000           40000000            40000000             40000000          0    OK
-20 800x600-56.25           36000000     72000000           36000000            36000000             36000000          0    OK
-21 720x576-50.00           27000000     54000000           27000000            27000000             27000000          0    OK
-22 720x480-60.00           27027000     54054001           27027001            27027001             27027001          1    OK
-23 720x480-59.94           27000000     54000000           27000000            27000000             27000000          0    OK
-24 640x480-75.00           31500000     63000000           31500000            31500000             31500000          0    OK
-25 640x480-72.81           31500000     63000000           31500000            31500000             31500000          0    OK
-26 640x480-66.67           30240000     60479999           30240000            30240000             30240000          0    OK
-27 640x480-60.00           25200000    352799988           25199999            25199999             25199999          1    OK
-28 640x480-59.94           25175000     50349998           25174999            25174999             25174999          1    OK
-29 720x400-70.08           28320000    169919998           28320000            28320000             28320000          0    OK
-lcdc_0_clk_d enable_count:
-
-=== CRTC 60 (index 1, profile dsi)  .plldsi1 -> .plldsi1_csdiv -> .smux2_dsi1_clk -> dsi_0_vclk2, DU dot clock lcdc_1_clk_d ===
-
-IDX MODE               REQUESTED[Hz]  plldsi1[Hz]  plldsi1_csdiv[Hz]  smux2_dsi1_clk[Hz]      dsi_0_vclk2[Hz] ERROR[Hz]  RESULT
-  0 1920x1080-60.00        148500000    297000000          148500000           148500000            148500000         0  OK
-  1 1920x1080-59.94        148352000    296704010          148352005           148352005            148352005         5  OK
-  2 1920x1080-50.00        148500000    297000000          148500000           148500000            148500000         0  OK
-  3 1680x1050-59.88        119000000    238000000          119000000           119000000            119000000         0  OK
-  4 1600x900-60.00         108000000    216000000          108000000           108000000            108000000         0  OK
-  5 1280x1024-75.02        135000000    270000000          135000000           135000000            135000000         0  OK
-  6 1280x1024-60.02        108000000    216000000          108000000           108000000            108000000         0  OK
-  7 1440x900-59.90          88750000    177500000           88750000            88750000             88750000         0  OK
-  8 1280x800-59.91          71000000    142000000           71000000            71000000             71000000         0  OK
-  9 1152x864-75.00         108000000    216000000          108000000           108000000            108000000         0  OK
-10 1280x720-60.00          74250000    148500000           74250000            74250000             74250000          0  OK
-11 1280x720-59.94          74176000    445056000           74176000            74176000             74176000          0  OK
-12 1280x720-50.00          74250000    148500000           74250000            74250000             74250000          0  OK
-13 1024x768-75.03          78750000    157500000           78750000            78750000             78750000          0  OK
-14 1024x768-70.07          75000000    150000000           75000000            75000000             75000000          0  OK
-15 1024x768-60.00          65000000    130000000           65000000            65000000             65000000          0  OK
-16 832x624-74.55           57284000    114568001           57284001            57284001             57284001          1  OK
-17 800x600-75.00           49500000     99000000           49500000            49500000             49500000          0  OK
-18 800x600-72.19           50000000    100000000           50000000            50000000             50000000          0  OK
-19 800x600-60.32           40000000     80000000           40000000            40000000             40000000          0  OK
-20 800x600-56.25           36000000     72000000           36000000            36000000             36000000          0  OK
-21 720x576-50.00           27000000     54000000           27000000            27000000             27000000          0  OK
-22 720x480-60.00           27027000     54054001           27027001            27027001             27027001          1  OK
-23 720x480-59.94           27000000     54000000           27000000            27000000             27000000          0  OK
-24 640x480-75.00           31500000     63000000           31500000            31500000             31500000          0  OK
-25 640x480-72.81           31500000     63000000           31500000            31500000             31500000          0  OK
-26 640x480-66.67           30240000     60479999           30240000            30240000             30240000          0  OK
-27 640x480-60.00           25200000    352799988           25199999            25199999             25199999          1  OK
-28 640x480-59.94           25175000     50349998           25174999            25174999             25174999          1  OK
-29 720x400-70.08           28320000    169919998           28320000            28320000             28320000          0  OK
-
-For all the series: 
-
-Tested-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-
-Kind regards,
-Tommaso
-
-> 
-> Cheers,
-> Prabhakar
-> 
-> Lad Prabhakar (4):
->   clk: renesas: rzv2h-cpg: Allow MIPI DSI to reuse PLL divider
->     parameters
->   clk: renesas: rzv2h-cpg: Add validation hook to PLL parameter search
->   drm: renesas: rz-du: mipi_dsi: Improve DSI PLL parameter selection and
->     cache results
->   drm: renesas: rz-du: mipi_dsi: Add fallback CPG PLLDSI parameter
->     search
-> 
->  drivers/clk/renesas/rzv2h-cpg-lib.c           | 109 ++++++++++-
->  drivers/clk/renesas/rzv2h-cpg.c               |  15 +-
->  .../gpu/drm/renesas/rz-du/rzg2l_mipi_dsi.c    | 174 +++++++++++++++---
->  include/linux/clk/renesas.h                   |  38 ++++
->  4 files changed, 300 insertions(+), 36 deletions(-)
-> 
-> -- 
-> 2.56.0
-> 
+Cheers,
+Biju
