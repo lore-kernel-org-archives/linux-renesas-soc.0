@@ -1,76 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373482;
-	b=gzLNibwl1WwkMcwIvCMr085FdtRm4+pC1jKq+Gg/z7tzuhuuFpwAhYbZsygiOBi70CDO
-	 xNxQpJxsg4gSw88MnUE1S091sBgXUz6qSuKV2HfMw+Ofvw53s44/Dj/WuDZEx350bRuHv
-	 06rUhhyLhyk9x0p353Zr7mU6labOkdLD9ZzQvmTNvBSE5BMXl+QiZds8lhsuORic0JMxL
-	 O6ac2uBO+zrrfBbURAKiNxL4DCUsDDh0oo6JutY+WQDgCBq5wG8Tk+W8fbPrluYMsRcq2
-	 6Ebc2otbA7+xus6zWheJeb16gX0jGD4HcTrH5Sg4GNEC85fA1K8ARaTwBlffmRteJ/g==
+	t=1796375593;
+	b=CbElnwAMXZQaHoP5caCLZzllyWWkNMMReYhyVS2kByi5bMTB2dSGUBcWERM1HBxSxwQO
+	 AeG3ma0sjoMYBAKJdpjBhhwym9FSZf7sYwgxl931ajDFr5sRrF6pqgIeDZUyRw0o/kSMF
+	 +ICniAc5+YLP3lVbFrLkJcMLErTNUTvB/mNy4ycmuXXIV0++kNGrDUcCFk7ezXEVv4W4A
+	 YcYJSR1RzgBy+SfmTJCwI6zCjmrRxsc+5hC/MicDKTA/EXIHCy+rZuZuUuMoew+gBpWf4
+	 aCqlM5+CHjDiGM6yMflvnfOXm8TXfHCdbRtH/70W16+FmfhN/qTKwYdVR43/tin6kRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373482;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=24PbCfWJ6CpEHnSAuVzxLLr/64fXXckgskCdKxPv7wY=;
-	b=MfSl4fSm+7Z/kM17pba4dVSPl658+h9aoaCi4Xm0N8eJwsCwM3yii6PPIkbVCgFjopME
-	 af1jKxjb1EZ0o9ONaKmP07soNTrNy4xL9sfvlhiCFEicn7FzJM+M76FlsOPti/IOtwp3S
-	 FrBv0fP9TH+ZqunHG/EGh/mwtAN5H3JeNW49M1Q22u+o55PEwwB8HuiX/Zv+4wRY+V8c4
-	 GDDOeKf1/CRs1iU0Kw94LyEhYPj6PWBQ4+v4Dbc/ozAoHGC7vwP7Db3bZnsxLHEkPJ6J/
-	 42XPu3O1vCtzPshhziBcMsnAgPjHvcIcfwWrMI4MnbL5Q8mmMQ8uHRyIl7+MsPG6a1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796375593;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=naAwBT+xbt/nPK1ClOg+rtFQ4V5aeC7J1sRIquN10ns=;
+	b=sPWYochMeZI4MzX6hw1A+j8m4QMBJCI6nrsK/puOVID2VF+TlFaw602v0nAIJZM7xH8K
+	 4UhAv2Y31F0o2ayonPt/WqJzb4VDDVzqVjOVR0UKy1HAzlSIMBTxIq0syjTWLi0zusAAt
+	 bicd+FolE8UKEkcb1g9FiaFe0ftvBx3n6/nfFDPmWUtn1QLhlBvIkE7xNoUviA+HyPzVe
+	 rAO54fassr5j2dQTa3XFDH+4I1RfUnGAAWMcG1+lQ/cfVwkRmtif4PMo4FRV+h63zrrr8
+	 Cz3G97atmCChgRQ7Cg58kCc3ihOhr6M4sHb99Yk/aL9iVrqhQGJMjcmbJW/8UNVLwLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b="HnZO/Ac8";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bPsy4iCM;
+	arc=none smtp.remote-ip=103.168.172.139
+Received: from flow-a4-smtp.messagingengine.com (flow-a4-smtp.messagingengine.com [103.168.172.139])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91D3C606A6A8
-	for <linux-renesas-soc@vger.kernel.org>; Fri,  4 Dec 2026 08:38:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91D3C606A6A8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso746805f8f.0
-        for <linux-renesas-soc@vger.kernel.org>; Fri, 04 Dec 2026 00:38:01 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796373480; x=1796978280;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=24PbCfWJ6CpEHnSAuVzxLLr/64fXXckgskCdKxPv7wY=;
-        b=ZY2HN5bIBxXTvJpzANmlb6X6aSde+J/AfG0ZpoO6BuI7B20N/8QT8fyroVTsOanagE
-         LaXNo+JBVORe29o1RcN3UEWcRv8kfssnNFnYjmJBskzgUyaWQ7/qU9Y0OGPq4/AHQXep
-         QBIryVkCwAegUqwYuHcTAGZSXc8hTqZ22cKUlpuTheSrIs5boz+3lbEZOF4yFU7HsWH8
-         8OLdRAMHgCXF41lBcQeDPWDz/WQ2fPjqeU4AXILej2M1kGnpadL6//tnqqRYMigQkkFW
-         Dvz+Bzz076vet/Lry9rh/UekIfYGoOJ9It2omGTbtMMqU8ya2O+nECZwTstws2SKMJnW
-         J3vw==
-X-Forwarded-Encrypted: i=1; AL+hErGv03CiLMDukgeOOFhzGq0yKyTfzQsiN2jgRwADkWNaOfshcGTHCifafJSspy/Mh7hMeI8sdlAMsCRG2mbrXj7cRQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8gzb5RE5y8m1jykho8WpcAf8zeih0gNA/JWWd6OIwdsgCOCmhz
-	zog37d2v+/BtsKhgUoHve926l8fJD6wR6UkF7w3DULLPQmiPMQQQ/t6aI+HYV0+iKIo=
-X-Gm-Gg: AZFdTZfMtGH1rmLMdfKLam+6FLFZt+ZCjTJbVSFlApT+cN9khKep2/X+nqZJejNSsEP
-	UDbpdiKqVPkZpG7R69sA/oEKEbP7IMtpOchelolzWlmz98HyQQVCXgTEMnMvIKJGq86qhPUz2lS
-	eSBsHEN/cNfyKkbEsmaHwSb7QZWCBylHdoTtjJYqfu7UGGJgihH7QP3YcbNMuWXyWJiQIVqS5iM
-	3CvIsQwq2GpL70MZp6wR84qqmkJxNRgNY80L3MToNLF23YaIcvKFDhgDcSVAAw+m0PdiGMFkj7v
-	a7QA6aVlrEqgoPijrCmZ1JbJPdjli0MIlSkHz8GUkCu65bAckOnbwl3GAE6H847H07MeLFhxVNT
-	rI1Jey/A459RobgQcNLMI9FKucgZkIlSTk7XBnS6cRSRsavP+6H8BVT/JhtYyU27D3m6k+RiWXs
-	5G8rrd4Ouj+PtkCIKR6nQsJlcTI1HyxEyKYAMmxjC1yqCOTw+h0ICWsWPXMU1D9llUYHB3FkMXq
-	cKNasau2nXTxeb2hZtDE4+RemDDE+y8/ZaoS2/Z9f7nSGzkDGv+25QXWEy3dLvMADKeDNSvFV9d
-	48Tsnn8LCmxqz6tAVkdbZh334KhC7Rt+LjTqbvEPDdcvW+BPi3TLkQroGEyb/zCNHw==
-X-Received: by 2002:a5d:6f07:0:b0:4ce:d427:e217 with SMTP id ffacd0b85a97d-4d1ecde3322mr2634133f8f.54.1796373479935;
-        Fri, 04 Dec 2026 00:37:59 -0800 (PST)
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com. [209.85.208.54])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1737dac8esm4139544f8f.33.2026.12.04.00.37.54
-        for <linux-renesas-soc@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 00:37:54 -0800 (PST)
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b8a1f59d5eso804010a12.3
-        for <linux-renesas-soc@vger.kernel.org>; Fri, 04 Dec 2026 00:37:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHaJvoi8mb8MAMG/Wl5sgHPZJpLe7puANxhXjBCvKBZnPkjShXV/0QBHnqn3Sa8j38ABwVJS09WaR4Y74PYkoGrWQ==@vger.kernel.org
-X-Received: by 2002:a05:6402:5d0:b0:6b7:b12e:1638 with SMTP id
- 4fb4d7f45d1cf-6bcc1141f15mr721560a12.37.1796373473756; Fri, 04 Dec 2026
- 00:37:53 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D6E606A32D
+	for <linux-renesas-soc@vger.kernel.org>; Fri,  4 Dec 2026 09:13:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27D6E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=HnZO/Ac8;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bPsy4iCM
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 309D6138021E
+	for <linux-renesas-soc@vger.kernel.org>; Fri,  4 Dec 2026 04:13:12 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Fri, 04 Dec 2026 04:13:12 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796375587;
+	 x=1796379187; bh=naAwBT+xbt/nPK1ClOg+rtFQ4V5aeC7J1sRIquN10ns=; b=
+	HnZO/Ac8DgjqzAVvJ6PMQTbzpt+wWkNINTfI5A1C1+FXDMgRjwKr5c7yTM5lJ2GX
+	OyD+EM4mHLYi4gDTxLNHhIdLebW/4jFZOZ1pmtvLBFgoUeAhHkGGZ83LKAK5+RF7
+	gm81UUoe8PxF9mLWvK5NuY6aNIRT4KXTJERgMUi9GLepkC+lNN+nDeocAmp1P/01
+	kA7nHu7J2BwGqbTyy3MPQlKvXxDT9ozmDXKXKT9njuwmkeNZp0heSqozL4Rxyw8S
+	grrhIywA5JffNcx30pMzVtk1ar3dQO+aSTddUyI+6pw1JB0HoCIYxwqVwD6Fp7Hh
+	F492Kdoa8D4WrPksxIGocA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796375587; x=
+	1796379187; bh=naAwBT+xbt/nPK1ClOg+rtFQ4V5aeC7J1sRIquN10ns=; b=b
+	Psy4iCM2VlrhIibr57Gs1tIT7gEDmixgHOSCMkpHkB4A4eihgKsbI+yNTezskm/Q
+	QURZQqvE6QaVvzW+8osIZb7jDH7MoyVWoWR+uj0m01cuiQCC/z+2xlscI+A/BFKX
+	9DtWUKrnJ17uNSFrRjdMyJGP/oZl57wWvK7CC13Ch8VGo5INtr32LbIa6nZ6wuKd
+	1UfbNw/WYjt5GtE3TeRQBuPIQXrX9ZzAbCSo5hF3nD0Hcgx71kQ4deCS3vCZAAEY
+	/1ryCtiRIVORknUYKq4ihzwzEIakEPmkeatiJcZdyUiNQZ5tvb34D7FyYkIEinEQ
+	FyX4Gmy2tPAXPOZzMjB3Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796375587; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:Ul4zN6SEp+LZf+qT6OiRj1BSYTGBGJdbqwNHIxofzxsLbUR
+	KE+dg0kiK1+CmNOfoRZDVjH/qMCOx4CPxFqckbHuJu1s2BVW9IdXI0Gcm2iOT+qM
+	YmAK9FvNaca19e5RE0XdEf9vg7eqauWUAqUMO9drt2GP2nE63v3rZcJKslXf6EO6
+	79ovE4GpXCoXUCPAR6aF/DwwLrI7eJamw4jDDL6HHPJcx0aJnxRVYKlJ+NFFQU6X
+	7l2WsCwOWdvcqfoEVZuBnLr92vORPbH9NN8TArIn7ellJ6VEvILZD0DKFrJTrTy8
+	svBnBmVn6Zo4m3gB7iCI8NDRzl9h6BF5H5WkOHA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:PZYpAIEj6XvwuHrXQCCPj/9od27YUxg7gBB2FodLwf0=:WhGroQbVe3wZV8RTItCn0gneB5VsdyBdsNH/0cAQE/k=;
+X-ME-Sender: <xms:H4QSa4e4EPOKJxK6QRrKNiSrElFWEBf_dQK6zByScoml2LPGo5xc2Q>
+    <xme:H4QSa1Cv6o24nrA-EQwQ9XSmMMoRdpbMxneVAp8bZd-_ERKABsLBXZLvWiZ5tsPoU
+    59iRQNWO2ue-Fb3NVApCvSosz9wywl8LteIx9EFSib-fmt-dTknv_V6>
+X-ME-Proxy-Cause: dmFkZTEAFF5NGClA05KLrQpzln1A9zhQk5oRq865XDIydzz4K/2JmS4763S5DSmJFAmbMw
+    YmMLSARG2Bzj9p7tu0hfYG9ftljJwua0EDsESYO0PLgS/C46z2dvOqjADDP2BH+m5q4Kpj
+    ExKCbAXTAPKS86tY2TXyLqC4GiQPt7LqkCi2xBSmkpwd+IoN3zzil7meBNjVidSJ4JlNHe
+    pgOqUhJpbpyB+9StMuWNJkrjV+07osJuGec3ZtA1B3FJCGrPXQbFI3hSRRE1j7sAQtWZcB
+    vukqQLxbFk8jogeLnipWcJW6unq/MDvriE/KJ1HAE0YGP8CxGhFzTUW5zNJQKKPoB3x6m4
+    N7HYEjncxObnUTHHACG1XCfULs0yKu3Dz2pRRNCF8/mkTvjgFOdelyklzPRK5Ll3v08Nfr
+    uqYrfmEsW4cNth2aek3xGJnHjWw09UxwlZNkscjq+FbltZQTVwPBZV0Uaaaawj1HBVRNUp
+    bJ1W6/5GTunmEXDdb7PsUaeA/sRskjirEHxSKDHxv07DigDSZlUu+Y47wYJL5lHkqXrLzR
+    pIvUAKJqKltEjEpB6/DCP0rxYH1pxiB/7E+g4IwZEZcM0ZYblb+V87ePcHHsistPmr9Cv1
+    xCunNqHXNbJVj77g4KNhqmnd3hE8SyIgPT5ZKV9UZdGh3XUc8CVcs1sSe9AA
+X-ME-Proxy: <xmx:IYQSazBpp7D48S9cV9Jxn0no4azBgSlKws6hpdl2pBmPdDv0p9hKzA>
+    <xmx:IYQSaxv6evrcHRrgIUJ9y9WIcp_qecgqKKbBpORQQlpccHWzUImqqg>
+    <xmx:IYQSa6KBb6fE96y6IP5-Dfie-GWzYRpw2_gXjNhGYLn4AnUWN81DsA>
+    <xmx:IYQSawZEwti0Ccdxtn2rBA0iWyoycusEknqwL1H742Hh8-y4ZG_f8w>
+    <xmx:I4QSa7xACaD8RUUFq9bmatjHUNMWGCEz08N4Zonbba90ixB4YsMzi0Ao>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 51D6CF8009C; Fri,  4 Dec 2026 04:13:03 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -80,91 +115,38 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203170435.483894-1-ulf.hansson@oss.qualcomm.com>
-In-Reply-To: <20261203170435.483894-1-ulf.hansson@oss.qualcomm.com>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Fri, 4 Dec 2026 09:37:39 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdWt14N_e+kOvTP6zoFwz=4+G4DseqP1A2CMNRH0V4DwqA@mail.gmail.com>
-X-Gm-Features: Aa3M54pMPzzqhLh_FSsEcRHh0M4NjR5zzN-GrgS7tapIVB9BDYwlR4AGFe88JJA
-Message-ID: <CAMuHMdWt14N_e+kOvTP6zoFwz=4+G4DseqP1A2CMNRH0V4DwqA@mail.gmail.com>
-Subject: Re: [PATCH] driver core: fw_devlink: Print supplier's OF node for a
- pending sync_state
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, driver-core@lists.linux.dev, 
-	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, 
-	Linux-Renesas <linux-renesas-soc@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+X-ThreadId: AgHwZ5soo8DZ
+Date: Fri, 04 Dec 2026 10:12:43 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
+ linux-renesas-soc@vger.kernel.org
+Cc: "Wim Van Sebroeck" <wim@linux-watchdog.org>,
+ "Guenter Roeck" <linux@roeck-us.net>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
+ linux-watchdog@vger.kernel.org, devicetree@vger.kernel.org
+Message-Id: <f89cdfad-6a3d-4a5a-8975-ce8b552c50c3@app.fastmail.com>
+In-Reply-To: <20261204081949.3794-5-wsa+renesas@sang-engineering.com>
+References: <20261204081949.3794-4-wsa+renesas@sang-engineering.com>
+ <20261204081949.3794-5-wsa+renesas@sang-engineering.com>
+Subject: Re: [PATCH 1/2] dt-bindings: watchdog: renesas,wdt: Add R-Car X5H support
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Thu, 3 Dec 2026 at 18:06, Ulf Hansson <ulf.hansson@oss.qualcomm.com> wrote:
-> The current message that is printed when a supplier is waiting for a
-> pending consumer may in some cases be misleading. More precisely, when a
-> supplier represents multiple providers that share the same OF node, one
-> expects that it's the provider's device name that is printed, rather than
-> the supplier's device name.
+On Fri, Dec 4, 2026, at 09:19, Wolfram Sang wrote:
+> And with it, the family compatible for the Gen5 family.
 >
-> Unfortunately fixing this accordingly isn't straightforward, as we don't
-> have access to the provider's device at this point. Instead, let's improve
-> the situation by printing the name and the unit address for the supplier's
-> OF node, as it's a better indication for where the consumer belongs to.
->
-> Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+> Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
 Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 
-E.g. on Salvator-XS with R-Car H3 ES2.0:
-
--genpd_provider ca57-cpu0: sync_state() pending due to ee000000.usb
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to ee000000.usb
--genpd_provider ca57-cpu0: sync_state() pending due to fe000000.pcie
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to fe000000.pcie
--genpd_provider ca57-cpu0: sync_state() pending due to ee800000.pcie
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to ee800000.pcie
--genpd_provider ca57-cpu0: sync_state() pending due to fe860000.imr-lx4
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to fe860000.imr-lx4
--genpd_provider ca57-cpu0: sync_state() pending due to fe870000.imr-lx4
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to fe870000.imr-lx4
--genpd_provider ca57-cpu0: sync_state() pending due to fe880000.imr-lx4
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to fe880000.imr-lx4
--genpd_provider ca57-cpu0: sync_state() pending due to fe890000.imr-lx4
--renesas-cpg-mssr e6150000.clock-controller: sync_state() pending due
-to fe890000.imr-lx4
-+system-controller@e6180000: sync_state() pending due to ee000000.usb
-+clock-controller@e6150000: sync_state() pending due to ee000000.usb
-+system-controller@e6180000: sync_state() pending due to fe000000.pcie
-+clock-controller@e6150000: sync_state() pending due to fe000000.pcie
-+system-controller@e6180000: sync_state() pending due to ee800000.pcie
-+clock-controller@e6150000: sync_state() pending due to ee800000.pcie
-+system-controller@e6180000: sync_state() pending due to fe860000.imr-lx4
-+clock-controller@e6150000: sync_state() pending due to fe860000.imr-lx4
-+system-controller@e6180000: sync_state() pending due to fe870000.imr-lx4
-+clock-controller@e6150000: sync_state() pending due to fe870000.imr-lx4
-+system-controller@e6180000: sync_state() pending due to fe880000.imr-lx4
-+clock-controller@e6150000: sync_state() pending due to fe880000.imr-lx4
-+system-controller@e6180000: sync_state() pending due to fe890000.imr-lx4
-+clock-controller@e6150000: sync_state() pending due to fe890000.imr-lx4
-
-which looks much better, as the Cortex-A57 CPU nodes don't have anything
-to do with this, thus confusing the user.
-
-Tested-by: Geert Uytterhoeven <geert+renesas@glider.be>
-
 Gr{oetje,eeting}s,
 
-                        Geert
-
+                                                Geert
 
 --
 Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
 In personal conversations with technical people, I call myself a hacker. But
 when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
+                                                            -- Linus Torvalds
