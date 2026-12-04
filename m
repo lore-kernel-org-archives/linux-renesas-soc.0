@@ -1,80 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796416242;
-	b=kyDa+fipW4zmx9wRC9w+5fmn7j3JB9S5DOM4AARnpypkAodBiafPXcn4n5bvwYtPHjEY
-	 REpsRBWycL6N6SMlk8jEF+WbAGHrn6XIb02Sx7b2J0Qh1OHF7lVf8fm5J2GolCo5bNtO7
-	 Q1aK2QEjrlYZPmhsQmg7GaOkhG4tZFRsNlN2eaxs6T3nZDaXpOstsvwbaWAQlgLEoGxe7
-	 lVKMaQZ0mWbzNKpzGYNApXUSoKqSreakZvr5qOi4KrzGlRIbp6YWlBS0kuTt+qTaZTQl8
-	 h0MwBHkNAM82NpwDZ24WAQ1rLO59WuPy2me285EyVP0O71jpWpsENUGa8JZWj7B1LpA==
+	t=1796422090;
+	b=fskiZvaPgIQvAfZQBPgVIUGT3dJcfPLvcJxJBfH1Xpof79DK+vR8YbVK1VlrQPmxW/6A
+	 VkJoos828KlYY5v+I8pVrh9RvZt0N24gcNiEAb+SR0HNrIIQlhcK1VwyHR22b5LfxiiLi
+	 3kKAu0AzN8jq+253eOWmnmyAzT4QGy3Y98MXg9S8RoNWar78QWMxSMz3PUh9IOxrLeO2V
+	 Wha3yHeO0WDPfRK4h/B741UyISOtEZ/AD05kCMvaojv+rHADBXTnTeQe9MvB+n1YfTUPO
+	 720JJUt9x7ifsJoNL3M7JM5GyjLBSZTRv1O41YrkiwSJ9vyHVK1PIFdC+IkBJfwHv3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796416242;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=wfLTl75xWPDbMEIPknr7/vrmVuQutwEpTIuIpG3ryGc=;
-	b=kkLb4OIgF+U/0nOUBl8C2vebnJFcj0JsRzfWApzR+rkXExmHmxjaA8zL5EY5R2lZmPVz
-	 TT9DluTA1PCQpmegxRcQmrOsfgK2Kh6laiinOfGLONup/PHulHkDFRSK+HwqlOzfhX+rh
-	 T/x/QjKPNztdykxRa7kDnNExiCo0CQ0bb7yzz29hxz/BGQoj5e1yUZ1qfolWdBZlb4Nqk
-	 HADqjUBIqk+cYfm9mZY936tuvrNvr7YKicBALHn06rg9d2AwtgiQL2S37/4cqIc69Ag3i
-	 DqQUffGS/SkVGrMdkyklgYhl2dDFvSVWN5MVTKCkWv237r7ki1w3Y48ZUEEeo0vsECw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796422090;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=K6LT+GkbW9clJvNByXZIVWt7fgfp3KNQTHHLR0lz2hE=;
+	b=T5Qno2ivHZXOJZtZ+KUiP+HJbjLNcsUaTaMfzHvwzOlJTUl70JdNdznyX+z2/YtAURSV
+	 ON0Thg025mBLNrvX6o/2Sjn0EvFTnHQ/1yoXnbSOIqVeFtA/Um36/lHDQZA/SxdlAELkc
+	 O+zfYsc1t+vKEVoqgwiacmm4GyGIWk1MU2sbYHsA78y+qU6vZF002x1DDr/ymhTd85LzZ
+	 CErUfN3FhKYHR35J5rTxbX/Vytm6EtOOFltU6QPrbrZu0oQOTFy1bgOAdZlDVq7KXjZ6r
+	 5PuG1Jk42F+S1HMkocQM8tZJjYuNWY6Cq6KI/8gBVadYw9uJfXypAJ5PW7sONyFsXiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ff8yDgLX;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGr3MqK8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26B57606A322;
-	Fri,  4 Dec 2026 20:30:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26B57606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72AA3606A32C;
+	Fri,  4 Dec 2026 22:08:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ff8yDgLX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796416241; x=1827952241;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=wfLTl75xWPDbMEIPknr7/vrmVuQutwEpTIuIpG3ryGc=;
-  b=ff8yDgLXmEpWs1yKRzbVseA5/TGRPfDZr0l3jFIhBb+y5UFN/hlZNAyY
-   eqwy4C6pbYBwSbqasM3SzwjMHttyyHtTkjEzvcFiO4kO6ksCCRPsW4FuW
-   EuDVNKJSDx9EhihQs2Lz4Dfg4k75/gnrk7UUddMhJpfLCoC60KWFGKyuq
-   dwS7z8LkP0bjZAHsALks7/QNlprMYZNEztDWQ3sV3mI+5jZDl2dlIw+mo
-   7O/qdjb9mV1MPK72J3wOPRvrprEunJS6IxVwAU4vUp2JtmfA5pBObSZsS
-   ZWJ1FCDgEGU4WpOD96zwdfpBk01nK/8QgXDu2lDrJYMBNMfMbYJFk9p2/
-   g==;
-X-CSE-ConnectionGUID: bjqWJQBWRUy+FOaydl6j9w==
-X-CSE-MsgGUID: 3Re8oNQ+RyymN4jlji07FQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5418787"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5418787"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:30:40 -0800
-X-CSE-ConnectionGUID: fgDWs893Q66a+rNoDy34ig==
-X-CSE-MsgGUID: mBZUzRfwTLKTgV5hAxkmTQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14423471"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:30:38 -0800
-Date: Fri, 4 Dec 2026 22:30:35 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
-Cc: chris.brandt@renesas.com, andi.shyti@kernel.org,
-	wsa+renesas@sang-engineering.com, claudiu.beznea.uj@bp.renesas.com,
-	prabhakar.mahadev-lad.rj@bp.renesas.com, andy@kernel.org,
-	geert+renesas@glider.be, fabrizio.castro.jz@renesas.com,
-	linux-renesas-soc@vger.kernel.org, linux-i2c@vger.kernel.org
-Subject: Re: [PATCH 2/2] i2c: riic: Wait for bus free after bus recovery
-Message-ID: <axMi6zrCPhrWEh4s@ashevche-desk.local>
-References: <20261204141129.65937-1-ramesh.shanmugasundaram.vt@renesas.com>
- <20261204141129.65937-3-ramesh.shanmugasundaram.vt@renesas.com>
- <axL9ASkPGAL0OmV0@ashevche-desk.local>
- <20261204183529.113092-1-ramesh.shanmugasundaram.vt@renesas.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGr3MqK8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 552281F00936;
+	Fri,  4 Dec 2026 22:08:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796422090;
+	bh=K6LT+GkbW9clJvNByXZIVWt7fgfp3KNQTHHLR0lz2hE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=QGr3MqK8Z6/IhSg74HeG5CumYjLOW92PtyxN4bQHADZgJCEVCxBC3ArojqVUTlx1+
+	 mvanmUSvebR6pqqr+Ng7MXIPlQeg8B6h7VbTDew5QlulTu1fMVlhK/eafvv6608ly+
+	 UDc498Yv4yVKb7fcwwDDmkrLIdFm/npF7sK0ZP+SgsjbuwuSLJKmMRrKP+oMJ0j5MX
+	 qj0dNCqGF2+L37tt4SPUDlCSChUKvftoiFNU0GVUpVe6gzWi+NLbwTwXSRNpa8n3g2
+	 ueN5yCKAyi4kRati7AS7fFW/896hb2GgI4pl/JS15jgQfLlb8rAxD9hAo/GiLaEtFX
+	 GpfPtBLKDmWjw==
+From: William Breathitt Gray <wbg@kernel.org>
+To: Jiawen Liu <liu1298662399@gmail.com>
+Cc: William Breathitt Gray <wbg@kernel.org>,
+	Biju Das <biju.das.jz@bp.renesas.com>,
+	linux-iio@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH] counter: rz-mtu3-cnt: Abort probe if clock enable fails
+Date: Fri,  4 Dec 2026 17:08:01 -0500
+Message-ID: <20261204220803.691569-1-wbg@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179598033975.2.6271980880185966626.pattern-ext-107.15@gmail.com>
+References: <179598033975.2.6271980880185966626.pattern-ext-107.15@gmail.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -84,41 +61,56 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204183529.113092-1-ramesh.shanmugasundaram.vt@renesas.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2112; i=wbg@kernel.org; h=from:subject; bh=iyR1xUQhh0dzcWZJcIur46yzsmSHpYOCoPD7FAtTRus=; b=owGbwMvMwCW21SPs1D4hZW3G02pJDNnClusdZXUNG4/W2z6z89K5GnC+yCVoopPZytm8nX+/t c67Fru9o5SFQYyLQVZMkaXX/OzdB5dUNX68mL8NZg4rE8gQBi5OAZgImwLDP/NH67SyWf+cUv5w dfHV7uvaDwPYdaP2Ccj91y856Piw0pThr2S1q2b5qwd3157feMqrb2FwduXF+Plym87z7vBh22d ewAgA
+X-Developer-Key: i=wbg@kernel.org; a=openpgp; fpr=8D37CDDDE0D22528F8E89FB6B54856CABE12232B
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 06:35:29PM +0000, Ramesh Shanmugasundaram wrote:
-> On Fri, Dec 04, 2026 at 07:48:49PM +0200, Andy Shevchenko wrote:
-> > On Fri, Dec 04, 2026 at 02:11:29PM +0000, Ramesh Shanmugasundaram wrote:
-
-...
-
-> > > +	if (readb_poll_timeout(riic->base + riic->info->regs[RIIC_ICCR2], val,
-> > > +			       !(val & ICCR2_BBSY), 10,
-> > > +			       jiffies_to_usecs(riic->adapter.timeout)))
-> > > +		return -EBUSY;
-> >
-> > Why the original error code is shadowed?
+On Sun, Nov 29, 2026 at 07:25:33PM +0000, Jiawen Liu wrote:
+> When the RZ/G2L MTU3 module clock has no active enable reference,
+> clk_prepare_enable() can reach the CPG gate callback and return
+> -ETIMEDOUT if the gate fails to report enabled.
 > 
-> Thanks for taking a look. I used -EBUSY because if the post-recovery
-> poll expires, the controller still reports the bus busy and the
-> transfer hasn't started. That seemed to fit the bus-busy case in
-> Documentation/i2c/fault-codes.rst. I'm happy to pass through
-> -ETIMEDOUT in v2 if you think that's clearer.
+> rz_mtu3_cnt_probe() ignores the error, marks the device runtime-active,
+> and registers the Counter. Later Counter operations can access registers
+> while the clock may still be off. Probe error handling or runtime suspend
+> can also release a clock reference the probe never acquired.
+> 
+> Return the error through dev_err_probe() before setting up runtime PM or
+> registering the Counter. clk_prepare_enable() rolls back the prepare
+> reference on enable failure, so only errors after a successful enable
+> need the existing clock cleanup.
+> 
+> Verification included source review,
+> an arm64 RZ/G2L driver object build, git diff --check, and checkpatch.
+> Runtime and hardware reproduction were not performed.
+> 
+> Fixes: 0be8907359df ("counter: Add Renesas RZ/G2L MTU3a counter driver")
+> Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+> ---
+>  drivers/counter/rz-mtu3-cnt.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/counter/rz-mtu3-cnt.c b/drivers/counter/rz-mtu3-cnt.c
+> index 7bfb6979193ce..c8050ccb7ae98 100644
+> --- a/drivers/counter/rz-mtu3-cnt.c
+> +++ b/drivers/counter/rz-mtu3-cnt.c
+> @@ -861,7 +861,10 @@ static int rz_mtu3_cnt_probe(struct platform_device *pdev)
+> 
+>  	mutex_init(&priv->lock);
+>  	platform_set_drvdata(pdev, priv->clk);
+> -	clk_prepare_enable(priv->clk);
+> +	ret = clk_prepare_enable(priv->clk);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Clock enable failed\n");
+> +
+>  	pm_runtime_set_active(&pdev->dev);
+>  	pm_runtime_enable(&pdev->dev);
+>  	ret = devm_add_action_or_reset(&pdev->dev, rz_mtu3_cnt_pm_disable, dev);
+> --
+> 2.34.1
 
-It's fine to shadow the error code when it's justified. Since it's documented
-behaviour I would write in the following form
+FYI, this section of code is being refactored in another patch. [^1]
 
-	ret = readb_poll_timeout(...);
-	if (ret)
-		/* ...a comment summarizing the error code shadowing is here... */
-		return -EBUSY;
+William Breathitt Gray
 
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+[^1]: https://lore.kernel.org/all/20261201220257.647022-3-cosmin-gabriel.tanislav.xa@renesas.com/
