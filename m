@@ -1,49 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796369330;
-	b=qS2RwzH1+u9EUAsjRCl05ZzZwXi1OA5qBwo34hMkDGICRLegAXUbFBKR4A+E2hFEcPr4
-	 WaljU9YoVcUmJTgfrJDPAD5IOMjdGxppkh/j1DGyuou8ci9negj8SvrO5D2taFuGFuHZY
-	 T7feQU47FqcO+z569HY9oyObKs89UkDoIUuJ2VI67EkP1X5MVfT5xMVO9wJTE0cL44BPX
-	 4pU5DZpXfY2V5g0isdQPmWhOCl9sqMmTLuqwHLkV3RFFusR5lPgSu35Vt4bdIbtxbTmEH
-	 pO0q8olOzd0tkCIyH5FcIVgudwJuKkId9dLfykXoTMcThVh8ry17s8rDy26az25ukUQ==
+	t=1796372410;
+	b=FoYbIxiHZmfsxcT3L0PXF3TCl0ntNGK3tjO74S8B4XC9k2E/hm+1R/j9irzojpT+Zv31
+	 0Cf6cm5e1wgMMESn49j9xE1v9wRE7pM6HXaZZTcbFS6ZOSum/JkNlaVPAtwVGg6cwzhR0
+	 0Vf5UpLLoelODpxNdDsUrUDx8hDat+lQBxQyfYX6zG5FNX/Mohf+gVOkmQAZnZIp6QoaD
+	 3/7VQCBubAUpTL9kvPRxM/G67422DwOXKA8TCgXlfDnKVVb9oJLu3lqG2cqgF3HEjxmsE
+	 FxuxhX+DJobxtmrEqV5QEHRaTUf0+UgBFWg1mICguMGwYjf9AoCGKniZjEMT8dDeASw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796369330;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=XA/4zv34TtVX3uCLjrUL1vEX1+4MZasDO482phci9s4=;
-	b=IRg6xDzdlIF6Ua6l6id1TAhhrGSfiUaCljfLVjlKOawlic4Z+ghVu+I6Xx5tMIRsy+/+
-	 8e8pDWA7WIpHzCjn0Jazl+9qqOaRd+c+bVC30EqIBlOnSkQ19X2n/NXPZmMkyfztBg1oS
-	 4et7U11dAjxylVtODaF89BuSZAR0cPuBfoWeTmWsxCl5oycH/gdCxqOajAty5GXCrtcjl
-	 /ZPF2A2eaLeb0cb7KVXgTAp/euxAa9ILmVmwJjfktxJ1AWee/O8mfO10xvwiFhjRqzD8q
-	 FroWnjdYJ7bkpD5UodktYt2DpNXYq/oDKVfTdxf+p+8+UCIu222GW66Rz7elUyoz+3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796372410;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=QCOczIPA4JOGFhThlaW7wYEXjgff0F5PCXcV9joo2Qc=;
+	b=4hzGbLO4QwYBG/KiWGFftI2cmEOF4Fvh1kNf4cBDf9nXdrNqMq9leLwxe6UE/07ekaNT
+	 wh0SepnPkNmeeCIbHP4X+Xg1BmUlwcvc6+RbbJg9D3huPqr3i5PCYrahNEdXBxxMLZoVS
+	 /9NwpIr/SOib++6laahONCnbfoDaEO0lQrOYdn98R3T6OQs5ywIhmnqUMB0VsJI2CI28W
+	 M6VMfvr3Gj1exWfLbDM4cCesxRqc3D0fqBfDfHMiPg3Sik31DkHRQ6m19wFI7v8D+nlhm
+	 vdZ+mqhNRwqra3UNpiNiW/UcnQ9bVxM4VGqiEcokE0hm5pm4hIduE9XfHxwYVis5lFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=mwAS1h62;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8FD1E606A322;
-	Fri,  4 Dec 2026 07:28:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD1E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=LC3Cli2O;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0017606A333
+	for <linux-renesas-soc@vger.kernel.org>; Fri,  4 Dec 2026 08:20:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0017606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=mwAS1h62
-Received: from [10.94.176.68] (unknown [52.172.102.222])
-	by linux.microsoft.com (Postfix) with ESMTPSA id F3A6C20B7172;
-	Thu,  3 Dec 2026 23:28:28 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com F3A6C20B7172
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796369329;
-	bh=XA/4zv34TtVX3uCLjrUL1vEX1+4MZasDO482phci9s4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=mwAS1h62O7s4NghAl01ksChAfT+l6ZRdBpci4GxIqHwwl2ohr0LaBmOgWV0zgI3Ck
-	 d9w+xCWWSnjLQj4na8u2X1IphE4LZ6hdSS3zvPrkJek1sxewsGimJgHVdbQgxI/+Mg
-	 R7iPnFPXJgBadwggLSmn+EZfLemDVNW3YrEiCIIE=
-Message-ID: <deae2a6a-e793-4b7d-9ec8-3e77e74e6576@linux.microsoft.com>
-Date: Fri, 4 Dec 2026 12:58:28 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=LC3Cli2O
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=from:to:cc:subject:date:message-id
+	:in-reply-to:references:mime-version:content-transfer-encoding;
+	 s=k1; bh=QCOczIPA4JOGFhThlaW7wYEXjgff0F5PCXcV9joo2Qc=; b=LC3Cli
+	2OVf5KIxqTx5pKN6yqLzEJx/j0Vu01jVrAyhFIGVwMPpX5G6PaD0wTgP9yseNOLZ
+	K129W6k0pAt6lXxi1k9wtQIfrxpFmb2ptTBrPP7m4PrCruldk0HXQgZNGCvQ0gCs
+	kR5q1OLgjHrmlBkqucog6t0mKK2k2hVIqX//5vMXvsJZ2031JnIhLgxNKDS9SBWA
+	uTTVieWGeHhL2DeomvPxUfIPf68ISskfsjPzoesK2KbZFgcUVsUaAWDdqjcu+KjW
+	nceonikVXKi0N11FgQcsv7cKthVQqmiKD3DZ2NITPO3UVeWrjWOgG9fHfpWjeIQK
+	4lWfU1po1jSSjJmA==
+Received: (qmail 622782 invoked from network); 4 Dec 2026 09:20:06 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 4 Dec 2026 09:20:06 +0100
+X-UD-Smtp-Session: l3s3148p1@FWwii8phrrIujnsU
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: linux-renesas-soc@vger.kernel.org
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	linux-watchdog@vger.kernel.org
+Subject: [PATCH 2/2] watchdog: renesas: add support for R-Car Gen5 SoCs
+Date: Fri,  4 Dec 2026 09:19:51 +0100
+Message-ID: <20261204081949.3794-6-wsa+renesas@sang-engineering.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261204081949.3794-4-wsa+renesas@sang-engineering.com>
+References: <20261204081949.3794-4-wsa+renesas@sang-engineering.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -53,114 +69,25 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 14/14] cpuidle/s390, cpu/hotplug: Update teardown callback
- to match its hotplug state
-To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
- Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
- Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
- Tejas Patel <tejas.patel@xilinx.com>, Rajan Vaja <rajan.vaja@xilinx.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Abhyuday Godhasara <abhyuday.godhasara@xilinx.com>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
- Anup Patel <apatel@ventanamicro.com>,
- Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
- <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Herve Codina <herve.codina@bootlin.com>,
- Chris Packham <chris.packham@alliedtelesis.co.nz>,
- Markus Stockhausen <markus.stockhausen@gmx.de>,
- Sander Vanheule <sander@svanheule.net>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Christian Loehle <christian.loehle@arm.com>, Anup Patel
- <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>,
- James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
- =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
- Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
- Sumit Garg <sumit.garg@kernel.org>,
- Etienne Carriere <etienne.carriere@linaro.org>,
- Andrew Morton <akpm@linux-foundation.org>, Zqiang
- <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>,
- Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>,
- Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
- linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
- coresight@lists.linaro.org, linux-leds@vger.kernel.org,
- op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
- linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
- Saurabh Sengar <ssengar@linux.microsoft.com>,
- Thara Gopinath <tgopinath@linux.microsoft.com>
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu>
- <20261204-fix-cpuhp-state-names-v1-14-32e62361ce1d@csail.mit.edu>
-Content-Language: en-US
-From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-14-32e62361ce1d@csail.mit.edu>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+---
+ drivers/watchdog/renesas_wdt.c | 1 +
+ 1 file changed, 1 insertion(+)
 
+diff --git a/drivers/watchdog/renesas_wdt.c b/drivers/watchdog/renesas_wdt.c
+index d9760f2a3b23..d88ffdeda0c7 100644
+--- a/drivers/watchdog/renesas_wdt.c
++++ b/drivers/watchdog/renesas_wdt.c
+@@ -327,6 +327,7 @@ static const struct of_device_id rwdt_ids[] = {
+ 	{ .compatible = "renesas,rcar-gen2-wdt", },
+ 	{ .compatible = "renesas,rcar-gen3-wdt", },
+ 	{ .compatible = "renesas,rcar-gen4-wdt", },
++	{ .compatible = "renesas,rcar-gen5-wdt", },
+ 	{ /* sentinel */ }
+ };
+ MODULE_DEVICE_TABLE(of, rwdt_ids);
+-- 
+2.53.0
 
-On 04-12-2026 00:46, Srivatsa S. Bhat (Microsoft) wrote:
-> The s390 cpuidle teardown callback is registered at CPUHP_AP_ONLINE_DYN,
-> which belongs to the ONLINE section. However, its dead suffix suggests
-> that it runs in the PREPARE section on a control CPU, rather than in the
-> ONLINE section on the hotplugged CPU.
-> 
-> Rename s390_cpuidle_cpu_dead() to s390_cpuidle_cpu_offline() to match
-> the section where it runs.
-> 
-> No functional change intended.
-> 
-> Fixes: 01c162e27a05 ("s390/idle: Introduce cpuidle for s390")
-> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
-> ---
->   drivers/cpuidle/cpuidle-s390.c | 4 ++--
->   1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/cpuidle/cpuidle-s390.c b/drivers/cpuidle/cpuidle-s390.c
-> index 1d02a77ebce0..c07a42a7362d 100644
-> --- a/drivers/cpuidle/cpuidle-s390.c
-> +++ b/drivers/cpuidle/cpuidle-s390.c
-> @@ -55,7 +55,7 @@ static int s390_cpuidle_cpu_online(unsigned int cpu)
->   	return rc;
->   }
->   
-> -static int s390_cpuidle_cpu_dead(unsigned int cpu)
-> +static int s390_cpuidle_cpu_offline(unsigned int cpu)
->   {
->   	struct cpuidle_device *dev = &per_cpu(cpuidle_dev, cpu);
->   
-> @@ -104,7 +104,7 @@ static int __init s390_cpuidle_init(void)
->   	rc = cpuhp_setup_state_nocalls(CPUHP_AP_ONLINE_DYN,
->   				       "cpuidle/s390:online",
->   				       s390_cpuidle_cpu_online,
-> -				       s390_cpuidle_cpu_dead);
-> +				       s390_cpuidle_cpu_offline);
->   	if (rc < 0) {
->   		cpuidle_unregister(&s390_cpuidle_driver);
->   		pr_err("Failed to allocate hotplug state: cpuidle/s390:online\n");
-> 
-
-Looks good to me.
-
-Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
