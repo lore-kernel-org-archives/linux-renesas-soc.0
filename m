@@ -1,151 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.1
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796378737;
-	b=kDKlQ+b404349SnMKYbiUAqjZsjMulUPC1gyQxthzuwiF1ExAq/t+NEj8+2xcCt5xBN/
-	 3IVhE2wA9D9Pnsg1tgBwX7WauUBylcDn2dUg7im+atvNAztgu6TgK37pq1mmWcERLHR8H
-	 0zgmpzHP5sXbW+q6CR8xZsbQmE2RxmGKZ70xrmx5HXYzlewYAh/08ys3N1Zb8LZasVloO
-	 8hkXz9RUFI5pgoRuyd2Z/3wN0/uZwSHPEcOsNBAmXesNSgW0kePNEgsoBWrUq41D8s6tE
-	 wCASLVpYu/0TTZ5pGy3lVdflwIimAsW+CQTRBr0paQFq2IFWz7quz83j3Dq8siAJh4Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796378737;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=IejT+JPzhe7d0w8UKOdxuZIG9CE2X8ExJAkQg4rB+pI=;
-	b=kSr8rU3f1IyvTBgVRpd7/cEB3z9wuNW6Ayaf22nEZEbsulISxjoJNBcsr6cJBIEdoHbv
-	 7dChNS+BaFqmhwXO6n+5KJ4Klc+awKhE035WwgzTdUowF4k1LaUssptCH89PiLj7ofB+C
-	 +4gbm3ziSghx9WAOHPaKLkmHY37Ki2z/CKf9K8M8AWc/opqLsao3DEYmIbcqd7osnqUwL
-	 HsTvcspi3Puf5Cx8TBc1r31SliadSWcUKBRXtiE43xbQm0Vh/c23Gq48RG3Pa3nl49jCc
-	 SF8ixjmVij3HjNROLnmAWCQlBl1ciAGR5q6gB7K4oWm8od5a2JMjvI2OmJVk8NAJiMQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=KxSE3G5F;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.1
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010001.outbound.protection.outlook.com [52.101.229.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796379266;
+	b=bBK+3qZkB7IGeQ/60BbFkAzopv6lSwZXjHQZWoPXukXGOLj/BWhV6zPUMrt2EoeBeopD
+	 xkn+x2vgdY+AZIsurSq6nGvuZcvRSyPS649PzGOq/mDBmsyXkExFYty1iKmyQaORAMV/K
+	 2A9sjRwEqm1Yjx1BquEomk9im1beriTvs4BHKjZZR3XXaT4/bxgrclJ0pbIhCbYNwHfgQ
+	 IDnAWMQsGxnxTGi86yU+/NGEnE6lLci/y6uODyGukidRjawz9XAhGaDNiiQ0c6uYnL4PW
+	 K5j/iaKQhXfsDvfal9aegMCQs9GITw99JWucfUnaUdozd59ycx2lRXbqqJaoAcyWwWw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379266;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=o/TUJnYWaD4bGIrpQg64CE8AwKYD9sBE3fTVBPmi5OE=;
+	b=XWTVXef1MdDTPulmrfV4qYXnSRnOO366Mz6/RKthTkPg+Ew/s5bJXaJQxiG6kkwSgl/y
+	 POhfmqCvE+mvA10+n4354KHXnSWThueIK0WRZEiveFwQPjVPYhDjUd3uE98IRiqHTSTGq
+	 CII6YP2kwSH47m7DTfIVCbYPhzYef6Od2TziTHTnFC1T0Z3mLdJL4rtFVVKCfNLXF+Nnc
+	 I5hCv9Byod3Fxmx3hptXo772wNGpOSBIaOpC5jL8RpNEfWAdOf9Al4UQJPk0GhZmdYGQz
+	 1+ZEhOtMTZm96KvlRzHaJeBv/hvIUkXQdZ/0FzOSsQns8qcXKjjn9c6OBgXxkUjaW9w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFqZSGuR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45C2D606A338;
-	Fri,  4 Dec 2026 10:05:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45C2D606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1611606A322;
+	Fri,  4 Dec 2026 10:14:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=KxSE3G5F
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=b8tdSsSOCixJsbwVvp2DUtj0WZP1g1Q1JGnGwsFvVrEZWYPlyZXdz0cz+USDQBsvg4qHLk6zPTrjjOG25Co0+dskccfw3/+sLysrQhAM9ini1T+jwPv+Ei2fPn5ahI0ZwZgKi9Qy0jqvtyP+Nv2JuuYDdMvIaCaTP8vYm6iQdH8W8XKRPmyCu4h1wVEQvg2p4Vcg2ZLUgUwxVd9/fj6jnrrqn7uQh0JrZEmrK2fSrdBIi1lcK6b/SsCcEdOy/yFGJvnCBkd5hi98v1mgXpG3JfSfl2GPf8aBgw+pQE1+VUUxm2+Z8TbcG1zxqjNlPlSAl45Oru0yoaS1f3Kq3XjydA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IejT+JPzhe7d0w8UKOdxuZIG9CE2X8ExJAkQg4rB+pI=;
- b=dIT2KkxmoweNJXCNeznwjdhf5bKf21BAm2V1EVA33/4/2kzbuJsI68f+TnxjixIj55+cWk7btaA9WFfRyWSKA1Yxnb3so+epMeR4QeRC3Q7fFjDi6I/RcW+P3G/0zsJ+lZuz0bI2zozTBQ2Mp/2ZnI+ikHla8yWDVLw9qM7gNsekrwlQ/8YGqrcIguhm8FWvLtCXm/g1uoTk92V7juVP15OUNy/YNs4nGw4J2hmvqZLaHYF1d08GZ3LbM4g6ieIIo3odHn5Ura1kCUqAErEQhmTWRUbPfRWE3JjBBX3WYufuXkjR4CTycQtTDvK9md9gSWgoAMsFQ3VUPBiga40nXw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IejT+JPzhe7d0w8UKOdxuZIG9CE2X8ExJAkQg4rB+pI=;
- b=KxSE3G5FoYa2dCelKmbAWo+CS7nSt2Evxui4jXIC1y2HoJrPhzXRWM0fy3Ub93Elb314pNmf0Ob96WeXJbVdfWbtD2iPuBuraJZrgveEtgdXDz6lD5QV3UD/eRNAY9uyoxEFJxc63tKcthMcEZGOHf9w7os74Ff7ZvVIXyDlK34=
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
- by TY4PR01MB13524.jpnprd01.prod.outlook.com (2603:1096:405:1db::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 10:05:32 +0000
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 10:05:29 +0000
-From: Biju Das <biju.das.jz@bp.renesas.com>
-To: Prabhakar <prabhakar.csengg@gmail.com>, Geert Uytterhoeven
-	<geert+renesas@glider.be>, Stephen Boyd <sboyd@kernel.org>, Brian Masney
-	<bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Maarten
- Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
-	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
-	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-CC: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
-	"linux-clk@vger.kernel.org" <linux-clk@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
-	Prabhakar <prabhakar.csengg+renesas@gmail.com>, Fabrizio Castro
-	<fabrizio.castro.jz@renesas.com>, Prabhakar Mahadev Lad
-	<prabhakar.mahadev-lad.rj@bp.renesas.com>
-Subject: RE: [PATCH 0/4] clk/drm: renesas: Improve RZ/V2H(P) MIPI DSI PLL
- parameter selection
-Thread-Topic: [PATCH 0/4] clk/drm: renesas: Improve RZ/V2H(P) MIPI DSI PLL
- parameter selection
-Thread-Index: AQHda7e5GYMaJfVyzEGcpc65aBFgpbdM1ibg
-Date: Fri, 4 Dec 2026 10:05:29 +0000
-Message-ID:
- <TYYPR01MB66039B90CDBDAD324AA72170864A2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-References: <20261103172057.617203-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-In-Reply-To: <20261103172057.617203-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TY4PR01MB13524:EE_
-x-ms-office365-filtering-correlation-id: fabecaac-1d9c-4c90-dc22-08df51ee2037
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|921020|38070700021|56012099006|261021121427099003|10067099003|261022075727099003|261028144727099003|261022105027099003|261026140227099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|3023799007;
-x-microsoft-antispam-message-info:
- 5t7Ie8xVIaISIIKZSWfWs3dsDu1StQjtq+KdvMjK/2d4zNO/5vuCzS4i0+xzBpysbovuP5tam/WUOBg2XGWuTccX0H2HTWAnR9mAhvwPUXA2Ep/p5eNNK2sAa3pfbEnoQVyk1xMcoUJEpO6xbCs3zi3a5dBrvEiRxlYM3Cq7DWp8Eyv4XeG1vKWXlbKuV2F6GRcgK6fNjRgkmsQzhtz3OzrVHxIkb1Me0JhkRTaSzM0BX4vOvpmQMsZhvByOoG/nZhnY9Z8NFKnzeRgnvGJXw/+2all6jix7hmbdLAi+T2Sk8Oiqfb+t37GL195x0AsXzLdBESAt2c1wX/vfFctXEiLrOg6Lw+BQT6NvfxbXHE9mnM9IbYcvwih4J2cRK/zxCWnmrkrkjOj34etK3XIiT3XYoB/NSt8Yp94K1mnaa2EsGHU9BXkZX7OiilZN2DS5/4f0TvdFo9cVtFRqqvT/oTQaVTqj5XK8Fs6wtw75VGlRjhWanIXyIRyMLs0vwtYUKrzGBQaqhWLy+Rn0qMmBCBiBzn1Rrr1cQixanvcKcnUzgRvSHnoep5BEZQaUCSOTCoyf74AV7Vk9BBK9dQtD4IsOMpL5RPSvtSABeMyKmAyuq0XlMDhCW6/O5BQ2vRsmKnXeXE52IwGjPpOXUz3ItFr8Xex6xBjjsXX/Ji+cky3oam0WZQhUP1JH23d6GHMM
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(921020)(38070700021)(56012099006)(261021121427099003)(10067099003)(261022075727099003)(261028144727099003)(261022105027099003)(261026140227099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?75cfdtZDjZwRGTdq4xV2V95u+ZGZkfFVSeFxFVSzTaWR9fbzVicW9Pblt2Q4?=
- =?us-ascii?Q?qjqeQhC/ckR9lnbwnwhivKzozBntpWl2EaJe0K+fDPY5lnx2+le5DQ+nyyVT?=
- =?us-ascii?Q?IFkgsPK3/IRpf2EtyzRnmLK1ZptkkXjilqWI1mMJmO6z+Yd2/bwKv4mZ2h3h?=
- =?us-ascii?Q?cGXK0KM6j1EjkqmbP6duPMAbWxDbSQGQhD5hoKHoEGSpDMI9/YeFNXma7Wfc?=
- =?us-ascii?Q?GUzbNNVhILP06LgC42d8/7GvD8r5dC/fBgypP1B/rfNEWHU3/Bp/G9ckR4di?=
- =?us-ascii?Q?q0+4ENK42FyQSNxGR3SBNfa1O58fIKjZObRCPo8ow9Zgony3QxT6iMY/Re1V?=
- =?us-ascii?Q?xh3YgDaZl5mVVvUbN/REzfCCbGX2QO9ROdLcnWRIQ7thYfnXUkHwrdKu3wRa?=
- =?us-ascii?Q?K3wSncGCpsTzjYSLa95Nr6DMMq9FETIitAyZYKcdbAfYvwFfatOGiZq9toe5?=
- =?us-ascii?Q?hPwQCnUW9cGdFtS2iIHHG/TnWXzkieOIpTXcxIktvtYT3PYc3Tv6Dw8ut39u?=
- =?us-ascii?Q?plu80+B1/f5ZfR1mD4QcRuXa/9k4P5tgwxG/a2oZoEfgzlvLdMZ+hIXnIMvS?=
- =?us-ascii?Q?3kgGZXnvMiNnsKw44AWLiW+/Hn+ZiFvH1bZBASvjk6GgNJe81wYN1Z3fOWsc?=
- =?us-ascii?Q?pGp6KjHrJSvHF9IAeKnClunf77g5Cy12N6uDB+qP79ViCs7szRKPnSzKr0X1?=
- =?us-ascii?Q?0U6GfVDjmNemQaNzEBDftVwIvVGOMV5hu/2tmczXUg5ZG0XoYbC5ossdokRU?=
- =?us-ascii?Q?A+eN8IVMz/NdhoEVAT0wc7O0e9CXhzbdkxbMLtjiMtr42nzzEJ9OB+V0WHV+?=
- =?us-ascii?Q?Sah/THI+bjDcG+9NVVMIe3WnacFm6qpUYha3NX8ZE8u8gWcN8/wHHgryiQym?=
- =?us-ascii?Q?LyAnULnT+rBYyh14VQHaNZlYxIUxK0HIsM6zgTnuS4xSuC2b+EmmJOB92vIN?=
- =?us-ascii?Q?LRjnlzxNXCmldve/iWxvci5pOsfV4I+OtD0fqkKQOhK5YKw0rT+WTYgNCaZd?=
- =?us-ascii?Q?Pyf/O4vjm2ttT5kUE9xhrzOzdPhyvM0v7Be+yt06a1akdm6OMnIKpH2hawXo?=
- =?us-ascii?Q?rF9a22CL5ToDRV40L3JPKrr//fbG5OhR4Do1q/sDsqOoUU9ds4x8dJlyRElL?=
- =?us-ascii?Q?W0YZ5JbA1JA3OC3ulMhrrzUE/IlurpSKJO5O/yVEqtrehw/vgO/BIBSo79Zg?=
- =?us-ascii?Q?1JlYiA9M9fj+Sw+PXnGzgtYn1aF3ybhdHxQ2oWHnXqFt0ipJN9hPts5bkgC7?=
- =?us-ascii?Q?LpKKNyqyaoq9YUFNc0GtTa9XSe+kbVE+H93ONNtY3TohDh4ULRfKapVZr9gx?=
- =?us-ascii?Q?+NbG8FrlV9I1QwHXx9CMHZj3CIF+WaDCtp2oPp2nzqO/LD9DejAxI8YMhJlv?=
- =?us-ascii?Q?TRE0YHq/eSlVW/trQjeOcqDEd2GPEcEDDGPDkoIOVMm8MTUOUAYl5hp5MYWL?=
- =?us-ascii?Q?c7Cf6rQ9MiTF9kOx3I2iP+0If9CWbzo7ws0ibGt2fknpFxgFXFr6+cKg1/8b?=
- =?us-ascii?Q?mCOPs8EStDPgt5WIicmKdxup+naW3pZz7QUBSCW3jIVbcVfaEesULDElnz9f?=
- =?us-ascii?Q?suWq7Iw3dXZx9eTP6M1E+JOwA4uYAb3BV8g8cjz0r92PnuTLKQL7vj+jR7ZG?=
- =?us-ascii?Q?pFosrtHQdl+0gUIc/y+o1nEBQ2w9KVSc/UR/y9lb3zMMYsExYTQtm85YzRCd?=
- =?us-ascii?Q?SVDdVffNk8/8yDSnHDKJts23EVG5CjPPU0kv3DNjlZMal96LmJbhqmyPtuFF?=
- =?us-ascii?Q?/mn6DgGfdw=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFqZSGuR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A1611F00897;
+	Fri,  4 Dec 2026 10:14:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796379265;
+	bh=o/TUJnYWaD4bGIrpQg64CE8AwKYD9sBE3fTVBPmi5OE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nFqZSGuRMtRXuu3QvaBMoYgc7x3a8PlKzqQJl/nBPrBecYTKoSkdp7xY8foNzZCMu
+	 W3WtPy1vUFO9XyuWMadlBhmU1TKRsXEmg/CsAKed/oYSobuw+Nz9Md+k41wcyRU3iW
+	 baMy7Tu9bfjhe4W7T766+5odROfDA8mmgcUaH5eWh3TGFyzgnGLfJ0RRNuBt6Dploz
+	 QbVsWt54EfpoHAMv+vzxpev8j1ybSDbh/JikP+TI52U/5C4F6frTbJEY0mn9lsFiPW
+	 P6hXlhpq1uZsHZ6IZQIGHD+mFRt+V5Fe53I1SsZUvn4jZFlRvCL5Gi2Hpc8SyCH0ue
+	 NaIk/acRp02Rw==
+Subject:
+ Re: [PATCH net 2/5] net: sxgbe: free the interrupts in sxgbe_release()
+From: netdev-bot+sashiko@kernel.org
+To: arina.kharlamova@mbzuai.ac.ae
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, michal.simek@amd.com, esben@geanix.com,
+ david@ixit.cz, xujialu@vimux.org, linusw@kernel.org,
+ bartosz.golaszewski@oss.qualcomm.com, bh74.an@samsung.com,
+ niklas.soderlund@ragnatech.se, niklas.soderlund+renesas@ragnatech.se,
+ andrew@lunn.ch, netdev@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, oe-linux-nfc@lists.linux.dev
+Date: Fri, 04 Dec 2026 10:14:24 +0000
+Message-ID: <179637926416.3146.11823472949499832087@kernel.org>
+In-Reply-To: <20261201-s2p-lpr-net-v1-2-6d9279b0f3f1@mbzuai.ac.ae>
+References: <20261201-s2p-lpr-net-v1-2-6d9279b0f3f1@mbzuai.ac.ae>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -155,109 +67,266 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: fabecaac-1d9c-4c90-dc22-08df51ee2037
-X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 10:05:29.4400
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 51+J98Nd/AVcCLitZIolzfmUr9vGLKQNkfc+5EJpOuyAXqlpXj1XgMlwGr0JiGuXwECn0yId+fCBrG9VsplmNboBP6DWRzoLC3wgW8OEb3I=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4PR01MB13524
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> -----Original Message-----
-> From: Prabhakar <prabhakar.csengg@gmail.com>
-> Sent: 03 November 2026 17:21
-> Subject: [PATCH 0/4] clk/drm: renesas: Improve RZ/V2H(P) MIPI DSI PLL par=
-ameter selection
->=20
-> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
->=20
-> Hi all,
->=20
-> On RZ/V2H(P) and RZ/V2N the DSI HS clock is derived from the pixel clock =
-produced by the CPG PLLDSI
-> and its divider (HS clock =3D pixel clock * bpp / lanes), and the PLL in =
-the DSI block has to reproduce
-> it to within
-> 0.5 Hz. A display mode is usable only if a single set of CPG parameters s=
-atisfies both the CPG and the
-> DSI PLL constraints, but the two were checked one after the other instead=
- of together:
->=20
->  - Mode validation took the CPG parameters with the smallest frequency
->    error and only then checked the DSI PLL. A divider that lost on CPG
->    error alone was never tried against the DSI PLL, so modes were
->    rejected although another divider or PLL setting would have worked.
->  - The PLLDSI divider's .determine_rate() runs its own search when the
->    clock is set, so it can pick parameters other than the ones the DSI
->    driver validated.
->=20
-> The first two patches add the clock-side support, the last two make the D=
-SI driver use it:
->=20
->  1. Let the DSI driver cache the CPG divider parameters it validated,
->     per PLLDSI instance, and have .determine_rate() reuse them when the
->     requested rate matches.
->  2. Add rzv2h_cpg_get_pll_pars_validate(), which offers each candidate
->     to a callback and returns the first one it accepts.
->     rzv2h_get_pll_pars() becomes a wrapper passing a NULL validator, so
->     existing callers are unchanged.
->  3. Evaluate every divider against the DSI PLL limits, keep the one with
->     the smallest DSI PLL error and hand it to the CPG using the cache
->     from patch 1.
->  4. If no divider gives a usable pair, search again using patch 2 and
->     take the first CPG candidate that is at most 50 Hz off at the PLLDSI
->     output and gives a DSI HS clock error below 0.5 Hz. 50 Hz is at most
->     2 ppm of the 25 MHz minimum PLLDSI output, so the pixel clock error
->     stays negligible.
->=20
-> The cache in patch 1 is indexed by PLLDSI instance and shared by all CPG =
-instances, as the DSI driver
-> only knows which instance it targets. If there is a cleaner way to hand t=
-he parameters over to the
-> CPG, I am happy to rework it.
->=20
-> Testing
-> -------
-> "modetest -c" on [RZ/V2H EVK] (DSI -> ADV7535 -> HDMI, 4 lanes,
-> [monitor]) lists 27 modes instead of 21. No mode is lost, and these are t=
-he newly usable ones:
->=20
->   mode        refresh   pixel clock
->   1920x1080   59.94 Hz  148352 kHz
->   1280x720    59.94 Hz   74176 kHz
->   720x480     60.00 Hz   27027 kHz
->   640x480     60.00 Hz   25200 kHz
->   640x480     59.94 Hz   25175 kHz
->   720x400     70.08 Hz   28320 kHz
->=20
-> Dependencies
-> ------------
-> Based on next-20261102 plus two patches from Tommaso that are not in that=
- tree:
->=20
->   [1] clk: renesas: rzv2h: Forward PLLDSI mux rate requests to the parent
->   [2] clk: renesas: rzv2h: Report the DSI duty cycle from the LVDS divide=
-r
->=20
-> [1] https://lore.kernel.org/all/20261029-tm-ssgrlpcsrc-2083-v5-clk-duty-f=
-ixes-v1-1-
-> 47f23de6bdb1@bp.renesas.com/
-> [2] https://lore.kernel.org/all/20261029-tm-ssgrlpcsrc-2083-v5-clk-duty-f=
-ixes-v1-2-
-> 47f23de6bdb1@bp.renesas.com/
->=20
-> Geert, Biju: I would suggest taking everything via renesas-clk with an Ac=
-k from the DRM side, or
-> providing an immutable branch with patches 1-2 for the DRM tree. Please l=
-et me know which you prefer.
+Critical: 0 · High: 0 (3) · Medium: 1 · Low: 1
 
-Acked-by: Biju Das <biju.das.jz@bp.renesas.com>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Cheers,
-Biju
+- [Medium] Now that this patch makes back-to-back
+  sxgbe_release()/sxgbe_open() succeed, for example from…
+- [Low] The commit message leaves out two user-visible effects of the
+  devm IRQ leak that this patch fixes.
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  sxgbe_change_mtu() (sxgbe_main.c:1836-1837) calls sxgbe_release(dev)…
+- [High] This problem wasn't introduced by this patch, but
+  sxgbe_poll_controller() (sxgbe_main.c:1941-1948, wired as…
+- [High] This problem wasn't introduced by this patch, but
+  sxgbe_release() (sxgbe_main.c:1218-1219) calls…
+
+--
+
+net: sxgbe: free the interrupts in sxgbe_release()
+
+This patch converts the IRQ requests in sxgbe_open() from
+devm_request_irq() to request_irq(). It frees the common, LPI, TX queue
+and RX queue interrupts in sxgbe_release() and on the sxgbe_open() error
+path, so that the interface can be brought up again after being stopped.
+
+> The handlers stay installed after the interface is stopped, and the
+> next sxgbe_open() fails with -EBUSY on the first TX queue interrupt,
+> which is not shared. The interface cannot be brought up again until
+> the driver is rebound.
+
+[Severity: Low]
+Could the commit message also mention two other effects of the leaked devm
+IRQs that this patch fixes?
+
+The first is MTU changes. sxgbe_change_mtu() does this on a running
+interface:
+
+	sxgbe_release(dev);
+	return sxgbe_open(dev);
+
+Before this patch the reopen always failed with -EBUSY, so every MTU change
+on a running interface failed. The netdev was then left marked running with
+the PHY disconnected, the DMA rings freed, NAPI disabled and the clock
+gated.
+
+The second is unbind. sxgbe_drv_remove() calls unregister_netdev() and then
+free_netdev(ndev), but the devm IRQ actions are only released after
+remove() returns. Until then sxgbe_common_interrupt() was still registered
+on the IRQF_SHARED common and LPI lines, with dev_id pointing at the freed
+net_device. With CONFIG_DEBUG_SHIRQ, __free_irq() calls shared handlers
+once on free, which makes this use-after-free deterministic.
+
+Would stable backporters want both of these described?
+
+> diff --git a/drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c b/drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c
+> index f2fecc3bcea12..4a7d149149ad8 100644
+> --- a/drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c
+> +++ b/drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c
+
+[ ... ]
+
+> @@ -1112,39 +1112,36 @@ static int sxgbe_open(struct net_device *dev)
+
+[ ... ]
+
+>  	/* Request RX DMA irq lines */
+>  	SXGBE_FOR_EACH_QUEUE(SXGBE_RX_QUEUES, queue_num) {
+> -		ret = devm_request_irq(priv->device,
+> -				       (priv->rxq[queue_num])->irq_no,
+> -				       sxgbe_rx_interrupt, 0,
+> -				       dev->name, priv->rxq[queue_num]);
+> +		ret = request_irq((priv->rxq[queue_num])->irq_no,
+> +				  sxgbe_rx_interrupt, 0,
+> +				  dev->name, priv->rxq[queue_num]);
+
+[Severity: High]
+This is a pre-existing issue, but the RX handler is registered here with
+priv->rxq[queue_num] as dev_id. sxgbe_poll_controller() calls the same
+handler with the net_device instead:
+
+drivers/net/ethernet/samsung/sxgbe/sxgbe_main.c:sxgbe_poll_controller() {
+	...
+	disable_irq(priv->irq);
+	sxgbe_rx_interrupt(priv->irq, dev);
+	enable_irq(priv->irq);
+}
+
+sxgbe_rx_interrupt() casts dev_id back to a queue and then dereferences
+priv->hw:
+
+	struct sxgbe_rx_queue *rxq = (struct sxgbe_rx_queue *)dev_id;
+	struct sxgbe_priv_data *priv = rxq->priv_ptr;
+
+priv_ptr is the first member of struct sxgbe_rx_queue, so priv becomes the
+first word of struct net_device (the priv_flags_fast bitfields).
+
+Can this oops when netconsole is bound to an sxgbe interface and the TX
+queue is busy?
+
+__netpoll_send_skb()
+  netpoll_poll_dev()
+    ndo_poll_controller()
+      sxgbe_poll_controller()
+        sxgbe_rx_interrupt(priv->irq, dev)
+
+Two related points:
+
+- sxgbe_poll_controller() disables priv->irq, the common line, not an RX
+  line.
+- The kernel-doc for sxgbe_tx_interrupt() and sxgbe_rx_interrupt() says
+  "@dev_id: to pass the net device pointer". That matches neither the
+  registration nor the casts.
+
+This patch rewrites the request_irq() calls that define the dev_id
+contract. Should sxgbe_poll_controller() be updated to match?
+
+[ ... ]
+
+> @@ -1205,6 +1213,7 @@ static int sxgbe_open(struct net_device *dev)
+>  static int sxgbe_release(struct net_device *dev)
+>  {
+>  	struct sxgbe_priv_data *priv = netdev_priv(dev);
+> +	int queue_num;
+>  
+>  	if (priv->eee_enabled)
+>  		timer_delete_sync(&priv->eee_ctrl_timer);
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the EEE timer is deleted
+before phy_stop(), phy_disconnect() and napi_disable(). At that point the
+RX and TX handlers are still installed and NAPI is still enabled.
+
+Can an RX or TX interrupt in that window re-arm the timer? sxgbe_poll()
+calls sxgbe_tx_all_clean(), which does:
+
+	if ((priv->eee_enabled) && (!priv->tx_path_in_lpi_mode)) {
+		sxgbe_enable_eee_mode(priv);
+		mod_timer(&priv->eee_ctrl_timer, SXGBE_LPI_TIMER(eee_timer));
+	}
+
+sxgbe_eee_ctrl_timer() also re-arms itself unconditionally:
+
+	sxgbe_enable_eee_mode(priv);
+	mod_timer(&priv->eee_ctrl_timer, SXGBE_LPI_TIMER(eee_timer));
+
+Once re-armed, the timer keeps running after close and accesses
+priv->ioaddr after clk_disable_unprepare(). That leads to two further
+problems:
+
+- On the next sxgbe_open() (or ethtool set_eee), sxgbe_eee_init() calls
+  timer_setup() and add_timer() on the still-pending timer. That would
+  corrupt the timer wheel.
+- On unbind, sxgbe_drv_remove() calls free_netdev() while the timer is
+  still pending.
+
+Before this patch, reopen failed at the TX request_irq() before it reached
+sxgbe_eee_init(). Now reopen succeeds, so sxgbe_open() is a new way to call
+timer_setup() on a pending timer.
+
+Would it be better to stop the timer with timer_shutdown_sync() or
+timer_delete_sync() after napi_disable() and after the IRQs are freed?
+
+> @@ -1229,6 +1238,15 @@ static int sxgbe_release(struct net_device *dev)
+>  	/* disable MTL queue */
+>  	sxgbe_disable_mtl_engine(priv);
+>  
+> +	/* Free the IRQ lines */
+> +	SXGBE_FOR_EACH_QUEUE(SXGBE_RX_QUEUES, queue_num)
+> +		free_irq(priv->rxq[queue_num]->irq_no, priv->rxq[queue_num]);
+> +	SXGBE_FOR_EACH_QUEUE(SXGBE_TX_QUEUES, queue_num)
+> +		free_irq(priv->txq[queue_num]->irq_no, priv->txq[queue_num]);
+> +	if (priv->lpi_irq != dev->irq)
+> +		free_irq(priv->lpi_irq, dev);
+> +	free_irq(priv->irq, dev);
+
+[Severity: Medium]
+sxgbe_release() followed directly by sxgbe_open() now succeeds, for example
+from sxgbe_change_mtu(). Does anything clear the DMA channel interrupt
+state between the two calls?
+
+The channel IRQs are freed here after stop_tx() and stop_rx(), without
+masking SXGBE_DMA_CHA_INT_ENABLE_REG or clearing SXGBE_DMA_CHA_STATUS_REG.
+SXGBE_DMA_ENA_INT includes TSE/RSE (transmit and receive stopped).
+
+sxgbe_open() does no DMA soft reset; sxgbe_sw_reset() is only called from
+sxgbe_drv_probe(). It also rewrites the enable register before any
+request_irq():
+
+sxgbe_open()
+  sxgbe_init_dma_engine()
+    sxgbe_dma_channel_init()
+      writel(SXGBE_DMA_ENA_INT,
+             ioaddr + SXGBE_DMA_CHA_INT_ENABLE_REG(cha_num));
+
+Suppose a TPS status latches after the TX free_irq() here. The TX
+request_irq() in the next sxgbe_open() would then unmask a pending source.
+sxgbe_tx_interrupt() would decode TPS as tx_hard_error and call
+sxgbe_restart_tx_queue(). That starts the TX queue DMA, increments
+tx_errors and wakes the queue. All of this would happen before
+sxgbe_mtl_operation_mode(), start_tx(), the MAC TX enable and
+napi_enable().
+
+If a later RX request_irq() then fails, the new rx_irq_error and
+tx_irq_error unwind frees the descriptor rings but does not stop the TX
+DMA that the handler re-enabled. Could that leave the channel enabled with
+its descriptor registers pointing at freed memory?
+
+Whether the hardware can latch TPS after the TX handler is removed depends
+on DMA stop timing.
+
+> +
+>  	/* Release and free the Rx/Tx resources */
+>  	free_dma_desc_resources(priv);
+
+[Severity: High]
+This is a pre-existing issue, but what happens in sxgbe_change_mtu() if
+the reopen fails?
+
+	sxgbe_release(dev);
+	return sxgbe_open(dev);
+
+sxgbe_release() calls napi_disable(). Every failure path in sxgbe_open()
+returns before napi_enable():
+
+- init_dma_desc_rings() failure
+- sxgbe_init_phy() failure
+- any request_irq() failure, through the new labels
+
+Those paths free the DMA rings, IRQs and PHY and gate the clock, but the
+netdev stays netif_running(). The next ndo_stop (ifdown or unregister)
+calls sxgbe_release() again:
+
+dev_close()
+  sxgbe_release()
+    napi_disable()
+      napi_disable_locked()
+        while (val & (NAPIF_STATE_SCHED | NAPIF_STATE_NPSVC)) {
+            usleep_range(20, 200);
+            val = READ_ONCE(n->state);
+        }
+
+The first napi_disable() left both bits set. Can this loop forever while
+rtnl and the netdev instance lock are held?
+
+Even without the hang, sxgbe_release() would go on to call the newly added
+free_irq() on IRQs that are already freed, and free_dma_desc_resources()
+on rings that are already freed.
+
+Before this patch, any MTU change on a running interface followed by
+ifdown hit this, because the reopen always failed with -EBUSY. With this
+patch it only happens when sxgbe_open() fails inside sxgbe_change_mtu().
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-s2p-lpr-net-v1-0-6d9279b0f3f1%40mbzuai.ac.ae
