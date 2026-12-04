@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384648;
-	b=uiUZ3ie+tku44fhM2ENvqB4u8x/ve4mc8Rb3WGq820G0VUgOv1UWsdp7XXDT6TXhNRpc
-	 kKjGK7GGfw6spWzjTL2bSqsLdd2TADfXmlvc/dqbSxDNDVhgSt9xGjP4FWr+1R0JoAE4p
-	 1MvzWNkkmOSkJ3J6kknPiiFUvROMIEfKij9O49wzo1qrdNn4VYTIcLDlskf8m9nBTCSp/
-	 4JFYDZQ4mbLHufkfQYZsxDm28nSa6d1t7QTn8575DVVVF6CxMBZUJK5XdAt6HKLeHTihk
-	 i6YORZe6EwJvYTY6+ThZ9fc5KTcZlaAqfH3XqQZRryXe1GNLLLKmHDw4iXRtkpEuDXQ==
+	t=1796384649;
+	b=g9mr0/PoVQDmnV8y2X/hdnVNv6TN83uALv/sZqYWRa81WA7VdOH/eueG9m+GgcIShaqs
+	 kCd7VC1iWPspLPkytbWn0BD8EVy0FDSNTwV+3V3jLYpI0gHT4AL/jTTWPPEeqlHJoWy2d
+	 1xgkDskjkL4uWzZfzhHt22BqMewRo6xM8Tp4PiJLq4zXT2VLNl13D7MHMwL0OjfMQuJ50
+	 5R+sDXFBw778W8xQhZSqfnjfxThOKB5dU0E4tUFXgTHEMCWBqaleQZ5bD5GUqUUT7hc9M
+	 fhQ7NrG0eaw3yQb9GA9yBPiw7vI6+/uLDx8IZpkIxcyI1nfiTJauSAHhHMw+nBy06Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796384649;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=7tTQUONtEmg77GH4s0T8uSuwqBquJFZaijY94cfvVq0=;
-	b=szMZXBkPvVg9TwPOpa3TL2hVd9fbgS0staMQnTSdafYneaspQhQUuXPInyOm9tRv+Elh
-	 A3IB5nLRCrmC5y8usNzls3XYICibOcydA0boN0Zik4Hbm7EAgEpbpV8TJ3R0sbi0HjyF6
-	 NEPMryG0N75kcRHEY8EL2rbEWE+xyYrjlBCx6wNGDjIbaEfxBeiV8GZhkcOLVxo1KwhvO
-	 NsHk4bEYRtwVLVG2sZtsyccYWxXZHeha4vCwFbdCN6H2KZKVzpTVHtQGsXHCsXQzBocEm
-	 rBebPTU1v4E+ipSmJAsejX6RBY+w8bknAwfKeAxGaYKUbg3zE3K/PwJwarkHMC8aX7g==
+	bh=9WQq0hiW+Tw5PeZv8WWixYj2XjMhQjX/sJ50K3+NU7Y=;
+	b=ix2fmYQOQVFPJ4D0vrzkgjIj9EzuFZmL/2Cfsr4LYh43Rww8D4hpIzXinJob+hXBcAH2
+	 lyQrKMVhYu17tc8S++vC+J9TCko+qlGxGJdxRlzQ0cvCbzKj7nG3821y+1JD1pNvuZwY6
+	 aOmBdG3Bq/UuWEeyXrtnVel5gR38Y3Akla7oAmEGFcCa16mPoJsUv/mxh/TeW7RTC9nuW
+	 W39+gWLZAHb8kWhDd29nUcR9flz/4YG29C6jDzSJxWpc0cSpUS+Gc3DC/oSC4yCV9y91+
+	 o6sSGXfSq6nUBQmaiHm4hmyucySsWjdp3wBk/4g6gnG840Q5wvf24RQOldKKSuFMuzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jYhAQdF3;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AP8C6CVw;
 	arc=none smtp.remote-ip=198.175.65.12
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD65C606A32F
-	for <linux-renesas-soc@vger.kernel.org>; Fri,  4 Dec 2026 11:44:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD65C606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87EFF606A683
+	for <linux-renesas-soc@vger.kernel.org>; Fri,  4 Dec 2026 11:44:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87EFF606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jYhAQdF3
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AP8C6CVw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796384648; x=1827920648;
+  t=1796384649; x=1827920649;
   h=date:from:to:cc:subject:message-id;
-  bh=7tTQUONtEmg77GH4s0T8uSuwqBquJFZaijY94cfvVq0=;
-  b=jYhAQdF3gxTdnxmiXS2RQaF4LECJO2whKepfsh4iN4aFVO1mDdyOqFuy
-   PVnZlUeiJXXFdBOYsBbxfTcZsh6oaWsUqbRiKJjbIs9xdXzWvN1SvTx7U
-   WHJ467h0cN5jul521OdFpsZRMF7mVQ885ikR2eWtFG2s5jolwdJAp4VCt
-   hw6xwQtVvM/edo5oB5nWgZ3ay+iqpmh+5kqoHrgzjL7DehF1xDKPlTlOV
-   0EXVR41vLHQ8nlrd7YgeFf7G6KQVioYnBi+nMsCL2Pqe9sn44ptQHZjgr
-   nHtEdm6iQphARM7ZrplMBnGb/FVkQnCWuKIsIFtOaX6ljtlzrmrO5zRUg
-   g==;
-X-CSE-ConnectionGUID: n1fTrpeFQHCMTguja5eqAg==
-X-CSE-MsgGUID: 7xfaUtbnQqKZQ2Q3+5ZLbg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5286857"
+  bh=9WQq0hiW+Tw5PeZv8WWixYj2XjMhQjX/sJ50K3+NU7Y=;
+  b=AP8C6CVwwySRQlzDjLbucLFESeQIb84j02nDJj+EAqrAH7mLwHsrNxPW
+   biCXAxllSJPZTPdTazq63oNORTwuRkhXQ2ITObBHrThGPBI9sZ4F94dCN
+   c0Nu2y6wASZrkFygbVJ8Azj908PchMhHTUdCqcofKaC3N9lT0aAXoUecy
+   3wOgOErXTWGRSc7CMyiYEZbrwLeu5ALFSO9Jwa8tHWaODwRzWkmsyFxKG
+   i2ZhYgGmDudBPc73vl3bCgBuocX/BHMfAuiVxzd5B6EAAjSTOKs3YT8Jw
+   pE4BUS93ay/Mo33TAy4NIPY2OIoEp/xvG2nX2Uux+sa4npmY53lycUGDD
+   Q==;
+X-CSE-ConnectionGUID: jBmcQWbAT6+uVw0irZ88+A==
+X-CSE-MsgGUID: kPq+kGRPRI65wTDeU8EzfA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5286862"
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5286857"
+   d="scan'208";a="5286862"
 Received: from fmviesa008.fm.intel.com ([10.60.135.148])
   by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 03:44:07 -0800
-X-CSE-ConnectionGUID: vXeACAi2SlCQyd8ddah9Fw==
-X-CSE-MsgGUID: VUOwPK+0QuKuOKg8H8qOiA==
+X-CSE-ConnectionGUID: IInJB0VORfm1fPVY4G5Whw==
+X-CSE-MsgGUID: c06YviZfShO/yDmtjIzNAQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14184935"
+   d="scan'208";a="14184940"
 Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
   by fmviesa008.fm.intel.com with ESMTP; 04 Dec 2026 03:44:04 -0800
 Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xZRhq-00000001k61-1Si4;
+	id 1xZRhq-00000001k67-1jeN;
 	Fri, 04 Dec 2026 11:44:02 +0000
-Date: Fri, 04 Dec 2026 19:43:11 +0800
+Date: Fri, 04 Dec 2026 19:43:43 +0800
 From: kernel test robot <lkp@intel.com>
 To: Geert Uytterhoeven <geert+renesas@glider.be>
 Cc: linux-renesas-soc@vger.kernel.org
-Subject: [geert-renesas-devel:next] BUILD SUCCESS
- 1a6b362a61b1c33d0ee0fda0663b627392a01efb
-Message-ID: <20261204194311.k63TEL3U-lkp@intel.com>
+Subject: [geert-renesas-devel:renesas-r8a78000-dt-binding-defs] BUILD
+ SUCCESS 729b76df49e814b02ba624eda5c157cc54e27151
+Message-ID: <20261204194343.wIlVKPpP-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
@@ -80,12 +80,12 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-devel.git next
-branch HEAD: 1a6b362a61b1c33d0ee0fda0663b627392a01efb  Merge branches 'renesas-drivers-for-v7.5' and 'renesas-dts-for-v7.5' into renesas-next
+tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-devel.git renesas-r8a78000-dt-binding-defs
+branch HEAD: 729b76df49e814b02ba624eda5c157cc54e27151  dt-bindings: clock: renesas,r8a78000-cpg: Add all HSCN clocks
 
 elapsed time: 1118m
 
-configs tested: 609
+configs tested: 617
 configs skipped: 13
 
 The following configs have been built successfully.
@@ -333,10 +333,12 @@ mips                            gcw0_defconfig    clang-24
 mips                           malta_defconfig    gcc-16.2.0
 mips                       malta_kvm_defconfig    clang-19
 mips                       pic32mzda_defconfig    gcc-16.2.0
+mips                  randconfig-2000-20261203    clang-18
 mips                  randconfig-2000-20261203    gcc-16.2.0
 mips                  randconfig-2000-20261204    gcc-15.3.0
 mips                  randconfig-2001-20261203    gcc-16.2.0
 mips                  randconfig-2001-20261204    gcc-15.3.0
+mips                  randconfig-2002-20261203    gcc-14.4.0
 mips                  randconfig-2002-20261203    gcc-16.2.0
 mips                  randconfig-2002-20261204    gcc-15.3.0
 mips                  randconfig-2200-20261203    clang-17   smatch
@@ -377,6 +379,7 @@ openrisc              randconfig-2000-20261203    gcc-16.2.0
 openrisc              randconfig-2000-20261204    gcc-15.3.0
 openrisc              randconfig-2001-20261203    gcc-16.2.0
 openrisc              randconfig-2001-20261204    gcc-15.3.0
+openrisc              randconfig-2002-20261203    gcc-12.5.0
 openrisc              randconfig-2002-20261203    gcc-16.2.0
 openrisc              randconfig-2002-20261204    gcc-15.3.0
 openrisc              randconfig-2200-20261203    gcc-16.2.0 smatch
@@ -469,16 +472,21 @@ riscv                                defconfig    gcc-16.2.0
 riscv                 randconfig-1000-20261204    gcc-16.2.0
 riscv                 randconfig-1001-20261204    gcc-16.2.0
 riscv                 randconfig-2000-20261203    clang-22
+riscv                 randconfig-2000-20261203    gcc-8.5.0
 riscv                 randconfig-2000-20261204    clang-17
 riscv                 randconfig-2001-20261203    clang-22
+riscv                 randconfig-2001-20261203    gcc-15.3.0
 riscv                 randconfig-2001-20261204    clang-17
 riscv                 randconfig-2002-20261203    clang-22
+riscv                 randconfig-2002-20261203    clang-24
 riscv                 randconfig-2002-20261204    clang-17
+riscv                 randconfig-2003-20261203    clang-17
 riscv                 randconfig-2003-20261203    clang-22
 riscv                 randconfig-2003-20261204    clang-17
 riscv                 randconfig-2004-20261203    clang-22
 riscv                 randconfig-2004-20261204    clang-17
 riscv                 randconfig-2005-20261203    clang-22
+riscv                 randconfig-2005-20261203    gcc-8.5.0
 riscv                 randconfig-2005-20261204    clang-17
 riscv                 randconfig-2200-20261203    gcc-8.5.0  smatch
 riscv                 randconfig-2200-20261204    gcc-8.5.0  smatch
