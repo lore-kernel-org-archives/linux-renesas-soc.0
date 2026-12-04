@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387994;
-	b=GTwr7h3b+7Vh5iaGrXuh0MW3NDi7DGyTJlDtJWQH3R0PQR5RynSo97b1Z4Jjky3LOVJz
-	 U9BAUcVMl4ZdKBOX1fRzkaARYOgwN6Aard6kdkCOwTD4Vx2mC0LcYufkHcuY/pMk0SlXp
-	 nKkYFaH308WJYZe8rRWeiB5b1gtCaeN7NUO9+bJb09e55endTBx0oDPBwu2WBQvn3sbbH
-	 ZFTKFIBBl811a6Ekmj4WK3GbDazBEKOje6RbCaumZIYPRqv1YD0Nzd64egKOAuoiBE8UC
-	 n3Q+4HQzt4UppZELqhg3I0jPgJ5UwRIQbwul7PA+/cscpsMMfccI5xJDOf+6/dGBa3w==
+	t=1796388068;
+	b=rCLzsEN5x7ML+PqaqreGffhFC1AIwTOo6sBdTMYs0cmIIxaS6dE6xPGc3P06A6qzmVkU
+	 xpze3l5ea7+m8tbr3DT6hEy0S4VhhUhsDUcyEwQ9sildV/qYos+FGK/pjs9hxNn0r0fwR
+	 G+8iCiQzEgc/6g2iaaGJFJnAEKweqKjzvF+NbHDyVFEd3YIBmwupLqjs5p/qKoB8bmxca
+	 KyUWVopxzUdlWKEEz7ZIO1C0K+XpXoI7iUbhWDTbpCgPGKAVjQTdcbo7inGxArgx21bBR
+	 R4jkoy+VNICL23fE3vzSsoZdLr+BEQFyzT/kwikqUfE7wNXLUUhpuCs+PaTHcF60RPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796388068;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=im0hMIkpTEYMcpZ8VGz4ik5jluaiuyHnHe44m7tXjg8=;
-	b=B0+7PTJKChjVkJUwoHxRK2Nc63pO/tOY1tAeAi6LHVzWgZCK75qTvaNvdsgQrZ1m4R/o
-	 VsUaxZudjqIwcxm3ECFVRSMqkllglhNZKxiWZ9AKGfalvYE1W9R8C56csgw8tBBZ4XdvY
-	 668+sKQHE18ZCR0/TmUP1HLk/4iCPdP1M0K7t7T8IKx76T/+rCP/BmL+iq2v6WxkIIe7I
-	 B9fmc2R3Ql6tLZBrFfPaKBr91j9r7Toen7FzJtvnoRZlBIJNCSXLyHiQm1A389NghuMCs
-	 SiNRSfze4DS9JzypB9uhRZZdU0qYQ26SYbiS77IMvRHFS5lFc1O3TStipEeiYTXzUZQ==
+	bh=5MfehjmdMvEVtctrRL/CR5+rel/vJQxQpe/RfvLLAJM=;
+	b=iA/dOv6UUXKKqSkmrYwquvOxatkUzOdwIF7EL7hPhQGIj+4dEhQxZ1ngAWBNEQrThhmj
+	 Lvw4cuyjGE8KIca5AcWVDwJolIsh01UOvnOc7NbZoA86afnvK3YHJLhhptJ1d9vYgXey9
+	 K9Ngw1yAfK/WvvH64a9rKNgBUOjA4JjJ70HBtezVagtrhlNv3wZX+BpJkU3LFjD50+g5W
+	 WyMqp45bu6CKDrAAm2hSTdPywnLIKpWKREl7NcHS4ygA0i+nthwBWYnGTahvz4CfX7Jq4
+	 CTx0k+3HioYE208LUktuejy9KW9d+B9IFRz8vyKOnrJ2qFAXJaghyP7Im8IVJTVSpdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGY7tK6r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8AEYKzj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D900B606A33F
-	for <linux-renesas-soc@vger.kernel.org>; Fri,  4 Dec 2026 12:39:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0A94606A32C
+	for <linux-renesas-soc@vger.kernel.org>; Fri,  4 Dec 2026 12:41:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGY7tK6r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B09D1F00939
-	for <linux-renesas-soc@vger.kernel.org>; Fri,  4 Dec 2026 12:39:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8AEYKzj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FAFA1F00A0F
+	for <linux-renesas-soc@vger.kernel.org>; Fri,  4 Dec 2026 12:41:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387994;
-	bh=im0hMIkpTEYMcpZ8VGz4ik5jluaiuyHnHe44m7tXjg8=;
+	s=k20260515; t=1796388068;
+	bh=5MfehjmdMvEVtctrRL/CR5+rel/vJQxQpe/RfvLLAJM=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ZGY7tK6rrwgrw3RtbJCp5D1133CsBu5egqVCpHoO1Ipn/R5lphxK++TycomIpfNtW
-	 I3WJjrE9Vse2mSStP63E/V2BVS6fEl79AI7UAo59NsNuVID8ijpL2H9DVCFNMIQcgy
-	 0QBnpo0EfUM/8VbZZgGYvgciSaKUTCQbOeSuHzGV4iP+ltjrhZu7P+K5qmIz5jc/5i
-	 B/BSTSt6hAprpWFpMEy+PalElTTbNMBWEodlBHQsxrlxYeLYvnWYs7ilKBy2cCoZex
-	 NviWvfztUQz8mY5aoxOGxN9SqJEU+kwHSu3jiNdsE/j3UkNSxrENy1SOoUA7GIx2O6
-	 ILwGZPWOqd2Tw==
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3ae85add4dcso4825451fa.1
-        for <linux-renesas-soc@vger.kernel.org>; Fri, 04 Dec 2026 04:39:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFoHC/TJUu+0wLgdW5+0Qj2vjCTQrUOOESXfNb0xJwZ8+u5YUoxqQoGymVB4DmTcbsXBLtEhiIHue4rKd9RYEOtWw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Ie0KJUTDtuo3+0cuvC+j8ZY4OP7vj9JufKKoor/TgvCR2mZe6
-	Ev3/mcIkKG7kYoOzi3GHutcZ4Sf3WMxwc4hTvwODAyRREhgSbTD78Md6puhkjFhNtTu1Upwr1M5
-	JFkBXaDY6DEoWTdYYirFxwZqHPVGr/+g=
-X-Received: by 2002:a05:6512:3c92:b0:5c1:4974:c15e with SMTP id
- 2adb3069b0e04-5c3861c9e26mr561455e87.52.1796387992758; Fri, 04 Dec 2026
- 04:39:52 -0800 (PST)
+	b=a8AEYKzjA6l2UQS6IF4O1qQsI7pt8tfTmZrfOhI2cgtYlWnPJRJb5GjkTbgL5cZPE
+	 vHmB9+pURkJG7WcqvxYNjX9c7JP8VFS8VQM+wMEYjbPJ4cQRBZj+ARJgCdknL3sZNC
+	 tnqYXAWkx+nA4eIIsJFAaX7VYzNbNCynnCx35tjLx8GG2EjPj9AoKazSaUh0rxNtLH
+	 fRLy4xcu9OSBssDMaZUHpzpU4Cl03dMvGOdvQeVOKHpHiEYLOeyyaOFRmbxI/UPcd3
+	 X3cChoyt1cDMg6AO39C+fzw/5T0Qi9DigtSEq20mOkSR7Db8et1lDJzsSeGW3mW2ed
+	 uMxvp3qPIF6GA==
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3afe9073bc3so7529911fa.0
+        for <linux-renesas-soc@vger.kernel.org>; Fri, 04 Dec 2026 04:41:08 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFbxhGhqbgmpv59M0g2Hc3B1ZFewon4Gxl756afGXq6LWkB0TruQ++MGnvie8aMo5FZJCvcZHt7cqONpzCY4Vcksg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8X7K1yTP9XNL9Gxq/2DA1oEdjbtQDiyh1Emtxlyl8CMCFmjQMs
+	3x/JRwFqRnXMCTCWKqVMumpu2k6ujWzjbMJ3R4At01qA3FmBopZcKENjkizXGlh7KqDTvJil6tR
+	SbyFtjwFhjIbtAGETB2U+h5J3+JLijtk=
+X-Received: by 2002:a05:6512:3d0d:b0:5c0:3996:4cef with SMTP id
+ 2adb3069b0e04-5c38615b2c6mr481253e87.19.1796388066847; Fri, 04 Dec 2026
+ 04:41:06 -0800 (PST)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -59,15 +59,15 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu> <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
-In-Reply-To: <20261204-fix-cpuhp-state-names-v1-5-32e62361ce1d@csail.mit.edu>
+References: <20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu> <20261204-fix-cpuhp-state-names-v1-10-32e62361ce1d@csail.mit.edu>
+In-Reply-To: <20261204-fix-cpuhp-state-names-v1-10-32e62361ce1d@csail.mit.edu>
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 13:39:39 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hSV4Pu8oopww_pvrfXLtBVmZvG1NS6+cTdXfgE76RgQw@mail.gmail.com>
-X-Gm-Features: Aa3M54rIIP06jYka1nodIcMnd9jQiS99LO3HOgJF5Y_Q686NBBlf4SHoHehmnIk
-Message-ID: <CAJZ5v0hSV4Pu8oopww_pvrfXLtBVmZvG1NS6+cTdXfgE76RgQw@mail.gmail.com>
-Subject: Re: [PATCH 05/14] cpuidle, cpu/hotplug: Update name & callbacks to
- match their hotplug states
+Date: Fri, 4 Dec 2026 13:40:54 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hJbs852_Bpz=kQAxQCG7kgZ-sOHGGadTXZYrE1fx7cWQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pgWOtQQ21c-GgqHLx8BNK6iSc_JwycCWEEaT_jh45R3qjBln2cKvpTcAg
+Message-ID: <CAJZ5v0hJbs852_Bpz=kQAxQCG7kgZ-sOHGGadTXZYrE1fx7cWQ@mail.gmail.com>
+Subject: Re: [PATCH 10/14] powercap/dtpm_cpu, hotplug: Update name & callback
+ to match the hotplug state
 To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
 Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>, 
 	Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
@@ -112,111 +112,61 @@ Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 3, 2026 at 8:18=E2=80=AFPM Srivatsa S. Bhat (Microsoft)
+On Thu, Dec 3, 2026 at 8:20=E2=80=AFPM Srivatsa S. Bhat (Microsoft)
 <srivatsa@csail.mit.edu> wrote:
 >
-> The PSCI and RISC-V SBI idle drivers register their hotplug callbacks at
-> CPUHP_AP_CPU_PM_STARTING, but both state names end in ':online'.
-> This state belongs to the STARTING section, whose callbacks run with
-> interrupts disabled, not to the ONLINE section.
+> The powercap dtpm_cpu driver registers a CPU hotplug teardown callback
+> at CPUHP_AP_DTPM_CPU_DEAD, but names the state "dtpm_cpu:offline". This
+> is misleading because the 'offline' suffix denotes the (teardown-only
+> state within the) ONLINE section, and not the PREPARE section where this
+> callback actually runs.
 >
-> Change both suffixes to ':starting', following the naming convention
-> documented in Documentation/core-api/cpu_hotplug.rst.
+> Rename it to "dtpm_cpu:dead", following the naming convention documented
+> in Documentation/core-api/cpu_hotplug.rst.
 >
-> Also, rename the registered CPU hotplug startup and teardown callbacks
-> to match the states that they are associated with.
+> Also, rename the registered CPU hotplug teardown callback to match the
+> state that it is associated with.
 >
-> No functional change intended, except for the update to the name string,
+> No functional change intended,
+
+So Fixes: is not applicable AFAICS.
+
+> except for the update to the name string,
 > which gets reflected in sysfs output and instrumentation.
 >
-> Fixes: 9c6ceecb6541 ("cpuidle: psci: Support CPU hotplug for the hierarch=
-ical model")
-> Fixes: 6abf32f1d9c5 ("cpuidle: Add RISC-V SBI CPU idle driver")
-
-These two drivers are maintained by different people, so it would be
-good to send separate patches for them unless you want the series to
-be routed together.
-
+> Fixes: 4570ddda4338 ("powercap/drivers/dtpm: Encapsulate even more the co=
+de")
 > Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 > ---
->  drivers/cpuidle/cpuidle-psci.c      | 10 +++++-----
->  drivers/cpuidle/cpuidle-riscv-sbi.c | 10 +++++-----
->  2 files changed, 10 insertions(+), 10 deletions(-)
+>  drivers/powercap/dtpm_cpu.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
 >
-> diff --git a/drivers/cpuidle/cpuidle-psci.c b/drivers/cpuidle/cpuidle-psc=
-i.c
-> index 3c48876aef85..fbb349a53591 100644
-> --- a/drivers/cpuidle/cpuidle-psci.c
-> +++ b/drivers/cpuidle/cpuidle-psci.c
-> @@ -119,7 +119,7 @@ static int psci_enter_s2idle_domain_idle_state(struct=
- cpuidle_device *dev,
->         return __psci_enter_domain_idle_state(dev, drv, idx, true);
->  }
+> diff --git a/drivers/powercap/dtpm_cpu.c b/drivers/powercap/dtpm_cpu.c
+> index 21355db6419d..39dd07bf0380 100644
+> --- a/drivers/powercap/dtpm_cpu.c
+> +++ b/drivers/powercap/dtpm_cpu.c
+> @@ -167,7 +167,7 @@ static struct dtpm_ops dtpm_ops =3D {
+>         .release         =3D pd_release,
+>  };
 >
-> -static int psci_idle_cpuhp_up(unsigned int cpu)
-> +static int psci_idle_cpu_starting(unsigned int cpu)
+> -static int cpuhp_dtpm_cpu_offline(unsigned int cpu)
+> +static int cpuhp_dtpm_cpu_dead(unsigned int cpu)
 >  {
->         struct device *pd_dev =3D __this_cpu_read(psci_cpuidle_data.dev);
+>         struct dtpm_cpu *dtpm_cpu;
 >
-> @@ -133,7 +133,7 @@ static int psci_idle_cpuhp_up(unsigned int cpu)
->         return 0;
->  }
+> @@ -292,8 +292,8 @@ static int dtpm_cpu_init(void)
+>          * callbacks at different moments when the CPU online mask is
+>          * consistent with the power numbers we want to update.
+>          */
+> -       ret =3D cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:offli=
+ne",
+> -                               NULL, cpuhp_dtpm_cpu_offline);
+> +       ret =3D cpuhp_setup_state(CPUHP_AP_DTPM_CPU_DEAD, "dtpm_cpu:dead"=
+,
+> +                               NULL, cpuhp_dtpm_cpu_dead);
+>         if (ret < 0)
+>                 return ret;
 >
-> -static int psci_idle_cpuhp_down(unsigned int cpu)
-> +static int psci_idle_cpu_dying(unsigned int cpu)
->  {
->         struct device *pd_dev =3D __this_cpu_read(psci_cpuidle_data.dev);
->
-> @@ -208,9 +208,9 @@ static void psci_idle_init_cpuhp(void)
->         int err;
->
->         err =3D cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
-> -                                       "cpuidle/psci:online",
-> -                                       psci_idle_cpuhp_up,
-> -                                       psci_idle_cpuhp_down);
-> +                                       "cpuidle/psci:starting",
-> +                                       psci_idle_cpu_starting,
-> +                                       psci_idle_cpu_dying);
->         if (err)
->                 pr_warn("Failed %d while setup cpuhp state\n", err);
->  }
-> diff --git a/drivers/cpuidle/cpuidle-riscv-sbi.c b/drivers/cpuidle/cpuidl=
-e-riscv-sbi.c
-> index eacffd4c02fe..94e9c54ebdd6 100644
-> --- a/drivers/cpuidle/cpuidle-riscv-sbi.c
-> +++ b/drivers/cpuidle/cpuidle-riscv-sbi.c
-> @@ -144,7 +144,7 @@ static int sbi_enter_s2idle_domain_idle_state(struct =
-cpuidle_device *dev,
->         return __sbi_enter_domain_idle_state(dev, drv, idx, true);
->  }
->
-> -static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
-> +static int sbi_cpuidle_cpu_starting(unsigned int cpu)
->  {
->         struct device *pd_dev =3D __this_cpu_read(sbi_cpuidle_data.dev);
->
-> @@ -154,7 +154,7 @@ static int sbi_cpuidle_cpuhp_up(unsigned int cpu)
->         return 0;
->  }
->
-> -static int sbi_cpuidle_cpuhp_down(unsigned int cpu)
-> +static int sbi_cpuidle_cpu_dying(unsigned int cpu)
->  {
->         struct device *pd_dev =3D __this_cpu_read(sbi_cpuidle_data.dev);
->
-> @@ -175,9 +175,9 @@ static void sbi_idle_init_cpuhp(void)
->                 return;
->
->         err =3D cpuhp_setup_state_nocalls(CPUHP_AP_CPU_PM_STARTING,
-> -                                       "cpuidle/sbi:online",
-> -                                       sbi_cpuidle_cpuhp_up,
-> -                                       sbi_cpuidle_cpuhp_down);
-> +                                       "cpuidle/sbi:starting",
-> +                                       sbi_cpuidle_cpu_starting,
-> +                                       sbi_cpuidle_cpu_dying);
->         if (err)
->                 pr_warn("Failed %d while setup cpuhp state\n", err);
->  }
 >
 > --
 > 2.43.0
