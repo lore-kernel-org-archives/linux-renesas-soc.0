@@ -1,76 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796434287;
-	b=OtO9ZL0Yqd+5G5U8baWH0MtgrI5GP7zjx4uWGTIz3mKblNdI4lTr2MJ9gFymQWVlQq0x
-	 cS5QR+9/aqIvL6mVCrHnY21Vd8Iw9y1SgRbUhT0Ur2azHOaBA/ZRTt5QtooUAIiKGS1hp
-	 BT7iwk9oe+Vmid9Rhr3oTGvDQzuEc/Hw+2nHVBdWXz4yoKMNRN/p4XljEUoaKXJ0JWFCF
-	 yx1rOMVKFvPw/LgW6NH2s7bb6Qs7ky9qlUsD593s7/kxIqdn5kmMX1oK3uV4sPqJ1fR31
-	 xvNTrefVuE3JctthPiQiFDoIAZ29NKn0aXdajVyjkfobyGvDSp6RWHeBAUDrwljXJnA==
+	t=1796449111;
+	b=Lxskc8ITU79W5radG88knL0JhXKf26GaUISMA6pgw+1VGfclpnNkcsiQ8FPR6v6cLY0U
+	 8E++u+IVP/sLB29zDLnpNzxYojoq1M8Y0qrNksKved4Ue4mlGOo7D+8McUR1VwM70paej
+	 YONdp/5RjYxrs2F18Oi1OVkjSCLAH95DtVxwPTl50WsAQm0p4vB48WOlojFBQPpC/RZjM
+	 BFVN7lWl0IMqXcpdLQ2/rshtSpAYaDiegle6cEVhUFKhGuInOhsC+YJGcNor5KDfbqfFj
+	 XuaEKdoEZa+KF7YR2GQNk5gY8H2km/SczE2iBho119gQ4t5eTjCWNaCl+3KMD7TEUDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796434287;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=EP7SBrVuBBgf8MJZ+0KHL/49F6ZykrCgTKaRypP8hU0=;
-	b=kYfDD8AFCaZruTzcqA2UPYQ/EcvfNqcknULcQUPI5ATYSTBCvE8IK+7ZQm+LYqyQLOBV
-	 OxXyZlPdb1rJdpVVeaibbp7HBCgiBjzCptgvlNSinfL8OyX4Lw3NLEUnWV12XE8TaqAQJ
-	 KftlrwZ7VYJfAM8gXIJye9Oasm6Gk/iVE7puBtCBttpAGg+GdYu9TDkBtnm2uz9IN/O3O
-	 YX4EpTY54XQieYIOX6QsjgOsWPQBtQvmO/+2TRlIkvrp4TxvcOuAA13/GP+fjKADVVpj+
-	 u0LVhRKcKh+f7bMcZht3CcrGIj9wrNFK/rtGkvAW+AyXORU+reCPQvok9o9aUY6rwPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796449111;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=GgCFkoQHq6oTF2lq+SbrOOSFPOeYXMwNrtpYxQf6e4E=;
+	b=4+x0X8jLd1K8NIU2WmXSA5ZkybivYvNCVXTl+G66Yco9SsvuaaYsp2M45JkbqTg4M6j1
+	 lM2ffXMjpvsG9S9sB1R6tdoP8z2zwBA0P1srH3lgv0mniQOkaAgH8GiRKAYT5R6omNpBx
+	 /qgTL/HXcOKhw1Iz1Rv2gQmct8AX5hA44nNwaUrS0IwQquY0x0Bs+1tiM15ooVcLy8SGh
+	 91C0FJDpc3dI9xbtnL3orP/DY6aHMzkO60USUWynRimSQ8ouN20Z/KeWK3VNp/nCI+EDC
+	 PlTlqKfsdXKBLkCem2kdsoNIukIkVWPuVPqFz6exAhpJORXj8hLsiulcjd0Il6Y/wEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ox2IVSLX;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ibL1+YjH;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C31A606A322
-	for <linux-renesas-soc@vger.kernel.org>; Sat,  5 Dec 2026 01:31:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C31A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E73B0606A330
+	for <linux-renesas-soc@vger.kernel.org>; Sat,  5 Dec 2026 05:38:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E73B0606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ox2IVSLX
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ibL1+YjH
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-387504e1934so1799080eec.1
+        for <linux-renesas-soc@vger.kernel.org>; Fri, 04 Dec 2026 21:38:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796434287; x=1827970287;
-  h=date:from:to:cc:subject:message-id;
-  bh=EP7SBrVuBBgf8MJZ+0KHL/49F6ZykrCgTKaRypP8hU0=;
-  b=Ox2IVSLX+9YeUhGAoQUurqEu/z0Hz77d0xw9iCQti7lYWIC+Gd/p4sPV
-   DfDlSl0eAcDx6/E9BK/XKgoX8LZ5TFm0p8Zp8RvaW2UdbRInb9FAHY+/K
-   MO9xKBuAgiSGJu9VShmjOyhX2jhoOPA7wviqM5KF87KWOkmpkYaB6ie03
-   mNyD+8rCWRTjUvxM1nFwBugkCeoKOsJKEHIfEOiClICeQUzkFIypQb9hV
-   IXJQBgSmXwuZSncQ/9MA6B8zyARRrG9tuXrNDBQ0kLyOM6TfSWBL95m/L
-   56wDVRkLJEbkhdW7YJeiDwPQE+w1QSU7YLItIA2OPKCU9rpB2seKbISOv
-   A==;
-X-CSE-ConnectionGUID: g6rYorHpT52amDhUwpe4/w==
-X-CSE-MsgGUID: tAeVoqKZTdu+9wWevVQ1+A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5427487"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5427487"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 17:31:26 -0800
-X-CSE-ConnectionGUID: DnP/Jk4QTEy8+tAkVxdvXA==
-X-CSE-MsgGUID: +GZa0MXnQMiCSXxap8eU7A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14371096"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa009.fm.intel.com with ESMTP; 04 Dec 2026 17:31:26 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZecU-00000001lQv-31IK;
-	Sat, 05 Dec 2026 01:31:22 +0000
-Date: Sat, 05 Dec 2026 09:31:19 +0800
-From: kernel test robot <lkp@intel.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: linux-renesas-soc@vger.kernel.org
-Subject: [geert-renesas-drivers:master] BUILD SUCCESS WITH WARNING
- 40dda8a5d83c49be6608066bf416001bf38bc0ca
-Message-ID: <20261205093119.JAOgcMUV-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=gmail.com; s=20260707; t=1796449110; x=1797053910; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GgCFkoQHq6oTF2lq+SbrOOSFPOeYXMwNrtpYxQf6e4E=;
+        b=ibL1+YjHN3z7xGkolNHOdSptrevHJkb0+pU0SE3yMj8dN1HfK3StdKWmuQ8csfk5OG
+         GlfHOKkF90eRASzPoD8OEtBS7oy1RJUcLO2baKqsQpf2VKqv7zbU9XufV+jwxQ+3/6kc
+         VWMKqNPMt0IS1Ljz/WhSSMGJYbdV0koes1qXivRR0Lxztnr/4C3jdxxMEa0LlkS0LZNt
+         lLrAZDwgCCvSAcX6XTra+ate4SK1KS7pF0VBMWILvwpJ+eUWSfV7oKtRlM8w5mWwLKp7
+         dmP8HmJA48DE+v6jbADOvfCR4+yDF9a44dbV8GilD12gh/s92ikgbi/9Q7ad4YB93YMC
+         gM6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796449110; x=1797053910;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GgCFkoQHq6oTF2lq+SbrOOSFPOeYXMwNrtpYxQf6e4E=;
+        b=xUncSc26krgcMCniFX4Hmevd7X358xlxeZBNSNYjtXp9R48gwporCYP48NjXIPJ/nS
+         jndsIlJlXpV7e2VvjfbfMHIz3r5eYnnSBWR1IICy5k6Vsp96+qzyT//dzwpMp/JZkHP7
+         6dabC7KaMXQbA4MKdh4qbSwv5WadoONay0/ECU6O1RNziFBiU7oMg9n34M2vk4ssNC2B
+         e3IyePYEC+ubHdOT+Pan/+l6cVCwH0MPW/82T+AGW8+7U920UhxI5cHF3Fnerx50VWgm
+         4ZRbutNF38uwyjatdUJtTIfdOCzjVlLh1YIkqFV5bvqQTQnRtbyHSut+W2zhg7SY7r0a
+         5pgw==
+X-Forwarded-Encrypted: i=1; AL+hErF4WgVPU6ye5gvNWy6h+MlhSmjJ6Vc8zGvjyMAUW/6wN+6+qeqvbKV8pxQ7aNIpWVf9GPC2WEWmfYnv2/yZRh6I2g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFlVtaLFN5u3zCPtO/Qgs+bFykKDKKwuNPzoj6u8211bXqTV+EQ
+	57JjtMWKqSYMo6CFkYhuk5AsnLBXFGNQzG9eLGqaXrs0Y/UXibyR7pAg
+X-Gm-Gg: AZFdTZe03DPCbmB7CK2LW3d4pwIG4p2Oa1lWc6Bd7SC6XW/WIlcA1zUO7KJvIj1jkT+
+	LDW/RM2sEGp5eElTgRZWdwgNKu/FskbRc3J5X3kuWRFQZT/gTPl7MEWx+4D9xC7PwZhBIjlkLt0
+	eWOlNlF/R0Qd8XAXK3zT0XWA8r179Uh8jrHd8m/YyyldC6oin1cfzAcCdabrKXfV0OrBolZLITL
+	1RbP/XikxpMevLJhbetdlCyIq8Ku1pIvpwfI+n7xASOD+jZmMICljMG1unIZUz6YXEj7kFgwvjr
+	/0NIyVXxng+KcuDCwZtApMG4lDzN7d3lmmrEQzbNZllxFrx0n428FdMyE3RVQ4uP8Ye7KjaZ/RD
+	nKyCQABdJXbOciYly1Y3MPC6OhqKjr3y+NxBhAGp3nqLQxGJT/tGBYLOZ+16Kk00eSDMZHzXH6t
+	dFcWDGw44cJmrpFZwjoTQZPO3bgC7H5jit2ReOinvS8XJ7ZZb9GKiOkGRZbAirNvlSMWxR65Mgs
+	89d2gmbcNSF6HWX56rmtc+ukT1ngywZsysagxd7XCaAfvsRFobELPxM4rBUXrJ71yAeezwcV4Qu
+	YH3/CZ3KpQywS7UrNud06frUCZCAnKhuLR+U68LsMha/u8Y8SrcmBAbXXCvlnI0qzWRu66UhLZG
+	Z0Igi61x0pKHBY4TMMcYTZcE=
+X-Received: by 2002:a05:693c:2214:20b0:387:44b1:3b3b with SMTP id 5a478bee46e88-387521ec52dmr4177719eec.42.1796449109821;
+        Fri, 04 Dec 2026 21:38:29 -0800 (PST)
+Received: from [127.0.1.1] ([74.176.208.23])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm16629675eec.21.2026.12.04.21.38.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 21:38:29 -0800 (PST)
+From: Yaohan Li <shunsheng1218@gmail.com>
+To: Niklas =?utf-8?q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+ Lee Jones <lee@kernel.org>
+Cc: Rafael J. Wysocki <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Magnus Damm <magnus.damm@gmail.com>,
+ Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 06/10] thermal/drivers/rcar: Free IRQs before cancelling
+ delayed work on remove
+In-Reply-To: <20261204171528.GA3999746@ragnatech.se>
+References: <20261203195529.3063246-1-lee@kernel.org>
+ <20261203195529.3063246-7-lee@kernel.org>
+ <20261204171528.GA3999746@ragnatech.se>
+Date: Sat, 05 Dec 2026 13:38:24 +0800
+Message-ID: <179644910405.2811168.2333848709570991116@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -79,223 +109,35 @@ List-Subscribe: <mailto:linux-renesas-soc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-drivers.git master
-branch HEAD: 40dda8a5d83c49be6608066bf416001bf38bc0ca  [LOCAL] riscv: rzfive: defconfig: Update for renesas-drivers
+Hi Niklas, Lee,
 
-Warning (recently discovered and may have been fixed):
+Thanks for looping me in.
 
-    https://lore.kernel.org/oe-kbuild-all/20261201235608.3pQCcTqC-lkp@intel.com
+disable_delayed_work_sync() prevents further queuing of priv->work and
+drains a running instance, but it does not unregister or synchronize
+with rcar_thermal_irq().
 
-    drivers/gpu/drm/xe/xe_hwmon.c:1887:11: warning: unused variable 'err' [-Wunused-variable]
-    drivers/gpu/drm/xe/xe_hwmon.c:1887:18: warning: unused variable 'err' [-Wunused-variable]
+Since the IRQ is shared, the handler can still be invoked by another
+device even after this device's interrupt sources have been masked.  It
+still accesses common->base and walks common->head.
 
-Unverified Warning (likely false positive, kindly check if interested):
+Also, devm_request_irq() runs before the per-sensor priv allocations, so
+leaving IRQ teardown to devres can allow those objects to be freed while
+the handler is still registered.
 
-    https://lore.kernel.org/oe-kbuild/20261202045610.TdVfQcTr-lkp@intel.com
+I therefore agree that the IRQs need to be explicitly released before
+the sensor state is freed.
 
-    arch/arm64/boot/dts/renesas/r9a09g057h44-rzv2h-evk-cn15-emmc.dtb: isp-input@16040000 (renesas,r9a09g057-ivc): 'interrupt-names' does not match any of the regexes: '^pinctrl-[0-9]+$'
-    arch/arm64/boot/dts/renesas/r9a09g057h44-rzv2h-evk-cn15-emmc.dtb: isp-input@16040000 (renesas,r9a09g057-ivc): interrupts: [[0, 861, 1], [0, 860, 1], [0, 864, 4]] is too long
-    arch/arm64/boot/dts/renesas/r9a09g057h44-rzv2h-evk-cn15-emmc.dtb: isp@16080000 (arm,mali-c55): 'interrupt-names', 'power-domains' do not match any of the regexes: '^pinctrl-[0-9]+$'
-    arch/arm64/boot/dts/renesas/r9a09g057h44-rzv2h-evk-cn15-emmc.dtb: isp@16080000 (arm,mali-c55): interrupts: [[0, 859, 4], [0, 865, 1], [0, 866, 1]] is too long
-    arch/arm64/boot/dts/renesas/r9a09g057h44-rzv2h-evk-cn15-sd.dtb: isp-input@16040000 (renesas,r9a09g057-ivc): 'interrupt-names' does not match any of the regexes: '^pinctrl-[0-9]+$'
-    arch/arm64/boot/dts/renesas/r9a09g057h44-rzv2h-evk-cn15-sd.dtb: isp-input@16040000 (renesas,r9a09g057-ivc): interrupts: [[0, 861, 1], [0, 860, 1], [0, 864, 4]] is too long
-    arch/arm64/boot/dts/renesas/r9a09g057h44-rzv2h-evk-cn15-sd.dtb: isp@16080000 (arm,mali-c55): 'interrupt-names', 'power-domains' do not match any of the regexes: '^pinctrl-[0-9]+$'
-    arch/arm64/boot/dts/renesas/r9a09g057h44-rzv2h-evk-cn15-sd.dtb: isp@16080000 (arm,mali-c55): interrupts: [[0, 859, 4], [0, 865, 1], [0, 866, 1]] is too long
-    arch/arm64/boot/dts/renesas/r9a09g057h44-rzv2h-evk.dtb: isp-input@16040000 (renesas,r9a09g057-ivc): 'interrupt-names' does not match any of the regexes: '^pinctrl-[0-9]+$'
-    arch/arm64/boot/dts/renesas/r9a09g057h44-rzv2h-evk.dtb: isp-input@16040000 (renesas,r9a09g057-ivc): interrupts: [[0, 861, 1], [0, 860, 1], [0, 864, 4]] is too long
-    arch/arm64/boot/dts/renesas/r9a09g057h44-rzv2h-evk.dtb: isp@16080000 (arm,mali-c55): 'interrupt-names', 'power-domains' do not match any of the regexes: '^pinctrl-[0-9]+$'
-    arch/arm64/boot/dts/renesas/r9a09g057h44-rzv2h-evk.dtb: isp@16080000 (arm,mali-c55): interrupts: [[0, 859, 4], [0, 865, 1], [0, 866, 1]] is too long
-    arch/arm64/boot/dts/renesas/r9a09g057h48-kakip-pixpaper.dtb: isp-input@16040000 (renesas,r9a09g057-ivc): 'interrupt-names' does not match any of the regexes: '^pinctrl-[0-9]+$'
-    arch/arm64/boot/dts/renesas/r9a09g057h48-kakip-pixpaper.dtb: isp-input@16040000 (renesas,r9a09g057-ivc): interrupts: [[0, 861, 1], [0, 860, 1], [0, 864, 4]] is too long
-    arch/arm64/boot/dts/renesas/r9a09g057h48-kakip-pixpaper.dtb: isp@16080000 (arm,mali-c55): 'interrupt-names', 'power-domains' do not match any of the regexes: '^pinctrl-[0-9]+$'
-    arch/arm64/boot/dts/renesas/r9a09g057h48-kakip-pixpaper.dtb: isp@16080000 (arm,mali-c55): interrupts: [[0, 859, 4], [0, 865, 1], [0, 866, 1]] is too long
-    arch/arm64/boot/dts/renesas/r9a09g057h48-kakip.dtb: isp-input@16040000 (renesas,r9a09g057-ivc): 'interrupt-names' does not match any of the regexes: '^pinctrl-[0-9]+$'
-    arch/arm64/boot/dts/renesas/r9a09g057h48-kakip.dtb: isp-input@16040000 (renesas,r9a09g057-ivc): interrupts: [[0, 861, 1], [0, 860, 1], [0, 864, 4]] is too long
-    arch/arm64/boot/dts/renesas/r9a09g057h48-kakip.dtb: isp@16080000 (arm,mali-c55): 'interrupt-names', 'power-domains' do not match any of the regexes: '^pinctrl-[0-9]+$'
-    arch/arm64/boot/dts/renesas/r9a09g057h48-kakip.dtb: isp@16080000 (arm,mali-c55): interrupts: [[0, 859, 4], [0, 865, 1], [0, 866, 1]] is too long
+One small ordering detail in the current patch: an in-flight
+rcar_thermal_work() can call rcar_thermal_irq_enable() between the first
+rcar_thermal_irq_disable() and cancel_delayed_work_sync(), which can
+leave a brief window after devm_free_irq() where the hardware interrupt
+source is re-enabled until the second rcar_thermal_irq_disable().  I
+don't have R-Car Gen2 hardware to check whether that matters in
+practice, so I won't send a competing revision while Lee's patch is
+being reviewed.
 
-Warning ids grouped by kconfigs:
-
-recent_errors
-|-- arm64-allnoconfig
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h44-rzv2h-evk-cn15-emmc.dtb:isp-(arm-mali-c55):interrupt-names-power-domains-do-not-match-any-of-the-regexes:pinctrl
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h44-rzv2h-evk-cn15-emmc.dtb:isp-(arm-mali-c55):interrupts:is-too-long
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h44-rzv2h-evk-cn15-emmc.dtb:isp-input-(renesas-r9a09g057-ivc):interrupt-names-does-not-match-any-of-the-regexes:pinctrl
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h44-rzv2h-evk-cn15-emmc.dtb:isp-input-(renesas-r9a09g057-ivc):interrupts:is-too-long
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h44-rzv2h-evk-cn15-sd.dtb:isp-(arm-mali-c55):interrupt-names-power-domains-do-not-match-any-of-the-regexes:pinctrl
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h44-rzv2h-evk-cn15-sd.dtb:isp-(arm-mali-c55):interrupts:is-too-long
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h44-rzv2h-evk-cn15-sd.dtb:isp-input-(renesas-r9a09g057-ivc):interrupt-names-does-not-match-any-of-the-regexes:pinctrl
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h44-rzv2h-evk-cn15-sd.dtb:isp-input-(renesas-r9a09g057-ivc):interrupts:is-too-long
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h44-rzv2h-evk.dtb:isp-(arm-mali-c55):interrupt-names-power-domains-do-not-match-any-of-the-regexes:pinctrl
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h44-rzv2h-evk.dtb:isp-(arm-mali-c55):interrupts:is-too-long
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h44-rzv2h-evk.dtb:isp-input-(renesas-r9a09g057-ivc):interrupt-names-does-not-match-any-of-the-regexes:pinctrl
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h44-rzv2h-evk.dtb:isp-input-(renesas-r9a09g057-ivc):interrupts:is-too-long
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h48-kakip.dtb:isp-(arm-mali-c55):interrupt-names-power-domains-do-not-match-any-of-the-regexes:pinctrl
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h48-kakip.dtb:isp-(arm-mali-c55):interrupts:is-too-long
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h48-kakip.dtb:isp-input-(renesas-r9a09g057-ivc):interrupt-names-does-not-match-any-of-the-regexes:pinctrl
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h48-kakip.dtb:isp-input-(renesas-r9a09g057-ivc):interrupts:is-too-long
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h48-kakip-pixpaper.dtb:isp-(arm-mali-c55):interrupt-names-power-domains-do-not-match-any-of-the-regexes:pinctrl
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h48-kakip-pixpaper.dtb:isp-(arm-mali-c55):interrupts:is-too-long
-|   |-- arch-arm64-boot-dts-renesas-r9a09g057h48-kakip-pixpaper.dtb:isp-input-(renesas-r9a09g057-ivc):interrupt-names-does-not-match-any-of-the-regexes:pinctrl
-|   `-- arch-arm64-boot-dts-renesas-r9a09g057h48-kakip-pixpaper.dtb:isp-input-(renesas-r9a09g057-ivc):interrupts:is-too-long
-|-- i386-randconfig-2302-20261201
-|   `-- drivers-gpu-drm-xe-xe_hwmon.c:warning:unused-variable-err
-|-- mips-allyesconfig
-|   `-- drivers-gpu-drm-xe-xe_hwmon.c:warning:unused-variable-err
-|-- um-randconfig-2200-20261201
-|   `-- drivers-gpu-drm-xe-xe_hwmon.c:warning:unused-variable-err
-|-- x86_64-randconfig-2102-20261201
-|   `-- drivers-gpu-drm-xe-xe_hwmon.c:warning:unused-variable-err
-|-- x86_64-randconfig-2104-20261201
-|   `-- drivers-gpu-drm-xe-xe_hwmon.c:warning:unused-variable-err
-`-- xtensa-allyesconfig
-    `-- drivers-gpu-drm-xe-xe_hwmon.c:warning:unused-variable-err
-
-elapsed time: 2929m
-
-configs tested: 137
-configs skipped: 0
-
-tested configs:
-alpha        randconfig-2000-20261201    gcc-8.5.0
-alpha        randconfig-2001-20261201    gcc-8.5.0
-alpha        randconfig-2200-20261201    gcc-16.2.0 smatch
-arc          randconfig-2000-20261201    gcc-8.5.0
-arc          randconfig-2001-20261201    gcc-8.5.0
-arc          randconfig-2002-20261201    gcc-8.5.0
-arc          randconfig-2003-20261201    gcc-8.5.0
-arc          randconfig-2004-20261201    gcc-8.5.0
-arc          randconfig-2005-20261201    gcc-8.5.0
-arc         randconfig-r2301-20261201    gcc-9.5.0  sparse
-arc         randconfig-r2306-20261201    gcc-14     sparse
-arc         randconfig-r2310-20261201    gcc-14     sparse
-arm          randconfig-2000-20261201    gcc-10.5.0
-arm          randconfig-2001-20261201    gcc-10.5.0
-arm          randconfig-2002-20261201    gcc-10.5.0
-arm          randconfig-2200-20261201    clang-24   smatch
-arm         randconfig-r2104-20261201    clang-24   cocci
-arm         randconfig-r2105-20261201    clang-24   cocci
-arm64        randconfig-2000-20261201    gcc-10.5.0
-arm64        randconfig-2001-20261201    gcc-10.5.0
-arm64        randconfig-2002-20261201    gcc-10.5.0
-arm64        randconfig-2200-20261201    gcc-8.5.0  smatch
-arm64       randconfig-r2309-20261201    gcc-14     sparse
-csky         randconfig-2000-20261201    clang-22
-csky         randconfig-2001-20261201    clang-22
-csky         randconfig-2200-20261201    gcc-16.2.0 smatch
-csky        randconfig-r2311-20261201    gcc-14     sparse
-hexagon      randconfig-2000-20261201    clang-22
-hexagon      randconfig-2001-20261201    clang-22
-hexagon     randconfig-r2303-20261201    gcc-9.5.0  sparse
-i386         randconfig-2000-20261201    gcc-14
-i386         randconfig-2001-20261201    gcc-14
-i386         randconfig-2002-20261201    gcc-14
-i386         randconfig-2003-20261201    gcc-14
-i386         randconfig-2004-20261201    gcc-14
-i386         randconfig-2005-20261201    gcc-14
-i386         randconfig-2200-20261201    gcc-14     smatch
-i386         randconfig-2300-20261201    clang-22   sparse
-i386         randconfig-2301-20261201    clang-22   sparse
-i386         randconfig-2302-20261201    clang-22   sparse
-loongarch    randconfig-2200-20261201    clang-19   smatch
-m68k         randconfig-2000-20261201    gcc-8.5.0
-m68k         randconfig-2001-20261201    gcc-8.5.0
-m68k         randconfig-2200-20261201    gcc-9.5.0  smatch
-m68k        randconfig-r2110-20261201    gcc-15.3.0 cocci
-microblaze   randconfig-2000-20261201    gcc-8.5.0
-microblaze   randconfig-2001-20261201    gcc-8.5.0
-microblaze   randconfig-2200-20261201    gcc-12.5.0 smatch
-microblaze  randconfig-r2307-20261201    gcc-14     sparse
-mips         randconfig-2000-20261201    gcc-16.2.0
-mips         randconfig-2001-20261201    gcc-16.2.0
-mips         randconfig-2002-20261201    gcc-16.2.0
-mips         randconfig-2200-20261201    clang-24   smatch
-nios2        randconfig-2200-20261201    gcc-8.5.0  smatch
-nios2       randconfig-r2109-20261201    gcc-15.3.0 cocci
-nios2       randconfig-r2305-20261201    gcc-9.5.0  sparse
-openrisc     randconfig-2000-20261201    gcc-16.2.0
-openrisc     randconfig-2001-20261201    gcc-16.2.0
-openrisc     randconfig-2002-20261201    gcc-16.2.0
-openrisc     randconfig-2200-20261201    gcc-16.2.0 smatch
-parisc       randconfig-2200-20261201    gcc-10.5.0 smatch
-powerpc      randconfig-2000-20261201    clang-24
-powerpc      randconfig-2001-20261201    clang-24
-powerpc      randconfig-2002-20261201    clang-24
-powerpc      randconfig-2200-20261201    gcc-13.5.0 smatch
-powerpc     randconfig-r2304-20261201    gcc-9.5.0  sparse
-powerpc64    randconfig-2000-20261201    clang-24
-powerpc64    randconfig-2001-20261201    clang-24
-powerpc64    randconfig-2002-20261201    clang-24
-powerpc64    randconfig-2200-20261201    gcc-15.3.0 smatch
-powerpc64   randconfig-r2103-20261201    clang-24   cocci
-powerpc64   randconfig-r2302-20261201    gcc-9.5.0  sparse
-riscv        randconfig-2000-20261201    gcc-8.5.0
-riscv        randconfig-2001-20261201    gcc-8.5.0
-riscv        randconfig-2002-20261201    gcc-8.5.0
-riscv        randconfig-2003-20261201    gcc-8.5.0
-riscv        randconfig-2004-20261201    gcc-8.5.0
-riscv        randconfig-2005-20261201    gcc-8.5.0
-riscv        randconfig-2200-20261201    gcc-8.5.0  smatch
-riscv       randconfig-r2101-20261201    clang-24   cocci
-riscv       randconfig-r2107-20261201    gcc-15.3.0 cocci
-s390         randconfig-2000-20261201    clang-24
-s390         randconfig-2001-20261201    clang-24
-s390         randconfig-2002-20261201    clang-24
-s390         randconfig-2003-20261201    clang-24
-s390         randconfig-2004-20261201    clang-24
-s390         randconfig-2005-20261201    clang-24
-s390         randconfig-2200-20261201    clang-19   smatch
-sh           randconfig-2000-20261201    gcc-14.4.0
-sh           randconfig-2001-20261201    gcc-14.4.0
-sh           randconfig-2002-20261201    gcc-14.4.0
-sh           randconfig-2003-20261201    gcc-14.4.0
-sh           randconfig-2004-20261201    gcc-14.4.0
-sh           randconfig-2005-20261201    gcc-14.4.0
-sh           randconfig-2200-20261201    gcc-16.2.0 smatch
-sh          randconfig-r2102-20261201    clang-24   cocci
-sh          randconfig-r2300-20261201    gcc-9.5.0  sparse
-sparc        randconfig-2000-20261201    gcc-13
-sparc        randconfig-2001-20261201    gcc-13
-sparc        randconfig-2200-20261201    gcc-8.5.0  smatch
-sparc       randconfig-r2111-20261201    gcc-15.3.0 cocci
-sparc64      randconfig-2000-20261201    gcc-13
-sparc64      randconfig-2001-20261201    gcc-13
-um           randconfig-2000-20261201    gcc-13
-um           randconfig-2001-20261201    gcc-13
-um           randconfig-2200-20261201    gcc-14     smatch
-um          randconfig-r2100-20261201    clang-24   cocci
-um          randconfig-r2106-20261201    gcc-15.3.0 cocci
-um          randconfig-r2108-20261201    gcc-15.3.0 cocci
-x86_64                          kexec    clang-22
-x86_64       randconfig-2000-20261201    gcc-14
-x86_64       randconfig-2001-20261201    gcc-14
-x86_64       randconfig-2002-20261201    gcc-14
-x86_64       randconfig-2003-20261201    gcc-14
-x86_64       randconfig-2004-20261201    gcc-14
-x86_64       randconfig-2005-20261201    gcc-14
-x86_64       randconfig-2100-20261201    clang-22   cocci
-x86_64       randconfig-2101-20261201    clang-22   cocci
-x86_64       randconfig-2102-20261201    clang-22   cocci
-x86_64       randconfig-2103-20261201    clang-22   cocci
-x86_64       randconfig-2104-20261201    clang-22   cocci
-x86_64       randconfig-2105-20261201    clang-22   cocci
-x86_64       randconfig-2200-20261201    gcc-14     smatch
-x86_64       randconfig-2300-20261201    clang-22   sparse
-x86_64       randconfig-2301-20261201    clang-22   sparse
-x86_64       randconfig-2302-20261201    clang-22   sparse
-x86_64      randconfig-r2308-20261201    gcc-14     sparse
-x86_64                       rhel-9.4    clang-22
-x86_64                   rhel-9.4-bpf    clang-22
-x86_64                  rhel-9.4-func    clang-22
-x86_64            rhel-9.4-kselftests    clang-22
-x86_64                 rhel-9.4-kunit    clang-22
-x86_64                   rhel-9.4-ltp    clang-22
-x86_64                  rhel-9.4-rust    clang-22
-xtensa       randconfig-2000-20261201    clang-22
-xtensa       randconfig-2001-20261201    clang-22
-xtensa       randconfig-2200-20261201    gcc-10.5.0 smatch
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks,
+Yaohan
