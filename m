@@ -1,115 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796481996;
-	b=F1ypiQtio0OScl2PL4wb6v5r8zdhuGVIXPI4DagvVBzOHzHY9BUCue+J1B0TH4Ce1Qw6
-	 kyM5OpldkutZv+qoXdPWD5zHzN9i1UjJFf11Q4KWfBiKB7JQyEUN9T7RgzY4jbbl4Fd0l
-	 7SnoTALstX8q1zrL0erdbmynPY2LkVj7ysRSOjgQnarhqXRd+fwxa+uXA8wf8HLBbU/aS
-	 IM1LwFzLiTLDAzaoKwPqwW31ocdPrti7ESEYwYP7rKIZzUapWfb52PM2/GPBKqCwNBQTb
-	 4eAQeWcIrv1/tp2xzn9F8QnRgYB8h2BPLtBX2CuyfjMSbUatISlZYSWtPxQQWCmpbsQ==
+	t=1796489792;
+	b=PoCRTy2Zv9R/nWFg8qsfzdw6uEnVKKPbcZecW0NVpClUXCm/ZXESy9xv8+5xDLB0W0qE
+	 YPTAoOmUXifUt/v0dRL8dAPLCdzmjjvdPeO5rNT/gYANIpazTQIjupOG07ICIp5UAbS06
+	 gyeiD5ew1WBNCEjiIBN7Ddo0VlrHSXRQ37zxkwQay2R46WqtQ8oFs+SvDvreJyPeMiOYa
+	 MIEUfBglwbTIldJtUqZ8Y2spG7hQ8rClDq+jt4hlnPFNHGVlly15xEhhTQCtYrLvNzsfW
+	 a3ALo81EUX836PypEIMwkUKouy+ToGuO4QwxUA//K3VNSaVymaY1sDGMG9I2n0gDjPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796481996;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=69ZvU6SwbhfrfrxdL21nWydArzFpKmYrCf+015MAVe8=;
-	b=Y5i+nQ9BZwO1nXB1pJploWObq0GG14PNb97eU7eCiBXUf53IQWf+3Y1pchhbvTyXZvtz
-	 vI5yQ3HX75kTGUQeGtYSOyCuUeH7+BmJLcbFELKj5UG+01mOpOMgaExKxNEyOm6Par3t/
-	 poA953X77y+oxStniFGXGtUMA2Jx1vrDNyhP35rr/AW6kAlBSYLOzQ38siFzAjJ4kSbFi
-	 qct75Q3B3C2ZiwS8RtWs5okGImSXAlvG5TxXYba6TPZHfMuEhrxTWFF2OPsvLNdDg9JuQ
-	 8YkmR8s5o7ddePbuyJPop0mgTbIVrTVxKrmzPTA1vGSiXrQu5o2thzIujF8DUSy7D3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796489792;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=3jrVUD5A6yGc5Sf51KYiydSdfCU91X+clh2Ug4+dfFE=;
+	b=jcIeKWORdye8KLo/FO0TZoPv/R6+aNUvhq25Ya6fyzEirwhxa5CKmd0QrGdX0SlRNmoz
+	 tOt6owr0zFhkmlRGkh7fJSVQ/Dl1rUPAh6OhGL/vH5zfv0jG5svc2+Y4M9nyeCth1iWQx
+	 /o5DodNVycMS16kgEf9Co0ur5d9KoPh63mQqBxMxgI8MWgGfsZQzVRyRUrQY8KxePkbTA
+	 kDzWMQCm94YrBM26j1nw9MU/WnuRWsQZAyXD+BJxHRGbyNS/jkMsrzc1oYfqjE/fGMTB5
+	 nnAJ2ZpmjtsF6VWQfqiar3HVp+jjnkewHoF40NTjzEJBeBUYVIL36vUCJOMXPggS8Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=yj6UyQq+;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hIyQiT1R;
-	arc=none smtp.remote-ip=103.168.172.154
-Received: from fhigh-a3-smtp.messagingengine.com (fhigh-a3-smtp.messagingengine.com [103.168.172.154])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lP15iKSN;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3506F60A3821
-	for <linux-renesas-soc@vger.kernel.org>; Sat,  5 Dec 2026 14:46:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3506F60A3821
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E585606A330
+	for <linux-renesas-soc@vger.kernel.org>; Sat,  5 Dec 2026 16:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E585606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=yj6UyQq+;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=hIyQiT1R
-Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 68E8F1400168
-	for <linux-renesas-soc@vger.kernel.org>; Sat,  5 Dec 2026 09:46:34 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-07.internal (MEProxy); Sat, 05 Dec 2026 09:46:34 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796481994;
-	 x=1796568394; bh=69ZvU6SwbhfrfrxdL21nWydArzFpKmYrCf+015MAVe8=; b=
-	yj6UyQq+B9ioUF9x3Dh5amXl5iputsGUe9+3KUTbON/IWS4x2N3HE0aOHzCw7AOH
-	zzt8xCSi1Uooi+vAObyCefGTf9xcR97ew35Bqv9AMX7rhKqY5GdLn+VmLAUvJOxu
-	6nSvmA8oPaZLmSNje0jObhOl8z79Uzr22aL5jAWJ9uhQgfDOkk+wthD6IR144B/i
-	pxdEPRJq24dOJ5LplR/nskfG+F53uBLgMW3E82flrmQTr1/6UZocooJXB9TCGxX4
-	yq6hZBtQeymiXAVTz7/8g4klh0U5baOplu6qbaUipftqQTJnV7i70Nr5dCXXd9Ye
-	WiqqlqMB2W+D808M9b1mTA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796481994; x=
-	1796568394; bh=69ZvU6SwbhfrfrxdL21nWydArzFpKmYrCf+015MAVe8=; b=h
-	IyQiT1RAi3SqMMRKJiWIVeWzNxADyM9etkvvtj6sr8fJBYpjKLbs3tUuFGohg7hI
-	AFkiZAGv9QVSeboqODMDL7XjW/OOB0I8u1GB3gkap43zZukA5BXuEQs3rNcZgvs3
-	An7pnAU2omtVD3BhpQafiGdkhr7cKZ7jK8XBIcm5n/vXtleAHduToorqC+eibMSP
-	NY3YjUX8d5V5n1ZJ2AOi7DwcezK+EHdYp4QS299GEZbDO184Hi3SfBDwGa0ZB87i
-	tzn6P9/hHpGGR0Hs7OMcvcARYA7Jx4yWdYEW44fCBICNL2U/xS879VPXjoaGDSEb
-	4qy/SSpzkc5XevzoqogQQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796481994; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:EfUECtS0xsehTyUKo/C/c5rZPokT/KSE5yYmY9vKzBQDc61
-	BHosd0uzWPG+sOljw6O32EaXXtTY44cmQlUy10PGPFPAiletCFjASaQ5n11I6ZUl
-	K2w2XVYxYmuHQK9d/+M5OeRjoGWX9wE4FSnj5Ni4xjHHXaKdSrsdv78zaOcLlMYi
-	M2OTwDDuz5ZfxTvxbsOQM2p4Mv1ndMjcQLs+0NBKXscLpJ7rqi34agUz+lX7OL0u
-	MGEK3yoIIFBs2Ba+V/ukzACnrxMpn9Xh09gPv8CjcXvc3+ZwSTQLbn9sihdXrmmE
-	ceKmPxa8qRGhWmuYD5FMa2SJHSn4f24eig42YDA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:kvds9MP1XgTSCtz9BsMjSd9ebTmjEq98gyxIClMYdT8=:4Wqz2LEOU7gd07Kb/plYkrI7Ogta6e83oH8ybBiEOFo=;
-X-ME-Sender: <xms:yiMUa60z9SMUsLU05yf93vleSANjTHxuIQY8X9jR3rrSUcacd0Qb_A>
-    <xme:yiMUa4CNgNSLF8uqqI0umUCJj_gytj3U-PleMrqM7XEEizE16431z5OJwiG-bTCIW
-    dHBHVQxnujc6btmZmB5X-XmPaHlS5oFHwthoOmBs_B2F-OZUYXW6NrF>
-X-ME-Received: <xmr:yiMUax625XkjucMyslXDJO6gPesLn99lM8FkDtVkLcWrHmEDEPFQjABkkPipBgk_xWsr0cSZNCz1qKhDKjJocV9ui1KhZuk>
-X-ME-Proxy-Cause: dmFkZTGizQf7CzWeEZfcTU8CXbWELRhIpz7afMO5MYinnT8yjtARNTcFGVOfo0kDnbrlKI
-    Ism2eidmIXd64/LF7VOUUD6lSb3ySXJlVydlZUJAOYmYavikMqYW6MQfrW2w1/zvDSzd10
-    44r/VZtVQkGBrUcxYjn7xQpDzbWLtLTTS3qfylL64e4jUeN4LTc38jhY3HO6CXcmL1YolE
-    kbNi/0i5TGKzx89H6q/z3OLk6LV4dYkosxgO4Z1GcgjlzTLRKv4vkzLrkQ2KH/t2Codvzq
-    8WYEgRXKBCrSsadOSU28rNtwrtHWxo0lq5SYxGPii8hali7bnEMAwMbjb3sGpws8ByIZDD
-    MMJuNEoPzqw+2k8qGAn28Q/+TBCwQvS71VfZIzsFaJibR5EArQTQjn6HfufU514doIIwHW
-    Ipo+hdNR+lzqlOWAiO1hFJ+2zbxBHliqMFEUGDQz2adbn2Z7zKQtaIzCMLa5yS9hdHIfDO
-    A+Oj/F05Ou9Px/IkeqsjdmSYRHEFt/ivK19/G8TpjkplhZ800SvwriSMOc+4RAIEfpTkf2
-    bh/L/3RCFAXMnXXD94nS5wViqjEdctxXApSZSo1E2Aoz46kqIUFkiRvYgYdb8ZA6LUtKCS
-    enyqwVHExAtjODov7BM9faXJvMXSiqn4tkw9piYuNdkHIf54+lKB8djO2bEg
-X-ME-Proxy: <xmx:yiMUaxKD4y4wFwbkgh-GpdpBqiLHAaQgjpmnGblW12JRa2hLSs5cDQ>
-    <xmx:yiMUa6vWfLpQgZxmxMCJtabcfRQnSsb63Y01QxIMmsIfCM6pcs-wOA>
-    <xmx:yiMUawJ3WE6i7F1oTcBBwapIk01-ZgWKcwaoDwbcX52wr00oz1pHtQ>
-    <xmx:yiMUaz9MI5DujCY1g3LjQuX66FOpteGF65tT0LWQWI6bpalEftoIoA>
-    <xmx:yiMUax7D5onUVAZdYkjv-t5ycNYYUFNTWKLSPG1hQnA24k2wh4ukKyqq>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
- 5 Dec 2026 09:46:33 -0500 (EST)
-From: =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
-Date: Sat, 05 Dec 2026 15:46:10 +0100
-Subject: [PATCH v3 3/3] media: uapi: videodev2: Add 28-bit Bayer formats
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lP15iKSN
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso17585335e9.1
+        for <linux-renesas-soc@vger.kernel.org>; Sat, 05 Dec 2026 08:56:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796489791; x=1797094591; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=3jrVUD5A6yGc5Sf51KYiydSdfCU91X+clh2Ug4+dfFE=;
+        b=lP15iKSNjV9OiqyvMFGMNSqxOncvHMivmRrdgs9gu/wxXUmvFRzhyHGbaqhTyMyEWC
+         jkOZT0SEWpdgKo9c+oSQcsK8egMQFqAKOWiyNHIWmjMN+87CrBDq5IuQ36qqhbWxiVgX
+         RAucut5WxHMElk18kv+280doepC5nNOd+4YPf+zgnWHe1x6kWWrJa8yeJofbb0+felWa
+         WvFdTLhNry0B7LZCdxSp0GoiwLJT1sd2Inw2oQpPz8+KlOCcF1jt7MfgUr/wJbqAja1X
+         5MmeH74xxAJ/dYgzcnTXV/vPiz0zFko/UGGm4HrqAYj2BI5sLbrP8wawpGc2YoGuzO5i
+         3Wzg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796489791; x=1797094591;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3jrVUD5A6yGc5Sf51KYiydSdfCU91X+clh2Ug4+dfFE=;
+        b=0101rpBrx0JQ2BwlAeWXhRZWOLulWD6rx3oedlZIIGjIqxzNcG/FcG+lxvHItL5lNd
+         9ubG1o0aT3TlYRPymIDtK2BxduVglH9f+BKzhPKq8fg9LoUQO0MrX4m/BSFfKCPL0J4I
+         HsHd8ATjNKVxQb2M7u8WQTdyvxfCSJxjwSUUrobloa+VyUBdSlXTzWx+M5Z7msPIQcZx
+         rQOZYJY4Ak/CHelhx1wjvfb2aDRSzfD/KDWSD1B7YZzde44mYH4QpF5SNtPhDfTa/mJ6
+         VzBQSs4R+HKLpFrKPTN1hg1JXgf2pFpAkcfJcHUPu8FgBGPTdeMJQrsByGxIrk+gg498
+         q6Vw==
+X-Forwarded-Encrypted: i=1; AL+hErHZzzGuWAcggvBQPEDNU/QkGwcTIGV5gKi3HpxqTQgnFsz+La/dfUnSAX0anXCrw4bPrp3evVeiBJJ69Gp5tixw/w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/WNLZtuseRAJe0GKKjjEQ/oVBZkRFlLARGRShp9BWscLVndsOX
+	R00+bt4LkTLP67GcYFqDovfmqUK+uYaniRYnHeP03hCpjmG6I/gfk3a3GgG/3g==
+X-Gm-Gg: AZFdTZet+O+zI1BB/7qMqIQzJIWF9CmJhFPheY3JHAFJC2iVNxmQ3y89/gCUrwkaSKa
+	KNhCvEJlaRtFAstMOseY6+dISKh0mfC30qVi1pnKtuquA+inT8wu+2J5UG1owjgHU8ebX5WciCC
+	AO2QQqa2m3qRH400aNAdqaqR2lkRjsEsCYVwyjK5m7t1m5puuVfuGybuB+LyXrYxntvuhahYUbU
+	p2QPwiX7GNOjGWa1TYo25D73ojMjjGPYCwxeD+1T6gtHDdUMTuXwzyVFJdWZSVCu5uqa8qX7dkR
+	R9hm+lCAQSgRjaJHfWZyi0Ph3OTQQq/yfNgakvk2okq7HfhskwLb2EZsBajdGl64aKgY6MEV7oJ
+	PoL4T9ypmU6/YbTnnflmI/PG3YPM6KocUPDbh6Wc3fysdD3T7aCDWv/aiYcsT9/BG4Qy2XzLTs8
+	cDUOu+R0QEYozspwgnpfSI5gh43+ZJyGc41QGYqGxWhBAUGI7zvn1qlYytlZn3L1T5QMulLXDPw
+	L+bEzUCd5RKgstGGMNI/Dyi03uvAnRoc9U+F6nzuMP4kjq02i3AM6sGCv32w2vIYRe8MHXSrkaj
+	SbOFnSW53kaOIlnwYjZeOBldt27TyHgu3a1KXSXQLbbRCWL4CYNBFLiQWpHxW9T5cg==
+X-Received: by 2002:a05:600c:a49:b0:4bb:e8b5:7c8e with SMTP id 5b1f17b1804b1-4bbeb8cf93cmr102876975e9.35.1796489790645;
+        Sat, 05 Dec 2026 08:56:30 -0800 (PST)
+Received: from [127.0.1.1] ([2a00:23c4:a702:d301:dd5e:bea4:e35a:320f])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbf17eefe6sm59769875e9.5.2026.12.05.08.56.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 08:56:30 -0800 (PST)
+From: Biju Das <biju.das.au@gmail.com>
+Subject: [PATCH 0/2] Add RSCI support for RZ/T2N
+Date: Sat, 05 Dec 2026 16:56:28 +0000
+Message-Id: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -120,217 +93,60 @@ List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261205-v4l2-add-raw-pix-v3-3-675e105dda32@ragnatech.se>
-References: <20261205-v4l2-add-raw-pix-v3-0-675e105dda32@ragnatech.se>
-In-Reply-To: <20261205-v4l2-add-raw-pix-v3-0-675e105dda32@ragnatech.se>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-renesas-soc@vger.kernel.org, 
- =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8137;
- i=niklas.soderlund+renesas@ragnatech.se; h=from:subject:message-id;
- bh=4Wqz2LEOU7gd07Kb/plYkrI7Ogta6e83oH8ybBiEOFo=;
- b=owEBbQKS/ZANAwAKAQm0/3kE+U0kAcsmYgBrFCPAjD0uxzHX1zRjTbD02bwbu7mR7I28yLNMI
- wJQ+g8NY+WJAjMEAAEKAB0WIQRwy9J0OLNPX3a0+3gJtP95BPlNJAUCaxQjwAAKCRAJtP95BPlN
- JAE5D/90Cp6rhJmpC6n1njBOSJalCQWFIn/ChKAm/U70mr1oyOTIfkBW/HNjCvJCmYf0ZuLDQt7
- xDgieo5vfH+MBki1TsNnQtb4sqsofpkR8I7pynXD0nQJUXmTVPYN2YqynEwYFLFi5IGZLAz0WsG
- RDa/BSfgFj+EwpaJEFuFWdUUupoPpp0QC50/6O7GVjF5E1fOa/fi9qhUzPAWo+ntPDysCzsGaVx
- BIOHD0CyyUW3wh0OpGtDNYktTvCqKUDrMUWHsk3ZmrGrd6gsQzclbjAtY40u2+3hYJGxzP4zIze
- /OIZgw3GclXOZwhhomWNEbkV4Nuge9w8b85sGJR7oNcNQcezZkNEbJ+G5ySX6IdCHLvAz+JLWIt
- LkOUOR9TRV3DirxGspIhFYoufDY1gsGsAUFY0CfQ0kyloq3CP7deopcpVw3s+PTAZT+I3CSfbyf
- yePegqpT9fMRBFIbL4ty5Cg3Xb0STqX3MNX21No31uaIkLygXBBXjhM9T/h53yMdDWFfMowrKcf
- nYHLYdd7qnioiQtQYaVLaZuTWwOtl3RvBpvQkyyyg5jSH0S2u5IRb5DzjfVU9aQWGNvx9cABymM
- bqjf/YLnXwKSZhw9CdhIobyyWDMcWntF8AD4di2rJ35CVjOEu/94tjDY02JLC/yg0mmRjdcVzZl
- cmTE001JxLeQjxw==
-X-Developer-Key: i=niklas.soderlund+renesas@ragnatech.se; a=openpgp;
- fpr=9976695FE98693307BF360A2F1591ABD9588DA5F
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADxCFGsC/32NQQqDMBBFryKzbiRJNZiueo8iMuqoA22UjEiLe
+ PfGHqDL9+G9v4NQZBK4ZTtE2lh4DgnMJYNuwjCS4j4xWG2dsbpUqw3N6eCzaTn0HEZRztvWDRb
+ LotKQzCXSwO9f9VEnnljWOX5+J5s51/+9zSittK/c1XhEj8W9XfJIgQQl7+YX1MdxfAHx/arIu
+ wAAAA==
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>, 
+ Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-renesas-soc@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796489789; l=1317;
+ i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
+ bh=o2Lo1OsmpIBT4JZAmo8fDktSdJ+OHF4WSY6+AMFP4T4=;
+ b=ur0JFgUrfaplKglecR2YOjxav7s3UgJiMP+BPnOPnUbYzSbexlnCy7G+/vWAxYTqFS3Kaa+40
+ ku9ooJ/vZyUDttLP6wwO1yQTM4liUaCKKkkLsCVBRPuFCQ+HR8Z5ADj
+X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
+ pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
 
-Add 28-bit Bayer formats and documentation.
+The RZ/T2N (R9A07G076) SoC has an RSCI IP that is similar to the one on
+the RZ/T2H (R9A09G077) SoC. The difference is that its serial clock
+(SCK) is connected to a CPG mux that selects between the PLL1/PLL4
+dividers and an external clock input.
 
-Signed-off-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+Because of this clock topology, a separate compatible is added for RZ/T2N
+rather than reusing the RZ/T2H one. The driver can tell from the clock
+frequency whether the external clock is in use, so no additional DT
+property is needed.
+
+Patch 1 documents the RZ/T2N compatible and shares the RZ/T2H
+clocks/interrupts constraints.
+Patch 2 adds the OF match entry and earlycon declaration to the driver,
+reusing the RZ/T2H RSCI data.
+
+Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 ---
-* Changes since v2
-- Extend documentation with unused bits.
-- Add all permutations to v4l2_format_info()
+Biju Das (2):
+      dt-bindings: serial: renesas,rsci: Document RZ/T2N support
+      serial: sh-sci: Add support for RZ/T2N RSCI
 
-* Changes since v1
-- Use same table format example as for other Bayer formats.
-- Add format to v4l2_format_info()
+ Documentation/devicetree/bindings/serial/renesas,rsci.yaml | 5 ++++-
+ drivers/tty/serial/rsci.c                                  | 1 +
+ drivers/tty/serial/sh-sci.c                                | 4 ++++
+ 3 files changed, 9 insertions(+), 1 deletion(-)
 ---
- .../userspace-api/media/v4l/pixfmt-bayer.rst       |   1 +
- .../userspace-api/media/v4l/pixfmt-srggb28.rst     | 103 +++++++++++++++++++++
- drivers/media/v4l2-core/v4l2-common.c              |   4 +
- drivers/media/v4l2-core/v4l2-ioctl.c               |   4 +
- include/uapi/linux/videodev2.h                     |   4 +
- 5 files changed, 116 insertions(+)
+base-commit: aefb2932fc3869865e001ba6fe14e2781f5b23d6
+change-id: 20261205-t2n_serial_bindings-692b6f2a5480
 
-diff --git a/Documentation/userspace-api/media/v4l/pixfmt-bayer.rst b/Documentation/userspace-api/media/v4l/pixfmt-bayer.rst
-index 9d76def66648..ca915889199e 100644
---- a/Documentation/userspace-api/media/v4l/pixfmt-bayer.rst
-+++ b/Documentation/userspace-api/media/v4l/pixfmt-bayer.rst
-@@ -35,3 +35,4 @@ orders. See also `the Wikipedia article on Bayer filter
-     pixfmt-srggb16
-     pixfmt-srggb20
-     pixfmt-srggb24
-+    pixfmt-srggb28
-diff --git a/Documentation/userspace-api/media/v4l/pixfmt-srggb28.rst b/Documentation/userspace-api/media/v4l/pixfmt-srggb28.rst
-new file mode 100644
-index 000000000000..3b3482eae189
---- /dev/null
-+++ b/Documentation/userspace-api/media/v4l/pixfmt-srggb28.rst
-@@ -0,0 +1,103 @@
-+.. SPDX-License-Identifier: GFDL-1.1-no-invariants-or-later
-+.. c:namespace:: V4L
-+
-+.. _V4L2-PIX-FMT-SRGGB28:
-+.. _v4l2-pix-fmt-sbggr28:
-+.. _v4l2-pix-fmt-sgbrg28:
-+.. _v4l2-pix-fmt-sgrbg28:
-+
-+***************************************************************************************************************************
-+V4L2_PIX_FMT_SBGGR28 ('BG28'), V4L2_PIX_FMT_SGBRG28 ('GB28'), V4L2_PIX_FMT_SGRBG28 ('GR28'), V4L2_PIX_FMT_SRGGB28 ('RG28'),
-+***************************************************************************************************************************
-+
-+
-+====================
-+28-bit Bayer formats
-+====================
-+
-+
-+Description
-+===========
-+
-+These four pixel formats are raw sRGB / Bayer formats with 28 bits per sample.
-+Each sample is stored in a 32-bit word, with 4 unused high bits filled with
-+zeros. Each n-pixel row contains n/2 green samples and n/2 blue or red samples,
-+with alternating red and blue rows. Bytes are stored in memory in little endian
-+order. They are conventionally described as GRGR... BGBG..., RGRG... GBGB...,
-+etc. Below is an example of a small V4L2_PIX_FMT_SBGGR28 image:
-+
-+**Byte Order.**
-+Each cell is one byte, the 4 most significant bits in the high bytes are 0.
-+
-+.. flat-table::
-+    :header-rows:  0
-+    :stub-columns: 0
-+
-+    * - start + 0:
-+      - B\ :sub:`00`
-+      - B\ :sub:`00`
-+      - B\ :sub:`00`
-+      - B\ :sub:`00`
-+      - G\ :sub:`01`
-+      - G\ :sub:`01`
-+      - G\ :sub:`01`
-+      - G\ :sub:`01`
-+      - B\ :sub:`02`
-+      - B\ :sub:`02`
-+      - B\ :sub:`02`
-+      - B\ :sub:`02`
-+      - G\ :sub:`03`
-+      - G\ :sub:`03`
-+      - G\ :sub:`03`
-+      - G\ :sub:`03`
-+    * - start + 16:
-+      - G\ :sub:`10`
-+      - G\ :sub:`10`
-+      - G\ :sub:`10`
-+      - G\ :sub:`10`
-+      - R\ :sub:`11`
-+      - R\ :sub:`11`
-+      - R\ :sub:`11`
-+      - R\ :sub:`11`
-+      - G\ :sub:`12`
-+      - G\ :sub:`12`
-+      - G\ :sub:`12`
-+      - G\ :sub:`12`
-+      - R\ :sub:`13`
-+      - R\ :sub:`13`
-+      - R\ :sub:`13`
-+      - R\ :sub:`13`
-+    * - start + 32:
-+      - B\ :sub:`20`
-+      - B\ :sub:`20`
-+      - B\ :sub:`20`
-+      - B\ :sub:`20`
-+      - G\ :sub:`21`
-+      - G\ :sub:`21`
-+      - G\ :sub:`21`
-+      - G\ :sub:`21`
-+      - B\ :sub:`22`
-+      - B\ :sub:`22`
-+      - B\ :sub:`22`
-+      - B\ :sub:`22`
-+      - G\ :sub:`23`
-+      - G\ :sub:`23`
-+      - G\ :sub:`23`
-+      - G\ :sub:`23`
-+    * - start + 48:
-+      - G\ :sub:`30`
-+      - G\ :sub:`30`
-+      - G\ :sub:`30`
-+      - G\ :sub:`30`
-+      - R\ :sub:`31`
-+      - R\ :sub:`31`
-+      - R\ :sub:`31`
-+      - R\ :sub:`31`
-+      - G\ :sub:`32`
-+      - G\ :sub:`32`
-+      - G\ :sub:`32`
-+      - G\ :sub:`32`
-+      - R\ :sub:`33`
-+      - R\ :sub:`33`
-+      - R\ :sub:`33`
-+      - R\ :sub:`33`
-diff --git a/drivers/media/v4l2-core/v4l2-common.c b/drivers/media/v4l2-core/v4l2-common.c
-index 558adcf6675d..be7cdcb08b1d 100644
---- a/drivers/media/v4l2-core/v4l2-common.c
-+++ b/drivers/media/v4l2-core/v4l2-common.c
-@@ -410,6 +410,10 @@ const struct v4l2_format_info *v4l2_format_info(u32 format)
- 		{ .format = V4L2_PIX_FMT_SGBRG24,	.pixel_enc = V4L2_PIXEL_ENC_BAYER, .mem_planes = 1, .comp_planes = 1, .bpp = { 4, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
- 		{ .format = V4L2_PIX_FMT_SGRBG24,	.pixel_enc = V4L2_PIXEL_ENC_BAYER, .mem_planes = 1, .comp_planes = 1, .bpp = { 4, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
- 		{ .format = V4L2_PIX_FMT_SRGGB24,	.pixel_enc = V4L2_PIXEL_ENC_BAYER, .mem_planes = 1, .comp_planes = 1, .bpp = { 4, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
-+		{ .format = V4L2_PIX_FMT_SBGGR28,	.pixel_enc = V4L2_PIXEL_ENC_BAYER, .mem_planes = 1, .comp_planes = 1, .bpp = { 4, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
-+		{ .format = V4L2_PIX_FMT_SGBRG28,	.pixel_enc = V4L2_PIXEL_ENC_BAYER, .mem_planes = 1, .comp_planes = 1, .bpp = { 4, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
-+		{ .format = V4L2_PIX_FMT_SGRBG28,	.pixel_enc = V4L2_PIXEL_ENC_BAYER, .mem_planes = 1, .comp_planes = 1, .bpp = { 4, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
-+		{ .format = V4L2_PIX_FMT_SRGGB28,	.pixel_enc = V4L2_PIXEL_ENC_BAYER, .mem_planes = 1, .comp_planes = 1, .bpp = { 4, 0, 0, 0 }, .bpp_div = { 1, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
- 
- 		/* Renesas Camera Data Receiver Unit formats, bayer order agnostic */
- 		{ .format = V4L2_PIX_FMT_RAW_CRU10,	.pixel_enc = V4L2_PIXEL_ENC_BAYER, .mem_planes = 1, .comp_planes = 1, .bpp = { 8, 0, 0, 0 }, .bpp_div = { 6, 1, 1, 1 }, .hdiv = 1, .vdiv = 1 },
-diff --git a/drivers/media/v4l2-core/v4l2-ioctl.c b/drivers/media/v4l2-core/v4l2-ioctl.c
-index daaa209fee34..549b669f1528 100644
---- a/drivers/media/v4l2-core/v4l2-ioctl.c
-+++ b/drivers/media/v4l2-core/v4l2-ioctl.c
-@@ -1442,6 +1442,10 @@ static void v4l_fill_fmtdesc(struct v4l2_fmtdesc *fmt)
- 	case V4L2_PIX_FMT_SGBRG24:	descr = "24-bit Bayer GBGB/RGRG"; break;
- 	case V4L2_PIX_FMT_SGRBG24:	descr = "24-bit Bayer GRGR/BGBG"; break;
- 	case V4L2_PIX_FMT_SRGGB24:	descr = "24-bit Bayer RGRG/GBGB"; break;
-+	case V4L2_PIX_FMT_SBGGR28:	descr = "28-bit Bayer BGBG/GRGR"; break;
-+	case V4L2_PIX_FMT_SGBRG28:	descr = "28-bit Bayer GBGB/RGRG"; break;
-+	case V4L2_PIX_FMT_SGRBG28:	descr = "28-bit Bayer GRGR/BGBG"; break;
-+	case V4L2_PIX_FMT_SRGGB28:	descr = "28-bit Bayer RGRG/GBGB"; break;
- 	case V4L2_PIX_FMT_RAW_CRU20:	descr = "14-bit Raw CRU Packed"; break;
- 	case V4L2_PIX_FMT_SN9C20X_I420:	descr = "GSPCA SN9C20X I420"; break;
- 	case V4L2_PIX_FMT_SPCA501:	descr = "GSPCA SPCA501"; break;
-diff --git a/include/uapi/linux/videodev2.h b/include/uapi/linux/videodev2.h
-index 027c7c7a352c..0611ba1e5fd9 100644
---- a/include/uapi/linux/videodev2.h
-+++ b/include/uapi/linux/videodev2.h
-@@ -752,6 +752,10 @@ struct v4l2_pix_format {
- #define V4L2_PIX_FMT_SGBRG24 v4l2_fourcc('G', 'B', '2', '4') /* 24  GBGB.. RGRG.. */
- #define V4L2_PIX_FMT_SGRBG24 v4l2_fourcc('G', 'R', '2', '4') /* 24  GRGR.. BGBG.. */
- #define V4L2_PIX_FMT_SRGGB24 v4l2_fourcc('R', 'G', '2', '4') /* 24  RGRG.. GBGB.. */
-+#define V4L2_PIX_FMT_SBGGR28 v4l2_fourcc('B', 'G', '2', '8') /* 28  BGBG.. GRGR.. */
-+#define V4L2_PIX_FMT_SGBRG28 v4l2_fourcc('G', 'B', '2', '8') /* 28  GBGB.. RGRG.. */
-+#define V4L2_PIX_FMT_SGRBG28 v4l2_fourcc('G', 'R', '2', '8') /* 28  GRGR.. BGBG.. */
-+#define V4L2_PIX_FMT_SRGGB28 v4l2_fourcc('R', 'G', '2', '8') /* 28  RGRG.. GBGB.. */
- 
- /* HSV formats */
- #define V4L2_PIX_FMT_HSV24 v4l2_fourcc('H', 'S', 'V', '3')
-
+Best regards,
 -- 
-2.56.1
+Biju Das <biju.das.jz@bp.renesas.com>
 
