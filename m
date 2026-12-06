@@ -1,100 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796522071;
-	b=M2Uzf1yZlmrfp7fJ3fMvlbPQDNIiD8F9NcuG7sfoJ/NFUt5aE5yKI/RBb3j7zDB72AoU
-	 JeQwhSvm2/LGafHoRfzFAEA2wbxXyWFW1IEpyx0aWmEEUZA65Y8jpLSxgg6e3H96xJ+jw
-	 1/IayMiRk4rTpF8ug3wvt1s1HktRAYWqENStI5fMTSLn38vVpG/kUUaz62aMy3SFlsocV
-	 UurLM61i2PX5fxFsc4vJFvPA0ygWT9bg+XmXw/pkpbhsA+ow1QJsZsppjwF0RH1CS7hx3
-	 CIHOlud/2l6VSeLc4w1WSIJX2ZvoQRuqj2881VEAckQUBILXkqsxfHxOlpkUnPN7oqg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796522071;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=o22LnmdhnrqrOlSNOqldEdjnC+cm2a7MiEqW6TGI9Ww=;
-	b=atfYo11fYm+U5r+hmFmwvXYYfrNqWh5BAWgRSImLXgDbbNDV9IW7OJDqAL/527HjfGm3
-	 WZa9FFcFMOJEppnavdYQCKrMnOxLYWuiIlZbTq+xZhpiXTbWS7nD9MrOUKea6uRIENdx4
-	 JIj/D5mIMU7GIciDLZHJGjJ8XgXXZ6lZfWU5JYJ3EC8a2uezvSeoDINxyNuqFfJ1SZ5l2
-	 UZjxRF45kE+TlYTJg1N2je7k0O0eIRetJPsMUsENy4oIxSqxYMCT7BAJ0PZckf4zsfyuD
-	 W3zhIpqQQcP8a49khJUAiNFu0LNKFgd3uzNfGPr6nneXmklXL6KH2uoqzGZSS0okfQw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QCemYMex;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796524219;
+	b=KjaiVy49MG9MUHC2RwHzHclY/56U+1Mi2VUY9kpwSSSjfa54crpJFS+xEYZevEigg4Zr
+	 trrLXuorCEpwcR3T5HoOUygx9ECyvJdc48zfHrpyu6F+uJwZlRDxwBbwXG0Rnpi+VUPTr
+	 fYq9wObOLVRKyx8sgGx9UkTye7qLWtHv6dn1RzxDWC+Qn3ceq7oTpUsX5bglImomAk8k1
+	 PEsAeZP2aPuzVsMKRMjuN/Gfipipg6KyOJXSEKPAr96mn4x/4+DRyp8PpYgKDyupMN+9r
+	 zetnnvZyxJEtAMUdhu19HDfBXVIgbb/dJdjKXrAxJjRipFngaBTwBqJeAqAQX7bU45g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796524219;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=L/a1EvxvZhtdCK+BjVObALTH6bkg+G3plZ8gIAJs+w0=;
+	b=pzGPJL3jZFNb9aIik2BchAY6e3ckujoKnwxIQXodhImYJmIplcDnBXQEJWLlRfVeknvT
+	 1hwu23wzcEgaqb4+2DkUckHrDjdSLL8pr43+J2t5M/4JqmFrvBXk+PaK2usRIc6FW0GAT
+	 bUfDkl/dJtLL8gilRSElw+P4eCPAbgXIErwFlMF2n6p687dleYqGXVBEiNommG3Pb6P2g
+	 7biPhcJUp1xUYr+RmCNlWr45DB0nrzvgC3mNET/TgD9CiTWv3XGaB/KKzUBZfyqB2Ebg2
+	 U53WuKCr5xyp2MFeSx0B4FkC34hsPy6U2ZOd+Lk/ny/+ZSyRZPq8YX4GsolX32qjIsw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rendec.net;
+	spf=pass smtp.mailfrom=rendec.net;
+	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=QqHYlcvy;
+	arc=none smtp.remote-ip=80.86.107.70
+Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECFDC606A31F
-	for <linux-renesas-soc@vger.kernel.org>; Sun,  6 Dec 2026 01:54:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECFDC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF9C606A322;
+	Sun,  6 Dec 2026 02:30:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EF9C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QCemYMex
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-921df7e7f36so30715666d6.3
-        for <linux-renesas-soc@vger.kernel.org>; Sat, 05 Dec 2026 17:54:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796522070; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PBmXspW3tRyFpdDYxiFC5AS5H51KabFLaA21s2ih15FHRv0TKUelkG013QjHiQFcO8
-         xSG690TWB0tYK53+2aajqlpbMSA+o7n2jMYfSKi3mSfrS9l74+e/t4nxFuMlQ3bf8JxG
-         uQvx7VdpD1tFZ+FOKZeBWLOi69tEXhwvmVfZ28gSf3O/a6S6GXALQX7muw/XxiNhmAH2
-         VDuCqwnoh56wnHnyB0KXZ140/bJOYvjNu3a6MqDGoz6th9R70hJ38q14Oa6RXQx2xmHt
-         Cn/RwIXbrBzdJ7ThVyOjqwE0yII9ievg5W9LpoyZxsyaku/Md3WPxch/Mw/+9CJx/E6A
-         tLqQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=o22LnmdhnrqrOlSNOqldEdjnC+cm2a7MiEqW6TGI9Ww=;
-        fh=fZ9DLa/R86N66Z6Kln72Iv8Vppv3Rj3hR6lSzVYSq+c=;
-        b=QZu68QncKkHsjSHA0zjuTDwS7NeXQ3V6H7rvkzMHufczP601OGlnHJpwbwLH2pxSdy
-         xKIUcuWRwBtuKhN3Wfc6xyhIcxvH76J8n54x8y/+GrLJprmba2URq2rll2ieaM7dbtdG
-         PvCKhHEZCYig+vdUKSetMC0PFvEaDk46qMjlkX0ctpnz4VKZ0mcgKUSABm5YPp/QldvK
-         YQxwNTWvr5vjm+4g3/NFR4i2yKJX0JuiM+MAEBWe4pyd/VUf/35hI2RYGMnqyfxWvR5f
-         Y0hJUB8PQH1UI0z58iYmoN2U7EnUH7tl3MKeclLjRRoa6qx1EViaXJjA6v5Tpd8NBS6l
-         K2Wg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796522070; x=1797126870; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=o22LnmdhnrqrOlSNOqldEdjnC+cm2a7MiEqW6TGI9Ww=;
-        b=QCemYMexEY6gG4QED+uCFRXXkJL1AYKhB7au40CH4MzEtezBWusEP4NFzmoeSWflLs
-         U9Le0ByEwMDo2cASRgMiN+gqzZvG5N5iH8rZpmsvTXg55y7IED56BNd+CqtTVd1ehV9v
-         KhjRTbhuJiRZBrWoLcwhQiI0wZtt9FXFaC4ibYr2oGCNEB+GVQpfe1oC5MWX+ezzLkJ5
-         9lxCwXYaJdBx7Vhbmb5j+uwVxrhUrT47/sDiy8brP0Mw67Tj2DEnOh9+VwGVrlKbkRWK
-         fbuvTjN+IxfrHe/xl/Sd59svQ6bkbLPvCRWT5vtC0gJq8UYfaHjGk91MMCnb4nIFeHQV
-         p2rw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796522070; x=1797126870;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=o22LnmdhnrqrOlSNOqldEdjnC+cm2a7MiEqW6TGI9Ww=;
-        b=KySpKj83y/H47/4jNXA8EaNAsL6gSm+VOUP36+bHnA55VKNHkQvpm7Z/XXBNf6OpgR
-         FVINZhsyJ9a5ubdpr6LNOZ/xpEi6fqm1FvaxNA4PR6ZAAvh14D1y4e3iooDA00R3NNxF
-         pc79NXExHEevtOxDihjloREDxiUCYrnzFxuW2zD6lvG7mYTWEaXth9HVb8M4oC5eb0Pp
-         1pj6TjXrVfjwtVWyDxOa7SIhAb+v7cYF3G23KhXSsb95WDaXITyPt17KPUZr0kOQiT5+
-         gJ3EtL6MIvGsJLUyd/YzRBfDZaPWr5Ki9z7x+k4+0yN0aLSCiJwE28fjAlKFsC4SPkUl
-         WYqg==
-X-Forwarded-Encrypted: i=1; AL+hErFxqsauk4109cYY2rNeXCgwFED+ADG6ubJ72nGjfbeYy66lAites56QUJMYioU7Vwbi6kUbDKYMbrTUH8LNmkCY8w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uERX132e3kXAxxDNIu2aI14sYqrhLzD3+1EizlYDCmO0qSRQB+r
-	R3kOScmBuQ42iu6xiimrqsM0n6g+hJWOWuoi2+PKkeymmUiehI/5ToUqNZMEKng/j7dba6d5rnw
-	uF+6vd3wYdD/gAFMsYb4Hhz91Do4S2r1rolMtdrc=
-X-Gm-Gg: AZFdTZeK8+GtwgbbWnruSH7zHEiSoTZl/8vblXXToysgzfp83dPvrmF5SxDFyZvte56
-	t7QPcHhENKzuHDBU71GaKpId7uuSD4OFq/+rnKMoq/81dspodQUkMi8M5z5oFTMxCiIs/4Xvlej
-	pLF9DD7QyS1NvoX67r52N5PWMbu8Axtg3ZKzrPzyDaDyAjZ1Lqjkpplah6jV/xfTDZozBiDJbZx
-	KpPAuHEN7CNiZVjLEj7ZUL0ToIzJmqfB5ElJQHlDkxyWoNpZ/6dbK/FL6yZehrZeDth27ZXei95
-	kbBBHDUyJLC476RcwuDQDbtv/DOlT6p7A11o3ZpgaL1Fo+8fYr0WKZufgJc0pjVj3P9mVupy0HT
-	e6dUJm1oaHHzxE1Iin5ehByobw2JYkWJF7+B0Y27Z0UlX2qrDLyP/AK79fQmGcTZ9ul2dbw==
-X-Received: by 2002:a05:6214:d0c:b0:921:9b01:489e with SMTP id
- 6a1803df08f44-921e2676decmr106938496d6.49.1796522069908; Sat, 05 Dec 2026
- 17:54:29 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=QqHYlcvy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
+	s=default; t=1796524209;
+	bh=T/2X/EIPla8Wr/tyaQi4hzEvGPevNGxfWr69jkle8zo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=QqHYlcvyPiy6975B/rf6EkAoCKkzEK+GBBcwO42mfnYrNXFGxXWa6BrgYvjUPhnYi
+	 OagweLl73s9iSN+aR1WT7hkpXsPiko3F3EHyu8eiVtmo8Q6dv6OZTaBqrF1UOWF7kO
+	 W/ufamRqp53WM0m/b7Fl0PeDy+w0rvQgYuvhbn0qjggf3ccAU05B5+1H4UoEqYGtJK
+	 KPl7MTR/x0ZovATRmWhvYkwE8kdVCRet7BOoVnZkHmjUwZ4UhRmqZVSUWEriHoAPGi
+	 E5zMLGUyNLAL98znUFxSVon8NBFB4n+XknxAGNsXKapJeFN1iUUMF26coVF+f7kT8J
+	 nJ0jrUNl12GZA==
+Received: from [172.16.1.1] (pool-174-112-193-187.cpe.net.cable.rogers.com [174.112.193.187])
+	by mail.mindbit.ro (Postfix) with ESMTPSA id EBE871C00FA;
+	Sun, 06 Dec 2026 04:30:08 +0200 (EET)
+Message-ID: <1efb1571c28144ad5ea5604ad7e7256fd254c260.camel@rendec.net>
+Subject: Re: [PATCH] irqchip/renesas-rzv2h: Fix potential stale state on
+ probe failure
+From: Radu Rendec <radu@rendec.net>
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, tglx@kernel.org
+Cc: prabhakar.mahadev-lad.rj@bp.renesas.com, linux-kernel@vger.kernel.org, 
+	linux-renesas-soc@vger.kernel.org
+Date: Sat, 05 Dec 2026 21:30:06 -0500
+In-Reply-To: <20261202-85cdeb22ca-irqchip-renesas@mail.sdu.edu.cn>
+References: <20261202-85cdeb22ca-irqchip-renesas@mail.sdu.edu.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -104,88 +68,121 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAFQZb6JXZPg3Ku2y5bKPFfJRD+qdR7Th5sUa01+t6FB41mYRuA@mail.gmail.com>
- <CANLsYky79gbFQ0Ogf6fN_7zZjN6grgvTWXprBW_y4N8LLgofSQ@mail.gmail.com>
- <axGVGtUN8744vafx@ninjato> <08d4990b-6d58-4755-87c3-0ca68f133657@mailbox.org>
-In-Reply-To: <08d4990b-6d58-4755-87c3-0ca68f133657@mailbox.org>
-From: =?UTF-8?B?TMOqIFZp4buHdCDEkOG7qWM=?= <levietduc0712@gmail.com>
-Date: Sun, 6 Dec 2026 08:54:20 +0700
-X-Gm-Features: Aa3M54pnVEwwRFBYN6r1ZjLSiOgM8m8PRah0n9P9159i5R7yZt_0zLISQqBPAtw
-Message-ID: <CAFQZb6L4=RTWsrjniYhbtEp84-XdQenTD5JaTNf-1TwZ6osYpw@mail.gmail.com>
-Subject: Re: R-Car V4H remoteproc and RPMsg support
-To: Marek Vasut <marek.vasut@mailbox.org>
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Mathieu Poirier <mathieu.poirier@linaro.org>, linux-renesas-soc@vger.kernel.org, 
-	geert+renesas@glider.be, linux-remoteproc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Marek,
+On Wed, 2026-12-02 at 19:30 +0800, Guangshuo Li wrote:
+> An IRQ setup failure releases the managed controller data but leaves its
+> domain and syscore callbacks registered. Partially created IRQ mappings
+> also retain controller pointers.
+>=20
+> Dispose of each mapping after its managed handler is released, then
+> remove the domain. Register the syscore callbacks only after IRQ setup
+> succeeds.
+>=20
+> This issue was found by our static analysis tool under development.
+>=20
+> Fixes: 61adc4813d67 ("irqchip/renesas-rzv2h: Add CA55 software interrupt =
+support")
+> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+> ---
+> =C2=A0drivers/irqchip/irq-renesas-rzv2h.c | 28 ++++++++++++++++++++++++++=
+--
+> =C2=A01 file changed, 26 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/drivers/irqchip/irq-renesas-rzv2h.c b/drivers/irqchip/irq-re=
+nesas-rzv2h.c
+> index 806be528b6d4..d9b9d82e44c2 100644
+> --- a/drivers/irqchip/irq-renesas-rzv2h.c
+> +++ b/drivers/irqchip/irq-renesas-rzv2h.c
+> @@ -793,6 +793,16 @@ static irqreturn_t rzv2h_icu_swint_irq(int irq, void=
+ *data)
+> =C2=A0	return IRQ_HANDLED;
+> =C2=A0}
+> =C2=A0
+> +static void rzv2h_icu_remove_domain(void *data)
+> +{
+> +	irq_domain_remove(data);
 
-Thanks for the clarification. That matches the approach I have been
-using on Sparrow Hawk, where the R52 firmware is started from U-Boot
-and Linux attaches to it.
+This has the same problem I flagged a week ago when I reviewed your
+other series: it removes the domain without disposing of the irq
+mappings. When it's called because probe() fails, it's probably not an
+issue because no downstream interrupts exist at that point. But the
+devres binding survives the probe(), so at least in theory your remove
+callback can be called later with active mappings.
 
-Thanks also to Mathieu and Wolfram for the feedback.
+> +}
+> +
+> +static void rzv2h_icu_dispose_mapping(void *data)
+> +{
+> +	irq_dispose_mapping((unsigned long)data);
+> +}
+> +
+> =C2=A0static int rzv2h_icu_setup_irqs(struct platform_device *pdev, struc=
+t irq_domain *irq_domain)
+> =C2=A0{
+> =C2=A0	const struct rzv2h_hw_info *hw_info =3D rzv2h_icu_data->info;
+> @@ -815,6 +825,11 @@ static int rzv2h_icu_setup_irqs(struct platform_devi=
+ce *pdev, struct irq_domain
+> =C2=A0					=C2=A0=C2=A0=C2=A0=C2=A0 "failed to create int-ca55-%u IRQ map=
+ping\n", i);
+> =C2=A0		}
+> =C2=A0
+> +		ret =3D devm_add_action_or_reset(dev, rzv2h_icu_dispose_mapping,
+> +					=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (void *)(unsigned long)virq);
+> +		if (ret)
+> +			return ret;
+> +
+> =C2=A0		ret =3D devm_request_irq(dev, virq, rzv2h_icu_swint_irq, 0, dev_n=
+ame(dev),
+> =C2=A0				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (void *)(uintptr_t)i);
+> =C2=A0		if (ret)
+> @@ -844,6 +859,11 @@ static int rzv2h_icu_setup_irqs(struct platform_devi=
+ce *pdev, struct irq_domain
+> =C2=A0	if (!virq)
+> =C2=A0		return dev_err_probe(dev, -EINVAL, "failed to create icu-error-ca=
+55 IRQ mapping\n");
+> =C2=A0
+> +	ret =3D devm_add_action_or_reset(dev, rzv2h_icu_dispose_mapping,
+> +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (void *)(unsigned long)virq);
+> +	if (ret)
+> +		return ret;
+> +
+> =C2=A0	ret =3D devm_request_irq(dev, virq, rzv2h_icu_error_irq, 0, dev_na=
+me(dev), rzv2h_icu_data);
+> =C2=A0	if (ret)
+> =C2=A0		return ret;
+> @@ -901,14 +921,18 @@ static int rzv2h_icu_probe_common(struct platform_d=
+evice *pdev, struct device_no
+> =C2=A0		goto pm_put;
+> =C2=A0	}
+> =C2=A0
+> -	rzv2h_icu_data->info =3D hw_info;
+> +	ret =3D devm_add_action_or_reset(dev, rzv2h_icu_remove_domain, irq_doma=
+in);
 
-Before proceeding further, I'd like to check whether there is any
-ongoing or planned work on Linux remoteproc support for V4H,
-particularly on the attach side.
+I understand why you did this, but I personally don't like the
+proliferation of explicit devm_add_action_or_reset() calls.
 
-So far, I have successfully validated attach-mode operation with RPMsg
-communication on Sparrow Hawk.
+I'm working on a patch series that adds a devres managed variant of
+irq_domain_create_hierarchy() and attempts to also solve the automatic
+disposal of irq mappings. I hope to be able to post it within the next
+couple of days, so perhaps it's better to wait for it.
 
-I have also experimented with a cooperative parking mechanism that
-allows Linux to replace and restart the R52 firmware without stopping
-the core at the hardware level. This approach has also been
-successfully tested on the board.
-
-Thanks,
-Duc Le
-
-On Sun, Dec 6, 2026 at 4:51=E2=80=AFAM Marek Vasut <marek.vasut@mailbox.org=
-> wrote:
->
-> On 12/3/26 5:13 PM, Wolfram Sang wrote:
-> >
-> >>> I've recently been working on IPC between Linux and Zephyr on the
-> >>> R-Car V4H Sparrow Hawk board.
-> >>>
-> >>> So far, I have managed to get RPMsg communication working between the
-> >>> Cortex-A76 and Cortex-R52 (RT0) using MFIS, shared memory and OpenAMP=
-.
-> >>> I've also run some stress tests, including virtqueue rollover and
-> >>> backpressure handling, with good results.
-> >>>
-> >>> Currently, I use U-Boot to start the R52 firmware and Linux to attach=
- to it.
-> >>>
-> >>> While looking through the mainline Linux source, I noticed that
-> >>> rcar_rproc.c currently only supports Gen3, while the MFIS driver
-> >>> already supports V4H.
-> >>>
-> >>> I'm interested in extending the existing remoteproc driver to support
-> >>> V4H, starting with attach-mode support and reusing the MFIS mailbox
-> >>> driver.
-> >>>
-> >>> Before going further, I'd like to check if anyone is already working
-> >>> on this or has plans to support it. Also, do you think extending the
-> >>> existing rcar_rproc.c would be a reasonable approach?
-> >>>
-> >>
-> >> Extending is always better than re-inventing.  We can revisit that
-> >> approach in time if need be.
-> >
-> > I asked Marek the same question at ELCE in Prague and IIRC his answer
-> > was that enabling cores on V4H needs to go via firmware from Linux.
-> >
-> > Marek, do I remember this correctly?
->
-> CA cores go through PSCI. CR cores could be started in U-Boot via the
-> rproc command and placed into some waiting loop, until Linux attaches to
-> them, since the CR cores cannot be stopped once started. CR cores
-> currently cannot be started via PSCI as far as I can tell.
->
-> --
-> Best regards,
-> Marek Vasut
+> +	if (ret)
+> +		goto pm_put;
+> =C2=A0
+> -	register_syscore(&rzv2h_irqc_syscore);
+> +	rzv2h_icu_data->info =3D hw_info;
+> =C2=A0
+> =C2=A0	ret =3D rzv2h_icu_setup_irqs(pdev, irq_domain);
+> =C2=A0	if (ret)
+> =C2=A0		goto pm_put;
+> =C2=A0
+> +	register_syscore(&rzv2h_irqc_syscore);
+> +
+> =C2=A0	/*
+> =C2=A0	 * coccicheck complains about a missing put_device call before ret=
+urning, but it's a false
+> =C2=A0	 * positive. We still need dev after successfully returning from t=
+his function.
+>=20
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
