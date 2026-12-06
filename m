@@ -1,64 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796524219;
-	b=KjaiVy49MG9MUHC2RwHzHclY/56U+1Mi2VUY9kpwSSSjfa54crpJFS+xEYZevEigg4Zr
-	 trrLXuorCEpwcR3T5HoOUygx9ECyvJdc48zfHrpyu6F+uJwZlRDxwBbwXG0Rnpi+VUPTr
-	 fYq9wObOLVRKyx8sgGx9UkTye7qLWtHv6dn1RzxDWC+Qn3ceq7oTpUsX5bglImomAk8k1
-	 PEsAeZP2aPuzVsMKRMjuN/Gfipipg6KyOJXSEKPAr96mn4x/4+DRyp8PpYgKDyupMN+9r
-	 zetnnvZyxJEtAMUdhu19HDfBXVIgbb/dJdjKXrAxJjRipFngaBTwBqJeAqAQX7bU45g==
+	t=1796569941;
+	b=w9kue6pCK2xR8LNdQQKhcRfsv9YEki2gR6xC8BAP6nTMV3+ZMTGkQPVoejgbvkLVG6Np
+	 16/K0kMIFxyiiW4VlMkspu874uhULvkp7zai7OJiLSjkyHfKMHg4G3jcRCJRMQfgY8wHq
+	 cOUV1gaIwXz7WyOQLkIUyFtnEoVPU71MUTMsQZ5O2iL8trPp/+n37frMK9E5cMIvkKjyB
+	 1+fqiWvqpSXllsnHQrNcLS/qoM+cBicKNtl77gAsOHgT31w4T8H7glmTg36XQz8cyOM58
+	 kYJEnz4v9rpTCSC9prBOP0DhHzbSIo5uVdABFmKJHBsoOp8G8N8JWYNEC+jFnK/RmYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796524219;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=L/a1EvxvZhtdCK+BjVObALTH6bkg+G3plZ8gIAJs+w0=;
-	b=pzGPJL3jZFNb9aIik2BchAY6e3ckujoKnwxIQXodhImYJmIplcDnBXQEJWLlRfVeknvT
-	 1hwu23wzcEgaqb4+2DkUckHrDjdSLL8pr43+J2t5M/4JqmFrvBXk+PaK2usRIc6FW0GAT
-	 bUfDkl/dJtLL8gilRSElw+P4eCPAbgXIErwFlMF2n6p687dleYqGXVBEiNommG3Pb6P2g
-	 7biPhcJUp1xUYr+RmCNlWr45DB0nrzvgC3mNET/TgD9CiTWv3XGaB/KKzUBZfyqB2Ebg2
-	 U53WuKCr5xyp2MFeSx0B4FkC34hsPy6U2ZOd+Lk/ny/+ZSyRZPq8YX4GsolX32qjIsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796569941;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=T3SSXgRN4V3IkIBMS/daG86ilP14YfePVngH8jOYBUg=;
+	b=bfcekviERwxUTIvnsoqLStx9wGxaVoiZ1rykYixzimrxPweLuV2Uq89JGX07sHuF21Gp
+	 XMlPXwIil9rlUDEaEI8kqgclEeXcD3DKdJaka1TaNXxlRzCgR69+TaXFyRL88kepuXXGc
+	 5OiYyoTmhQ8FynPmYkcwBU/wL0N/pZuhIcI4vVUUQn3Z3RQD+GfwhC3cSvy/SlcezzwXm
+	 LcQNPKOVtASw1a468bt4h6ajy0gGg6kQkpLKKtSXInDjLxP4w3JV6QSfZfCDj4i5znVYv
+	 H2RzALAaNuU++RoHroc1ChXCf11eXODDxizt1qBzqObdfqZLZuq9jiWZ9F7hrANBIQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rendec.net;
-	spf=pass smtp.mailfrom=rendec.net;
-	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=QqHYlcvy;
-	arc=none smtp.remote-ip=80.86.107.70
-Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bKBqOO37;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF9C606A322;
-	Sun,  6 Dec 2026 02:30:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EF9C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29B31606A31F
+	for <linux-renesas-soc@vger.kernel.org>; Sun,  6 Dec 2026 15:12:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29B31606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=QqHYlcvy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
-	s=default; t=1796524209;
-	bh=T/2X/EIPla8Wr/tyaQi4hzEvGPevNGxfWr69jkle8zo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=QqHYlcvyPiy6975B/rf6EkAoCKkzEK+GBBcwO42mfnYrNXFGxXWa6BrgYvjUPhnYi
-	 OagweLl73s9iSN+aR1WT7hkpXsPiko3F3EHyu8eiVtmo8Q6dv6OZTaBqrF1UOWF7kO
-	 W/ufamRqp53WM0m/b7Fl0PeDy+w0rvQgYuvhbn0qjggf3ccAU05B5+1H4UoEqYGtJK
-	 KPl7MTR/x0ZovATRmWhvYkwE8kdVCRet7BOoVnZkHmjUwZ4UhRmqZVSUWEriHoAPGi
-	 E5zMLGUyNLAL98znUFxSVon8NBFB4n+XknxAGNsXKapJeFN1iUUMF26coVF+f7kT8J
-	 nJ0jrUNl12GZA==
-Received: from [172.16.1.1] (pool-174-112-193-187.cpe.net.cable.rogers.com [174.112.193.187])
-	by mail.mindbit.ro (Postfix) with ESMTPSA id EBE871C00FA;
-	Sun, 06 Dec 2026 04:30:08 +0200 (EET)
-Message-ID: <1efb1571c28144ad5ea5604ad7e7256fd254c260.camel@rendec.net>
-Subject: Re: [PATCH] irqchip/renesas-rzv2h: Fix potential stale state on
- probe failure
-From: Radu Rendec <radu@rendec.net>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, tglx@kernel.org
-Cc: prabhakar.mahadev-lad.rj@bp.renesas.com, linux-kernel@vger.kernel.org, 
-	linux-renesas-soc@vger.kernel.org
-Date: Sat, 05 Dec 2026 21:30:06 -0500
-In-Reply-To: <20261202-85cdeb22ca-irqchip-renesas@mail.sdu.edu.cn>
-References: <20261202-85cdeb22ca-irqchip-renesas@mail.sdu.edu.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bKBqOO37
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so17320465e9.2
+        for <linux-renesas-soc@vger.kernel.org>; Sun, 06 Dec 2026 07:12:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796569939; x=1797174739; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=T3SSXgRN4V3IkIBMS/daG86ilP14YfePVngH8jOYBUg=;
+        b=bKBqOO37X3k0T+UW3G1dyquUReF+AL7Ce+a9mIAE/mIyTQC5t9aZOhpEYoJqPuCzgg
+         xxuCWm1VGR+wBzWFqZrH4cz/rfkuVSElLZGLPTHC3ULaGcYV3bh+2KPo+n8vl4a+Kiqn
+         UeAlcEYYV29O2tcg3qT9wfWJeyMn8SCyNDA2qkkAakyoejzjd6oQl/q3WBZv2i2eB3JM
+         80BSd2+3EfFqE39AD9apn8LcwEkij0+U/Px82sDNicFA2VMsWDEneCQVKMfIUollof7u
+         b6MHQ4llUZzSJ+nHtZcJdI8kgBmY+ssqMVXCevYOYJYrg8X610vWAzrvT097qyHBySN0
+         0HXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796569939; x=1797174739;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=T3SSXgRN4V3IkIBMS/daG86ilP14YfePVngH8jOYBUg=;
+        b=EOJNrIlTJcCGI6kaygb1jSUBO0rboeNaoNL542mQtG9hWUYqBsGym5Sc1/xSFH8kQm
+         qEAUnitefJi/SNzPTJ1MW3HUXcPVmdlszKypC1y0PaRZNyM2eYvvMpu/fA5J1MOF/Jt0
+         OeXaglYoeMJLd88eAwjZnHYXX6s7x/vuBB2R360WN0VEgZmON+Ee+F8Dd0hopLsxL9Qm
+         sqDGXqNWa3lFmi0F9ArfMCqfVKAtkA0kM9IdGhfwoxBofIehWEl1mUc2eLdfPDYM+AB2
+         CY49PjRtFiFpQLwXvXJgQrOIFKsQ0GCyczCjz4wZsKE6ETjOf1VGUsj86+aJqSFp9nHH
+         evyA==
+X-Forwarded-Encrypted: i=1; AL+hErF5CwmIBb4lRTVP6IRna1DwORcfxJxa6BOcpt5L2CxP874MFYV5oC0O8agup8iOGzoDi3GxEus4wLuLKa456m7sUw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/2OS4iENLpck9nyAyfqM+gdSKWe8jMz1fONkRwWUkhG1SXRU4u
+	FTOi4tWbopxGfhT2iP8SIk81jTReZl0vjwhL378N71RWF0aBP+vvXnlu63RWIBn8
+X-Gm-Gg: AZFdTZdn9iPN1DwS+YCciBgvkfMbgb4+bKfkTFtv0Sdnb3IjclB3OJpKWIl+4cwqI8E
+	vjYXJF4X6UFa5CgYb7dG9EZT/xh5xRFRdCiP5SDX98ma+UZYpMU3S66Hp2NjhganNM0z7TeI65u
+	yUu1n9r0f1dtlHFVGX50xUCzghPL+gmq5XU0srJN+UN4zH5lkj+JRvKrgtOJ/eLmRe/rC7emIsD
+	bhpF0ri2EQ9nPY3k/LU4kkjHCGVAyyWRmCDj8pwhitlY5ZgCMlP8UdcSCGShjaSC6cNHcjagTIe
+	+wNtbk0HI/F4s6Lrjp2kZogbK8wKncYnXPp+xoFPYL3pJ8ERlUyNcAQlDLiJgst9M4Id+ThCM1z
+	MqZrZLuKUjlVqeLH/oF5dsVvdkhe6RpEJOnMNmkQ/hSgKRGT8Avx+yWlAcq1wZ2tP8dhWokf2w8
+	eP0JMOpoge6oAFsstCg3nFiBuc3771Z2jXIos/WYaPQNWsoaaQiz2grIEjG8+jGFTFxQnSE06q9
+	IqOGLTZgFtWd76rPiwJV5hTff0ms06iQuqTWdTFUDH1qMAWMMh5+55TjR6RV51YvZdh1Qy3bCtH
+	MQQspEA9RcxiNtFky5D+D5FmyelzblzsqNeIBb5HILULuTlIDbp8ZIqgbZUXivdNr0Uz1c799WG
+	rzTKcNZNX6kgttAKna0gjlOEnOHN9lwBivWOyWGFW8WzatxxHx0rSpGYIMjwK1NEWMF4OcrRcAA
+	==
+X-Received: by 2002:a05:600c:b90:b0:4bb:e287:f4ca with SMTP id 5b1f17b1804b1-4bbeb8eba6amr158189495e9.19.1796569939490;
+        Sun, 06 Dec 2026 07:12:19 -0800 (PST)
+Received: from iku.lan ([2a00:23c8:254f:fd01:d25b:9f7b:26c2:f4bf])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeeef5176sm191695285e9.0.2026.12.06.07.12.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 07:12:19 -0800 (PST)
+From: Prabhakar <prabhakar.csengg@gmail.com>
+X-Google-Original-From: Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Paul Elder <paul.elder+renesas@ideasonboard.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	Prabhakar <prabhakar.csengg+renesas@gmail.com>,
+	Biju Das <biju.das.jz@bp.renesas.com>,
+	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: [PATCH] media: rcar-fcp: Request the shared reset control
+Date: Sun,  6 Dec 2026 15:12:10 +0000
+Message-ID: <20261206151210.64756-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -68,121 +107,38 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2026-12-02 at 19:30 +0800, Guangshuo Li wrote:
-> An IRQ setup failure releases the managed controller data but leaves its
-> domain and syscore callbacks registered. Partially created IRQ mappings
-> also retain controller pointers.
->=20
-> Dispose of each mapping after its managed handler is released, then
-> remove the domain. Register the syscore callbacks only after IRQ setup
-> succeeds.
->=20
-> This issue was found by our static analysis tool under development.
->=20
-> Fixes: 61adc4813d67 ("irqchip/renesas-rzv2h: Add CA55 software interrupt =
-support")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> ---
-> =C2=A0drivers/irqchip/irq-renesas-rzv2h.c | 28 ++++++++++++++++++++++++++=
---
-> =C2=A01 file changed, 26 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/irqchip/irq-renesas-rzv2h.c b/drivers/irqchip/irq-re=
-nesas-rzv2h.c
-> index 806be528b6d4..d9b9d82e44c2 100644
-> --- a/drivers/irqchip/irq-renesas-rzv2h.c
-> +++ b/drivers/irqchip/irq-renesas-rzv2h.c
-> @@ -793,6 +793,16 @@ static irqreturn_t rzv2h_icu_swint_irq(int irq, void=
- *data)
-> =C2=A0	return IRQ_HANDLED;
-> =C2=A0}
-> =C2=A0
-> +static void rzv2h_icu_remove_domain(void *data)
-> +{
-> +	irq_domain_remove(data);
+From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-This has the same problem I flagged a week ago when I reviewed your
-other series: it removes the domain without disposing of the irq
-mappings. When it's called because probe() fails, it's probably not an
-issue because no downstream interrupts exist at that point. But the
-devres binding survives the probe(), so at least in theory your remove
-callback can be called later with active mappings.
+Several RZ SoCs have an FCP and VSP that share a reset line. FCP
+requests it exclusively, while VSP requests it shared. On RZ/V2N,
+this causes VSP probe to fail with -EBUSY:
 
-> +}
-> +
-> +static void rzv2h_icu_dispose_mapping(void *data)
-> +{
-> +	irq_dispose_mapping((unsigned long)data);
-> +}
-> +
-> =C2=A0static int rzv2h_icu_setup_irqs(struct platform_device *pdev, struc=
-t irq_domain *irq_domain)
-> =C2=A0{
-> =C2=A0	const struct rzv2h_hw_info *hw_info =3D rzv2h_icu_data->info;
-> @@ -815,6 +825,11 @@ static int rzv2h_icu_setup_irqs(struct platform_devi=
-ce *pdev, struct irq_domain
-> =C2=A0					=C2=A0=C2=A0=C2=A0=C2=A0 "failed to create int-ca55-%u IRQ map=
-ping\n", i);
-> =C2=A0		}
-> =C2=A0
-> +		ret =3D devm_add_action_or_reset(dev, rzv2h_icu_dispose_mapping,
-> +					=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (void *)(unsigned long)virq);
-> +		if (ret)
-> +			return ret;
-> +
-> =C2=A0		ret =3D devm_request_irq(dev, virq, rzv2h_icu_swint_irq, 0, dev_n=
-ame(dev),
-> =C2=A0				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (void *)(uintptr_t)i);
-> =C2=A0		if (ret)
-> @@ -844,6 +859,11 @@ static int rzv2h_icu_setup_irqs(struct platform_devi=
-ce *pdev, struct irq_domain
-> =C2=A0	if (!virq)
-> =C2=A0		return dev_err_probe(dev, -EINVAL, "failed to create icu-error-ca=
-55 IRQ mapping\n");
-> =C2=A0
-> +	ret =3D devm_add_action_or_reset(dev, rzv2h_icu_dispose_mapping,
-> +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (void *)(unsigned long)virq);
-> +	if (ret)
-> +		return ret;
-> +
-> =C2=A0	ret =3D devm_request_irq(dev, virq, rzv2h_icu_error_irq, 0, dev_na=
-me(dev), rzv2h_icu_data);
-> =C2=A0	if (ret)
-> =C2=A0		return ret;
-> @@ -901,14 +921,18 @@ static int rzv2h_icu_probe_common(struct platform_d=
-evice *pdev, struct device_no
-> =C2=A0		goto pm_put;
-> =C2=A0	}
-> =C2=A0
-> -	rzv2h_icu_data->info =3D hw_info;
-> +	ret =3D devm_add_action_or_reset(dev, rzv2h_icu_remove_domain, irq_doma=
-in);
+  vsp1 16480000.vsp: error -EBUSY: failed to get reset control
 
-I understand why you did this, but I personally don't like the
-proliferation of explicit devm_add_action_or_reset() calls.
+Request the FCP reset as shared so both drivers can acquire it and
+the reset remains deasserted while either consumer needs it.
 
-I'm working on a patch series that adds a devres managed variant of
-irq_domain_create_hierarchy() and attempts to also solve the automatic
-disposal of irq mappings. I hope to be able to post it within the next
-couple of days, so perhaps it's better to wait for it.
+Fixes: b6b2f3d5779f ("media: rcar-fcp: Handle resets")
+Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+---
+ drivers/media/platform/renesas/rcar-fcp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> +	if (ret)
-> +		goto pm_put;
-> =C2=A0
-> -	register_syscore(&rzv2h_irqc_syscore);
-> +	rzv2h_icu_data->info =3D hw_info;
-> =C2=A0
-> =C2=A0	ret =3D rzv2h_icu_setup_irqs(pdev, irq_domain);
-> =C2=A0	if (ret)
-> =C2=A0		goto pm_put;
-> =C2=A0
-> +	register_syscore(&rzv2h_irqc_syscore);
-> +
-> =C2=A0	/*
-> =C2=A0	 * coccicheck complains about a missing put_device call before ret=
-urning, but it's a false
-> =C2=A0	 * positive. We still need dev after successfully returning from t=
-his function.
->=20
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/drivers/media/platform/renesas/rcar-fcp.c b/drivers/media/platform/renesas/rcar-fcp.c
+index 157d4d697571..ab5d792372ad 100644
+--- a/drivers/media/platform/renesas/rcar-fcp.c
++++ b/drivers/media/platform/renesas/rcar-fcp.c
+@@ -172,7 +172,7 @@ static int rcar_fcp_probe(struct platform_device *pdev)
+ 
+ 	dma_set_max_seg_size(fcp->dev, UINT_MAX);
+ 
+-	fcp->rstc = devm_reset_control_get_optional_exclusive(&pdev->dev, NULL);
++	fcp->rstc = devm_reset_control_get_optional_shared(&pdev->dev, NULL);
+ 	if (IS_ERR(fcp->rstc))
+ 		return dev_err_probe(&pdev->dev, PTR_ERR(fcp->rstc),
+ 				     "failed to get reset control\n");
+-- 
+2.56.1
+
