@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668326;
-	b=Vmy5RxCSVoBrLXs3wx0wOCCbjDTB7AtJxOY0U1/ZDgGYwQ7BI1jVs2k9EtyZMZzsmmGZ
-	 Bb+5dEOO6KtzHwHI7mEiL1SG9eoQnItQOn1HkQPSoZdo33xL2OUomfJWHwZ2nJ8N/hzht
-	 bi58zTfUPOlfAGwyobEBnyvGBmJUWMYiWlJ8fXx4Pyzn/6auT60G9sZOfeP9RUoKFw7lt
-	 3MMb7vr0k0Rr0AKYTPa4UU0wopzK2EzEoB2BCxv7Vht6f7pf8hUz8Ez3OEOD1NsLsPMDV
-	 78/+OqK8+bhVEa5u+bAVNcB6KhcUngoOKfZsvdNQ/D8mkuZyk9NBZW646mSckxzeanA==
+	t=1796668327;
+	b=YX83UTHFS/bMjXrEvoY/vNmVaKsFKWVbbRNaNtCKUWueqnUVi3CYCMr+miP5tOubZwBv
+	 EVovkoTCpzfJoineeRLUBDVvF6CdU9/SltCZwIgw6qtrsq3kpLF+ZircjnrqNVZ/e5to3
+	 GZBP+R5dDaKPuOxzoVIbE42MlTDtpR+NqP9Bn+oH2uMBTYsxOcXG/Uk6A+PlVZBliWuzt
+	 MJfVmXayi3r5/anZtKFzxhxKiSlL11b6SmZoMdBS5ro/GQJZ44EBN/aPgf37N/LVKGhfr
+	 T9r0gokb8g5JKJ6Cq+fsFhZMlvkQF/3iLnk+xCqgAHU2UZDFA1stew5qHZW3OKdH5gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668327;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=mHbcXlP18rjg3RRF19LIsnTAMF/PFhW8rwFobXJEkSM=;
-	b=c6cO4AVFYw8+t08bLSMkxxO2dhzs3ZvyqlAyTKPfyjRIU2ro6GUZ4463zVhBlxMpwd/d
-	 bA0k8TQf1uukGp2pL0odCCkcNNh/FScICpsHhbjR/8/0+QMNTpXu6RLI3VvuDQXMkVy3K
-	 6iB40ORSoMjjNnbkz1ac5zI6F6ATKGVRHKVGVy+ecbVDgvFl1kXz8LUXwr4TkyTD6ufzc
-	 zLwCRFdtVgR5s4tCJ+i+NzTf62ezEzQEZ/G+W5C5GwvNm5Aa/Zr2uwWlfJNHdygSJDTVb
-	 YI6MbYalTUqbgx7yiXaSYwLwEPfIzNlks0mL5sAib599AH4haOorjbiu+UVuPowVlbw==
+	bh=CG35Vak6pt9H/C/b/3HaI/NFdBlP18NSGO4x/AdRpNw=;
+	b=wRnJwC+UAVNJsbCcBA8Z8w+Qwvz3zBIqO+vV6kvEcm3kj9Ji7fanq2sWLhENvIxnoktW
+	 iS0uwafqx98JMSEg24HZM5ShrNdX9NjK2NAc+ncHz1cX1gYjOZ10eIutsprDAsoCgtQrv
+	 W/pmXiif+iTnJ7CVeANF6CVNn+xH2F4WEWirQiqpsUVPeyo734QREQuU+BCMwbzGu3x25
+	 XWtLDpnd2jVS3WTrS84d00QFI7H7INVxE9Ug5BQtiKVpl8eS/jvjQPF6+FyQ1N3h32woV
+	 v87f7PcL1ORcuZKmZSL/RNBpsEQXJz/12xxREA96dQR0Dhk/BypqBXWbRZEvWCmmZHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QB/hPs/2";
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dRlFDPDy;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B6CC60A262F
-	for <linux-renesas-soc@vger.kernel.org>; Mon,  7 Dec 2026 18:32:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B6CC60A262F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF2860A2629
+	for <linux-renesas-soc@vger.kernel.org>; Mon,  7 Dec 2026 18:32:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AF2860A2629
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QB/hPs/2
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so21265f8f.3
-        for <linux-renesas-soc@vger.kernel.org>; Mon, 07 Dec 2026 10:32:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dRlFDPDy
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso2446596f8f.0
+        for <linux-renesas-soc@vger.kernel.org>; Mon, 07 Dec 2026 10:32:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796668325; x=1797273125; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796668326; x=1797273126; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mHbcXlP18rjg3RRF19LIsnTAMF/PFhW8rwFobXJEkSM=;
-        b=QB/hPs/2W6cHKyOk7wIqNekqN5JFTigdMFYO205zjWJk843jsxCsZiHBcqqCDfEkJt
-         wxkVXpHDdWJ9dAy0h7a/MpRVlp8f6rS6hox0iua/ezpyypjp87UT+Ltq/cEy6qIZrAU/
-         GBKS9dVWa0kR8Vgha3p3uIHu/NizaPCmgCBBuDGuN96XTF24zoceiAuoEIvnkD5m9Uwx
-         A4GUeUhvaiGesxAWba/jRY5G9RPvi1SJsjByjsyU0ESK8f/i3n6cYjVPLGTVgFZb5jjX
-         u/K6neDpLvOIV9gTGjnqgA3sJ/xhuBzBCHwfJWcvR9zThaH0hj99NR4Po5AcLiUM6AtN
-         e2fw==
+        bh=CG35Vak6pt9H/C/b/3HaI/NFdBlP18NSGO4x/AdRpNw=;
+        b=dRlFDPDy05BAStXGwfDRVLnZJwkJj+3lIF6tOhf5XGzBddiDJ8j2I2pi42HOlQmk3N
+         0/vSEj9/xhtK5/H9cr7zixYSU0FliuDCPWODJAvQhSfk5nHFx5bOpJa6aGqXFBvRKHDz
+         DN5oN3vfejbK+8w8dqCzThlMAr8fiSUK9beUVkkIS+/KWlngXfal4euK8wqYtAO7kq8J
+         ClnhqL9kdM6NhxfTr8C+t/vbh6PFse5fFgZUD7/1QbMdfo6P4RiteEeAZ17bGGASc/Zo
+         IQgP0gAk4LigpENm0aSOaervS3WBIc2Aw32mVkbHV17cOqAIh7rXT+JFkl2J1nTbZJoi
+         FElw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796668325; x=1797273125;
+        d=1e100.net; s=20260707; t=1796668326; x=1797273126;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mHbcXlP18rjg3RRF19LIsnTAMF/PFhW8rwFobXJEkSM=;
-        b=ohrPMSO7CtzXX9FWv6yRHrFNElhBKbbiY/9qwBOQLZGWPmxucHkpfHvU3NZk5kq1kB
-         IBRKHI5+hi2lDrEElNGTSujSYfUJT/Uodm1/oh6LfKBKjEchBPkY6NI+GTR392iPgCBA
-         ZuQrMEdfv0WTxphyG0RDTPMVfHorAAFsUZB/aSS4zvC/a8AO6I5Kpvau39qtfoYglOMl
-         Sm98clKoQ4k4qu11Bpaj6X1A1poP5tNbVT6aiMbg6+R8Uk3uJvx4UafHx4zwNRurH0Dg
-         lsV6RdqdF/1JjxNUtiSEwDudsnFMQn1CyJ27l/hubQU/UbpTSdZQ/aPAnK4LnKcLnOzs
-         vhUg==
-X-Gm-Message-State: AB4q+uE1eqB2XDM2mSJNhQIqi/sY8Ew1Ze1ir3h9N3gVUmXQb3NSXwar
-	Yc8/sSqBt1u7/5g1qmy7u/ZpFCCzyDInAq1cM75ZcXwziZgo3tOOBxHU
-X-Gm-Gg: AZFdTZeYpcwNtiNgpam/YMszMJ70UhGXNwSPuYsCwzC3uplvhAgvLjuXQNL7hg1TC9T
-	KSA5rJOoPFcArUQMFOiiFEZwhNj4hSGaEcVxvDyD5KVcP+eFzb+J+6h8IsH8eeXtAfnVSZ8x5XA
-	nxliFC8wyvp+WOZErH45/PRv0pQPplI9XMHDT87ZuPBuPAsj9zTuqYa5okOMeoQ7jhnfoq/dCg1
-	/sDM/fu/jvvHKRVsdtHv8fx12dLF4fbmi8V/vtHoGefupYP81LZyyOgDv0V5ns2f/s1jviKXK2T
-	GIBY2fsq2Jx7FEuiz5xL8wZVDCPz0e/GZ/LRaCsln5PBUiJOILEaU1rfsT1xzV/61PmdDTIdfRs
-	RJrLbcRIXR3jWXjy7w9Cdz1Q0xGi3ql+0EqJQ9froGi+nup2mjQjiNHkjydybyZQrFkIS8ogsKQ
-	Q1ADsXqiOSoa8Zn/rOQHoElKnhrjhXrRInc/U/4ahqWI6bF0V8vJb5L+8QacW6aC0DH0MLirifI
-	KBe1vXdVvwlT4b7ymGaXAtTiTsl8nhFEg8aTpifj4ZvVRB3yUqX43ReJYHmQuIcoujBYfSMl4ut
-	AU1Nr7PdiARQNJPH/E4IUJISOm5wkhbHRxRK7Kx2jPr6PQ8TsLLcp4hlAbPzmXev
-X-Received: by 2002:adf:e011:0:10b0:4b7:6d41:f12d with SMTP id ffacd0b85a97d-4d1e909ad1bmr16562820f8f.27.1796668324806;
-        Mon, 07 Dec 2026 10:32:04 -0800 (PST)
+        bh=CG35Vak6pt9H/C/b/3HaI/NFdBlP18NSGO4x/AdRpNw=;
+        b=Tc1+Peg636s1ihF15SqEw3WkbjZFUy43F7kchXAai/p0pb8gDWkXlTxP2+evkGd2Js
+         8Km8CPLm9cA1ND3aDkoaBU3jWBmAmA4ybWbgyBkyDoxRvO5FSZ8kgVrTAnaTY98LCWTX
+         B5C3N8x6FRi9m81nIbFylgvnfrzwZYhqoITaKyaxRjAW7nVU/bddw4PTz+dx2oa6TkAv
+         FBrji5rbEnOPgDqBwH45tPVzIX8sYt05IL3HhIJfP9y2S3kTf1RyoILm0ROmJeIus5Wi
+         YM8GJ3iYR+8+Hl6Ma6BCSQ1YeDZt321VQstCv8OWFrq4aAUDZN7nPaThmoKbLwl5he6n
+         rFOQ==
+X-Gm-Message-State: AB4q+uEUaibcqICi/Ai/J7c4bqSrNhMKD5WhBoniZQB5aARmewQzv1cp
+	VRS1OW3yv8EpSskE87l+jAWXcy/ORvq5Ua48hWogFSq9C2oDjHiOGRNl
+X-Gm-Gg: AZFdTZeg1OR+mmxymU8L0d0aInNN0LAUD4W4ZUkH/GXrkaI7IIyFpdf7r/B78MAxZL6
+	07mIAfqCukx9aYxNGCNNzPyUCNAlGZ7dpi7YnX1oGkcirI7pSWZpfO73odNyyRrEgoJ1AAxCrDP
+	Rux4d76KoEQTOHxz9onGZ8hn5nPfWxUWQVrz3bGoti0KgoPSLPyyTJzVVD5lkVJTk/Q00hOoczZ
+	RQotPmq5FuKM+e+u8FBKLsjthSXQVxarqNITslvwuJvDilHCvpJVF24Gp6/Zq+CWxvs3OjJpb6/
+	JCRuGOX4iwB4Z/N92hIyQlyvVU+UJo+UIxGuXVv/mSRheUWtaJHaX2JgfrWD3Aj7AO79dfplW5T
+	3jz4Cj0E+fWZGi8haj9x45yxqPGNOknncnsr+QXOFssVMyIZfluY09vd5HhtRLiNOUv9+2pQc1B
+	eANzu+gc2hdtOwt+zdPcdb8jhlWgc3hR8jmFmKXz9aBAXjvBBi4MxWS8XVcCNB+okhau0tM+kvr
+	t6/SIp1mjOxn31fypPYBdWStaoNppaZGQc2d49JOh94hhdgs6I8MHSi0HUr+6TwUFDG5rV1cdgI
+	QQMOZop1AjOgU1gQ7ScX6eRC/rOalxayDPd2y8iTxvRTYeQfvz1N9e0Gg8soQ9zlgDdlzihzq5+
+	IXkiUKxlmyA==
+X-Received: by 2002:a05:6000:4905:b0:4a6:e1ed:771 with SMTP id ffacd0b85a97d-4d1e909a822mr22945057f8f.34.1796668325889;
+        Mon, 07 Dec 2026 10:32:05 -0800 (PST)
 Received: from [127.0.1.1] ([2a00:23c4:a702:d301:69d8:d62:76d0:75a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f363b8sm25744065f8f.22.2026.12.07.10.32.03
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172f363b8sm25744065f8f.22.2026.12.07.10.32.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 10:32:04 -0800 (PST)
+        Mon, 07 Dec 2026 10:32:05 -0800 (PST)
 From: Biju Das <biju.das.au@gmail.com>
-Date: Mon, 07 Dec 2026 18:32:02 +0000
-Subject: [PATCH 7/8] arm64: dts: renesas: Add initial SoC DTSI for the
- RZ/T2N SoC
+Date: Mon, 07 Dec 2026 18:32:03 +0000
+Subject: [PATCH 8/8] arm64: dts: renesas: Add initial support for the
+ Renesas RZ/T2N eval board
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -94,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-t2n_bringup-v1-7-16d01baa330a@bp.renesas.com>
+Message-Id: <20261207-t2n_bringup-v1-8-16d01baa330a@bp.renesas.com>
 References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
 In-Reply-To: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
 To: Geert Uytterhoeven <geert+renesas@glider.be>, 
@@ -109,153 +110,84 @@ Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
  linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-serial@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796668316; l=3749;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796668316; l=2205;
  i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
- bh=VkFBjQh73IawCv8CKWgCM3DOhZygLIy2gJhg+GOMyyc=;
- b=W3gy0yk94fzkQ3AF9G8xACHMZYVdEQqoF7T17slI0ZSeIMQJ1rWToZm7IinX4T54CfGm9gZ+g
- ugE4P5np0ygAbk1cN4Xxnl76PwHj4HMwYhTAPq10/Oa73G1RcHwGFCi
+ bh=TuMJZhEK9hZMc8wNcgGme8ovQE6ZQUJzqNEZqpnYIrs=;
+ b=HkpMD6iI9mQAl90xfRu4he868hP/nzH/2ZhvdLPC9hLDjJFi6/tFvqi7ery2w348QpX6C14O6
+ 8wXNaUVwssxCQn4PKVF9jvW7v/Mrsedm3n7RCiN+uh2TN+XtQoi4Ir9
 X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
  pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
 
 From: Biju Das <biju.das.jz@bp.renesas.com>
 
-Add the initial SoC DTSI for the Renesas RZ/T2N ("R9A07G076") SoC, below
-is the list of blocks added:
-  - EXTAL clk
-  - SCIEXT clk
-  - 2x CA55
-  - RSCI
-  - CPG
-  - GIC
-  - ARMv8 Timer
+Add the initial device tree for the RZ/T2N evaluation board.
 
 Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 ---
- arch/arm64/boot/dts/renesas/r9a07g076.dtsi | 117 +++++++++++++++++++++++++++++
- 1 file changed, 117 insertions(+)
+ arch/arm64/boot/dts/renesas/Makefile               |  2 ++
+ .../boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts    | 42 ++++++++++++++++++++++
+ 2 files changed, 44 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/renesas/r9a07g076.dtsi b/arch/arm64/boot/dts/renesas/r9a07g076.dtsi
+diff --git a/arch/arm64/boot/dts/renesas/Makefile b/arch/arm64/boot/dts/renesas/Makefile
+index 12efd427aa96..844ac8e96022 100644
+--- a/arch/arm64/boot/dts/renesas/Makefile
++++ b/arch/arm64/boot/dts/renesas/Makefile
+@@ -261,6 +261,8 @@ dtb-$(CONFIG_ARCH_R9A07G054) += r9a07g054l2-smarc-cru-csi-ov5645.dtbo
+ r9a07g054l2-smarc-cru-csi-ov5645-dtbs := r9a07g054l2-smarc.dtb r9a07g054l2-smarc-cru-csi-ov5645.dtbo
+ dtb-$(CONFIG_ARCH_R9A07G054) += r9a07g054l2-smarc-cru-csi-ov5645.dtb
+ 
++dtb-$(CONFIG_ARCH_R9A07G076) += r9a07g076m48-rzt2n-evk.dtb
++
+ dtb-$(CONFIG_ARCH_R9A08G045) += r9a08g045s33-smarc.dtb
+ dtb-$(CONFIG_ARCH_R9A08G045) += r9a08g045s33-smarc-pmod1-type-3a.dtbo
+ r9a08g045s33-smarc-pmod1-type-3a-dtbs := r9a08g045s33-smarc.dtb r9a08g045s33-smarc-pmod1-type-3a.dtbo
+diff --git a/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts b/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
 new file mode 100644
-index 000000000000..ec9ec25a6fe4
+index 000000000000..f786be88926f
 --- /dev/null
-+++ b/arch/arm64/boot/dts/renesas/r9a07g076.dtsi
-@@ -0,0 +1,117 @@
++++ b/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
+@@ -0,0 +1,42 @@
 +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 +/*
-+ * Device Tree Source for the RZ/T2N SoC
++ * Device Tree Source for the RZ/T2N EVK board
 + *
 + * Copyright (C) 2026 Renesas Electronics Corp.
 + */
 +
-+#include <dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h>
-+#include <dt-bindings/interrupt-controller/arm-gic.h>
++/dts-v1/;
++
++#include "r9a07g076.dtsi"
 +
 +/ {
-+	compatible = "renesas,r9a07g076";
-+	#address-cells = <2>;
-+	#size-cells = <2>;
-+	interrupt-parent = <&gic>;
++	model = "Renesas RZ/T2N EVK Board based on r9a07g076m48";
++	compatible = "renesas,rzt2n-evk", "renesas,r9a07g076m48", "renesas,r9a07g076";
 +
-+	cpus {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		cpu0: cpu@0 {
-+			compatible = "arm,cortex-a55";
-+			reg = <0>;
-+			device_type = "cpu";
-+			next-level-cache = <&L3_CA55>;
-+			enable-method = "psci";
-+			clocks = <&cpg CPG_CORE R9A07G076_CLK_CA55C0>;
-+		};
-+
-+		cpu1: cpu@100 {
-+			compatible = "arm,cortex-a55";
-+			reg = <0x100>;
-+			device_type = "cpu";
-+			next-level-cache = <&L3_CA55>;
-+			enable-method = "psci";
-+			clocks = <&cpg CPG_CORE R9A07G076_CLK_CA55C1>;
-+		};
-+
-+		L3_CA55: cache-controller-0 {
-+			compatible = "cache";
-+			cache-unified;
-+			cache-size = <0x40000>;
-+			cache-level = <3>;
-+		};
++	aliases {
++		serial0 = &sci1;
 +	};
 +
-+	extal: extal {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		/* This value must be overridden by the board */
-+		clock-frequency = <0>;
++	chosen {
++		stdout-path = "serial0:115200n8";
 +	};
 +
-+	sciextclk: sciextclk {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		/* This value must be overridden by the board */
-+		clock-frequency = <0>;
++	memory@c8000000 {
++		device_type = "memory";
++		/* First 128MiB is reserved for secure area. */
++		reg = <0x0 0xc8000000 0x0 0x38000000>;
 +	};
 +
-+	psci {
-+		compatible = "arm,psci-1.0", "arm,psci-0.2";
-+		method = "smc";
++	memory@240000000 {
++		device_type = "memory";
++		reg = <0x2 0x40000000 0x0 0x40000000>;
 +	};
++};
 +
-+	soc: soc {
-+		compatible = "simple-bus";
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
++&extal {
++	clock-frequency = <25000000>;
++};
 +
-+		sci1: serial@80005400 {
-+			compatible = "renesas,r9a07g076-rsci";
-+			reg = <0 0x80005400 0 0x400>;
-+			interrupts = <GIC_SPI 469 IRQ_TYPE_LEVEL_HIGH>,
-+				     <GIC_SPI 470 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 471 IRQ_TYPE_EDGE_RISING>,
-+				     <GIC_SPI 472 IRQ_TYPE_LEVEL_HIGH>;
-+			interrupt-names = "eri", "rxi", "txi", "tei";
-+			clocks = <&cpg CPG_MOD 9>, <&cpg CPG_CORE R9A07G076_CLK_PCLKM>;
-+			clock-names = "operation", "bus";
-+			power-domains = <&cpg>;
-+			status = "disabled";
-+		};
-+
-+		cpg: clock-controller@80280000 {
-+			compatible = "renesas,r9a07g076-cpg-mssr";
-+			reg = <0 0x80280000 0 0x20000>,
-+			      <0 0x81280000 0 0x20000>;
-+			clocks = <&extal>, <&sciextclk>;
-+			clock-names = "extal", "sciextclk";
-+			#clock-cells = <2>;
-+			#reset-cells = <1>;
-+			#power-domain-cells = <0>;
-+		};
-+
-+		gic: interrupt-controller@83000000 {
-+			compatible = "arm,gic-v3";
-+			reg = <0x0 0x83000000 0 0x40000>,
-+			      <0x0 0x83040000 0 0x160000>;
-+			#interrupt-cells = <3>;
-+			#address-cells = <0>;
-+			interrupt-controller;
-+			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_LOW>;
-+		};
-+	};
-+
-+	timer {
-+		compatible = "arm,armv8-timer";
-+		interrupts = <GIC_PPI 13 IRQ_TYPE_LEVEL_LOW>,
-+			     <GIC_PPI 14 IRQ_TYPE_LEVEL_LOW>,
-+			     <GIC_PPI 11 IRQ_TYPE_LEVEL_LOW>,
-+			     <GIC_PPI 10 IRQ_TYPE_LEVEL_LOW>,
-+			     <GIC_PPI 12 IRQ_TYPE_LEVEL_LOW>;
-+		interrupt-names = "sec-phys", "phys", "virt", "hyp-phys", "hyp-virt";
-+	};
++&sci1 {
++	status = "okay";
 +};
 
 -- 
