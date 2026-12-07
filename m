@@ -1,96 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655249;
-	b=IlFL9Vwp3D2Ce6GeP5q921nDf8Z/+uWxKgtSMxoWzli8ragWEtVoKQZt7y9uCDOQY3IN
-	 kiOpUmand5TK6Hi3vcfSMB9VpjMX0WkwLjpPdP72h4r+UG+kYIPZEsMljMM7x3KgoKlJK
-	 zW/uD7EQYvXph0GQrU3kqc2VcRXKMn9oCzIJjRf9fDzd+8E7A9TYZmvJOcKQ15u50PZoE
-	 qSQgalY0GGHHcfJyAH9ILqfMCi+Yjls9WjP2vkqL6lR5j5JnXvOw5WcPbqGvk2CnwE/hp
-	 /Kdk3ZMvLVJb+eCXjHWYOLH0BgGuYn3fM8aBdMMMOyg1vR4CMCe+harlHTsBSQwTNNA==
+	t=1796655521;
+	b=M44VIeNWAj6uhk6jgVSokn+VIH9V6bgwN1r/uOkA6mcBDlyUhdNDrWhtU9T7Hm7B6PAi
+	 gthGB32iSB9jh+6XTZe5rwNQ5tAf+TkQwzfwYPcU4ObtZmvCX/5A/HhGIa78w6SWhzLYK
+	 l4PC346Xz8V9qVv0vauAITmhHTIUL/k+oodwe5b8BZ2M/qsG1SrMOCwIEdV7neBF9bqk2
+	 eJ+writvqItfL4q/s4LYG/tHAuR5uSxt2hSwy5mIDq0A/h4vrVuiD8sxVnn9z9zPFyteD
+	 uiSlxGoHUEr8zY6ZY6FwmOLA15jFkk0nGD0UeZqeoOUZ8nDrwryedeP2rzq2PEYgiiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655249;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655521;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MGbkEmV8Me2tWRIjdZhiKKA5t6DT3kXCDuJkjTzul6I=;
-	b=wSYkKp1/qR6BlIHYzY5l+YTLcu2sMfa41lGfb4q6b8Hgg/Z4TLTZkzhBy0YS8ttdxenv
-	 ouO45PvAJW04rIMXo4Gwiw5Blv7n17E/JoHXTDOVtsJ8AOYAZQISqh0V17NYCu9/l0Nq/
-	 96rZNd7bYYiyIucQ0DBNDgxqhUJQw2nceJJo70CVWYP75ZnyvbWyULgltzyNncsF8OS9y
-	 M95z3vPZy3vGO9JK7JJI8ZRB7hWWLs6tcKogsiswet3yflZtBCsYxYB8C6RIwa4nylrHG
-	 RkQBNBNg9sHYdfDkxrQoBSbV3V0XDnHaZJM/rkliMECmMzhGuZm/8k64qciFGt8nSGw==
+	bh=jD7dsJwO0AYeWEFb7Y1zU7tkr65pgP6am0GDEF3ujYE=;
+	b=3Lo8wZ+F7UDElNWC7AvX8aNHJOblEF6bpsem29RJ3qowsryr+edfIorTg00y4HjjpfMq
+	 CGf3isGo6n16wyU7NGqjm5U//NQvm0UoY6CSUElZuT5c31BKwptyyoQCBAeNyP4a6f8V4
+	 O50tSaBw2uFVFrHkkyfbah/EeCxNLYQTA6R9Me0+mU2fYO2qGAWHhNu6l6tE2NoA3JnNg
+	 F1Ht1MaEJOl+tfMzOdHOxnx17lVjSW5acDffUU9of4v7scEViw+iPl5QIxlYnty+Mm1f6
+	 nsXBZdrHmWBmwwShe8nJNc+7gN7vEE5Bv2jfaEi1f/3GuIDp5nsRRqtZLdWITu1VmVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NV8Nv5oL;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYPWVJgU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDD87606A33A
-	for <linux-renesas-soc@vger.kernel.org>; Mon,  7 Dec 2026 14:54:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDD87606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08663606A6B0;
+	Mon,  7 Dec 2026 14:58:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NV8Nv5oL
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so1473549a12.0
-        for <linux-renesas-soc@vger.kernel.org>; Mon, 07 Dec 2026 06:54:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796655248; x=1797260048; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MGbkEmV8Me2tWRIjdZhiKKA5t6DT3kXCDuJkjTzul6I=;
-        b=NV8Nv5oLDKxaODRKzm8yO5yXkPXE5NHr/LvUmBj49bL7UplrFI74TPn7Bc2HkOo8Zj
-         d/xdM7I+bqtMYWUeCeuZMXS0Prsuw06D9z7f0U9cUeV/YD1yjK2SdpRR/bA/J+N4PisL
-         reIa/68Q2nnDPcmD7M+2tE00lmvZf6a2l6V5uZcpin5YE5Tlsp9KWQa08g3WU3/VjW/A
-         5LwccxiwvLtnQEBc6rx/g2wxqNi+kogIzdzV+nBWDNRtnCgLBALWoO8KIaMNHQTP27av
-         J2lG+GYVroQxEUUwHq3PXH+pHpjyvHJHKo6GooNIDfrg08xDJv1b4WFRuM+r7g17dY3C
-         Ziwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796655248; x=1797260048;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MGbkEmV8Me2tWRIjdZhiKKA5t6DT3kXCDuJkjTzul6I=;
-        b=xmAMG27xxLS8/KIX65ZUf8y20QNeuBJUqkLFssoJJ0lSicyiujJYfDZa47YUnETyNR
-         mWMpr/Dst6vZr6dm+ztTZsrZY9pvm+c6q8e06iSMZ84AYGt73I++IKRlFWbAelNzFsvy
-         irgCO30k6T/+8JPUTnznhUB4nJE596Z40j44IAvL6Agf+Ts56X6LtIC3nSuwCeLG7/ai
-         9HIUY+XuG5eHI184pW5nsXFwVrRnPbm3MF08t6J47igk0oO6tgFe9PCCEkBJ8ockG2XY
-         ejI0r+9Hmlq4kLp0/9CmO5y69oNyvyDs9d01s9gZQH8Rf4UKCsXa2j3vKGeiv85bBRlG
-         TOaw==
-X-Forwarded-Encrypted: i=1; AL+hErFgu4KWnzKzjz4TGkBtsraPKrl56wuuTJPbkoZ2e0UmkKPM3Nd7xwH9WkdZ5dYgYpfN/DVUXQug8p/GRJpM0+T6LA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE2o4q0D5iwkQKg+XEy+6J3gLzCBdz4qF4GbSL+Gjszdwu9API6
-	I1nJeRghKiDVoJIdfrCOz4xT5Jnu3frRIO9j+5FJpcKu/iJC08UHQpi9+QCnCDof/aE=
-X-Gm-Gg: AZFdTZfV6QPOJewskK/dv4vRWGF7icaIOPSoc373jNIbH5eIxHG8hVgbZQaV4D8/KDW
-	tdvxCyIBydaY/5t/DN8OlF+RnS9IOa3TzTGozxpr9e1rR9S9h0ZWATR58pJfVtrMqBLa/ejy8NF
-	XJjcJucWlO2I0cPeH59G7Wt75BFc/HtvAQisLbqqUVNvjkGfhp31e5J+jSzNe2LKpTijHOk4dNi
-	SQaytThx3E9fRTA3UL81/EXg4LrFj92NdsEk8rLaXpjbpMmKYfVJSC7Cf0xTNVLHZCA2IJOedUl
-	l7bJNYTPyR1MUAfRvYn2324q/Vgj6YyNIkdalXXmX93ruwmofz23PBiDRfQ9c7MF+vzAYJ3nDnK
-	OH2WzEdPEJAm4e7mFye3egF72zRmsut6BvXdooJ+gG/Rww92ZmaNAngTi+2WW+hnVLYPr51Z3Mm
-	l13H4QyMfTFm/kx1yvu8RB2++EjKrYLxeQ8w1wN7bifZQ+xgXettJ+NYZBhSc5IOdk/pgtisA5e
-	/7MJUFRloY+P48J09jbTonbzROJsikDhmvkwvbbr3X0v/0wiX4InH8S9Yem78yGvvHeXdCVAreA
-	JKFQ3SRCyGtQsKE=
-X-Received: by 2002:a17:90b:4a8b:b0:3a8:7096:9b48 with SMTP id 98e67ed59e1d1-3b5e054f18cmr9454526a91.1.1796655248140;
-        Mon, 07 Dec 2026 06:54:08 -0800 (PST)
-Received: from dell ([58.246.183.50])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc54888sm17191353a91.11.2026.12.07.06.54.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:54:07 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Biju Das <biju.das.jz@bp.renesas.com>,
-	Jacopo Mondi <jacopo@jmondi.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EYPWVJgU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63A091F00A15;
+	Mon,  7 Dec 2026 14:58:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796655520;
+	bh=jD7dsJwO0AYeWEFb7Y1zU7tkr65pgP6am0GDEF3ujYE=;
+	h=From:To:Cc:Subject:Date;
+	b=EYPWVJgUjrmeFOubzGXOY4UxU8RUH0lXBP9uyasxup9pTduqDaw0tWjjLDseDtzQv
+	 X7Tdrl2atadCBd5TDikt4JSpeEY5QQ1JjCQyfLRxk/vKjy06eVnqUy8t7Y6uGQ8dgb
+	 p0UwegKNB1AfToTnicSX8x4H+F9F8SFoMgwrfFabD8iiuC6BZBByJEmc6lzNzVsTGr
+	 XNACxUH9MTaoDDNw7XJFpyFGroKFeXZmhz2e75m5PPfDjquVhqWm/GwA5oOQaVsgrw
+	 AntZ0GvyHgK+JuWYybjow5yIspv5fau4jv2IddaOZ8mPkGzz0aabhuxFpayG/iv7Tp
+	 b+U1gMwEXvvcA==
+From: Geert Uytterhoeven <geert@kernel.org>
+To: soc@lists.linux.dev,
+	soc <soc@kernel.org>
+Cc: Magnus Damm <magnus.damm@gmail.com>,
+	linux-arm-kernel@lists.infradead.org,
 	linux-renesas-soc@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] media: renesas: ceu: fix IRQ use-after-free in ceu_probe() and ceu_remove()
-Date: Mon,  7 Dec 2026 22:53:48 +0800
-Message-ID: <20261207145348.3562640-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <TYYPR01MB6603F6A201A4A5311F26A77986572@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-References: <TYYPR01MB6603F6A201A4A5311F26A77986572@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Subject: [GIT PULL 0/2] Renesas SoC updates for v7.5 (take two)
+Date: Mon,  7 Dec 2026 15:58:30 +0100
+Message-ID: <cover.1796654055.git.geert+renesas@glider.be>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -102,35 +61,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Biju,
+From: Geert Uytterhoeven <geert+renesas@glider.be>
 
-On Mon, 7 Dec 2026 09:19:24 +0000, Biju Das wrote:
-> The issue you reported is on probe failure. Is it possible to trigger
-> an IRQ in probe() unless the bootloader is configured for enabling ceu.
->
-> Is it possible for you detect this in probe() bootloader is configured
-> for enabling ceu and adjust the code accordingly?
+	Hi SoC folks,
 
-You're right that on a normal cold boot, CEU won't raise an IRQ during
-ceu_probe() unless the bootloader left it enabled (or a spurious IRQ
-occurs).
+This is my second pull request for the inclusion of Renesas SoC updates
+for v7.5.
 
-Checking CEU registers in ceu_probe() doesn't look safe here because the
-CEU clock/power domain isn't enabled during probe (ceu_runtime_resume()
-also dereferences ceudev->sd, which is NULL until ceu_notify_complete()),
-and I don't have CEU hardware to test register access in probe.
+It consists of two parts:
 
-The underlying bug is the lifetime mismatch between devm_request_irq()
-and manually freed ceudev, which also affects ceu_remove() regardless of
-the bootloader: video_unregister_device() can free ceudev via
-ceu_vdev_release() before devres_release_all() frees the IRQ. Using
-request_irq()/free_irq() fixes both paths without touching hardware in
-probe.
+  [GIT PULL 1/2] Renesas driver updates for v7.5
 
-Also, moving request_irq() after "ceudev->irq_mask = ceu_data->irq_mask;"
-(right before v4l2_async_nf_register()) would avoid requesting the IRQ on
-most probe error paths and ensure irq_mask is initialized first. Would
-you prefer a v2 with that?
+    - Instantiate the power sequencer auxiliary device on RZ/V2H and RZ/V2N,
+    - Miscellaneous fixes and improvements.
 
-Regards,
-Yuansheng
+  [GIT PULL 2/2] Renesas DTS updates for v7.5 (take two)
+
+    - Prepare gPTP support for the R-Car V4H SoC,
+    - Add Input Video Control (IVC) and Arm Mali-C55 Image Signal
+      Processor (ISP) support for the RZ/V2H SoC and the RZ/V2H EVK and
+      Kakip boards,
+    - Add thermal (TSU), USB2.0, SD, eMMC, SDHI, and ADV7535 DSI-to-HDMI
+      and ITE6263 LVDS-to-HDMI overlay support for the RZ/G3L SoC and its
+      SMARC development board,
+    - Add ADC support for the RZ/V2H and RZ/N2H SoCs and their EVK boards,
+    - Add GPIO support for the R-Car X5H SoC,
+    - Miscellaneous fixes and improvements.
+
+Note that the second PR includes DT binding definition updates for the
+R-Car X5H SoC, which are shared by the clock subsystem and DT source
+files.
+
+Thanks for pulling!
+
+Gr{oetje,eeting}s,
+
+						Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+							    -- Linus Torvalds
