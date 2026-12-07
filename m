@@ -1,54 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796646176;
-	b=Vp/l7FfpKC3jDwGBUPsZRcoIY7crHqLtrsYKkOhtDgPPgXzezN780IjjU3w9god15Ekf
-	 Q0EDf7tJ11yu5fnxinDK9D5cEfY/Veow2DVaCzFzvVXQEufwYzQu0DB4/69u9oHYDqzRD
-	 oBJb7Z5oi8EO2a5aNc0J2d/tupntEwEj9RjhCYdOKr02IwdSfoEwJ3/D6+nSDaz/9mj7P
-	 NXVfF5h9vfRE9LLWFlwgh7jGtUMjgw7HtO5cHVsba+iPJcoTMXDRT0PRzEvgfRsvkZBL1
-	 cbegpmfGIiEj9wWKB4gJtdtS2IHQAYOY4xYSsP87JMZEvvUt/qnndik1pBc2pqF/Ctg==
+	t=1796647159;
+	b=xCzXutlfqwHvedeDpZHLpK2/LCg5uCQt1sO3mfj1OUTpSR6vp5RGP6KQeqct4nhNUCZg
+	 SSjajPu+t6nLBx7u4hyLH8fZgHHN7oU2RIkYzkgqpbpfcRF7GgNw2OmwC6IcR7sGaqimA
+	 7bSdbM9bkqebvAbCDbu4+MlDWFf9yRMafa0LOKqxq3JwMrXLPIPsz8Wmn9XLsQ4nLT2NR
+	 a/QDZFG85eqxu8BD7Imtg9e1ffMVFhVGJoPku7/on/mt3EdbSQV9hbI4wa/mqw868/LAr
+	 N0sFvC2iXN/IgeUBZUAdAECEwF1tKCpKZria0pf8+NbGY1BbCpaz5Hw0Xq1xFzHfNVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796646176;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rDWme+dEKiGRvdttNDyTWrqBeuOjV4nNr0xy8Mvi9DA=;
-	b=jfwoWNl5QmcyfZIpt0beAirpf6J8oZirosYDH2qS+/FWo3Y5ZRIQl/R2Jmc3Ke6sBPrL
-	 hsxdW7qNDq2MZ90aWwOGwNHA9mvY9IEofenuxpFs0gQbOxzG+zDkOyJwD7/7T6wKE/vWG
-	 H2Dje8HWoMzaXu2gzxuk0w759HohXooNEre3LZ8CKTxiK1KupQrH+l9M/nDsni16ST4RH
-	 pBGdy8LmcVk/pbtFp2nmd/940hJPMhxUiBIHbzwHAHuiRdCpTQ4JiUJhHDfqxQx8h7kb5
-	 h8nHCStQIpdYdQl+aJ/wd+ST6CIfNkXSC04Cn/f9NAi4NKpkEFXBy5TrupjWdKs514w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647159;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=9DCmqca0bf6Y9VqTHwmJXNW+VQO57jnTJ7FPIbi8O28=;
+	b=pKsXhLBSZz40Wwzwt2m4BQlxUWWOl6FHv+Jp+iGbD83E6xc93mbNhiMBhtSA0bD5Phma
+	 An//jTH/3qAaznPN9FTdiJa6CkPpmOUUpyjfOGd1LJ5hkRARFDpHy0FkxtuqyYxcNDBmF
+	 2Fiv+YZBFlXa8QPSPLaaD8lAKxFa12W6UHh0t2HyQziG9JmGagOZvUOt/QJLCAMepbJfK
+	 hnDFWKCXCO5WiJpOAHANiv3GXhTfvvK04GhCW89yC85g09ZW+hAsZr3RUIXwCoWzJWPvM
+	 oz5whQTEKYH84HFIsK3g4cyv3SpVI6/GLOG0UXh3sDcvQYSyjlZsT4H36Aauz10zqeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ub0JIGZB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KzJjC2eS;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF5AC606A685;
-	Mon,  7 Dec 2026 12:22:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A431606A31D;
+	Mon,  7 Dec 2026 12:39:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A431606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ub0JIGZB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04F541F00A12;
-	Mon,  7 Dec 2026 12:22:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796646176;
-	bh=rDWme+dEKiGRvdttNDyTWrqBeuOjV4nNr0xy8Mvi9DA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ub0JIGZB6YUqFbHUoLPKoB+R5X/TQOLaiJkXEPwQfQJN5TJaHfJmF/v31VDgZmbGr
-	 HQV9MjNAHxRRt4zc0NLO6SFl8EfRQ6kbrd+9pxh8Gv+q29zAdCiEd03bIeoHiukhHt
-	 jHcbaZv+8mn9yu2wmeTGy9fGfNa7wg5uXrQxrPus=
-Date: Mon, 7 Dec 2026 21:22:54 +0900
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Cc: au.dang.jx@renesas.com, biju.das.jz@bp.renesas.com,
-	geert+renesas@glider.be, jirislaby@kernel.org,
-	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	prabhakar.mahadev-lad.rj@bp.renesas.com, stable@vger.kernel.org,
-	thierry.bultel.yh@bp.renesas.com, wsa+renesas@sang-engineering.com
-Subject: Re: [PATCH v3 0/4] Fix transmit handling on SCI/RSCI ports
-Message-ID: <2026120723-womanless-preorder-da29@gregkh>
-References: <20261026-g2ul_sci-v3-0-b3097163edd5@bp.renesas.com>
- <20261207121639.20449-1-diogo.ivo.sx@renesas.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KzJjC2eS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796647158; x=1828183158;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=/ENG5EMS7ScU37u+JgjuxahGyYy0bIT78pfVgfgeBvw=;
+  b=KzJjC2eS1ygLtfPmFwql++i/pZ6zi5OrDZ2auYO6TqePwQ2vZT6fthdW
+   OI8pceR1jSY3iws4utQGMRASjr6V8Ba7pijpg3RCNRYckuwS3BX8GjLLu
+   LmK5VVqhR2QpmiL6i2/i7mjKtz4D++5bcuTKXERiGd5DJsLU0ScFBW04E
+   jwPxs0Fab4a7TDJafJYPRuR4vwiY+ajNJlNbsQFlOq+9BUJSxUDD2kb6x
+   d7LTaS7G6SNdjNfrKeok8b6jABKtSOsXK3Yhk46i4sz4VfF1OLQCjb1MO
+   BOwNx7DjoohttG1qOv94ztGCfkP/LffPEW4rwQN9srEkHVy1Upd6wfyZg
+   A==;
+X-CSE-ConnectionGUID: LkXXpbMTQEq6Y837fE6/pg==
+X-CSE-MsgGUID: Zs3K20T/SHafnuJ5aQEJ1Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="179323"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="179323"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:39:17 -0800
+X-CSE-ConnectionGUID: 2hFcY1GnQ3aj9n7W3rZUvw==
+X-CSE-MsgGUID: nsIYHkmHQMy06rCa1LZg8Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="15217712"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 04:39:15 -0800
+Date: Mon, 7 Dec 2026 14:39:12 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+Cc: chris.brandt@renesas.com, andi.shyti@kernel.org,
+	wsa+renesas@sang-engineering.com, claudiu.beznea.uj@bp.renesas.com,
+	prabhakar.mahadev-lad.rj@bp.renesas.com, andy@kernel.org,
+	geert+renesas@glider.be, fabrizio.castro.jz@renesas.com,
+	linux-renesas-soc@vger.kernel.org, linux-i2c@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] i2c: riic: Wait for bus free after bus recovery
+Message-ID: <axao8LGgawn81VcM@ashevche-desk.local>
+References: <20261207122016.153186-1-ramesh.shanmugasundaram.vt@renesas.com>
+ <20261207122016.153186-3-ramesh.shanmugasundaram.vt@renesas.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -60,48 +84,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207121639.20449-1-diogo.ivo.sx@renesas.com>
+In-Reply-To: <20261207122016.153186-3-ramesh.shanmugasundaram.vt@renesas.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 07, 2026 at 12:16:39PM +0000, Diogo Ivo wrote:
-> Hi Greg,
+On Mon, Dec 07, 2026 at 12:20:16PM +0000, Ramesh Shanmugasundaram wrote:
+> riic_bus_barrier() returns as soon as i2c_recover_bus() succeeds, and
+> riic_xfer() then sets ICCR2.ST right away. The recovery ends with a
+> STOP condition, but the controller clears ICCR2.BBSY only after the bus
+> free time has passed since that STOP. The hardware manual says ST must
+> be set only when BBSY is 0, otherwise arbitration may be lost.
 > 
-> > Hi All,
+> This is what happens after a recovery from a slave holding SDA low. ST
+> is set while BBSY is still 1, the controller loses arbitration
+> (ICSR2.AL set), drops the start request and BBSY stays set even though
+> the bus is idle. As the arbitration lost interrupt is not enabled, the
+> transfer just times out with -ETIMEDOUT. Every following transfer sees
+> BBSY set, runs the recovery again and hits the same problem, so the bus
+> stays unusable until the controller is reset.
 > 
-> > This series fixes several transmit problems on the SCI (PORT_SCI) and
-> > RSCI ports of the sh-sci driver, seen on Renesas RZ SoCs:
-> > 
-> >  - Patch 1 removes the code that disables TE at the end of a
-> >    transmission on SCI, which the hardware manual does not describe.
-> >  - Patch 2 stops the TEI handler from turning the transmitter off
-> >    while the xmit kfifo still holds data, which could stall or lose
-> >    output. It also covers the TE handling that patch 1 no longer does
-> >    in sci_transmit_chars().
-> >  - Patch 3 skips the software clear of the TDxE flag on SCI, since
-> >    hardware clears it on a TDR write and the extra clear caused a
-> >    spurious TXI and a duplicated last character.
-> >  - Patch 4 forces a TE toggle when restoring SCSCR in the console
-> >    write path on SCI, so the TXI that restarts an interrupted drain is
-> >    generated. Without it the RZ/G2UL console can hang during boot.
-> > 
-> > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
-> 
-> I saw that you applied this series to tty-next. However, there is an updated
-> version of it which can be found here [1]. You may have missed it because the
-> updated series does not strictly contain the patches in this v3, but rather
-> adds 3 more with more fixes found in the meantime. This is relevant because
-> in the updated series [2] we address Sashiko's comments on Patch 2 of this series,
-> both here and in v4 [3], which were found to be relevant and eliminate bugs
-> that this version of Patch 2 still has. The updated version of the patch is
-> here [4].
-> 
-> So my question here is what is your preferred approach to solve this? Are
-> you keen on replacing Patch 2 in tty-next with the updated version found
-> in [1]?
+> Move the BBSY poll into a helper, riic_wait_bus_free(), and use it both
+> before the transfer and after a successful recovery. Return -EBUSY if
+> the bus does not become free, as described in
+> Documentation/i2c/fault-codes.rst.
 
-I can't replace any patch as I can't rewrite history.  So either I
-revert these, and apply something else, or you send a fixup patch?  Your
-choice.
+...
 
-thanks,
+> +		/*
+> +		 * BBSY is still set, so the bus is in use. Report -EBUSY
+> +		 * rather than -ETIMEDOUT, see i2c/fault-codes.rst.
 
-greg k-h
+Thanks, but please refer from / of the source tree
+
+		 * rather than -ETIMEDOUT, see Documentation/i2c/fault-codes.rst.
+
+> +		 */
+
+No need to resend just for this, Andi/Wolfram might tweak this whilst applying.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
