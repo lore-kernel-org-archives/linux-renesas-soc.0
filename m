@@ -1,97 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796648998;
-	b=Uocj13ukb/qHS7iiChaa2OWETrzQymBqkZew8ULhpT1zbcWIkAvU+3BgRi9ygr9p42JR
-	 3Ffahxi9CJD47ZEpYPwa/zqPxwJurRc/HFwA00ZCnwHJMqdfu135uX/bYcVjYnhn+CUc2
-	 UpFhVQX92lxXRwzVU6IQNtAsaF9zwWHoTNRxx7/yZ9wPoEJY4QNopoHFc+WTLcmzOpxHC
-	 Mr48ONLt9XC7Q9yYxy1btf0SGWnt/3iobBYgJEbrjXja8MarvIRcvo4Z3tKdzhLDWV6Q9
-	 0NfvPz/yDo7k3DiQygKU8xvnRjSFeIJOO/oJ6+OC+ZekAp9JZC5o/qarhDmz5vU/h4Q==
+	t=1796650680;
+	b=APJjnFp4Wc1b7DVHOuTZGmDRtQsP5Vq+gqGIaxKj+u8+uk2PcwlOPPMYJvJR+ceVnwtK
+	 u0qgPLD5bdD9U0BOjDXuyQeBR4T8XOJXkqJpbzNciuYKh+5mHuHnZ5h4sHCZyCtXSKeCr
+	 VPi7bMZxbdm6F0KnrV7lbpScqYpyMFk9/OL51IfalJUbOFZ5fVFEBbO0yP2X50JaOfMAS
+	 7RC1cyMgwml6ueBAymeOHlpFtNrzSiybJTgsfpa6fRKt7N4HxHHfgjUf2GJFmO7qYG3aN
+	 wcn49UVqWo+I4qLp5CIbp++H2k2jHFfzz+JJz5sBQoQBrDAbbDYmUZiAArhBh33JPOg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650680;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qBgJiJh214SlIWm53n5Oj3uE5r0j7gXV0gTWroS2nzk=;
-	b=T1kGSKz7wNSgvN41Uwc7DYsckUfKItmvazt1Y8GS3aMU0y16/13A2xcFh9lc7S5PekRa
-	 7URfYud7gvGLZwsDax+ul/mHVvQVmExhJ31+IqAuhMIrThloraP4TgLuCx6SRDDp4URI2
-	 +QuXVAFofvA4yLZKW0zTUtPxx4/FgrsWB0FJdGZ7AgGl5TOzdpHwKPQUuPYV758mCQnFI
-	 LFt6mIlO3dROObgLeRAIJ15aISsQMsV6YBUy1Cqv5xaoJhsANghTh006Q+ql2GlOO8oDm
-	 6q/yhs34P40CLSarFiPcrci5iYimy8EKJ/s2Ub1s6S0QvRjeRi8LrjpliRpB6q2XC7w==
+	bh=w9eSsPKlpzvhfBrFouDDs6lws7Heurv+rpanGlnz4cw=;
+	b=SjDM5tj1lI+/Vkdm3xwzuJVS8d4UsCfpKWDVXrAM4zpmp9TpwMiu7kXWkI+I7ClSX4j/
+	 RmoCg8ArOWI2Kc8j7Xbui1KsEFz2GOJJf8bnCzLyA1Gy1EKef/ISniWo3V/goxQAn7YbW
+	 XC6XKtH/OCJSfapSPZu7MgI3Vp6o66LVVUcBhfqVuwo/7W7AuQvZOHP0uUuKfcu0uE+B7
+	 4fYwiDvHfdPYdAWx17EC5hKUi9knK9qO/fTrAM5jc6xaz204N6GElxHGsVX5BQRVj4QQY
+	 UXSFieaozvhoqfUpmfQuGeXHiMVzJGkHFTQYRsFOJ7/ub7wAc6yyghu4nP+mxPGt4Tg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=bcFKgIXJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gScJJcV6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BEF606A684
-	for <linux-renesas-soc@vger.kernel.org>; Mon,  7 Dec 2026 13:09:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11BEF606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCAFE606A31F
+	for <linux-renesas-soc@vger.kernel.org>; Mon,  7 Dec 2026 13:37:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCAFE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=bcFKgIXJ
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b4d543b6b6so17782767b3.3
-        for <linux-renesas-soc@vger.kernel.org>; Mon, 07 Dec 2026 05:09:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796648997; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gScJJcV6
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso4444656a12.2
+        for <linux-renesas-soc@vger.kernel.org>; Mon, 07 Dec 2026 05:37:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796650678; cv=none;
         d=google.com; s=arc-20260327;
-        b=sNkyIpcgLONinoU1aPtkRXL/AcWlKM46Q8qJv+OQf8QBspj+U4MbimwTaQzx5nKdNA
-         2BRaprv3wBeBQ+x1RAleSwezf4nqS5iLa+WtMDPaP0nJZp/FnOiPgdaEsGJab1zuSgsL
-         pHAeuaR2haGdyy0FgfAqE1NqI756Nsh43w4TuPzQ86pMOhXgAFZ0xCXMzUTb3Yu/ESaQ
-         HSAFz0piFoKglTF+PaDx5eS5nRvFwgLipNqFBXb7Xbp3IH/iahkxvqt9rJ/HBDExCWev
-         Avg3skMHVYUP+3UpqooR61A2uQcAyW/bN6iaCNB1795CvhBa8D4uuBANYlpyS/mjJbqh
-         LFtA==
+        b=F4eoWi/v9YL0w8MIDX443cN/ygpbhhwlBX02uZs6RkJIl80OLyQ0eRqGvQaqFQiYUQ
+         kmjzIgJt3bjsGNquo1ue5qBPP2HCQqAEu9d+i2J73W/8O4gHzaU9EVglRniBBpCH7wzd
+         T7S6GOv2cD9EwLmpLBOmM30i9lZxxKC8dunMFyrKKOIoXF5jUeqeZeh2UUK2Mv7FmAgY
+         PAx8w3GAV61DcYGPMv7DwPZkhbecJLsVaFgvNv8oV3RoEOkFQ4a558tzZ7dMnj6x1CVX
+         4mffrZEVzNlc7sJ2tKgBUHSwnLKWEsMV9v5ResvXExVvC0kvRwbQY9aYr0NCHLbyyjBB
+         8GuA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=qBgJiJh214SlIWm53n5Oj3uE5r0j7gXV0gTWroS2nzk=;
-        fh=+y54e2XZvW5uv/ynF8DjOvbAYhmPMSuwl5aJcUnTdTA=;
-        b=FRGjK8B/7MSSkA70u8E4YepkL2GRAvpl8yMprhp/rk8x0yyzoAfMuCSlyo+3/VTRLq
-         tYOkyCC5u7z58JopX6ctFjvsiejeeWqd4T43VGDOjdrextnADx3SOIfMXnNkmPFcsxXd
-         MKBvO7UGvW/XLSdHhimmJVwMNHpiFFzkQqrBBz2Sf38pzyX8qCfdAoVA8TkMvuXDIaVI
-         FaQOaSLO7/cP5ar82Lorv1OTRsXfrNTeMV6b8iWzlfSvJqCtOoTPLU9pjy8rXjPYOF9y
-         PixZUIQJjxABB9aybWPo6SN4VhaWM/WJQMExHJAsWBT19qR0Y7VIVAAfS+ZfrtZdWOv8
-         fylA==;
+        bh=w9eSsPKlpzvhfBrFouDDs6lws7Heurv+rpanGlnz4cw=;
+        fh=B7ksD9Ywa2Q1vRGm5Wi29EeLZ7eUpDSKL1iMoC6+F/w=;
+        b=Y0UNLOEbbBUN0X6U/Wap/Z3s1Kh+RNu3YYjo6LwKeQDWjbhPSZw/5n2R9jhG8RRCyJ
+         uVdSj/rKTJp5A5vNL5NkIz07vrKYk9E8Ig3aPOgS6z2G3ZOY6darHrRS8+JTj4JpN91y
+         0h005iQ3+jmE88j3AGPQ0GnQWVsy0Q1RNY66Jq0EQJCa+PkeVWRAD58Bc71WiYDG9KUT
+         9dd6yjv2vyA99bxK0hh2GLSC+p15y/jBz7Lc742McaFoWcJ4iMcDD1JiQMlvlh8ywY1S
+         o0/P3FkxskRVl/06zKzo5xYcPBd4tN7tRXMWH/E8KRhqbfh4XsIa5faq1AoHvZVl1kCs
+         H17g==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796648997; x=1797253797; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796650678; x=1797255478; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qBgJiJh214SlIWm53n5Oj3uE5r0j7gXV0gTWroS2nzk=;
-        b=bcFKgIXJ+U/4ONXdjMGsh0FcmYrCBakhPEcvgYG6BglRrsg2Cr64GleK5J9he6bnWZ
-         xaFEA088mLMgZhP9BzpgGqsOwp2JehNpUPhgqR9njMUBXz8ozFzT5AWM0BzVTtefHbsf
-         f5OLyr9dSIxLPQXYrNPFTjBYV3T4VEWPMAiTw=
+        bh=w9eSsPKlpzvhfBrFouDDs6lws7Heurv+rpanGlnz4cw=;
+        b=gScJJcV6uao5rvqZIoKjc8Gu6gDbCx637BiivTOLDNq2T2RwEGiLCjEfmbEUiSqSXR
+         qUGr6UsyIna9fQ55DYianho7Ju5nE5CA+Vt4f0CU0fKI3iThVygW14idRlA0v4dGf7KO
+         kxY6sNkGPBPmPZg8CSAnvwU+OKmr4Y4wxGMWNgZvIAv0TigUQH5TFdbK8m1eEm6t9xb6
+         1Lhh3kmLqPvcuzobLmHu0gpfI40Lnh66LcPdGJpM38He/CpkYUhkq/FJPM9y/zKwgQGa
+         yDZ67fR8UhEd6deEd0+k5X9uxNOpauxfzm4BScejTwlv/e8Kj2M1EsC6zG22qt9xM2pF
+         Woqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796648997; x=1797253797;
+        d=1e100.net; s=20260707; t=1796650678; x=1797255478;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qBgJiJh214SlIWm53n5Oj3uE5r0j7gXV0gTWroS2nzk=;
-        b=YKwbdFolVhfZdkVCZpbgBMEBlO8LylWwaQgTQVK/SfIRLzi3tV0ensQ9QsRJlxxKtf
-         at++px0HRFtvbpgOsWHuLqcB9989Mo2VCOVbhT3zJ9wvAwQLEXjZvfQ2G79q9GdBEUqD
-         WmzNQW0XQWE58pZ20M0Nm55WDRipD8A0F287/4pN8nN3G2zj9LX7X5Go/fd5mzije2pb
-         x/atoKkGGma2SY54G/4J39v9XIEhcZc16BhVZ8PxfPWCNL3T9hAtJBVlYnkUsSrpJ+qq
-         91O+vcLt6FnysGYM4sWH3kRyXd8cZI8PUvz7O42j6gajeAE0fgd67H57g9h8xdAKfnI9
-         S+Iw==
-X-Forwarded-Encrypted: i=1; AL+hErGoPMCTcsF7G2mFX5Q+IyJ9bQL3pvuFZ+SRykAaux/LSIEkxZ9z1UV4zWsz0/i1AkBFy8nyjrnHyA+WcYzc6bEErg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF7Z5LOCdlbil2jJcf4bM6uRfSBVK3ntOC/S5emgjH9rshGS5ad
-	VmhWR3aXMNmw3UmvXKoH7PoNMgYgKR2sW9OaieJfyK3rDSBWXW/SYXvr180Dwy8uDb3GbSKAXp9
-	UoopU26uIYSc8B6lNrhiMNMs4M3QeShLsLki5bJPn
-X-Gm-Gg: AZFdTZeoxXH15G2M/7+QHMVqyGso5DKzi00cCcNcpGrvDVAKlY2AeXS0juIADw7FqX6
-	+TQp+qBCWuQdPx2C4oRSnnGMDzHZ80ILY1jGmkNIIq7LBKR4sClyCEHJ00Z7WmYnMoxUcQBmESA
-	HNKRkjjqyvHgjSZrgrfk/xTVBl4+kxFfzvGm0USACvxe84YNpJ+ki1voowCnSWLJ+GYhm5jYxw8
-	XCEqif93cqEAMcZ/GtlJnIPeGVs7vcB7x+UujznTRd+mNLd8NUMjY2+ZJVeCwfQG0VrSGKmDTa9
-	YlbeL/IZVzT0Uqwf1xcMbdyK7mB7gKmfKP4n2ovM6UgAXPHh/ygh5UlVzuVJuydmZvdLhqyrQWA
-	DgPvLbvLNk7utueV8ouytXOzHmi+cC3p53o8Ll8G9sMpl9o/W2Ro79gHhYkQ=
-X-Received: by 2002:a05:690c:6b0b:b0:8ab:40c4:ed5 with SMTP id
- 00721157ae682-8b660deb3e3mr37184927b3.111.1796648997158; Mon, 07 Dec 2026
- 05:09:57 -0800 (PST)
+        bh=w9eSsPKlpzvhfBrFouDDs6lws7Heurv+rpanGlnz4cw=;
+        b=f38XgFWjn9mgKU1MZDCO+mETMh2U29l1rigcm2eiaiDZm4pwMrPiV/4Ww7dADDm7CD
+         lllnmyxO8sRAWqkjYk7lDYMmhxj5diBSIRhi3f/2ZG6FhCY2hZCGsc7Cw7kNj0fd/BbR
+         2NlW21YKwHBeDshXyRapZl3lSOKW8kxip7WXYAi2APyZ1FfaJOQz8myubDVaTUy0Mq5f
+         00vTs9ipmUTyRUvfMDtKIQfSQ0GZ/FZkujt1+mJl5BACFK5k5tgEQ1e2c4XDrF4waRpw
+         t0wUOdhWMR2+SNA7fpbGCBWXIEoMmxjv/iMpfRGoEaeewgCWl0L7RRZFUmKLqBxC/9Ru
+         5oCg==
+X-Forwarded-Encrypted: i=1; AL+hErGrgyFJr1PEmSHXtlUGxv2Ja0e16Knb1MFcWF95g8i9oxKcu2Il8yLIMJRBFN/z4S4qBc1NJkN53va6TjXIU1PDvQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPccCvSS+rl62Bna6rjSkfejQceHnJrZeeqBf/cAXZ4hBdYgVp
+	h2uclPrcnnQhwLhdaJIB4SPd3tIDQ+7xlX6i3vlXV3Qww/yr6pmvy5sVUmPwdotMZ62cYPJN8VX
+	yWN1X2rELNSFDkdzvlm7ONzMAVTdRtetBkeFm0uE=
+X-Gm-Gg: AZFdTZf8V/f0XdXlVbrsR4hzW2vL9u20UUHL9gKTuqG3gXjy/pgCrDIb1JjBMBhTOMz
+	WUXSKpaG/TbSX3wz1AMaoQHMw95thPuRbIOYmDmHuzgbHjAFOWLUdu80Va0pyUbI6DSIW3iDrzy
+	Jrga3JHUKEV00sY8qQ1k7eEIE2S1oDzUpSx9l+lYLMdvKh/FXnA3tBTMOsVMXeqxq74XqsXQUpt
+	VkCsCmbn1aZEQU2YG5wvulctN7+r4s8UM63aylosZuIn3b7agJp09sdBEIDo4qAUt+dWzemFzUL
+	5EFS9KzDL0yuIoprBf7Yi6AwSpdzGs0M0WDb3CQhtGujE0qQUIzMtySIzMt54rXblwxiv/1pVFA
+	XpYKbai/8JTZaO4v2CpCt3QTVRkfcaV8O+lsJzlT5E4AGvQObxevJiWja6koNIfivXnMoEaSikZ
+	Y4VxdvnBLiDu/NwhkVPGvDuDyEupzAgEK1UdubTWYjMTezZAoLASP03wKC8P1lapARPcOaAktON
+	BkeRZ2wSvpqAxLpIiXs
+X-Received: by 2002:a05:6402:1f13:b0:6ba:37ab:bbea with SMTP id
+ 4fb4d7f45d1cf-6bcc1f2a622mr5758666a12.18.1796650678119; Mon, 07 Dec 2026
+ 05:37:58 -0800 (PST)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -101,59 +106,86 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126081155.501493-1-wenst@chromium.org> <20261126081155.501493-2-wenst@chromium.org>
- <CA+V-a8tqzDTbMu5375vub=DBHmpJWW2TvUGKfsuPf_gjpSuC=w@mail.gmail.com>
- <awgoaQTep07E_w6i@shikoro> <awhNqrbdy_pJ9r0T@ashevche-desk.local> <ujnzfnj666gkvu6zdpsqt7qovc65fnthxirlykeinjcgy6islj@ya35vuxrl4cp>
-In-Reply-To: <ujnzfnj666gkvu6zdpsqt7qovc65fnthxirlykeinjcgy6islj@ya35vuxrl4cp>
-From: Chen-Yu Tsai <wenst@chromium.org>
-Date: Mon, 7 Dec 2026 22:09:45 +0900
-X-Gm-Features: Aa3M54qhHjN2xJYxExT_5e_wx2X9_RL-O-7k6eGucJdkm_x1Jn9Xh-KSTUYqP0k
-Message-ID: <CAGXv+5HXS17bhQ5Jv5Bu7ctqYSETiZcq0vdGDewmDWgDxoka-A@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] power: sequencing: Allow desc=NULL in
- enable/disable stub functions
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, 
-	Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	"Lad, Prabhakar" <prabhakar.csengg@gmail.com>, 
-	Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>, 
-	Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
-	=?UTF-8?B?TnVubyBTw6E=?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, linux-pm@vger.kernel.org, linux-iio@vger.kernel.org, 
-	linux-renesas-soc@vger.kernel.org, 
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Biju Das <biju.das.jz@bp.renesas.com>
+References: <20261207122016.153186-1-ramesh.shanmugasundaram.vt@renesas.com> <20261207122016.153186-2-ramesh.shanmugasundaram.vt@renesas.com>
+In-Reply-To: <20261207122016.153186-2-ramesh.shanmugasundaram.vt@renesas.com>
+From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
+Date: Mon, 7 Dec 2026 13:37:32 +0000
+X-Gm-Features: Aa3M54oGr9iYH4UCX6S-xyNNTDPvfU5ji5LIH7wumbgJnds744MCX3HR7NyYjb0
+Message-ID: <CA+V-a8vKxfXZKF7SZJJNjQss9mEYzErsMw14taVHFCxFa9kKcw@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] i2c: riic: Fix the bus busy poll timeout units
+To: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
+Cc: chris.brandt@renesas.com, andi.shyti@kernel.org, 
+	wsa+renesas@sang-engineering.com, claudiu.beznea.uj@bp.renesas.com, 
+	prabhakar.mahadev-lad.rj@bp.renesas.com, andy@kernel.org, 
+	andriy.shevchenko@intel.com, geert+renesas@glider.be, 
+	fabrizio.castro.jz@renesas.com, linux-renesas-soc@vger.kernel.org, 
+	linux-i2c@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 27, 2026 at 12:33=E2=80=AFAM Bartosz Golaszewski <brgl@kernel.o=
-rg> wrote:
+On Mon, Dec 7, 2026 at 12:20=E2=80=AFPM Ramesh Shanmugasundaram
+<ramesh.shanmugasundaram.vt@renesas.com> wrote:
 >
-> On Thu, Nov 26, 2026 at 05:18:02PM +0200, Andy Shevchenko wrote:
-> > On Thu, Nov 26, 2026 at 01:39:09PM +0100, Wolfram Sang wrote:
-> >
-> > ...
-> >
-> > > > >  static inline int pwrseq_enable(struct pwrseq_desc *desc)
-> > > > >  {
-> > > > > +       if (!desc)
-> > > > > +               return 0;
-> > > > > +
-> > > > >         return -ENOSYS;
-> > >
-> > > Bike-shedding alert: What about the ternary operator? It is nicely
-> > > concise here:
-> > >
-> > >     return desc ? -ENOSYS : 0;
-> >
-> > In long term this may grow to something else and ternary would be harde=
-r
-> > to read. (Gave a comment with my true love to ternary and Elvis in part=
-icular.)
-> >
+> The I2C adapter stores its timeout in jiffies, but readb_poll_timeout()
+> expects microseconds. At HZ=3D250, the default one-second timeout is
+> interpreted as 250 microseconds. If another master is using the bus, or
+> a slave is still holding SDA low and is about to release it, the driver
+> gives up waiting too early and starts a bus recovery it does not need.
 >
-> I prefer an explicit early return.
+> Convert the adapter timeout to microseconds before polling BBSY. With
+> the default timeout, the poll can now wait up to one second before
+> attempting recovery, including when the bus is genuinely stuck.
+>
+> As the poll can now run for up to one second, raise the poll interval
+> from 10 to 100 microseconds, as i2c-rzv2m does. The flag is checked
+> before the first sleep, so a free bus sees no extra delay.
+>
+> Fixes: b31addf2a08b ("i2c: riic: Add `riic_bus_barrier()` to check bus av=
+ailability")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesa=
+s.com>
+> ---
+>  drivers/i2c/busses/i2c-riic.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
+>
+Reviewed-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-So I guess this is ready for you to pick?
+Cheers,
+Prabhakar
 
-
-ChenYu
+> diff --git a/drivers/i2c/busses/i2c-riic.c b/drivers/i2c/busses/i2c-riic.=
+c
+> index 26b9d608fa28..aa5092d10ac1 100644
+> --- a/drivers/i2c/busses/i2c-riic.c
+> +++ b/drivers/i2c/busses/i2c-riic.c
+> @@ -42,6 +42,7 @@
+>  #include <linux/interrupt.h>
+>  #include <linux/io.h>
+>  #include <linux/iopoll.h>
+> +#include <linux/jiffies.h>
+>  #include <linux/module.h>
+>  #include <linux/of.h>
+>  #include <linux/platform_device.h>
+> @@ -153,8 +154,9 @@ static int riic_bus_barrier(struct riic_dev *riic)
+>          * The SDA line can still be low even when BBSY =3D 0. Therefore,=
+ after checking
+>          * the BBSY flag, also verify that the SDA and SCL lines are not =
+being held low.
+>          */
+> -       ret =3D readb_poll_timeout(riic->base + riic->info->regs[RIIC_ICC=
+R2], val,
+> -                                !(val & ICCR2_BBSY), 10, riic->adapter.t=
+imeout);
+> +       ret =3D readb_poll_timeout(riic->base + riic->info->regs[RIIC_ICC=
+R2],
+> +                                val, !(val & ICCR2_BBSY),
+> +                                100, jiffies_to_usecs(riic->adapter.time=
+out));
+>         if (ret)
+>                 return i2c_recover_bus(&riic->adapter);
+>
+> --
+> 2.53.0
+>
+>
