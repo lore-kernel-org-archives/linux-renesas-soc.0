@@ -1,55 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666621;
-	b=cz2l2UFXg9gZnNouq83fNPB+e7iC2qi7W0VKLHcMNxbqWG1TX3JGyq8bijEipNmoKyZ8
-	 8zs8vPtFBCCvYXvKwKXM3fThWHgWfUpnd29OVfjC4kwv9W6PHXyGmG1dNUfmCLksgsy0Y
-	 MY/g5nOXzVpOSV1M0FtBb9GsThRXBqBlA8pzd6C/zRVpwRL6PlEQAOFqRffj7CSV2Cijq
-	 V3o+WIKW1gxASbTgSvIGkN13DqsCcXRsCWewXf7tP+tZuVG5o9laLzcTN4A2bw1ySZ57m
-	 dG4erIeG766RE7VXd/MI/cErZmDhSt9C9UKOOEqYogw7+Pm/VYYZA1W147qTbbJZ2kw==
+	t=1796667308;
+	b=BBdaAHJ4Iwlem0xXakhunlh0FDHgSAxaPMntoxtqG+yOXNDLRkzZ9ZM3cpK29fseIAqu
+	 490OiFNz13kgwhqiJnBDepUfcGJq3NFSQhsL6JqhI1pu41sSZdr7SYwH8VTCLQggnKCC+
+	 euwYufnZqvOc3vNreFjYB7o8d1kohak1HDKwpbfywu7WO473ga6CKfWzHS3WT3PqdhrIY
+	 oST4Z8yT611DVVJfcjSYJN2jxI+i9Gq9/wvoXOODen9F8ROwvlLw32NKcnzAwfd5KT0Pw
+	 5H1UeqfkulYFenniF2gViFb07+YivBUunPDDAGbh1XMU0l+QpTKY1E600arBU6HBR4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666621;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ewQxtwtNNjvylc4wzdy1JJQkZhNRHCWPhd7IogfZmJc=;
-	b=VRozgTkV7IPaZz9VMJcJhBe65EZKR2PofDMtBXoT/OkgBVCpkYOVk07YcAQbH0MA23xn
-	 ZO/oWqIqN82hYVMbd8tXANhYt14nAuBqXpqnpRdGksy0o5XGaEQL5SXRwUWyY9wy3QxQ7
-	 JYZKsafX7RlgSP3lNqjCSFC4Nkr3j+8wlHVCqZe7u4JlMBoY+JIH+TLvAuRD7wV7sRZ+w
-	 cUXzuFMGeN5TbWn00Dd+Op1ThePN2FxnIEp00cPHnf+Y1AYnQgMEya5LqoNdvZd2iNnyn
-	 2luBueTgrdSs0R7qCPF0xommslPXzQa/Y7Ccrg2h5nGFydVCWlJSyBo6olVRc2BTg9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796667308;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=OxwwvMH5pconr/0JwZabKuJQNtSs2mDkRObtpyiPIgc=;
+	b=LT9L7pW9/cmKCCO2IEU05cQZ9B6TLfaKvQrs1VnbswV5kIsehxLPpuw8JMfPBajjSsif
+	 0DWpBGUK1maxboRYRgqxC8LdQISpjqSAebkj43UhBcy+bBxnpUM/HK/Ei8XHvbXwlJVd6
+	 fugHGELMIVWzMrtmeDf8/NKvyWRzNi5tEVgk4EEF71tM25BfWpSdD/3bBwYXpYW6eMIj0
+	 J8ltcWsqrLkMwf8qrRA3uAVes41ircvRfj87qXjfa8ufS6KATfusJLhaXSytrT7RZEl4K
+	 7POaDi5YmS6rQGZBRZ7QYIhe11sAp3i11KdzGwe92prbrnUFOExrC+zHilt9xHfSq8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ahn2luVn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=efo+aHV7;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0d+cYQJN;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0751A606A338;
-	Mon,  7 Dec 2026 18:03:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB8A8606A333
+	for <linux-renesas-soc@vger.kernel.org>; Mon,  7 Dec 2026 18:15:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB8A8606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ahn2luVn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96BFD1F0093B;
-	Mon,  7 Dec 2026 18:03:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666620;
-	bh=ewQxtwtNNjvylc4wzdy1JJQkZhNRHCWPhd7IogfZmJc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ahn2luVnJw7Pbdch++YOvQD17YZertzPKyfw2x5RfvRe6JpKNYLRuxK00v4sx15mn
-	 F7uRKwRS0J/8Suz4iLtI7mtqLoA/ZA18CcraOvfRfxwL+T7Ndx+aCczC32rnpTBRXp
-	 1GkXSyo4DZGiOYkOxZfpVmRWB336md670ikKiAvmgnnHQLSoX4IrEmcs2PX3vKsydM
-	 55H3LEUGxux3iAvA3iqhAEY5Klz/es6yHhSwoycYoqI2QSew6ctc9Qpgx7Dsuh7T7j
-	 fFLptXcRODVbKP0vfCZcp7uH8cO7QOpc7+MNo9DCe3G9JsXArIB0nxD728QKUJS+wG
-	 jJ6G0gOdNs0+A==
-Date: Mon, 7 Dec 2026 12:03:39 -0600
-From: Rob Herring <robh@kernel.org>
-To: Geert Uytterhoeven <geert@kernel.org>
-Cc: soc@lists.linux.dev, Magnus Damm <magnus.damm@gmail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-renesas-soc@vger.kernel.org,
-	Geert Uytterhoeven <geert+renesas@glider.be>
-Subject: Re: [GIT PULL 2/2] Renesas DTS updates for v7.5 (take two)
-Message-ID: <20261207180339.GA1439594-robh@kernel.org>
-References: <cover.1796654055.git.geert+renesas@glider.be>
- <cover.1796654059.git.geert+renesas@glider.be>
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=efo+aHV7;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0d+cYQJN
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.phl.internal (Postfix) with ESMTP id 38C30EC047B
+	for <linux-renesas-soc@vger.kernel.org>; Mon,  7 Dec 2026 13:15:06 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-06.internal (MEProxy); Mon, 07 Dec 2026 13:15:06 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm3; t=1796667306; x=1796753706; bh=Ox
+	wwvMH5pconr/0JwZabKuJQNtSs2mDkRObtpyiPIgc=; b=efo+aHV7BFFPx1WvrD
+	m6uYQB43LU7vDuiiUjNW93+lK7ySbJoW10pIfGPdpkIJ2Nm08Z6hSm3eYVlq30eE
+	AJhDGYwpcPjzNA3mPBDrtNpkrb1CftsjJz8XhwddpicNYmdNZOboCqEFBJ1lUYIf
+	9LjzEgL6200B3Jn9giHhbcs/ATCSNtFZqTtc8n1vIxdnaTvklFvuG5/qQJVD4Mit
+	yCCnULGPjYZgmLdJxe50Hl8MKixV+UCEIPVlU5VKnMl49Gpf6xb/2zg9CW4wYbMb
+	YS/q0OD2SmAzsXIT4lIwRTNvyKv+65wfgBmpwb557TTrbh07pHPtluhKr8wEygsb
+	TT4w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1796667306; x=1796753706; bh=OxwwvMH5pconr/0JwZabKuJQNtSs
+	2mDkRObtpyiPIgc=; b=0d+cYQJN7PGQNOfl4WiNzXBaP0w2D0sA8S3Ly2NIoP04
+	7Td81iXC5cBjaguzX6aY38nlJd7LkoaveAnRdq2WcHMbV7ETzELgtOJ5GtmBruCI
+	zLBnbbeGzVUolPF5qAVSEcZkTjkGe1kFmwqZGvh0E/xMDXPiKx/GZEVXZD/mfBz8
+	Jb8k4U8Oi1LAW1GBzkLSDg90pAKGWybA8Ozztkq9gk6x/E7ijOYSR3HjIvh+X0/F
+	hou9MT8/e6wAN98uv8DaUrxdyHUzGTAO64KWd5clvEugWxTVyJhOJhhmgKC456Ba
+	tScE1+ZwupxMxCyvDg3j6eicmwZFSQ1EUQ+dy6dt5Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796667306; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:x1TZCJW9DbvthFDSpIzONyR9hkWD4iAAjkoWJnvAt/RQhtr
+	+N+6iHNMT65rmvfK0Wv6/csEAErkFxWBhENh0AdeImE5D+5r9hDli9/waiEhnV3Z
+	nuEk73sYM7b//Bl3/nxBtbgyo9FwTf2pFcY/mldwui20UjO/WHE1lK5oq4P+pFAC
+	uMskG9AI1LfmdsNMa1N9P5QSQoJNwSlbLrui2PW12eovTQuNxpR2UmzVDBeDrxTo
+	sGJ3N8DiWBjHl23gmpkww3L0O5PcBLpTO8Lz8/MDyY31hXQXNsdPKIFApkAIVMYb
+	3SQKjnCPGauHxr+PK34a6LWXxoflbsMCBgzvDnA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:AP4IGQW2GcBFt7DAQVGjjx4T9C75szrMCtOJAOpGTaQ=:48Jq04K7DB//jK79qb1Lz7tKaxnc/eBy7jiQ1aaOkeA=;
+X-ME-Sender: <xms:qfcWa8qh8-m_LRTaJ45gMjI4Gr8tYCQXQ683zc1IT3cEWh4Pzowzog>
+    <xme:qfcWa-pcB7Oc90dLXDObqfxPV31ORy0NihIE2XBLEooemdS1BDxGPB2Z-ZeFj-yuT
+    IBg-SIxX-fETBHwEjFXQrjSKUv0o3WvKFsKxCXh_tnFn4cPM1V4dSo>
+X-ME-Received: <xmr:qfcWazYcGO5wjo2bOaF41UBLZySv-VX9PaY8CoFSx2dVF6MDl9O3FmOFcwneXV_9jbcsMqsa0rtC909PzIxzVjBdiJu2MeQ>
+X-ME-Proxy-Cause: dmFkZTFxLlrzgLI6MWSH2sIKR2CwfZaMA/gj85gsboFE7o1eMd/zHRx1wQRmzKkqDxeFZA
+    Ax2N8M/9awaxW+MX/ghozk2XexG3Mkt2kVxtjsvWPRFJAJ6nkU/5sz33cnN97Xotl0HWn8
+    kjsrAeOuYgyjX9nU5LhC2GwbXa0K0C8sJqSqhEdo+xFehvwfSQbyErQteb8woqj4wGPfAJ
+    hVPGFpe9IjPik8wodBRa81lQpTrETG0IKWwf062h2tRHmaiXzmWDQlAHuE422lzoaJOjKK
+    eliRiAojUUUqs4YcrXIAtFPYk4Bte9NOmHXBKY8NRRz3lnncKiR4Ghk3kKfmjXcq+pqJUf
+    MfxZPOEJDAs9hy7yg1k5NGCPUNj20FLOfCPHyU8Ym75pRN1oEzjJcab9xTZCJmuJ5tFDqL
+    XFBnvIKZt/HYztv2JPDSChr5RKEraxifwYZnDVHKbFJfWTIwbH+tbyp+/wofDSiASsejMG
+    BHfnU+VCkBVnRGBeah5+OCT23i8wuKBw25f07N0P6H/cojFWUxBu5oH09U8m5RO5NV+etU
+    mqAaTkg7hPME/6zztnDWpEvPxroeg9MMvQ/LSyp14uVxwcYqrLDmHvmkCtJTakZWuNoXsv
+    O5DMG1p4MRKZqEw9JfIyqlTYyoSdSocgR+qBLQBaDQ6LA8hOH0es0rGsJtZg
+X-ME-Proxy: <xmx:qfcWa09nGBJfmpqqTmJVLqQ18zEHx4GYHjlAN8NRBIrHH0REC15HHA>
+    <xmx:qfcWa5nLJucH6ORLfQOuxTzLIXG_BFcjGN6PCkPszD1xfHl-Eh8Z9w>
+    <xmx:qfcWa5zbCLMW6cuSzWmzAmn2m-ifaSoIdSlEkwTXXCbtmAdjVjGovg>
+    <xmx:qfcWaz7ZY2309d-0M-nQrOg_oEUno-_aNpwICmGuRdHBdeKRZnMCEw>
+    <xmx:qvcWa15KSvPsHIb0CmOCzqPCuwP0wOPQhXd7JnWQimFm1M05KjZtLLEl>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 7 Dec 2026 13:15:04 -0500 (EST)
+From: =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
+Date: Mon, 07 Dec 2026 19:14:48 +0100
+Subject: [PATCH] media: rcar-csi2: Stop CSI-2 Rx after Tx
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -59,100 +118,79 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796654059.git.geert+renesas@glider.be>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261207-csi-stop-v1-1-1c43ffa7c612@ragnatech.se>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrE1Ci4WriIXWlLHQpoNIxN0Vy
+ y/537tAKDIJtNkFkQ4W9mtCmWdg52GdCHlMBlWoplRFjVYYZfMBHWljnR5cpQ2kPERyfH5XXf9
+ bdrOQ3d493PcDU2DiPGwAAAA=
+X-Change-ID: 20261205-csi-stop-fe3bcf3af43b
+To: =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>
+Cc: linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1400;
+ i=niklas.soderlund+renesas@ragnatech.se; h=from:subject:message-id;
+ bh=48Jq04K7DB//jK79qb1Lz7tKaxnc/eBy7jiQ1aaOkeA=;
+ b=owEBbQKS/ZANAwAKAQm0/3kE+U0kAcsmYgBrFvehTajYZn1vgPOH01mhmt+JecqARt28a9NbN
+ ZtOqDOAEkuJAjMEAAEKAB0WIQRwy9J0OLNPX3a0+3gJtP95BPlNJAUCaxb3oQAKCRAJtP95BPlN
+ JLUJD/9a+OjxnZBw5omp/fsW0pWFdjiXlXiJnF4uzPCwgNy0dddjkShkScDUuuq9bJHzQQ4aT4j
+ jMts+IGaaEu+ScPIGL/IAnJb96cBD8rkF5LNvkAoEpI/dlG/CyI+mv6ce5qmifC33FcxCOpjKlb
+ KlC+rERIwzBeDszgnwEpKb3LuT3x8LHVjJKnWrrQqVvO7iDP1VGbIjpyirQGQa+OtqyFpqTizD/
+ SjMvcVnS/3uasJ3duNrDj/NhoBpAQ+NzeiDisVQDnb18D9TEFt4FQQ9nmu+LON/4m1imQAn8LNF
+ Bf7X+l3XaTJQn8dAHH6klWXm+IeD93JVIlxmNUuZy5MM6FZ2jtOm/0OMQO62YPZ7F++kE0eVFKE
+ 9cRIF8Q2oEcZGqrKv3BsxQzS0Hy6c/dnsl8MH1ru+sYnIFHGajmZEa2xXNX24hN1lGT8Ya37Ds4
+ VR797V6GnsYQo9d1qAZIN/kyAfpRDJEFEMO11KSHsywx7flkF4ekKqMSnSvKwF9mK3W+ZlPmqti
+ 2AkB9HlZSgxuuwvPZGXYy05K2/92rNE9dBOr9LXbq09vvOVz8jcRWQbiFS3Y8S2aDWVZ/7Ykzte
+ o/SQhzTvhAxF9za8EiFmn6lwHl7j4KK3+fY5pyDWem0isZ4rcQLT3rGudRryjuxzgI7P65hXSvj
+ 1uZoOKQ+gcfqPUQ==
+X-Developer-Key: i=niklas.soderlund+renesas@ragnatech.se; a=openpgp;
+ fpr=9976695FE98693307BF360A2F1591ABD9588DA5F
 
-On Mon, Dec 07, 2026 at 03:58:32PM +0100, Geert Uytterhoeven wrote:
-> From: Geert Uytterhoeven <geert+renesas@glider.be>
-> 
-> The following changes since commit df85c8ee22391046200bb057c85717eb906e464a:
-> 
->   arm64: dts: renesas: rzg3s-smarc: Enable CAN-FD (2026-11-23 11:05:32 +0100)
-> 
-> are available in the Git repository at:
-> 
->   git://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-devel.git tags/renesas-dts-for-v7.5-tag2
-> 
-> for you to fetch changes up to 5eca4bca6022171c1e985373542996d17df498a6:
-> 
->   arm64: dts: renesas: r8a78000: Add GPIO controller nodes (2026-12-03 17:33:12 +0100)
-> 
-> ----------------------------------------------------------------
-> Renesas DTS updates for v7.5 (take two)
-> 
->   - Prepare gPTP support for the R-Car V4H SoC,
->   - Add Input Video Control (IVC) and Arm Mali-C55 Image Signal
->     Processor (ISP) support for the RZ/V2H SoC and the RZ/V2H EVK and
->     Kakip boards,
->   - Add thermal (TSU), USB2.0, SD, eMMC, SDHI, and ADV7535 DSI-to-HDMI
->     and ITE6263 LVDS-to-HDMI overlay support for the RZ/G3L SoC and its
->     SMARC development board,
->   - Add ADC support for the RZ/V2H and RZ/N2H SoCs and their EVK boards,
->   - Add GPIO support for the R-Car X5H SoC,
->   - Miscellaneous fixes and improvements.
-> 
-> Note that this includes DT binding definition updates for the R-Car X5H
-> SoC, which are shared by the clock subsystem and DT source files.
-> 
-> Thanks for pulling!
-> 
-> ----------------------------------------------------------------
-> Biju Das (9):
->       arm64: dts: renesas: r9a08g046: Enable TSU
->       arm64: dts: renesas: r9a08g046: Add USB2.0 host/phy device nodes
->       arm64: dts: renesas: r9a08g046: Add USB2.0 function device nodes
->       arm64: dts: renesas: r9a08g046l48-smarc: Enable USB2.0 support
->       arm64: dts: renesas: r9a08g046l48-smarc: Add overlay for ADV7535 DSI-to-HDMI
->       arm64: dts: renesas: r9a08g046l48-smarc: Add overlay for ITE6263 LVDS-to-HDMI
->       arm64: dts: renesas: r9a08g046: Add SDHI nodes for RZ/G3L SoC and SDHI1 pincontrol on SMARC EVK
->       arm64: dts: renesas: rzg3l-smarc-som: Enable SD/eMMC on SDHI0
->       arm64: dts: renesas: rzg3l-smarc-som: Enable SDHI2
-> 
-> Daniel Scally (3):
->       arm64: dts: renesas: r9a09g057: Add IVC and ISP nodes
->       arm64: dts: renesas: r9a09g057h44-rzv2h-evk: Add ISP and IVC nodes
->       arm64: dts: renesas: r9a09g057h48-kakip: Enable ISP and IVC nodes
-> 
-> Geert Uytterhoeven (7):
->       dt-bindings: clock: renesas,r8a78000-cpg: Add remaining PERW clocks
->       dt-bindings: clock: renesas,r8a78000-cpg: Add remaining RT clocks
->       dt-bindings: clock: renesas,r8a78000-cpg: Add all PERE clocks
->       dt-bindings: clock: renesas,r8a78000-cpg: Add all HSCN clocks
->       arm64: dts: renesas: r9a09g056: Move wdt1 node
->       arm64: dts: renesas: r9a09g057: Move wdt1 node
->       Merge tag 'renesas-r8a78000-dt-binding-defs-tag4' into renesas-dts-for-v7.5
-> 
-> Lad Prabhakar (10):
->       arm64: dts: renesas: r9a09g047: Drop GBETH filter properties
->       arm64: dts: renesas: r9a08g046: Drop GBETH filter properties
->       arm64: dts: renesas: r9a09g056: Drop GBETH filter properties
->       arm64: dts: renesas: r9a09g057: Drop GBETH filter properties
->       arm64: dts: renesas: r9a09g077: Drop GBETH filter properties
->       arm64: dts: renesas: r9a09g087: Drop GBETH filter properties
->       arm64: dts: renesas: r9a09g057: Add ADC node
->       arm64: dts: renesas: r9a09g056: Add ADC nodes
->       arm64: dts: renesas: r9a09g057h44-rzv2h-evk: Enable ADC
->       arm64: dts: renesas: r9a09g056n48-rzv2n-evk: Enable ADC
-> 
-> Marek Vasut (1):
->       arm64: dts: renesas: r8a78000: Add GPIO controller nodes
+When stopping the video stream the datasheet states the video source
+should be stopped before the CSI-2 receiver. Move the call to stop the
+CSI-2 receiver after v4l2_subdev_disable_streams() which stops the video
+source
 
-This adds warnings:
+Signed-off-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+---
+ drivers/media/platform/renesas/rcar-csi2.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-      1 gpio@c9b00910 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
-      1 gpio@c9b00110 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
-      1 gpio@c1081110 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
-      1 gpio@c1080910 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
-      1 gpio@c1080110 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
-      1 gpio@c0800910 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
-      1 gpio@c0800110 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
-      1 gpio@c0401910 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
-      1 gpio@c0401110 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
-      1 gpio@c0400910 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
-      1 gpio@c0400110 (renesas,gpio-r8a78000): "gpio-ranges" is a required property
+diff --git a/drivers/media/platform/renesas/rcar-csi2.c b/drivers/media/platform/renesas/rcar-csi2.c
+index 4851fe649d8a..a289b9e433e0 100644
+--- a/drivers/media/platform/renesas/rcar-csi2.c
++++ b/drivers/media/platform/renesas/rcar-csi2.c
+@@ -1940,14 +1940,14 @@ static int rcsi2_disable_streams(struct v4l2_subdev *sd,
+ 						       RCAR_CSI2_SINK,
+ 						       &source_streams_mask);
+ 
++	ret = v4l2_subdev_disable_streams(priv->remote, priv->remote_pad,
++					  sink_streams);
++	if (ret)
++		return ret;
++
+ 	if (priv->enabled_sink_streams_mask == sink_streams)
+ 		rcsi2_stop(priv);
+ 
+-	ret = v4l2_subdev_disable_streams(priv->remote, priv->remote_pad,
+-					  sink_streams);
+-	if (ret)
+-		return ret;
+-
+ 	priv->enabled_sink_streams_mask &= ~sink_streams;
+ 
+ 	return 0;
 
-Please adjust the binding or add "gpio-ranges". Clearly not required if 
-working.
+---
+base-commit: 52fec895d81d2b587f1b2c43e661509c1276096d
+change-id: 20261205-csi-stop-fe3bcf3af43b
 
-Rob
+Best regards,
+--  
+Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+
