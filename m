@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796737277;
-	b=xokG6MYpuAatOicNNOttnunwHArYXLhPKCzkwN3MXN2srPWBql2e+CW+kQcyayG7YvAL
-	 kSL9/Sb53uh5VLUnZTESdROakQkIRThIB8KaC+ouxQoiRiiTjdspl1xBaCB/6B5IsvhWf
-	 /iO7Z0D57D4bKGdJUMdWa2LMlO8rJLpLfbrKp8nIMcqfUUWroaS2ovXHbz9aGWJ52273u
-	 ou6x82/tazVQAgak/2KRzLfOVQuJd9t6mFYJQI1BRU/Q2WxBSbPjNKsBz9svNgIkO7OUD
-	 MjUC+a//ugaGb/Igggl3H/XsgmYBRMPYZd1+pCYcnBAJnPZARh0CJV1yiQwNzPsiEtw==
+	t=1796738628;
+	b=cBXanoGvpiNktJpuk+ur7bGKv0xe13El6kSR3h96QHbmen8LDsLx5wiTxR0+ZSBnRrM/
+	 t3VqxpgsrrdaQb7tMp61Z7tDGVNbhLm2gBXDLaIsq5dJ4HK5iB+pd25Om6HAqICRZ128c
+	 4cONYb5VBZPmQTbj0mWXqOLhD8mBdakplc6plNy02H5J0QwborGYoXD7zcu74RoG/PRC5
+	 e9ib2jbKVbg/T2nvJDIjnfJGvyEAHMBlfluFF/IsS7EQjjYahLK+IOKqwnqnYqogJlgS3
+	 FgwKv+HdyT/E+pfBN1Y7V5rwq6j+afpMoP7Mm53idnbxSZ6xSnxkN4Yx6raOEGCqu/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737277;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MWL0PihCronPluvG51BWn4vhoSLW0BTE8ogrfP5ciAE=;
-	b=HwIGnbD/1PQXXiZv8rd4wWKbYRZzSnrRi43oY5a759Uc2Crbr5LHUlmQSi5VJ0odfJtg
-	 c6AeeES8+kmcYBVOHLgu+IWkvdZajvVW0U7MIk0q2ehLzz3o6k/PiDWpBd1JUjXrr3A6l
-	 A6MVjC9vbFpGUMeHA2SspgfliSLYxvZ4vzHCcLeTJgwg3n+9Ju/37lqKl6kinEV4Deakd
-	 XCoiG0f1DuZhl3I1wT5/zV5ka6tZBovqefRF9XKw9PSJsFg6DgceCKkmv2Xpj9u+Wqnnp
-	 spYPONBCJxQMKghwWCNCPjLoCEiADx3KRQgQhWRtcEC9QjVesYTOxzLblDIdf1tb8CA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738628;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zkzI7E7dj55IaO6Ma4UDy9LWbS1kOSF3rW8XcREJMPM=;
+	b=T9ioJMoYHQs1m55xQD0ysT15O9JNB1OIsdkZe0cSoP/3vI81URLfVxg8m7qbUzLty55h
+	 WlHBuPQ1wN8YHWKF7XTus//1ckoQ/HeLKNq6sBjch24NBNL/tUYqJNe7cWdlG+VHT8/qC
+	 w+r4WlBiF6WOiGO4C+WlTQjfY+wXgolzeHGlJuhRp5SnMJz7mzSYrWYThwecG/ChYoChT
+	 SuBbDtYkChB0/EbhhlY73RklfJDM6GqU6pn7V31e/V7jX1sWPl6hfgB7h7/vo1zlLGBcB
+	 HfAzQ1b+lEkH3KSr/YNrP9eq6JtaKh0REepm+7DpzVUIpotRTOaIxMjihkIwVZpxaLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5Ia4TKh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7plzkyj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76705606A32D;
-	Tue,  8 Dec 2026 13:41:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FEA6606A31D;
+	Tue,  8 Dec 2026 14:03:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5Ia4TKh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED4F31F00A14;
-	Tue,  8 Dec 2026 13:41:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7plzkyj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD1C71F0092B;
+	Tue,  8 Dec 2026 14:03:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796737277;
-	bh=MWL0PihCronPluvG51BWn4vhoSLW0BTE8ogrfP5ciAE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R5Ia4TKhv6S6PChhn+xYsSOfIVs4BDCvwZLRKY/9h/PA40iaAKpwtl6dcg2aLhEt1
-	 NZt1RJe/fUWsqKF4vAkARoTuQjbNe4ahoHdanXn1pfJMq8x3iu1l0ylboJEO7WECHb
-	 7YZAAHdb1Gx+q/wbmdqU42ylvVI4G0iNtGe/B9cJYCOwaEkS9+FXQrXZqTMPx3slfj
-	 mIgzodD/uPwp9awF8UZYpwfBxFzIHfFV1Ybd4mvUDBjN5p1lAZzzgt5YoG/veV7Qu2
-	 3RW/q2HDzWaq8nEtqcPdXdvfU9NkRyCheDC9/Yug9AKlv4Kum0TjAyhe/6GyQEBPg9
-	 +8Qx8TAl6mD3Q==
+	s=k20260515; t=1796738628;
+	bh=zkzI7E7dj55IaO6Ma4UDy9LWbS1kOSF3rW8XcREJMPM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=j7plzkyj+52BBHgQEzJ9kmntWT7HzWnlQhVE1PCuCx5hCINDiFVHyoCTAWgtO0hP6
+	 SQKLfcNku5QwFJ/4kaSF9k+ToYow/JaNm5Qs4yThJ906FRdkP/MER4KvwvCW61Qdzl
+	 phucplek3adocifV5GNAyXZvLXkbJ3D9nkYuz2X1BndabQyBJWVgSgS0DKMKKKlZTd
+	 sAfDndIhjQFV4Xc34Dkj+R3TUqC/yMicrevvQwEL9lqXxlbELj2y1ZZJ/oU/i+rMjn
+	 jSWjK3cUhLes4b8Uv0eGETWfbOOQZlT0c3f/vhFyBTZ8YXoX2v7EsarAgECTRl9rzg
+	 Gm2PMHeLeSPhw==
+Date: Tue, 8 Dec 2026 14:03:42 +0000
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Josua Mayer <josua@solid-run.com>,
 	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	linux-renesas-soc@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 5/7] thermal/drivers/rcar: Free IRQs before cancelling delayed work on remove
-Date: Tue,  8 Dec 2026 13:39:06 +0000
-Message-ID: <20261208134006.225299-6-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261208134006.225299-1-lee@kernel.org>
-References: <20261208134006.225299-1-lee@kernel.org>
+	Phil Blundell <pb@handhelds.org>,
+	Samuel Ortiz <sameo@openedhand.com>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 12/13] mmc: renesas_sdhi: Fix SDIO manual tap correction
+ in SDR104 mode
+Message-ID: <20261208140342.GT12361@kernel.org>
+References: <20261123191703.179283-1-lee@kernel.org>
+ <20261123191703.179283-13-lee@kernel.org>
+ <axgBPsrL-DnP9gzt@shikoro>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -68,87 +64,45 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axgBPsrL-DnP9gzt@shikoro>
 
-rcar_thermal_probe() requests shared IRQs via devm_request_irq(), so
-rcar_thermal_irq() remains active during rcar_thermal_remove() until
-devres teardown runs after the remove callback returns.  Because
-rcar_thermal_irq() drops common->lock before queueing priv->work, an
-in-flight interrupt can re-queue the delayed work after
-cancel_delayed_work_sync() has returned, triggering a use-after-free
-after devres frees priv.
+On Tue, 08 Dec 2026, Wolfram Sang wrote:
 
-Record the requested IRQ numbers in struct rcar_thermal_common and
-explicitly release them with devm_free_irq() in rcar_thermal_remove()
-before cancelling delayed work, disabling hardware interrupts, and
-dropping runtime PM.
+> On Mon, Nov 23, 2026 at 07:15:56PM +0000, Lee Jones wrote:
+> > Commit 30fa7d53afd4 ("mmc: host: renesas_sdhi: Fix incorrect auto
+> > retuning for an SDIO card") switched SDIO cards from automatic to manual
+> > SCC tap correction so that DAT1 SDIO interrupts would not spuriously
+> > shift the sampling tap, but exposed two logic errors in the manual
+> > correction path:
+> 
+> These are two seperate issues in my book?
+> 
+> > 
+> > 1. renesas_sdhi_manual_correction() checks !priv->card_is_sdio instead
+> >    of priv->card_is_sdio before ignoring DAT1 mismatches, so the SDIO
+> >    DAT1 check never executes for SDIO cards.
+> 
+> Looks correct to me. But I wonder why this if-block returns false (no
+> retune) while the comment in renesas_sdhi_sdio_irq() says that it must
+> retune when an SDIO irq happens? Shouldn't it return true? Or is the
+> comment wrong?
+> 
+> > 2. renesas_sdhi_check_scc_error() already returns early when running in
+> >    4-tap HS400 mode, yet still passes the hs400_4taps quirk flag as
+> >    use_4tap to renesas_sdhi_manual_correction(), halving the 8-tap
+> >    SDR104 and HS200 tap index when writing SH_MOBILE_SDHI_SCC_TAPSET on
+> >    SoCs with hs400_4taps.
+> 
+> I need a break. I am currently confused why we even have
+> sdhi_quirks_4tap_nohs400() if 4taps are only for HS400. That doesn't
+> make sense so I am probably missing something I knew a few years ago.
+> I'll be back.
 
-Fixes: e0a5172e9eec ("thermal: rcar: add interrupt support")
-Closes: https://sashiko.dev/#/bug/linux-45588606-8892-47eb-8398-6b410ae17278
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Let me look into your review comments.
 
-v1 => v2:
- - Rebase onto thermal/linux-next (no functional change)
+Thanks Wolfram, I hope all is well with you.
 
- drivers/thermal/renesas/rcar_thermal.c | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
-index af6d09a75bb6..3e02b16084b4 100644
---- a/drivers/thermal/renesas/rcar_thermal.c
-+++ b/drivers/thermal/renesas/rcar_thermal.c
-@@ -39,11 +39,15 @@
- /* THSSR */
- #define CTEMP	0x3f
- 
-+#define RCAR_THERMAL_MAX_IRQS	2
-+
- struct rcar_thermal_common {
- 	void __iomem *base;
- 	struct device *dev;
- 	struct list_head head;
- 	spinlock_t lock;
-+	int irqs[RCAR_THERMAL_MAX_IRQS];
-+	unsigned int nirqs;
- };
- 
- struct rcar_thermal_chip {
-@@ -377,9 +381,15 @@ static void rcar_thermal_remove(struct platform_device *pdev)
- 	struct device *dev = &pdev->dev;
- 	struct rcar_thermal_priv *priv;
- 
--	rcar_thermal_for_each_priv(priv, common) {
-+	rcar_thermal_for_each_priv(priv, common)
- 		rcar_thermal_irq_disable(priv);
-+
-+	for (unsigned int i = 0; i < common->nirqs; i++)
-+		devm_free_irq(dev, common->irqs[i], common);
-+
-+	rcar_thermal_for_each_priv(priv, common) {
- 		cancel_delayed_work_sync(&priv->work);
-+		rcar_thermal_irq_disable(priv);
- 		if (priv->chip->use_of_thermal)
- 			thermal_remove_hwmon_sysfs(priv->zone);
- 		else
-@@ -444,10 +454,16 @@ static int rcar_thermal_probe(struct platform_device *pdev)
- 			idle = 0; /* polling delay is not needed */
- 		}
- 
-+		if (common->nirqs >= RCAR_THERMAL_MAX_IRQS) {
-+			ret = -EINVAL;
-+			goto error_unregister;
-+		}
-+
- 		ret = devm_request_irq(dev, irq, rcar_thermal_irq,
- 				       IRQF_SHARED, dev_name(dev), common);
- 		if (ret)
- 			goto error_unregister;
-+		common->irqs[common->nirqs++] = irq;
- 
- 		/* update ENR bits */
- 		if (chip->irq_per_ch)
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+Lee Jones
