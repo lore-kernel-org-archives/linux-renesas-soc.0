@@ -1,60 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738628;
-	b=cBXanoGvpiNktJpuk+ur7bGKv0xe13El6kSR3h96QHbmen8LDsLx5wiTxR0+ZSBnRrM/
-	 t3VqxpgsrrdaQb7tMp61Z7tDGVNbhLm2gBXDLaIsq5dJ4HK5iB+pd25Om6HAqICRZ128c
-	 4cONYb5VBZPmQTbj0mWXqOLhD8mBdakplc6plNy02H5J0QwborGYoXD7zcu74RoG/PRC5
-	 e9ib2jbKVbg/T2nvJDIjnfJGvyEAHMBlfluFF/IsS7EQjjYahLK+IOKqwnqnYqogJlgS3
-	 FgwKv+HdyT/E+pfBN1Y7V5rwq6j+afpMoP7Mm53idnbxSZ6xSnxkN4Yx6raOEGCqu/Q==
+	t=1796745816;
+	b=bEnzrd1+HPJp6dbHNWGqlX3PG8QNmvYzZd3k/VDm7HzREB0BLt/Q1I2mzHDQ9zr+G+gN
+	 kl03vKk1Z89gFz4K7V8jW0wL26lvTawy33y0/o0+r8txCBGxTLvgJJ3kP+q4QX7Dl4LxJ
+	 WEpH0GuZlitunR+wcszW3xHuiuGVVmWbL8lhYZuxevp48iC9PTeOY7H5a3Q51Xo5pm0k5
+	 BMHU7G9Lk9DBmahPa8BpsIbHS3Lg0vLxYV+bro83sgpochvn3Bdc3gVoQJ2dPZPXIHUh9
+	 p0o6+fNktsrsZFzz4KaLs9taXGhmSrjlv6YerQBwExHNj0g6J6w2sZ3nmu/2B1SMQ7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738628;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zkzI7E7dj55IaO6Ma4UDy9LWbS1kOSF3rW8XcREJMPM=;
-	b=T9ioJMoYHQs1m55xQD0ysT15O9JNB1OIsdkZe0cSoP/3vI81URLfVxg8m7qbUzLty55h
-	 WlHBuPQ1wN8YHWKF7XTus//1ckoQ/HeLKNq6sBjch24NBNL/tUYqJNe7cWdlG+VHT8/qC
-	 w+r4WlBiF6WOiGO4C+WlTQjfY+wXgolzeHGlJuhRp5SnMJz7mzSYrWYThwecG/ChYoChT
-	 SuBbDtYkChB0/EbhhlY73RklfJDM6GqU6pn7V31e/V7jX1sWPl6hfgB7h7/vo1zlLGBcB
-	 HfAzQ1b+lEkH3KSr/YNrP9eq6JtaKh0REepm+7DpzVUIpotRTOaIxMjihkIwVZpxaLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745816;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=PkaAIMIdjqM//DDlSva+6mB2JLBiHm7D8ktKnDAbUWc=;
+	b=09o4vLX54pvkIhELu2gENymuVJ7Q/KnPf8gHLmtgA/TI0axVWc2WnK9cGh3I/iu7Kv0e
+	 x1N+z7qy55yu6KUN2s97qFSAnA3AeJfzMNzeO6q3TyYLSNA5jFbYboTPFCM/Jg9RwwfBG
+	 s0gUwrl4PEikz46Y7C8sFmsI6CSV2nhC++fHjr8bRJUf3REJAGVzOEQWJWbLnqk2hAfQZ
+	 mQypI5HNARxTc7TsXW6L3BkCwn/NqHdglD+vJe7yKaQKmSRYuZROa7Or8LdidCVO7lTE0
+	 1bOtG6qHZUsvYc8+0U+Q6Ui6m+aWHVSOrLvfdBVJ/CkAbEIllqEGC3mjDJ5jWiYB2ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7plzkyj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KGm0l4Ab;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FEA6606A31D;
-	Tue,  8 Dec 2026 14:03:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D71606A338;
+	Tue,  8 Dec 2026 16:03:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02D71606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7plzkyj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD1C71F0092B;
-	Tue,  8 Dec 2026 14:03:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796738628;
-	bh=zkzI7E7dj55IaO6Ma4UDy9LWbS1kOSF3rW8XcREJMPM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=j7plzkyj+52BBHgQEzJ9kmntWT7HzWnlQhVE1PCuCx5hCINDiFVHyoCTAWgtO0hP6
-	 SQKLfcNku5QwFJ/4kaSF9k+ToYow/JaNm5Qs4yThJ906FRdkP/MER4KvwvCW61Qdzl
-	 phucplek3adocifV5GNAyXZvLXkbJ3D9nkYuz2X1BndabQyBJWVgSgS0DKMKKKlZTd
-	 sAfDndIhjQFV4Xc34Dkj+R3TUqC/yMicrevvQwEL9lqXxlbELj2y1ZZJ/oU/i+rMjn
-	 jSWjK3cUhLes4b8Uv0eGETWfbOOQZlT0c3f/vhFyBTZ8YXoX2v7EsarAgECTRl9rzg
-	 Gm2PMHeLeSPhw==
-Date: Tue, 8 Dec 2026 14:03:42 +0000
-From: Lee Jones <lee@kernel.org>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Josua Mayer <josua@solid-run.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Phil Blundell <pb@handhelds.org>,
-	Samuel Ortiz <sameo@openedhand.com>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 12/13] mmc: renesas_sdhi: Fix SDIO manual tap correction
- in SDR104 mode
-Message-ID: <20261208140342.GT12361@kernel.org>
-References: <20261123191703.179283-1-lee@kernel.org>
- <20261123191703.179283-13-lee@kernel.org>
- <axgBPsrL-DnP9gzt@shikoro>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=KGm0l4Ab
+Received: from smtpclient.apple (unknown [124.126.141.224])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 702e050aa;
+	Wed, 9 Dec 2026 00:03:31 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -63,46 +48,142 @@ List-Subscribe: <mailto:linux-renesas-soc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axgBPsrL-DnP9gzt@shikoro>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] media: rcar_jpu: set drvdata before video_register_device()
+Message-Id: <12C0CD25-A3FF-4640-B928-81B633EB607E@stu.pku.edu.cn>
+Date: Wed, 9 Dec 2026 00:03:21 +0800
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
+ Magnus Damm <magnus.damm@gmail.com>,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: Nikita Yushchenko <nikita.yoush@cogentembedded.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ linux-media@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa25665566603a1kunm47a163fe7d5b
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHh0ZVhoaQh9MS09MSE5IGFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSklNVUpPSlVJSU9ZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	JDQ0xVSktLVUtZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=KGm0l4AbUtYamaY+/bwixALevFlJs0DxqOAsseC1kLRrI79OU3e1bG88Pse9UXlGaowlyTG4tQcbYptFtR+vCSNY7GiPLER2CciTXroH4J6Oxv95YdSm+sRZ9LLKW9YeLq37SJHSCNaz974wYwukLJuPkHrSVFZv3FpQiuUTNsI=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=PkaAIMIdjqM//DDlSva+6mB2JLBiHm7D8ktKnDAbUWc=;
+	h=date:mime-version:subject:message-id:from;
 
-On Tue, 08 Dec 2026, Wolfram Sang wrote:
+jpu_probe() registers both video devices before it stores the driver
+data on either of them: video_register_device() for the encoder is at
+drivers/media/platform/renesas/rcar_jpu.c:1639 with video_set_drvdata()
+at :1645, and video_register_device() for the decoder is at :1658 with
+video_set_drvdata() at :1664 (master 292ac9b693fa).
 
-> On Mon, Nov 23, 2026 at 07:15:56PM +0000, Lee Jones wrote:
-> > Commit 30fa7d53afd4 ("mmc: host: renesas_sdhi: Fix incorrect auto
-> > retuning for an SDIO card") switched SDIO cards from automatic to manual
-> > SCC tap correction so that DAT1 SDIO interrupts would not spuriously
-> > shift the sampling tap, but exposed two logic errors in the manual
-> > correction path:
-> 
-> These are two seperate issues in my book?
-> 
-> > 
-> > 1. renesas_sdhi_manual_correction() checks !priv->card_is_sdio instead
-> >    of priv->card_is_sdio before ignoring DAT1 mismatches, so the SDIO
-> >    DAT1 check never executes for SDIO cards.
-> 
-> Looks correct to me. But I wonder why this if-block returns false (no
-> retune) while the comment in renesas_sdhi_sdio_irq() says that it must
-> retune when an SDIO irq happens? Shouldn't it return true? Or is the
-> comment wrong?
-> 
-> > 2. renesas_sdhi_check_scc_error() already returns early when running in
-> >    4-tap HS400 mode, yet still passes the hs400_4taps quirk flag as
-> >    use_4tap to renesas_sdhi_manual_correction(), halving the 8-tap
-> >    SDR104 and HS200 tap index when writing SH_MOBILE_SDHI_SCC_TAPSET on
-> >    SoCs with hs400_4taps.
-> 
-> I need a break. I am currently confused why we even have
-> sdhi_quirks_4tap_nohs400() if 4taps are only for HS400. That doesn't
-> make sense so I am probably missing something I knew a few years ago.
-> I'll be back.
+Once the encoder node is registered it can be opened and jpu_open() runs
+with video_drvdata(file) still NULL.  It stores that NULL in ctx->jpu
+(:1223) and passes jpu->m2m_dev to v4l2_m2m_ctx_init() (:1231), a read
+through the NULL pointer; mutex_lock_interruptible() (:1241) would fault
+on the same NULL further down.
 
-Let me look into your review comments.
+Trace from a v7.3 KASAN test kernel with an unmodified rcar_jpu module.
+The open() came from a second CPU while the probe thread was held for
+1.2 s right after __video_register_device() by a kretprobe test module:
 
-Thanks Wolfram, I hope all is well with you.
+ BUG: KASAN: null-ptr-deref in jpu_open+0x10d/0x320 [rcar_jpu]
+ Read of size 8 at addr 0000000000000eb0 by task sh/81
+ CPU: 1 UID: 0 PID: 81 Comm: sh Tainted: G           O        7.3.0 #1 =
+PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  jpu_open+0x10d/0x320 [rcar_jpu]
+  v4l2_open+0x11a/0x250
+  chrdev_open+0x159/0x370
+  do_dentry_open+0x253/0x850
+  vfs_open+0x5a/0x1b0
+  path_openat+0x96d/0xe40
+  do_file_open+0x17c/0x2a0
+  do_sys_openat2+0xbe/0x160
+  __x64_sys_openat+0xd0/0x140
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000eb0
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
--- 
-Lee Jones
+0xeb0 is the offset of m2m_dev in struct jpu; the faulting instruction
+is the load of jpu->m2m_dev for v4l2_m2m_ctx_init() at :1231.  On a
+kernel without KASAN the same read faults in jpu_open() and the opening
+task is killed by the Oops.
+
+Store the driver data on each video device right before it is
+registered, so that an open() always finds a set up jpu.  The rollback
+paths already unregister the devices in the right order; they need no
+other change.
+
+Fixes: 2c42cdbaec56 ("[media] V4L2: platform: Add Renesas R-Car JPEG =
+codec driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/media/platform/renesas/rcar_jpu.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+rcar_jpu module built from an unmodified v7.3 source: an open() of the
+video node from a second CPU while the probe thread was held for 1.2 s
+right after __video_register_device() by a kretprobe test module
+produced the report above in 3/3 runs.  With the same change applied --
+the negative-control module was built from a copy of the driver source
+in which the two video_set_drvdata() calls had been moved by hand, not
+from this patch file -- the same test gave no KASAN report or Oops in
+1/1 run; the open() reached the driver's normal paths and both nodes
+registered normally once the probe continued.  The probe order is the
+same on master 292ac9b693fa, where the patch applies, and checkpatch
+--strict is clean.
+
+A reproducer is available privately on request.
+
+diff --git a/drivers/media/platform/renesas/rcar_jpu.c =
+b/drivers/media/platform/renesas/rcar_jpu.c
+index 93d54325e420..e8df1376bfaf 100644
+--- a/drivers/media/platform/renesas/rcar_jpu.c
++++ b/drivers/media/platform/renesas/rcar_jpu.c
+@@ -1636,14 +1636,14 @@ static int jpu_probe(struct platform_device =
+*pdev)
+ 	jpu->vfd_encoder.device_caps	=3D V4L2_CAP_STREAMING |
+ 					  V4L2_CAP_VIDEO_M2M_MPLANE;
+=20
++	video_set_drvdata(&jpu->vfd_encoder, jpu);
++
+ 	ret =3D video_register_device(&jpu->vfd_encoder, VFL_TYPE_VIDEO, =
+-1);
+ 	if (ret) {
+ 		v4l2_err(&jpu->v4l2_dev, "Failed to register video =
+device\n");
+ 		goto m2m_init_rollback;
+ 	}
+=20
+-	video_set_drvdata(&jpu->vfd_encoder, jpu);
+-
+ 	strscpy(jpu->vfd_decoder.name, DRV_NAME, =
+sizeof(jpu->vfd_decoder.name));
+ 	jpu->vfd_decoder.fops		=3D &jpu_fops;
+ 	jpu->vfd_decoder.ioctl_ops	=3D &jpu_ioctl_ops;
+@@ -1655,13 +1655,13 @@ static int jpu_probe(struct platform_device =
+*pdev)
+ 	jpu->vfd_decoder.device_caps	=3D V4L2_CAP_STREAMING |
+ 					  V4L2_CAP_VIDEO_M2M_MPLANE;
+=20
++	video_set_drvdata(&jpu->vfd_decoder, jpu);
++
+ 	ret =3D video_register_device(&jpu->vfd_decoder, VFL_TYPE_VIDEO, =
+-1);
+ 	if (ret) {
+ 		v4l2_err(&jpu->v4l2_dev, "Failed to register video =
+device\n");
+ 		goto enc_vdev_register_rollback;
+ 	}
+-
+-	video_set_drvdata(&jpu->vfd_decoder, jpu);
+ 	platform_set_drvdata(pdev, jpu);
+=20
+ 	v4l2_info(&jpu->v4l2_dev, "encoder device registered as =
+/dev/video%d\n",
+
