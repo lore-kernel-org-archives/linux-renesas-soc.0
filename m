@@ -1,62 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796723838;
-	b=bc02cX+u8zambiIy1/pONhJYLYFu6zXflkIaB1DkPs+6tenSzPBak0JO6DEig31kGoZN
-	 1/kjpSQQPgR+TBHPra62wzccqr65rzWCnMVsNUqD3rBWFK6T5tPWI1YOVowOwUf+TFT7g
-	 9fj757Hb6YGuVpEczkTaSgIeUcAW5Kf3rZDMgowAs16Nyip2wFOvktf9Kc48NH0nLmG0W
-	 s16It5kayC+X3OPtjDfgrafD7WXVJV8IfvY251WTGPsNdlgvjrDA8BoM535CDLsOxB9wA
-	 AD7qNsT2qXubV2xL5sH7jWjzP1/ca7dZ4xDNerIBAgTExM1QKIcXVtFWHMqNtsJZjdQ==
+	t=1796724129;
+	b=id5aXP0UcuCAoFjrhmWzNHtiGqxZrbWd0X5dU4C+MdsEIAYKHI0co8ISyd1f+0kZluXR
+	 TJjxaiK9lJH2cvsRlfaOuGqO+WEVYol5A6+4V3O39xS4Kt1NM1NFYbc3NlAQSHxgUnSr6
+	 de7kOgM/Y1RxWXItuUeyDzjzxn+HvJEaVJjh3tQ8WolRtAWbzVUZshC8Rww3gF+pNMoPp
+	 mKN/rLqK/x85QN8wj9PHBc2W8ZRjh6iZ3j+5GGZwSNBUVgMhugmS6gHW1v/zHLTzUoPjy
+	 RZw9CI7oLY5biQJJcowFOegZ5ttHA83Yr0EhAHcFvFCil0qXXoh0xlBAyrw0voX40BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723838;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ZtdYvnFeFvXTGAQK61Aq5lRl6QZ2vyi2s6ggr41e3QU=;
-	b=1DjZmDiYds1qYRMUJcESuhYuBAUP6wtLX9tSVSzpZXq2n/1YW54ZtICwchUhYSpdnR+i
-	 sOaFG+m+YtqFRr9ZuJ724/fB2eVkJdD5oaVuKU+vAZli/BlXwCRfent12OXWz8if9ZykV
-	 I6F+vRNzlkKazPmQFqIbkueR/N1rMn4VTgG3A4fU2SMgEOtekLW6Cz9deaze3dQOOqaoT
-	 dRp4B0HU3mX5Brv3I3apkBHhhxtIp+c/6q6Jg4aHg1H1f85Dh/GlWcIGNvjX2EUwbvlyw
-	 lbkjegHV+k7KQDZr71dUIbkOLlBMKgr9R/nMUBeU6sVV8/X7byaA5oFH8WGEl64WHoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796724129;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FGzZTrbnM4Bku07dA7ishdsdxAawOct2uWyz/gjXGNs=;
+	b=mlWe+zEUbkMnmG6QO/q8KAoAG2unkWuJT54tHurkW9lbevx4We6Rfwbrrq9EFuXAzXhC
+	 6vXhQJS7KiFlyBeIKPeay1/TCHWTGnYUkKbnNwHZYzv5lIQuOz4uMN2Jd7NPnlj4oGfeB
+	 l00lB5paQdYBt8IImJj06oD4aRrtD0+tUCBXVsh/mz+gUMT1jfwLsRg4IIodTLrvOpwnv
+	 CEjbMIfGmgHEBmp8WaJ/k9fP62b/PLir7ICajpy6BhjpJNycFWitPL8I6pVHYNifGuURO
+	 Fn7V2vQw4Lb/nV1DoohLQJaOsNJxwarhBrbaPlEh8U8XNKj719IA/AEjcNYSszuj6Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Zb3P0CfN;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgdBOxrn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98792606A32F
-	for <linux-renesas-soc@vger.kernel.org>; Tue,  8 Dec 2026 09:57:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98792606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFD0A606A31D;
+	Tue,  8 Dec 2026 10:02:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Zb3P0CfN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=ZtdY
-	vnFeFvXTGAQK61Aq5lRl6QZ2vyi2s6ggr41e3QU=; b=Zb3P0CfNMONISvmIQoCo
-	Qqxm0hEiiTpMP80AN64f5iACsxpMoBHMnjUM/nOh1Gr3X1fD++lA5PyZtcOaJXdT
-	6rZ3tYs1iMhzBcRJBLcTfp2iByCBP2hrLRhjhzeJZYglo48sDk0RsT7EfZhusVi9
-	CM3gbc8DkjkqUTcQX8fA/+STriHoZJFnQWjy1z/RQorIjEC2C7M2zmsGXpG1GpLl
-	0b7vGdcdUWLQjp/MQaF2BRsqUzvRxQf+ESHXO/5sPqJ7dG5pgSXtx6zATEsWHdqJ
-	+4S0aZ+xCjK9J/FXMT0aCRON1jU8tXGjRa9Pu59K+yHiE9B3lxzKRHsQDnmYPErb
-	9g==
-Received: (qmail 2248530 invoked from network); 8 Dec 2026 10:57:14 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 8 Dec 2026 10:57:14 +0100
-X-UD-Smtp-Session: l3s3148p1@lQbfXRxiqIQujnsb
-Date: Tue, 8 Dec 2026 10:57:13 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Biju Das <biju.das.au@gmail.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
-Subject: Re: [PATCH v4 2/3] mmc: renesas_sdhi: Make HS400 OSEL bit
- configurable per SoC
-Message-ID: <axfUeREpKrNSWVAh@shikoro>
-References: <20261124-sdhi_hs400-v4-0-df452ccd9bca@bp.renesas.com>
- <20261124-sdhi_hs400-v4-2-df452ccd9bca@bp.renesas.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgdBOxrn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2CB91F00936;
+	Tue,  8 Dec 2026 10:01:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796724128;
+	bh=FGzZTrbnM4Bku07dA7ishdsdxAawOct2uWyz/gjXGNs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VgdBOxrnFHeHaZwZbfLgMbKP/lLS1o7FidM5qCgHPHiw0Q89EkSPO1KSv8Svs++eI
+	 58+lds1hTy3b3pbz8DKisiOhW+ilF9DAcLPfmonh71GklpvBDaOkVlxkSCc7qh8p6c
+	 sZIS9HwBKNiJAad2C+mPLCcqk7jz65R6UmEjUsIERtAE0qKd6FS3MKWQPtgK4IAa2g
+	 dciG25y1PV/l9yf39DtWn60vIxOWMp1OAUj2u9Ko3Vt9JhfAAC4P+dcJWR1k/iM9XL
+	 4u090cCAZVTixpXrqSNnaFbcIRnbkvNX6v/RWthWYR/zhGOm7ko7ZyGxBHDeLvNUKU
+	 Qjzal9JIXybYQ==
+Date: Tue, 8 Dec 2026 10:01:52 +0000
+From: Lee Jones <lee@kernel.org>
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>,
+	Michal Simek <michal.simek@amd.com>,
+	Saeed Nowshadi <saeed.nowshadi@amd.com>,
+	Tanmay Shah <tanmay.shah@amd.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+	Anup Patel <apatel@ventanamicro.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Caleb James DeLisle <cjd@cjdns.fr>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Herve Codina <herve.codina@bootlin.com>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Markus Stockhausen <markus.stockhausen@gmx.de>,
+	Sander Vanheule <sander@svanheule.net>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Christian Loehle <christian.loehle@arm.com>,
+	Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Mike Leach <mike.leach@arm.com>,
+	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
+	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@rivosinc.com>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Jens Wiklander <jenswi@kernel.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Zqiang <qiang.zhang@windriver.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>,
+	Mete Durlu <meted@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Palmer Dabbelt <palmer@rivosinc.com>,
+	linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+	coresight@lists.linaro.org, linux-leds@vger.kernel.org,
+	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
+	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
+	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
+	Saurabh Sengar <ssengar@linux.microsoft.com>,
+	Thara Gopinath <tgopinath@linux.microsoft.com>
+Subject: Re: [PATCH v2 10/15] leds/trigger/cpu, hotplug: Update name &
+ callbacks to match their hotplug states
+Message-ID: <20261208100152.GS12361@kernel.org>
+References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
+ <20261208-fix-cpuhp-state-names-v2-10-c358f263e6de@csail.mit.edu>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -66,132 +119,73 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="UwBfTQGPBUekB+y0"
-Content-Disposition: inline
-In-Reply-To: <20261124-sdhi_hs400-v4-2-df452ccd9bca@bp.renesas.com>
-
---UwBfTQGPBUekB+y0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261208-fix-cpuhp-state-names-v2-10-c358f263e6de@csail.mit.edu>
 
-On Tue, Nov 24, 2026 at 04:31:20PM +0000, Biju Das wrote:
-> From: Biju Das <biju.das.jz@bp.renesas.com>
->=20
-> RZ/G3L and R-Car both use SH_MOBILE_SDHI_SCC_TMPPORT2 but interpret
-> its bitfields differently. R-Car uses BIT(4) (HS400OSEL) to control
-> HS400 data output timing, while RZ/G3L uses the lower 16 bits for tuning
-> delay and does not require the OSEL bit.
->=20
-> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+I'm not against the patch necessarily, but all of your subject lines are
+whack!  Please use Git and align with the subsystems that you're
+submitting to:
 
-What about this? I'd think it is easier to maintain.
+`git log --oneline -- <subsystem>`
 
-> diff --git a/drivers/mmc/host/renesas_sdhi.h b/drivers/mmc/host/renesas_s=
-dhi.h
-> index a93e613e9821..8ae2ec04bd1f 100644
-> --- a/drivers/mmc/host/renesas_sdhi.h
-> +++ b/drivers/mmc/host/renesas_sdhi.h
-> @@ -42,6 +42,7 @@ struct renesas_sdhi_of_data {
->  	unsigned long sdhi_flags;
->  	u64 clk_mask;
->  	unsigned int max_divider;
-> +	u32 osel_tmpout;
+On Tue, 08 Dec 2026, Srivatsa S. Bhat (Microsoft) wrote:
 
-instead:
-
- +	u32 tmpport2;
-
->  	u16 clk_div_mask;
+> The CPU LED trigger registers its CPU hotplug callbacks at
+> CPUHP_AP_ONLINE_DYN, but names the state "leds/trigger:starting".
+> This is misleading because the 'starting' suffix denotes the earlier,
+> interrupts-disabled STARTING section, and not the ONLINE section.
+> 
+> Rename it to "leds/trigger:online", following the naming convention
+> documented in Documentation/core-api/cpu_hotplug.rst.
+> 
+> Also, rename the registered CPU hotplug startup and teardown callbacks
+> to match the states that they are associated with.
+> 
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
+> 
+> Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> ---
+>  drivers/leds/trigger/ledtrig-cpu.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/leds/trigger/ledtrig-cpu.c b/drivers/leds/trigger/ledtrig-cpu.c
+> index 679323c2ccda..5e3cb6c98843 100644
+> --- a/drivers/leds/trigger/ledtrig-cpu.c
+> +++ b/drivers/leds/trigger/ledtrig-cpu.c
+> @@ -120,13 +120,13 @@ static struct syscore ledtrig_cpu_syscore = {
+>  	.ops = &ledtrig_cpu_syscore_ops,
 >  };
-> =20
-> diff --git a/drivers/mmc/host/renesas_sdhi_core.c b/drivers/mmc/host/rene=
-sas_sdhi_core.c
-> index 56286431fd2c..7dfcf7f970aa 100644
-> --- a/drivers/mmc/host/renesas_sdhi_core.c
-> +++ b/drivers/mmc/host/renesas_sdhi_core.c
-> @@ -333,7 +333,6 @@ static int renesas_sdhi_card_busy(struct mmc_host *mm=
-c)
->  #define SH_MOBILE_SDHI_SCC_SMPCMP_CMD_REQUP	BIT(24)
->  #define SH_MOBILE_SDHI_SCC_SMPCMP_CMD_ERR	(BIT(8) | BIT(24))
-> =20
-> -#define SH_MOBILE_SDHI_SCC_TMPPORT2_HS400OSEL	BIT(4)
+>  
+> -static int ledtrig_online_cpu(unsigned int cpu)
+> +static int ledtrig_cpu_online(unsigned int cpu)
+>  {
+>  	ledtrig_cpu(CPU_LED_START);
+>  	return 0;
+>  }
+>  
+> -static int ledtrig_prepare_down_cpu(unsigned int cpu)
+> +static int ledtrig_cpu_offline(unsigned int cpu)
+>  {
+>  	ledtrig_cpu(CPU_LED_STOP);
+>  	return 0;
+> @@ -163,8 +163,8 @@ static int __init ledtrig_cpu_init(void)
+>  
+>  	register_syscore(&ledtrig_cpu_syscore);
+>  
+> -	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:starting",
+> -				ledtrig_online_cpu, ledtrig_prepare_down_cpu);
+> +	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:online",
+> +				ledtrig_cpu_online, ledtrig_cpu_offline);
+>  	if (ret < 0)
+>  		pr_err("CPU hotplug notifier for ledtrig-cpu could not be registered: %d\n",
+>  		       ret);
+> 
+> -- 
+> 2.43.0
+> 
 
-Leave this and add '/* only for R-Car Gen3+' comment
-
->  #define SH_MOBILE_SDHI_SCC_TMPPORT2_HS400EN	BIT(31)
-> =20
->  #define RZG3L_SDHI_SCC_HWADJ2_1_8V	0xff
-> @@ -484,7 +483,7 @@ static void renesas_sdhi_hs400_complete(struct mmc_ho=
-st *mmc)
-> =20
->  		       (SH_MOBILE_SDHI_SCC_TMPPORT2_HS400EN |
-> -			SH_MOBILE_SDHI_SCC_TMPPORT2_HS400OSEL) |
-> +			host->pdata->osel_tmpout) |
-
-This all becomes then
- +			host->pdata->tmpport2
-
-everywhere
-
-> +		mmc_data->osel_tmpout =3D of_data->osel_tmpout;
-
-both renamed to 'tmpport2'
-
->  		dma_priv->dma_buswidth =3D of_data->dma_buswidth;
->  		host->bus_shift =3D of_data->bus_shift;
->  		/* Fallback for old DTs */
-> diff --git a/drivers/mmc/host/renesas_sdhi_internal_dmac.c b/drivers/mmc/=
-host/renesas_sdhi_internal_dmac.c
-> index eaf21f93f5d3..37eeaa52f011 100644
-> --- a/drivers/mmc/host/renesas_sdhi_internal_dmac.c
-> +++ b/drivers/mmc/host/renesas_sdhi_internal_dmac.c
-> @@ -124,6 +124,7 @@ static const struct renesas_sdhi_of_data of_data_rcar=
-_gen3 =3D {
->  	.max_blk_count	=3D UINT_MAX / TMIO_MAX_BLK_SIZE,
->  	.max_segs	=3D 1,
->  	.sdhi_flags	=3D SDHI_FLAG_NEED_CLKH_FALLBACK,
-> +	.osel_tmpout	=3D BIT(4),
-
-	.tmpport2	=3D SH_MOBILE_SDHI_SCC_TMPPORT2_HS400EN
-			  | SH_MOBILE_SDHI_SCC_TMPPORT2_HS400OSEL,
-for Gen3 and
-
-	.tmpport2	=3D SH_MOBILE_SDHI_SCC_TMPPORT2_HS400EN,
-
-for RZ.
-
-> +	u32				osel_tmpout;
-
-tmpport2
-
-I think it makes sense to abstract the whole register while we are here
-and not just a part of it. What do you think?
-
-Happy hacking,
-
-   Wolfram
-
-
---UwBfTQGPBUekB+y0
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsX1HkACgkQFA3kzBSg
-KbalNg/9HfQoKCtyulwwA4NZnKkKuJg2t6Cp7V7idU5n6QvvrLnTprvYWWo1+Kjc
-w06tySsekhSwkqz82EDiJDAQO5nfVO+5JOhrzj/OPOilh2XSXKynw/G6DZh1RHd4
-caH7C0kVu6YpDIf4foRv6YEC1f7LVDXfCRv8VFKSDYAD24xP1Y4t2lLto/xhwcz0
-7V9sZ7pIe9cYDoqcoTimdzWUp/wFyixGfbDHQD5rIwf76/7IEvjLYMj3zIw0SlCk
-yElbzdVLQQFWN28iT8tL2cIkdjTmPEYdhzyr4U5n4K9+AQXpX6v4ayMte/Aic/ct
-P9U0pemSFoT8HNxqgzbushtAscfDoqEzW7Z7omDpKWOE4RWD26shJstHRvnOp7Yb
-H6KDn/rQxDJU74qC3oauLEyaok6t9mX6er4g1lYL1A0ktvJ8mZlpAlz4AFpxbVgL
-7IbE8QN86hVlpcmZELhzmS2QLf5bLgfCGx1v8vyBrxZfuWBCtYaRg5/sSG3eMfyo
-Boqql815HB0c0E7sm9GTAZFmgB6BrS5H9jY1huQTKMynIf6N0FQibkoRLBFtDp2S
-iFLpusLfqZvcOF7mQxp70mI/P9ioz8s79mSYZBMKSEOZkH6lZ3CAXBti6fm/p1rd
-PBKgruKwtR5plmw/IBZOBhmUdOrOHGQ7psLDG3HzySLqfl0/REw=
-=Od/l
------END PGP SIGNATURE-----
-
---UwBfTQGPBUekB+y0--
+-- 
+Lee Jones
