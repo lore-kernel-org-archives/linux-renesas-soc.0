@@ -1,66 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796735310;
-	b=pFJ8ghNG9BXuNSlqx/TFbe2w0cV2EDNl1FKHq/KbjJSKYicniL1+8nYbAJIwr+boFq9D
-	 DJLf4+TsUxXgq1TiL85z5RJtZ4L5/HHJpLbG+RAK4SI4Z+T3PenjYkGYRhoSd6f+bzFwi
-	 fuoQLfq8SX0Vl4OWHmLa/HzfgMSvtZ7s0lNtM4TUTq9uhZb8tozSMQgRbEIWIzAJtaYJy
-	 VztrJ8YdjGq472urH3VjNrLy51831S2PBZc4W0XEwvMLAVRhKwAaX1P0ZJkss8RVffnmx
-	 wz1hEz9lX/RrIIGQC5X/pbTCmu9UIPSLpoq+OIjvR38ZJdoiS4/crf2Dt0Tk92iE3Tg==
+	t=1796737215;
+	b=0OUPULdWF3tIEa+n6S3firADgI0E2sOj/Kbo+DYtyf4p1o/VDX4pARY+5+9q9PVPMRn3
+	 t1Ks0aEFGJuQbflP+3VMWZN64XyOkBbPt+/z6nmQNOVHhb4aLsBYGLTLI5ZFN3sZX7E/M
+	 tVUwkKGmTWgSItNbrqZ0z59e4XRI/uz5RuXOaScAnSnmz9txQUDi/Ijxe2aiKCvbpjpN9
+	 jh6oIYk5HaH2/hdbiyRyB6fbmVaQhGaUMfnW19xUeuoxcAq8Yg78n6Bg+CsAvM89d33ot
+	 lAFqLW24PjyEBmagCLTQAfMpgnKxQy5Rqh0L/shQbUf2VW1mcU1ivCYZvU8T8KkT8mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796735310;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=x76nJAxFLit8IJgI8gGPIpCrt20LrVBqenqta2cHSEQ=;
-	b=OiQpE5h8BxUXKf1y5/bDVstAG3QFoixI4n33z3AQk7J0m2ucxiIS/b/zDXoF2++xcTKQ
-	 1V5wPNJb7RzR7m6kFQ37oq9RbguAE8h2knJmvxzubaBzAv5yS0JSW86LJXlMeXQtZ16GJ
-	 m9KDqSkuDY8Rbcq5oSrluBZV4GYI8xwxJGbmt/2XsaOrAbcy8g1qmkEkJzXqT/Vh+9WWu
-	 X0tALWFyFN71mEfxJ6VAbDg4+fFIkSJKwL7H+4D14OtHNgVeEvaBwz2+fzx5HwRTqwmFy
-	 er0AXd9i8cYlhHgNeIe+F+/k+F6U5vcX/JDIqgAIvqtwRYGJYMYVPrLipedpJ4pjbDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737215;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=6fEwwo/kaiw/bnkBP9LiFe9cqIJfMRnIMBijdoHfdZk=;
+	b=ezgwTTm3X3n1eegs3Z83zEReLdnZis/9Yf9tDgZWbwRbYuN6RcfmWRqeVDH5G2Ic+pTl
+	 t/QE95bqrHM1GL58xWc7y5d+xOgeQHrcN9ngDyaRPrGnqitdDhHwmF3JZOGszh2CQ+JYe
+	 t4X+nCNgFtuMwfyv/437yAjWaP3RgSdmshY6WJSqSokw5bU8+fMknSYmKIM0JEfMUDit7
+	 fQ08nrlW/8o++3/GDMKVKOahR0YV+RJq0XNjc9ZvNFw/40MpwMGR6F7Y/4cikHWL5ZqqK
+	 Oqo1EKXeHlBj7+4vBdjsfux5XN9TL0XYC1eDRIRVU6G+2IgIw9onfl5PVTQ8T8D7XMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=LvgS4C5E;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgmN7TNM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DB8D606A330
-	for <linux-renesas-soc@vger.kernel.org>; Tue,  8 Dec 2026 13:08:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DB8D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E1F0606A339;
+	Tue,  8 Dec 2026 13:40:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=LvgS4C5E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=x76n
-	JAxFLit8IJgI8gGPIpCrt20LrVBqenqta2cHSEQ=; b=LvgS4C5EdTmZZlwRJC7h
-	wTMEMtv/bTGumvT4ZxyRCEPToRTTjEjV+1wl0v7jqAaBYIVqSbo0f0ZeiOxys4+f
-	kqIM2gUtMdsBMvF0MbZ7MkorfoCub6WacEVwcXQZjNaL/LGURQec6/yxrHRUv2JH
-	FY5YY4IR3sH6rJYVYs5IHjLyfVHB7K1ZusjCTyN3SjBZ5gqg3LbeghwIviqNO9ZO
-	codjjSQOOF80VCr2EL9ONVaMRI8VflMPHpYR2YRU0hw9jOCJUH/rB8U+pGlosWbS
-	EIQ3+AmiAAaa4h5DdzBuEvLMxcI60Ok2xd1y3RjXyatDhLN/OMSQ3V39rPv8iLa5
-	6Q==
-Received: (qmail 2313038 invoked from network); 8 Dec 2026 14:08:19 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 8 Dec 2026 14:08:19 +0100
-X-UD-Smtp-Session: l3s3148p1@1ulCCR9ixokujnsb
-Date: Tue, 8 Dec 2026 14:08:19 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Ulf Hansson <ulfh@kernel.org>, Josua Mayer <josua@solid-run.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgmN7TNM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 604021F0092B;
+	Tue,  8 Dec 2026 13:40:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796737215;
+	bh=6fEwwo/kaiw/bnkBP9LiFe9cqIJfMRnIMBijdoHfdZk=;
+	h=From:To:Cc:Subject:Date;
+	b=HgmN7TNMxki6BuwHKTaLV3qr0eV0cH3Z7XlA9zIZZ7A82M7ZCvBnLFOsrRLsKWwJ3
+	 sXMj6/2Wdz/+3fhIy4N03S1xq8dFqwsxkR6D2EcmdihOIyf4AegM9k1jhrNncsaugN
+	 +55Bh8bFH+5RGXf0JhjDFpXTc09M5dAxFB9gIIAIgh8oRJMPPCp6tqjtVa0fwSvGUz
+	 Y+bByCS9p9qzgwTxJUCR52FGDI2n2uvU0slh5+4wv7+4QudJ6a0IBKrkLLqMqU/Nbu
+	 2ms+/NSD6EZLrIijcBHQA2RPEkjNAut9vZq297ouS8vEma0nhHYUx3Bp08uqamt3IG
+	 kOzSid4lwpBSw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
+	=?UTF-8?q?Matti=20Lehtim=C3=A4ki?= <matti.lehtimaki@gmail.com>,
+	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Aubrey Li <aubrey.li@linux.intel.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Eduardo Valentin <edubezval@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
 	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Phil Blundell <pb@handhelds.org>,
-	Samuel Ortiz <sameo@openedhand.com>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 12/13] mmc: renesas_sdhi: Fix SDIO manual tap correction
- in SDR104 mode
-Message-ID: <axgBPsrL-DnP9gzt@shikoro>
-References: <20261123191703.179283-1-lee@kernel.org>
- <20261123191703.179283-13-lee@kernel.org>
+	imx@lists.linux.dev,
+	Jez Ng <jez@sfcompute.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Len Brown <len.brown@intel.com>,
+	Lina Iyer <lina.iyer@linaro.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	Luca Weiss <luca@lucaweiss.eu>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Muzaffer Kadir <muzafferkadir@mainlining.org>,
+	Peng Fan <peng.fan@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
+	Rajendra Nayak <quic_rjendra@quicinc.com>,
+	Ricardo Neri <ricardo.neri-calderon@linux.intel.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawn.guo@linaro.org>,
+	Stephan Gerhold <stephan.gerhold@kernkonzept.com>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	Zhang Rui <rui.zhang@intel.com>
+Subject: [PATCH v2 0/7] thermal: Fix 7 remaining critical and high bugs across thermal drivers
+Date: Tue,  8 Dec 2026 13:39:01 +0000
+Message-ID: <20261208134006.225299-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -70,65 +92,79 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="vV7pGtcn44NsLJ85"
-Content-Disposition: inline
-In-Reply-To: <20261123191703.179283-13-lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
---vV7pGtcn44NsLJ85
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+These issues were reported by Sashiko.
 
-On Mon, Nov 23, 2026 at 07:15:56PM +0000, Lee Jones wrote:
-> Commit 30fa7d53afd4 ("mmc: host: renesas_sdhi: Fix incorrect auto
-> retuning for an SDIO card") switched SDIO cards from automatic to manual
-> SCC tap correction so that DAT1 SDIO interrupts would not spuriously
-> shift the sampling tap, but exposed two logic errors in the manual
-> correction path:
+v1 => v2:
+ - Rebase onto thermal/linux-next
+ - Drop 3 patches already applied (intel_hfi alloc_pages_exact byte size, int3400, tmon)
+ - Rework intel_hfi to keep info->hfi_instance linked for DPTI recovery and publish hdr with release/acquire semantics
+ - Track thermal zone mode in imx91_thermal and return -EAGAIN when disabled
+ - Collect Reviewed-by and Tested-by tags
 
-These are two seperate issues in my book?
+Cc: "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>
+Cc: "Matti Lehtimäki" <matti.lehtimaki@gmail.com>
+Cc: "Niklas Söderlund" <niklas.soderlund@ragnatech.se>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Amit Kucheria <amitk@kernel.org>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Aubrey Li <aubrey.li@linux.intel.com>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Eduardo Valentin <edubezval@gmail.com>
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: imx@lists.linux.dev
+Cc: Jez Ng <jez@sfcompute.com>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+Cc: Len Brown <len.brown@intel.com>
+Cc: Lina Iyer <lina.iyer@linaro.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-pm@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: Luca Weiss <luca@lucaweiss.eu>
+Cc: Lukasz Luba <lukasz.luba@arm.com>
+Cc: Magnus Damm <magnus.damm@gmail.com>
+Cc: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Cc: Peng Fan <peng.fan@nxp.com>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Priyansh Jain <priyansh.jain@oss.qualcomm.com>
+Cc: Rajendra Nayak <quic_rjendra@quicinc.com>
+Cc: Ricardo Neri <ricardo.neri-calderon@linux.intel.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Shawn Guo <shawn.guo@linaro.org>
+Cc: Stephan Gerhold <stephan.gerhold@kernkonzept.com>
+Cc: Thara Gopinath <thara.gopinath@gmail.com>
+Cc: Zhang Rui <rui.zhang@intel.com>
 
->=20
-> 1. renesas_sdhi_manual_correction() checks !priv->card_is_sdio instead
->    of priv->card_is_sdio before ignoring DAT1 mismatches, so the SDIO
->    DAT1 check never executes for SDIO cards.
+Lee Jones (7):
+  thermal: intel: hfi: Guard against uninitialised hfi_instance on
+    allocation failure
+  thermal/drivers/qcom/tsens-v1: Validate sensor count before legacy
+    calibration
+  thermal/drivers/qcom/tsens: Bound sensor initialisation by num_sensors
+  thermal/drivers/qcom/tsens: Drop __init from ops init callbacks
+  thermal/drivers/rcar: Free IRQs before cancelling delayed work on
+    remove
+  thermal/drivers/imx91: Use pm_runtime_resume_and_get() in
+    imx91_tmu_change_mode()
+  thermal/drivers/imx91: Return -EAGAIN when disabled and hold runtime
+    PM in imx91_tmu_get_temp()
 
-Looks correct to me. But I wonder why this if-block returns false (no
-retune) while the comment in renesas_sdhi_sdio_irq() says that it must
-retune when an SDIO irq happens? Shouldn't it return true? Or is the
-comment wrong?
+ drivers/thermal/imx91_thermal.c        | 16 +++++-
+ drivers/thermal/intel/intel_hfi.c      | 22 +++++---
+ drivers/thermal/qcom/tsens-v0_1.c      | 73 ++++++++++----------------
+ drivers/thermal/qcom/tsens-v1.c        | 60 ++++++++-------------
+ drivers/thermal/qcom/tsens-v2.c        |  2 +-
+ drivers/thermal/qcom/tsens.c           |  2 +-
+ drivers/thermal/renesas/rcar_thermal.c | 18 ++++++-
+ 7 files changed, 99 insertions(+), 94 deletions(-)
 
-> 2. renesas_sdhi_check_scc_error() already returns early when running in
->    4-tap HS400 mode, yet still passes the hs400_4taps quirk flag as
->    use_4tap to renesas_sdhi_manual_correction(), halving the 8-tap
->    SDR104 and HS200 tap index when writing SH_MOBILE_SDHI_SCC_TAPSET on
->    SoCs with hs400_4taps.
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-I need a break. I am currently confused why we even have
-sdhi_quirks_4tap_nohs400() if 4taps are only for HS400. That doesn't
-make sense so I am probably missing something I knew a few years ago.
-I'll be back.
-
-
---vV7pGtcn44NsLJ85
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsYAT4ACgkQFA3kzBSg
-KbbiYQ//RW+X0JCLYDzjVDH/3oXUQL/4a6s3+8DAkI/PaE93yVqbuzw/csjUJflD
-625v9DdENqF2ON/42wBjIPDc0qJKjCXxkkPo7f9f6mGnBm65y9vl04zPa6sTB7nG
-THnzQqSLK3Od5TcjuA6wi+gRnTiYSkza9NidUXtuYfFk+qS325F1xhu36Mf3uUzD
-b5CBbIrXXNaoqIuh9TD5kZ9kzZ4YNjrAdfkAXGVvzgsPTZtib7owiIiYv4BQVSOU
-Qkl8TUxay29H75EM5miB+YUddPxHcmyI6/TRBZQE5yvTnZglUpianLmAwABcLnQj
-LYUKZE6IJgY5E4zSv0DtmMRxklTiFgjs2/ktZts7FvaXNQgVQtc90l8pJOKGbC0n
-JiPCmOof5YIXRP4VBB9R8TjdxFz5bPpI5QUv7Ta4eKmMpe5JClkn/zPV+fHbhxnu
-gok7/EtsPsfdZuOAqYIqCvF+PEXpwb6wRR43duBD6NkLOOQfLazxngwU+uh5rOTt
-1aNyLObnevied0mrDg+Rib2ZQVGotxGEHrTzy1YFUNACFMECGSyoX8McB31G5XG5
-J7QArmFusA2kzbPGqbRnyC/a/7utl8zqIeNq7GxpNvksWW2Ijg5Rf2kIQSDDawMv
-29y130eYevmS5cvGu05JiRAcptKtEIw/rhvpabv5qcRHGWqZ+2I=
-=C0Um
------END PGP SIGNATURE-----
-
---vV7pGtcn44NsLJ85--
