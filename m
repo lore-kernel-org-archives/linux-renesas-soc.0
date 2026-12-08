@@ -1,154 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.3
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796715957;
-	b=GmyjAAHouZcWWiVRoh2W8KVpBo3lBrPRKrovDh0pSd0cOGnyKbq9In0Q/6tQTPzK2OSZ
-	 8mtwQHIrR2lGGJyk23Yj2vAQPjnTMTRFLM104+qoaVyC/bYUfrrUYPWmZ79HWflLH/X05
-	 C1UDLahvdxAuJqnwMKqt1ajpOOjqkgZQi0S6nlGaZ5tZIM0GWyZuyAhE/pP++kEfxhh8q
-	 qhPCfez5N8r+8/hsfeTsdcoXA4HLv+0jr/wMJv2ObXYGiS295PY6IvmkrO/aSBOoz1nEZ
-	 Ri1mpodPmgwrp+uFLY+I7NLsyZifkh9yiiC47zuUw4qHonu/GlJftOMf7yUpjvEz4IQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796715957;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=tCRqyaJR+/dr611v8bn5vGG56P7erYBpsQ1gZetPHI4=;
-	b=JJZtyTUEaJEDLU29P784Y5CwXdoM/5gWqvmQqDMP4fXtDSDCwaoIgKitE4QBcAjU5BqR
-	 FxxZm0hcGYy9Fv1MXhxzRrVRZVFpUJQ+O6XPmBDKvkje5jlwiw71SPfHYTUSrWmdFVGqo
-	 qnF+HYTtkIuTFV6WJ1ihyW5UMlf5FLpvNb4slkGi9Qhk4mXbrKhYv+5ktpJPbI3WaWJKZ
-	 q9OKYa5B+3yuJP9dBuTEJggCDp0edTQuntikDo7vTsejJRkCZWIlzGDxMsuwZjD5tN9Ze
-	 1ijJu77hpmKsuL5RsDta3M1FBpAabtVrSGuh6OC+pLJg5Od0Tm5KdbaWDXhiEu2EUnA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=QbyXlaEt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.3
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011003.outbound.protection.outlook.com [52.101.125.3])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796718565;
+	b=JFQvzOMfQQmIKgAcFBflzI/ZAyqJx2sFTjqHJi42rNvURWnKSDpH+hyF9+n9zNZvpQzX
+	 +LU+9uz0u6ZOOp+7WVoNJHbYz97T6xk2UOeLYX0wlufHjuDKRk2/u2K7LPYZsivbpJ5NM
+	 r0iNsVd3qbi42Cct+0o76vyCukk5T0gmUnyDQ18za7uD8MBsuhlDWGVvMHgIEM2SsaT1W
+	 6EnC6hF4+DiBBU9WdxXSxiy8+jlkkA/PcvmZhjHC0UhAUatr+HJ1wKcPpSOxJPmH0XlDo
+	 0CYL3AYS0bdRS8FtFoPC7/4030KJxr57SPF0ZlVpLoBSipUToTg97wV3tStfJOvmRYg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718565;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer;
+	bh=6OsUt29iBcW272RbWrFxLV4yb7awhz8lz4z39bTbnbY=;
+	b=XaRSNsEDY5dXjIx+p6H3QyxJmjntnmOlpW403Er1LztMRS/uojrmvtNHvMiYapLTb4Vw
+	 NspxJWW/qCc5wsqQVTh9Acp4WYSAB6VUo44ehaFt+uvcbdCqMRphuOK5Hpb/MaAxy5LSA
+	 ABJ9pMCI5oMS8FPWuUD8nTLjVRoLv2MzEDvbwi7c+cHtuUdzxzSI6aPSv0A+FV6qVw0H9
+	 4QbNRBKqmtuwIEq2QpxEn2IJSG8LFTBSdvcLWcaALJhAUz83emF+Fnep/Xemyzz1JDhrN
+	 2lCTlgtlvrV3qoi5zsMXhSDA8LVkFqQ7lFgsBjjGB1u3aJKpkAXKoIgg8RP5z6ijjWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=csail.mit.edu;
+	spf=pass smtp.mailfrom=csail.mit.edu;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=glxieuS9;
+	arc=none smtp.remote-ip=128.30.2.78
+Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CF6606A32D;
-	Tue,  8 Dec 2026 07:45:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61CF6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC81606A69E;
+	Tue,  8 Dec 2026 08:29:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCC81606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=QbyXlaEt
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tFTFEReo6pmoHvaDeg/VuIJVJDnNBID6KkQy0aaZbQaxNAhO43uP0Mo/Ip95L/Aki48PzfXHcYivQof6biCbjnrirk43vUgX6AuOWtdD0vZrxuXPVukGNdh6XB5Ui5hz79WUqETEDIeOvCan2vozaMRjLKgcNo8qbt08kK+L2iywu76Lbvq9EeDL9BlspvpLE3Mi1lS09QVfZ4euxY8xuDTXJyn7RbA/Z2/ieZn8jFY70X6H+ZHCSFNve7XL/l0lWmXoMtxJ5i/UNWd3to/blx4lS4Ke2avZjxcAaXxzFCz6zwyKzEzMXYd+Ov1W/EhX6NsoujX7f28fsnsRkBUifg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tCRqyaJR+/dr611v8bn5vGG56P7erYBpsQ1gZetPHI4=;
- b=lg++Nml2y49McWebgqoGII7iQv4fFYBnFDbyg9ALdbxjW9WK9HmNfhgNE7C20OztWyo39uINPpvidf3Af1cxb5XkfV3CQFr0fVnoTAZxh/6iMFUvkwASMcHcO8UdH3m4pBUSEfDk9Ay2bgEgU0SBIev70L3UFeYzbIACPRQXfJIEZleMGH+MMKjd5yfiae+uOMymokzDHeqw2CSTPAIxakjennvWiYIj5Zd1BWVkts9aJXMtZPR2c7+Ff2312MRzYyZdjfnP0Yjl34cVkvOYjVhTjus/IdY7Pj8SHZZCTVuGXEEttHsBYWhpAW54ZQ4+whVMdd5ediU8DcU72b6yLA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tCRqyaJR+/dr611v8bn5vGG56P7erYBpsQ1gZetPHI4=;
- b=QbyXlaEt2T3Q0VD7tNkueeNzOGNXlm5OSNtTTOKgP7O6qFDGgtpjbSqiR4gzM29t5fhOm8EOdSIqsQtRuMK2lKNaCZGy/PZ3n3kmw2J9Is/XVodNKSKmM+44Y3OBUcQbCyuaY1jJ8LBQZGTHU1bTW/lIOBKqGoicADjuIGvdEOs=
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
- by OS9PR01MB14271.jpnprd01.prod.outlook.com (2603:1096:604:35f::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
- 07:45:53 +0000
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.011; Tue, 8 Dec 2026
- 07:45:50 +0000
-From: Biju Das <biju.das.jz@bp.renesas.com>
-To: Conor Dooley <conor@kernel.org>, "biju.das.au" <biju.das.au@gmail.com>
-CC: Geert Uytterhoeven <geert+renesas@glider.be>, "magnus.damm"
-	<magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Stephen Boyd
-	<sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
-	<jbrunet+clk@baylibre.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, "linux-renesas-soc@vger.kernel.org"
-	<linux-renesas-soc@vger.kernel.org>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-clk@vger.kernel.org"
-	<linux-clk@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-serial@vger.kernel.org"
-	<linux-serial@vger.kernel.org>
-Subject: RE: [PATCH 3/8] dt-bindings: clock: renesas,cpg-mssr: Document RZ/T2N
- support
-Thread-Topic: [PATCH 3/8] dt-bindings: clock: renesas,cpg-mssr: Document
- RZ/T2N support
-Thread-Index: AQHdhnlCrSUr0yryfEeO/ZLUdDK7DrdR7lsAgADUQ7A=
-Date: Tue, 8 Dec 2026 07:45:50 +0000
-Message-ID:
- <TYYPR01MB66039DD64517E220E80CDC7586562@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
- <20261207-t2n_bringup-v1-3-16d01baa330a@bp.renesas.com>
- <20261207-grip-gown-f1465dfaf883@spud>
-In-Reply-To: <20261207-grip-gown-f1465dfaf883@spud>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|OS9PR01MB14271:EE_
-x-ms-office365-filtering-correlation-id: 4226ddda-4c00-45a3-0e50-08df54ff47c6
-x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|4143699003|11063799006|18002099003|22082099003|10067099003|56012099006|261022105027099003|261026140227099003|261026121527099003|261028144727099003|261021121427099003|261102123227099003|261021123027099003|261009223027099003|38070700021;
-x-microsoft-antispam-message-info:
- fQ+b9S943KDlRpXqqWyf5/1PehicZXxtHTjb2vXBx8OPkkyuciibQBWHWfCuU43dkxsL/2P6Y69hTG1vj4sVoI4oZYwat4LTz8z8Xg8eTKToQ5FMGXRSe/chX2O1Zrmw2k58AnDi3XoN+Vn8bLMz3XChkgoiiyrYAjz1L+lOfo/77C05Tun4X1D+woLbua8xn+TcLYcMVWvQfTSJLPsfk7ZbfWs3BBZYslCyltnh3sB7LQhdIQpsiKreQnAMmFG0CjdIB3DNxA1vHHoLgcAEXw4/pOihwP1D05fI45JdHajGpHQ14CgxBVUfZkLaeStxAL+oPzVBXPLDn7ImRxU2GrXw/x+aIv3pCSruRjQguVmc57IYFOYLHlG2wHwV/WCgRaHd7NdtkyS5IrbxxVbS09hqJH+Pxs6zHOo+hbbwriThwppifw6IjFMbi+jIr3LjC2RILJNYwh+ExZCz2l22ckzZYN6++ZHKrEKH0Og1kzyrnl21Gtw0ViB/VObQwc9rmBDoaGOFpOu1Wo1krue0Kc5c75NmIJPtnIebraa3zSAtmMc6Z/QrzmXjuxPxXw2Vwtwcfh9cgPHo+GVPnHf24qYWcfw61OVwOp4oor1a2RNEchVogMvii0xJUSH1KWyJYFGjeP+YCFU9hYklL/IeXL4PrME22ACvYb6f4XdF+Ky2q2MDUBTuhNLeLwtlYBBUXY3TYjCVHtqDA6X4frbrJTDo32Tq3e2PCbPWUxBHMjc=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(4143699003)(11063799006)(18002099003)(22082099003)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(261102123227099003)(261021123027099003)(261009223027099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?VEO+EOHnK/VNXDgo89tkCtBdNIWREWWFweGZf1Mam/us30o8zhEvB5oTdEiM?=
- =?us-ascii?Q?Rd0y9CVHM7FJpV8v3ModgETX6jCn2lopQ603h3YyY57XCxxrmjWtrTHVQih6?=
- =?us-ascii?Q?JFPmxHQzdYzb8CEFzAsbh5UNvu64oHuuTZURvK9Xmiiwa3TiNt9+sQawmmTM?=
- =?us-ascii?Q?AQOAUyqIC7JnLnhaKIZJt7h06LwiJSXZvRo7bGOZw/qsYyKCcu0SPK4AHu+7?=
- =?us-ascii?Q?I1ttmOjNNqu1vAynJ9sTcKuz1ZAsbBVTzV0O9pODfTivIR2xQMPRk+OEQK8F?=
- =?us-ascii?Q?TPAiepaa9lixhAck612RnytpITchEuy1uc1mlbwbvfjVKuW8hGVAcOJgAoJr?=
- =?us-ascii?Q?coIFktKvWLqzxtpvBcEcuXJgyQvSsCrKcgMb4yKwZvcqFxbT5LTUgi8nfLUS?=
- =?us-ascii?Q?vy6EI8LqkMaT3XUfyAgDXLf3R9nx84BFx3NS+ceTbtRE8wUidqhFR3CzU3Fh?=
- =?us-ascii?Q?Wl9iQct0JBIx+FZdNYvD90+YEUdN9ak38ktqWyC0hC2MrY9uOQA7M+V1767T?=
- =?us-ascii?Q?iEZ7YhpDdJ/D+gSXtVXfEDOjNt2NgnQ8mJ+z8tryVAv+NOFz4Cyktv7xC+Lv?=
- =?us-ascii?Q?dxx1OWGluyfUW6Tosy0dC7WmhF9dti745GWomc0DI1pvUZCoYIlOd0ZXbB+R?=
- =?us-ascii?Q?RzSyauHbPadqgc3MRgYt6I8Sv5CyekDHqYU/0J7AvYXIge8dJ7AB+HsugXwP?=
- =?us-ascii?Q?nmwp8VsI/YfMcv2sbPmwOYTj52CAyNk/GJCvn+jzvdXDYRf7FSlLOup1yg5h?=
- =?us-ascii?Q?T0zaCekr/KfYHQOQPZzHNXJRthP6+HLuixNRHEngPctL9Tb3FLTO7cAq8Jfg?=
- =?us-ascii?Q?ihnab+NHxd91sKb7xB/DTs3xKEa3aigIlFuvU6+9uNrEvQeY5/NXzxyq2qO0?=
- =?us-ascii?Q?u8LJT0hHZ9odBqsy6umxPwUs1/2jEOMQtXJm1XxcQO30G9p114XtArnZfrbt?=
- =?us-ascii?Q?WiU0C5TLCKnQwSBCWME42pnW2nB6dBTm8OWhUkZle5PxZ1Ey4saEE27a8Kr6?=
- =?us-ascii?Q?ceUpLVv3JRa+wlP8qLfvAUpWTGmMVJNNb2ZzSNzZytAFE043sR0YMOHtCdr6?=
- =?us-ascii?Q?euIOCSQif0x4BdLRbpJPdqSsFkCi9+V5uMx38xR/Ppdif6vFgdglv1m4mzOc?=
- =?us-ascii?Q?42n8I8IRpR/tu2Ry5jjFjZxbo15CDqe2Eirj/vGM095/TG8svUyUPRKrXPhx?=
- =?us-ascii?Q?1fOeqCAE2OCiWjLoQ4TjF2jEMt+PzUga2reiNS/NPGwrcEs6Po/eACMjq+GW?=
- =?us-ascii?Q?y+I7S8qGiWf4igXgMsbTQuuzrP/WHcs/27/GxI/utk+jxF4qQIgYvVqVDVBg?=
- =?us-ascii?Q?ZYwKua/tUOuzNybHpftkmrmsBF5eBiwYKOkjTcf7q3yNwyoM2pgzWss5zlHt?=
- =?us-ascii?Q?ToYl0tqCagvErqVOtszE5wdA5xgHYU6iZWm/3HMJbWN9JBkiXieM7PLZbzvK?=
- =?us-ascii?Q?l4zG24b09lLSBHW3uqxXpR0DixBoWb0Yb7fqHOUb4CVlkykS0mvOLC69jBTI?=
- =?us-ascii?Q?qxhlBZ8kuptrJ0FnsUuUS89Pio48vz0TUlnV3Bbf+4Auo3HyHM0iZqlFbW3Y?=
- =?us-ascii?Q?Zu7mcker6qpV0QkrrG84Hn66WD51grANkZfK5oAaJR3KXeNTM37vkAY5zC+T?=
- =?us-ascii?Q?xO8kDrLrZFyrdfHtrL0juvStRKf//sOYRdhEE0oEHBkqy+J+HH4Wde5qKayk?=
- =?us-ascii?Q?BJkMXRw4kPz4VZMtexS+4E5nSBjAMpDyn/PgDuXRz4k1qmPdSHISWUEK+46I?=
- =?us-ascii?Q?rwbDL/sZIA=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=glxieuS9
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=outgoing.csail.mit.edu; s=test20231205; h=Cc:To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-Id:Date:Subject:From:Sender:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=6OsUt29iBcW272RbWrFxLV4yb7awhz8lz4z39bTbnbY=; t=1796718564; x=1797582564; 
+	b=glxieuS9vXZw2yb0B34cCJuootq95u0fwF/+XEfzabfuhVMRCSOfOg12h/GBpDSei83C/h7TYlc
+	WUCoqf6latkDw8l0PgCtdQkUUP+OLR1kVzxvBkiEkfh9DUHqD2CZL+b52iqWziIhIAaHiG664bmf3
+	CPhD5Cz+Hp7NqFO31Ss7ssoUSIY/miS3MVSM24YD7iKjbeX/NiCRry1eKgO52Dz53LecdOCv02ALb
+	zoqVGRxDUfAFjmoJPdKMVrAmwEIqyAIyKNO+ezp21NIzyiAT9UaRnjjd4+lV3OZXWkII0IwLV5lqH
+	In+No43YmccgUaWDjDQcOOmXOT6CtuYPBaTg==;
+Received: from [167.220.238.219] (helo=[127.0.1.1])
+	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <srivatsa@csail.mit.edu>)
+	id 1xaqZX-005w1B-QM;
+	Tue, 08 Dec 2026 03:29:16 -0500
+From: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Subject: [PATCH v2 00/15] treewide, cpu/hotplug: Align state and callback
+ names with their sections
+Date: Tue, 08 Dec 2026 13:47:18 +0530
+Message-Id: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -158,111 +65,141 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4226ddda-4c00-45a3-0e50-08df54ff47c6
-X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Dec 2026 07:45:50.7010
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: ts8qznL+uBzt9SZ0Q5wF5xJqIubg2Y+/NC2h0keZ6ay5G5Umi4U3p7fRYvwiHRed6DoDKOeAP9RccD59loJnDGVC1ikifKTGCmw68hRUf8w=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9PR01MB14271
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAA+9F2sC/4WNTQ6CMBCFr0Jm7RA6KCauvAdhUcook8hPOoVoS
+ O9u7QVM3uZ7eT8HKHthhVtxgOddVJY5AZ0KcKOdn4wyJAaqqDFUnfEhb3TrNq6owQbG2U6seOl
+ 7S1nXHlJ39ZyCebftEo+iYfGffLObn/tvcTdYYU3cUN0Yx2a4O7XyKicJJQ8bdDHGL/QyNuG+A
+ AAA
+To: Jassi Brar <jassisinghbrar@gmail.com>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+ Anup Patel <apatel@ventanamicro.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Caleb James DeLisle <cjd@cjdns.fr>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Herve Codina <herve.codina@bootlin.com>, 
+ Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+ Markus Stockhausen <markus.stockhausen@gmx.de>, 
+ Sander Vanheule <sander@svanheule.net>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Christian Loehle <christian.loehle@arm.com>, 
+ Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, 
+ =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@rivosinc.com>, 
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>, 
+ Sumit Garg <sumit.garg@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, 
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, 
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
+ Alexander Gordeev <agordeev@linux.ibm.com>, 
+ Christian Borntraeger <borntraeger@linux.ibm.com>, 
+ Sven Schnelle <svens@linux.ibm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
+ "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>, 
+ Prasanna Kumar T S M <ptsm@linux.microsoft.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, 
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+X-Mailer: b4 0.13.0
 
-Hi Conor,
+CPU hotplug state names should identify the section in which their
+callbacks execute. Documentation/core-api/cpu_hotplug.rst distinguishes
+PREPARE callbacks on a control CPU, STARTING callbacks on the hotplugged
+CPU with interrupts disabled, and ONLINE callbacks in that CPU's hotplug
+thread with interrupts and preemption enabled.
 
-Thanks for the feedback.
+Currently, several CPU hotplug state registrations use name suffixes
+that are mismatched from the sections where their callbacks actually
+run. For example, the ZynqMP IPI mailbox driver registers
+CPUHP_AP_ONLINE_DYN callbacks under "mailbox/sgi:starting". Hence, such
+names can be misleading (ex: as viewed from
+/sys/devices/system/cpu/hotplug/states) about the callbacks' execution
+context. Callback function names can be similarly misleading even when
+the registered state-name strings match with their hotplug state and
+section.
 
-> -----Original Message-----
-> From: Conor Dooley <conor@kernel.org>
-> Sent: 07 December 2026 19:04
-> Subject: Re: [PATCH 3/8] dt-bindings: clock: renesas,cpg-mssr: Document R=
-Z/T2N support
->=20
-> On Mon, Dec 07, 2026 at 06:31:58PM +0000, Biju Das wrote:
-> > From: Biju Das <biju.das.jz@bp.renesas.com>
-> >
-> > Document RZ/T2N (a.k.a. r9a07g076) cpg-mssr (Clock Pulse Generator)
-> > binding.
-> >
-> > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
-> > ---
-> >  .../bindings/clock/renesas,cpg-mssr.yaml           | 30 ++++++++++++++=
-+++++++-
-> >  .../dt-bindings/clock/renesas,r9a07g076-cpg-mssr.h | 24
-> > +++++++++++++++++
-> >  2 files changed, 53 insertions(+), 1 deletion(-)
-> >
-> > diff --git
-> > a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-> > b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-> > index 655154534c0f..1db1d1c70229 100644
-> > --- a/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-> > +++ b/Documentation/devicetree/bindings/clock/renesas,cpg-mssr.yaml
-> > @@ -52,6 +52,7 @@ properties:
-> >        - renesas,r8a779f0-cpg-mssr # R-Car S4-8
-> >        - renesas,r8a779g0-cpg-mssr # R-Car V4H
-> >        - renesas,r8a779h0-cpg-mssr # R-Car V4M
-> > +      - renesas,r9a07g076-cpg-mssr # RZ/T2N
-> >        - renesas,r9a09g077-cpg-mssr # RZ/T2H
-> >        - renesas,r9a09g087-cpg-mssr # RZ/N2H
-> >
-> > @@ -75,6 +76,7 @@ properties:
-> >          - extal     # All
-> >          - extalr    # Most R-Car Gen3 and RZ/G2
-> >          - usb_extal # Most R-Car Gen2 and RZ/G1
-> > +        - sciextclk # RZ/T2N
-> >
-> >    '#clock-cells':
-> >      description: |
-> > @@ -108,6 +110,21 @@ required:
-> >    - '#power-domain-cells'
-> >
-> >  allOf:
-> > +  - if:
-> > +      properties:
-> > +        compatible:
-> > +          contains:
-> > +            const: renesas,r9a07g076-cpg-mssr
-> > +    then:
-> > +      properties:
-> > +        reg:
-> > +          minItems: 2
-> > +        clocks:
-> > +          minItems: 2
-> > +        clock-names:
-> > +          items:
-> > +            - const: extal
-> > +            - const: sciextclk
-> >    - if:
-> >        properties:
-> >          compatible:
-> > @@ -119,10 +136,21 @@ allOf:
-> >        properties:
-> >          reg:
-> >            minItems: 2
-> > +        clocks:
-> > +          maxItems: 1
->=20
-> I think you should call this one out in the commit message at the very le=
-ast. Otherwise,
-> Acked-by: Conor Dooley <conor.dooley@microchip.com>
+This series corrects state-name strings and related callback identifiers
+across the tree to fix mismatched instances.
 
-OK, will add the below in commit message:
+No functional change is intended, apart from the renamed strings and
+symbols appearing in sysfs output and instrumentation.
 
-Unlike RZ/T2H and RZ/N2H, which take a single external clock               =
-                                                                           =
-                       (extal), RZ/T2N has two clock inputs: extal and scie=
-xtclk. Add the                                                             =
-                                                      =20
-sciextclk clock name and a new conditional block requiring two             =
-                                                                           =
-                               =20
-registers, two clocks and the extal/sciextclk clock-names for              =
-                                                                           =
-                               =20
-renesas,r9a07g076-cpg-mssr.
+Thank you very much!
 
-Cheers,
-Biju
+---
+Changes in v2:
+- Dropped the "Fixes" tag from all the patches (Prasanna, Rafael,
+  Thomas)
+- Split the cpuidle patch into two, for easier routing (Rafael)
+- Link to v1: https://lore.kernel.org/r/20261204-fix-cpuhp-state-names-v1-0-32e62361ce1d@csail.mit.edu
+
+---
+Srivatsa S. Bhat (Microsoft) (15):
+      mailbox/zynqmp, cpu/hotplug: Update name & callbacks to match their hotplug states
+      soc/xilinx, cpu/hotplug: Update name & callbacks to match their hotplug states
+      riscv, cpu/hotplug: Update name & callbacks to match their hotplug states
+      clocksource/drivers, hotplug: Update name & callbacks to match their hotplug states
+      cpuidle/psci, cpu/hotplug: Update name & callbacks to match their hotplug states
+      cpuidle/riscv, cpu/hotplug: Update name & callbacks to match their hotplug states
+      firmware/arm_ffa, cpu/hotplug: Update name to match the hotplug state
+      coresight, cpu/hotplug: Update name & callbacks to match their hotplug states
+      irqchip/riscv-aplic, hotplug: Update name & callbacks to match their hotplug states
+      leds/trigger/cpu, hotplug: Update name & callbacks to match their hotplug states
+      powercap/dtpm_cpu, hotplug: Update name & callback to match the hotplug state
+      optee, cpu/hotplug: Update name to match the CPU hotplug state
+      debugobjects, cpu/hotplug: Update name & callback to match the hotplug state
+      csky, cpu/hotplug: Update name & callbacks to match their hotplug state
+      cpuidle/s390, cpu/hotplug: Update teardown callback to match its hotplug state
+
+ arch/csky/kernel/perf_event.c                | 10 +++++-----
+ arch/riscv/kernel/cpu.c                      |  6 +++---
+ drivers/clocksource/timer-econet-en751221.c  |  6 +++---
+ drivers/clocksource/timer-nxp-pit.c          |  6 +++---
+ drivers/clocksource/timer-nxp-stm.c          |  6 +++---
+ drivers/clocksource/timer-rtl-otto.c         |  2 +-
+ drivers/clocksource/timer-rzn1.c             | 10 +++++-----
+ drivers/cpuidle/cpuidle-psci.c               | 10 +++++-----
+ drivers/cpuidle/cpuidle-riscv-sbi.c          | 10 +++++-----
+ drivers/cpuidle/cpuidle-s390.c               |  4 ++--
+ drivers/firmware/arm_ffa/driver.c            |  2 +-
+ drivers/hwtracing/coresight/coresight-core.c |  6 +++---
+ drivers/irqchip/irq-riscv-aplic-direct.c     | 10 +++++-----
+ drivers/leds/trigger/ledtrig-cpu.c           |  8 ++++----
+ drivers/mailbox/zynqmp-ipi-mailbox.c         |  8 ++++----
+ drivers/powercap/dtpm_cpu.c                  |  6 +++---
+ drivers/soc/xilinx/xlnx_event_manager.c      |  8 ++++----
+ drivers/tee/optee/smc_abi.c                  |  2 +-
+ lib/debugobjects.c                           |  6 +++---
+ 19 files changed, 63 insertions(+), 63 deletions(-)
+---
+base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+change-id: 20261204-fix-cpuhp-state-names-5bba2ba2ba7b
+
+Regards,
+Srivatsa
+
