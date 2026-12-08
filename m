@@ -1,67 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680109;
-	b=ZAe0elFqpwOviqi0+p+oSYElQVCcoIVoO8ccWRAfwm5RZqhaeVJe4Umag7CJfIDw+fbW
-	 FJAdPevZb3Wy9rdzVP/o2qIXA6o3EfIFZ1Ti2JS0btujar1Srit9v430wRxUFQ9IHOGBu
-	 hI6lSg39vLxJaGBJrCpceu/+3QKzbCdPSl4JbBZInHyAJNChFCYZMwzkbx/vXe3bfFiqp
-	 NJP1cZQ92DImEWFtB+EPpU9Mka+Jfk50g6Uo4VXtbS07G38ZLdmK9S46mDqlv4qkin5ZE
-	 QLcgx7BMsWtih1+MUQaP2HNCPc8HetxqUnatIRbQnu4eZpo7L3JGGnaUpg+BAtd2UCQ==
+	t=1796688355;
+	b=cK/rX8W8PN+b8ikNgu2i0HZPJS9bSVWxirE5SNKpL2vRbfyVT/JgCp6kt2RYLuJ+cYJe
+	 DpXcxRY9tiOkotioLeVe0omMiupRX08X3ir6taBX684ZHr9TOSGK6c6cBcXcK76o07stp
+	 Y/WeJJCEUH6MkxEUbW4GtrZaFWyQup+YFcgcARvBiLxBWJJUroXbWhULdy08hvm+d81DX
+	 kAyOjFz3tL4/7S8vmRxpNU3KmPuHz1eOp2LUgQ10khVpHYadzJTX/KZ9zurZHqxtmjNw1
+	 Rr77NJ8ojtk45DUtj9rfKKCdbGvvHoDFGthD2og4vsOkvB5xzLOLSiXxyldoR0mJJew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680109;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=++NGpcxpQJYxUXo3PBuLOW6JsSBfQlslzQ0qRmthrpg=;
-	b=HJm6BibhsPhWTGGWunkwCobHrpb9hugTj87hQJDaBW0INEqNNMcZtQTb8uHfSeIz/eDR
-	 kZcx1VvFS5mlSDFNbQjZeqPNE2staOfb9W6oXfVXitgqV4WtMkxmpSmI3Y1Gm2v9F3e2D
-	 e26h8+PDsvTQ/Ef73IQ2PPIW5B2KbZdSLv4U93qp6F7JOiMIS5eUPUrOMhgudiUB7b8of
-	 BdErYJJZz8ihT+I9HnsYz1zssHxeaRdk43+WxmyaqtAI6r7vygNqIyDSLVb4bPSZzua9A
-	 2KsTogBYUCOmnbPidXbS/T0FeATotdmKLQwV7uWnIO4wuUC8tPSowJIY/lfgpVVn4KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796688355;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=cjIr6Eg5HGJzOmRshpLGfLy7RxtXCxV1C/Er3kwRQPk=;
+	b=p17dgE+5dqtrswB3G/mc5O/nsWemwgbhs1yXhdI0PzFHMDsYIn2K0QonSysXake+eYKJ
+	 SsN3lgR0Z7aac3HQfHIkf8MPRwITwlRNsM9B9txTA7lO4F8W6RgqD7y3QAoZX+AqxVJLI
+	 C6nlH5wqpfJA5D41Gd6GZaWep2NYd22BlEjKfevCFWZztGFSPnLKi/5aNd+ruxOD23gwP
+	 22Xag1k1ZrSFk6RGU0H0cq2qlHPUvNP5NY2IxdgKVT4vfbt1o1vymL44ltQO9IHUFQ8w3
+	 dH69fREIIg3+vxkZa+BGdvDhvIwngbbreROoEmGkREWyagtofRbSKTmXw4HFk2fcUKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=i17xsVep;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjumOZaZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F6CF606A31D
-	for <linux-renesas-soc@vger.kernel.org>; Mon,  7 Dec 2026 21:48:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F6CF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79207606A32D;
+	Tue,  8 Dec 2026 00:05:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=i17xsVep
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=++NG
-	pcxpQJYxUXo3PBuLOW6JsSBfQlslzQ0qRmthrpg=; b=i17xsVepZqK0nKBwZiuc
-	a4EHYZuCLRh7SP34dNVVc/b3vIY5sJiTh5Vw/ROjJRs4EAcyYhRKZnn2ggOB8Z+J
-	fsp7iCkaLNUKi9rZ5oDUj+yXHjYQcmYUg1BbtztDM2RMIQftY7B5vFiIZFENSkHZ
-	4BJeD/hDalbP0jo1oeXm2neRODqd98+9xrMW7q/cbR3UHqEQLNeDKIWSR62FS3sL
-	QF0XQHU9MaM1a4tDuB5fnhWmxd35nR6bhKIdfSa3v21NQ3xTX1VCzX5dXK0LF2hc
-	xUrvpZ5/jOEDptRg1R89wjLK4XjmaGwdgnILv7pszvi4Yo7V504SMrBvNakSLmoU
-	sw==
-Received: (qmail 2035754 invoked from network); 7 Dec 2026 22:48:23 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 7 Dec 2026 22:48:23 +0100
-X-UD-Smtp-Session: l3s3148p1@nUFQLxJiwocujns0
-Date: Mon, 7 Dec 2026 22:48:22 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: linux-renesas-soc@vger.kernel.org
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: watchdog: renesas,wdt: Add R-Car X5H
- support
-Message-ID: <axcppgdTG2jMV-TD@shikoro>
-References: <20261207091127.6862-4-wsa+renesas@sang-engineering.com>
- <20261207091127.6862-5-wsa+renesas@sang-engineering.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjumOZaZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06C261F00A04;
+	Tue,  8 Dec 2026 00:05:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796688355;
+	bh=cjIr6Eg5HGJzOmRshpLGfLy7RxtXCxV1C/Er3kwRQPk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=JjumOZaZXbdbh3JOJBgkm9a8tNspPQUsbcBzrTMWH4BkIgoimEcxRA5JREwZUrrev
+	 VGbbKYaCpQirDOUrZGWJKw+XzXXpug3epkZq156Gm7undrSKYPaLllKtFigOhglrQO
+	 DOHYtS8TngBXv892jo8RkDqaxr4aOclTfY/1OMduRXfYDH4q+ZGWVV1t3iS3KbHGcH
+	 tg/uCnKXYMuF2HMCwaWLAlkwjicmxZuCwTJrUXywPtHEDZd+waMlDu25r4ZXobEE8J
+	 2OYSesdHNjYWaWi3na+Ncg3MBMdGTSTCavAigwb9ml32e3MlSWhh+L3OOKq3NEKZV/
+	 So/e4tZ+3D4uw==
+Date: Tue, 8 Dec 2026 00:05:50 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>, Cosmin Tanislav
+ <cosmin-gabriel.tanislav.xa@renesas.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, Chen-Yu Tsai <wenst@chromium.org>,
+ linux-pm@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, Lad Prabhakar
+ <prabhakar.mahadev-lad.rj@bp.renesas.com>, Geert Uytterhoeven
+ <geert+renesas@glider.be>
+Subject: Re: (subset) [PATCH v2 0/2] iio: adc: rzt2h: Make POWER_SEQUENCING
+ dependency optional
+Message-ID: <20261208000550.5a423ce5@jic23-hlaptop>
+In-Reply-To: <179665663201.71065.13161175594880949024.b4-ty@oss.qualcomm.com>
+References: <20261126081155.501493-1-wenst@chromium.org>
+	<179665663201.71065.13161175594880949024.b4-ty@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -71,45 +67,34 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="q8jZcchMX3vNUk1e"
-Content-Disposition: inline
-In-Reply-To: <20261207091127.6862-5-wsa+renesas@sang-engineering.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
---q8jZcchMX3vNUk1e
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Mon,  7 Dec 2026 16:17:15 +0100
+Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com> wrote:
 
-On Mon, Dec 07, 2026 at 10:11:28AM +0100, Wolfram Sang wrote:
-> And with it, the family compatible for the Gen5 family.
->=20
-> Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+> On Thu, 26 Nov 2026 16:11:52 +0800, Chen-Yu Tsai wrote:
+> > This is v2 of making the POWER_SEQUENCING dependency for RZT2H_ADC optional.
+> > 
+> > Changes since v1:
+> > - Added blank lines before return statements in patch 1 (Bartosz)
+> > - Collected Biju's Reviewed-by tag on patch 1
+> > - Link to v1:
+> >   https://lore.kernel.org/all/20261123113755.3033436-1-wenst@chromium.org/
+> > 
+> > [...]  
+> 
+> Applied, thanks!
+> 
+> [1/2] power: sequencing: Allow desc=NULL in enable/disable stub functions
+>       https://git.kernel.org/brgl/c/1c045db66390d675dc595e7ec725e1e7bb116d75
+> 
+> Best regards,
 
-Please do not apply yet. I had a misunderstanding and Geert and I are
-still discussing if we need to add a second reset here.
+I've merged the immutable branch and applied patch 2 on that on the testing
+branch of iio.git.  Will give that a short soak and push it out for linux-next
+in the next day or so.
 
+Thanks
 
---q8jZcchMX3vNUk1e
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsXKaYACgkQFA3kzBSg
-KbY0qw//QKV/AteYl22sgU+Oj1o+3f9d7Qzn7XGHCorilbcO0FNNYaVC0hkVI7CU
-ZcbwPRoi23gAcMQCibsYRAWCeykzN2nOyh/J/KACbVTvc1ovai2XRkzo6f3aemQM
-UJ+LmHzzQp3bMaReP8QOghGAwiY+hZsj5Bo4YXAAPxWtwWJJu79CtshOAbtvC9yg
-fcfoPMP4vAZ1aHidpb97ffbrGgMr1+TK11IohWzrPhc2JAg4sVxaul4VTM9etY69
-TLwqtAqS/duQRS6vti1BwWw6GDqimXOBEyFJMvF4weeA7GTNdBFQhz7Otaz8XMzK
-jumMyMYJ51laDENjrhhBRwctDQUwsX8KXoTL9Mm48vo44n8jKoSBjpjp9o5k0aN1
-3axou0hFQ7bmjlVBi0mPSmmiMau3SOp+2iHZcMtCAstr6Q1J6mYrAHw9+A6RktaK
-2nziluOSyznWYbUVc8xqa0txTGP1CWfx0WFtGJv/kJugdc1FFF1e7iIcSJy0uwJi
-h8KiR8+/WW3QQc2v1hV3f/HZ/9Un/DRaPFKYV9wMkCO8rBBwiSGn7uRqSoHzaehU
-0bgrKkXdgQ6HA98ODnXs9unDH5mfTCpco1mXKUgDD3evp3gPZSY4ujp1QBRvKFLn
-l+F/xxA9kxZXTvoQdJUCHKzWstpm22nSRIhDbMdwO0JSVfra+L8=
-=n36H
------END PGP SIGNATURE-----
-
---q8jZcchMX3vNUk1e--
+Jonathan
