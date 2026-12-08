@@ -1,63 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796688355;
-	b=cK/rX8W8PN+b8ikNgu2i0HZPJS9bSVWxirE5SNKpL2vRbfyVT/JgCp6kt2RYLuJ+cYJe
-	 DpXcxRY9tiOkotioLeVe0omMiupRX08X3ir6taBX684ZHr9TOSGK6c6cBcXcK76o07stp
-	 Y/WeJJCEUH6MkxEUbW4GtrZaFWyQup+YFcgcARvBiLxBWJJUroXbWhULdy08hvm+d81DX
-	 kAyOjFz3tL4/7S8vmRxpNU3KmPuHz1eOp2LUgQ10khVpHYadzJTX/KZ9zurZHqxtmjNw1
-	 Rr77NJ8ojtk45DUtj9rfKKCdbGvvHoDFGthD2og4vsOkvB5xzLOLSiXxyldoR0mJJew==
+	t=1796689431;
+	b=p/p47ajRxZXXasOHC35r60qwqP5/kk2wRVbd2VfPaSKyzSmnAWGadE0jJaQtfafPU1cz
+	 sNiRMlKHuCtbpHpoWCnUFxCGHq1Mb8ZAq9G0BvjU7Duc0L3zV7mIsBN7TXPE5XegbNF5F
+	 DUu66iv2SZP4Ph2C4w1DpWgaiwkRXO7d9e/Dj5iOLrR0/9bt+JXMR/u/NoLu8yS9Ucze4
+	 ALYThy6s4dmZMfz7+Ikx8F/P0CeOQchQ4AoQOJ6HD/w+G26nicyPyiAZzJNduuF/WfBmG
+	 Cqs/qZJTcbEU8pFpjVxqK8WU53ID3i4mHa0mWDCsMniLcd6MOnCporDStql1NVWXCag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796688355;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cjIr6Eg5HGJzOmRshpLGfLy7RxtXCxV1C/Er3kwRQPk=;
-	b=p17dgE+5dqtrswB3G/mc5O/nsWemwgbhs1yXhdI0PzFHMDsYIn2K0QonSysXake+eYKJ
-	 SsN3lgR0Z7aac3HQfHIkf8MPRwITwlRNsM9B9txTA7lO4F8W6RgqD7y3QAoZX+AqxVJLI
-	 C6nlH5wqpfJA5D41Gd6GZaWep2NYd22BlEjKfevCFWZztGFSPnLKi/5aNd+ruxOD23gwP
-	 22Xag1k1ZrSFk6RGU0H0cq2qlHPUvNP5NY2IxdgKVT4vfbt1o1vymL44ltQO9IHUFQ8w3
-	 dH69fREIIg3+vxkZa+BGdvDhvIwngbbreROoEmGkREWyagtofRbSKTmXw4HFk2fcUKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689431;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=7+h3fM4eX21PgER4PLLVTL2qCkgQ9k6orVJ0KcCd5uU=;
+	b=mZ+eIIUvnQVuEysagnY8xqHkByh6BBtw0LdxAxXlh4wOCOcEi5RVU35qkHhWqCC4iUIY
+	 Tvy+jMLwhkq0lxLdPsfaeLIFfxOPMvy7ugr12DpfIuIzy3Lpv5F9s8+TW9DND1/6od763
+	 W+hhSp8bhsLCpGqXiX4KKb2hg2tBftycRQrWs054CVH3cdC3JtQHdDaZgTDblxHHsZbbD
+	 5I8+ZZrmqBbEeDXE2aGTZCWv50bG/sDWKUT5+ei5wO/fwQXhGPV9A27bkR0oZN07Osk46
+	 pTjM4KZQZMgEhH5TBocvtUSnfLUxSyxMorlUmc0b3S72eswXIln/ormTXPCKsbCiF9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjumOZaZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDXTl2v3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79207606A32D;
-	Tue,  8 Dec 2026 00:05:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54D60606A32D
+	for <linux-renesas-soc@vger.kernel.org>; Tue,  8 Dec 2026 00:23:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjumOZaZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06C261F00A04;
-	Tue,  8 Dec 2026 00:05:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDXTl2v3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E92031F00A06
+	for <linux-renesas-soc@vger.kernel.org>; Tue,  8 Dec 2026 00:23:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796688355;
-	bh=cjIr6Eg5HGJzOmRshpLGfLy7RxtXCxV1C/Er3kwRQPk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JjumOZaZXbdbh3JOJBgkm9a8tNspPQUsbcBzrTMWH4BkIgoimEcxRA5JREwZUrrev
-	 VGbbKYaCpQirDOUrZGWJKw+XzXXpug3epkZq156Gm7undrSKYPaLllKtFigOhglrQO
-	 DOHYtS8TngBXv892jo8RkDqaxr4aOclTfY/1OMduRXfYDH4q+ZGWVV1t3iS3KbHGcH
-	 tg/uCnKXYMuF2HMCwaWLAlkwjicmxZuCwTJrUXywPtHEDZd+waMlDu25r4ZXobEE8J
-	 2OYSesdHNjYWaWi3na+Ncg3MBMdGTSTCavAigwb9ml32e3MlSWhh+L3OOKq3NEKZV/
-	 So/e4tZ+3D4uw==
-Date: Tue, 8 Dec 2026 00:05:50 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, Cosmin Tanislav
- <cosmin-gabriel.tanislav.xa@renesas.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Chen-Yu Tsai <wenst@chromium.org>,
- linux-pm@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, Lad Prabhakar
- <prabhakar.mahadev-lad.rj@bp.renesas.com>, Geert Uytterhoeven
- <geert+renesas@glider.be>
-Subject: Re: (subset) [PATCH v2 0/2] iio: adc: rzt2h: Make POWER_SEQUENCING
- dependency optional
-Message-ID: <20261208000550.5a423ce5@jic23-hlaptop>
-In-Reply-To: <179665663201.71065.13161175594880949024.b4-ty@oss.qualcomm.com>
-References: <20261126081155.501493-1-wenst@chromium.org>
-	<179665663201.71065.13161175594880949024.b4-ty@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796689430;
+	bh=7+h3fM4eX21PgER4PLLVTL2qCkgQ9k6orVJ0KcCd5uU=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=oDXTl2v3HiCxByx3ijt2Ze2CfRPzguO4Hh7qbs4+rkC3/oCOrvsrSPgxbPlXghdR/
+	 gQjk+oo+TgF999RK8jjvr3ajEs/p/RlaVftq/eDvg5KWEfZgAdvbWNLwkr0EX/h4Cd
+	 bv0ehJr6MBqsh3+VMesI6Th1pLImroozz3U/iSB9DvlDs7LdjMqDLJiqc2N2huogYN
+	 nbf/txoS7nNFwh6YqLSpzb9QsA2GvKmm5XdMETklg8tu0JJ1SiU/ZMNB22SBVsKC39
+	 rmz5rDmvfJjpH7i2BV4k3vAMLLF5/8SZ3ejhS33LaYsKuoFW2AZypCgkqClBC7RArO
+	 eHrwB0GPIh0VA==
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b02426c82cso15456191fa.3
+        for <linux-renesas-soc@vger.kernel.org>; Mon, 07 Dec 2026 16:23:50 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGm7ZCuJELbGqYlWObrEMZNNMd9QomlysEAIH3MI0ylZL3SY/LMYgJWLW4iix0P1RhpcSThu30tF9tOIGUoyCttbA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKwSLMCoyMJLrwJX/uzIvnjUXtcGF4rua5LCPoeYUiGV+zkxVk
+	gSHl5DkR2iUNnQKW+daKMSsNhasqTojY7Mk3g6CgufSUK5R7VmhtGa0rPZvzp8764XPWGSE3KIf
+	oC0e4ihsCFL2xJT1i4y3i4/GUT29Odeg=
+X-Received: by 2002:a2e:8949:0:b0:3b0:10d3:260b with SMTP id
+ 38308e7fff4ca-3b010d32ccemr15584821fa.9.1796689429739; Mon, 07 Dec 2026
+ 16:23:49 -0800 (PST)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -67,34 +59,40 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <cover.1796654955.git.geert+renesas@glider.be>
+In-Reply-To: <cover.1796654955.git.geert+renesas@glider.be>
+From: Linus Walleij <linusw@kernel.org>
+Date: Tue, 8 Dec 2026 01:23:36 +0100
+X-Gmail-Original-Message-ID: <CAD++jLm=WF54Af+mhC4exQQ_+Q9Cdqsr=nWtUnoxyGOqbpwtvg@mail.gmail.com>
+X-Gm-Features: Aa3M54pDrS6u1fXg4Ek4La94pAnGgIgPvsIc4VrBBo86OD0QiD6r1H2K4o7vaes
+Message-ID: <CAD++jLm=WF54Af+mhC4exQQ_+Q9Cdqsr=nWtUnoxyGOqbpwtvg@mail.gmail.com>
+Subject: Re: [GIT PULL] pinctrl: renesas: Updates for v7.5 (take two)
+To: Geert Uytterhoeven <geert@kernel.org>
+Cc: linux-gpio@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+	Geert Uytterhoeven <geert+renesas@glider.be>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon,  7 Dec 2026 16:17:15 +0100
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com> wrote:
+On Mon, Dec 7, 2026 at 3:59=E2=80=AFPM Geert Uytterhoeven <geert@kernel.org=
+> wrote:
 
-> On Thu, 26 Nov 2026 16:11:52 +0800, Chen-Yu Tsai wrote:
-> > This is v2 of making the POWER_SEQUENCING dependency for RZT2H_ADC optional.
-> > 
-> > Changes since v1:
-> > - Added blank lines before return statements in patch 1 (Bartosz)
-> > - Collected Biju's Reviewed-by tag on patch 1
-> > - Link to v1:
-> >   https://lore.kernel.org/all/20261123113755.3033436-1-wenst@chromium.org/
-> > 
-> > [...]  
-> 
-> Applied, thanks!
-> 
-> [1/2] power: sequencing: Allow desc=NULL in enable/disable stub functions
->       https://git.kernel.org/brgl/c/1c045db66390d675dc595e7ec725e1e7bb116d75
-> 
-> Best regards,
+> The following changes since commit b2a4ca3e3d4af9a3a1e02acdc934b3702ff8ff=
+de:
+>
+>   pinctrl: renesas: rza1: Put fwnode after parsing gpio-ranges (2026-11-1=
+6 09:39:17 +0100)
+>
+> are available in the Git repository at:
+>
+>   git://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-drivers.git=
+ tags/renesas-pinctrl-for-v7.5-tag2
+>
+> for you to fetch changes up to 370881a01b26ab5939f3e328d21953c5f4cb0a5c:
+>
+>   pinctrl: renesas: rzn1: Use devm_clk_get_enabled() in rzn1_pinctrl_prob=
+e() (2026-11-30 10:00:38 +0100)
 
-I've merged the immutable branch and applied patch 2 on that on the testing
-branch of iio.git.  Will give that a short soak and push it out for linux-next
-in the next day or so.
+Pulled in, thanks Geert!
 
-Thanks
-
-Jonathan
+Yours,
+Linus Walleij
