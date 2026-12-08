@@ -1,75 +1,140 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796689670;
-	b=MgCq69KSaLoxu7nu8nCr029SHLUG53lOKOXEO0MHUKO/FpLWPpK7nqqkUuWQBvbHoOrk
-	 WwirA5p4NEfJiQvkvTCBwPHdxVBxaoVf4lCmZJ8FvjL5XrhE4zItBiLuwWH6YjQOitff6
-	 SD2SVN5uKuLqy/SHpFjPVT1PCBEuF99Zw7uODA2MczvKWngwAeTIuYH2ydJLUFg1VQC1j
-	 7v2/XeVf2geoqg2vZ3Ek6xGg0fa+RRYf/f8RAybX6ARYLuY2MHVLissStXjVkNeRdfSBs
-	 0MdP+RKKm+VkkKgpxyc9Q/XjHGyiEHtBaRQmwWVfpSrB0lpu9Qa4PCWcMnp3YN5EPQg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689670;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=I8856SHx3s8yFJjBX+sJrdCALzMFkawL8wntL3QRmwY=;
-	b=0TXtWUlX/DK1PpAgmTiYXAnKQoUE9F6FylLkoiArUiLtzxgICrprVi3rkD9q5Jdfwnxw
-	 CZ8RGjmrOcxOh/MV47jAsDofGeZhSRjCxLo37JqB8+1y852q9cj9qO/kfqCBF4uloBdWM
-	 6AunBvke6wWc+vqwJoatRdzYzioJmvZ08OXYg44C7KgdeaL70TKu1Yob3+UEtXp0o2W5X
-	 l6I354FCj8fY4EM5Av2mWzDDJR88NCu4/faXeEDQDoufp7NCHlZ0VZU8OS81BVmWp1JOz
-	 zKlvAkRXbIG6lNudGoZFa63HVr93AIpwupwKHh+o+OuUA1DVOYYvAwRBXMLz05HwvxQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="V2kGoDy/";
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796690003;
+	b=z4TGAU/d3AprBwHTC2BkrjQjZxth6XpsUhx/buSwxjh6KYYOaIwZ2bMdQPpBN7LQ+YbR
+	 y7vwiE6xd8jMoVNrrGZWKdu4bNfq/TkAUDiaeoda24W43Dk4vgZhp107KlKBlfBIT8LX9
+	 NrkTtuAq4Prz6k3SGgO5rSz1TWpa6E2kXlNbiObDBZ2krCsiLkfY6+WNz3pwLpNLVFhMZ
+	 8A+wWlI1T/y4MPhu0eSGphhxL2dBQooz9ydv5ciFOgtSLhOlINpN46EVPZrv32p730SH4
+	 CJRMYjgesnNr+BD1EguH3poVrRwwZKjk4m5Gx057R/1S1EY3C0QW7IRmgMMlpvOK7jA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690003;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=goL7+cFXgsFXyZhizhx7Gu3wjHPEl2wUJsY59wOMSIU=;
+	b=Rd3nN5vE+qQZpuIn9jJjQ9A5cnEpjvyecJGi136G1v8w31d2iARbZG7wvRRPyFBUGw4i
+	 M96JTEKTBCpMWCYOy7hSxw4K90ldSCl7uAOq5UfJLXmkE1OdeDH8eRofCgQ1VaQUGQA9J
+	 O7ZR5hPSYtPREHbN+kDvSyhXNG88YKfP+CYo8TznHUQW9at1Qbx3nC6G77C/FOnNg6QqB
+	 nKEBn8iL+UBWeH7vqP9I41LrjOMRu4P/vyHUZF+HjypDZdzzHBK8DUpiitMPK/0nJlKxU
+	 1L52zd7Kx+4ySg341uLM9bPbGCJGyU1y0EZpg3lk9uzdUtM3EZNetdbekXMqwqdWYNw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=GUg8Kl+L;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.43
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012043.outbound.protection.outlook.com [52.101.66.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7282E606A6AE
-	for <linux-renesas-soc@vger.kernel.org>; Tue,  8 Dec 2026 00:27:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7282E606A6AE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3BB606A69C;
+	Tue,  8 Dec 2026 00:33:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC3BB606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V2kGoDy/
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-341eff9e381so7747876eec.1
-        for <linux-renesas-soc@vger.kernel.org>; Mon, 07 Dec 2026 16:27:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796689669; x=1797294469; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I8856SHx3s8yFJjBX+sJrdCALzMFkawL8wntL3QRmwY=;
-        b=V2kGoDy/f6mTNoONPcX80YRv8YtYbGddNWDZHc7v4dT+mWtEzSh3wDWOLNHlXTrWQO
-         P/T7q4ozD0GomuOrJLx7caVMAihTeG8apqrj2qDfOITTFxPsEneMAFAE67tXYxh2jeGH
-         G0aiAa43eqJRgUA0zFBqX7ymcuUeMEs7Kcaw4EpoSZYS60XNQFP9ApOWDljJG3c8cwwK
-         4Zd6ox2Wct4wTsg4Z65tbWlrd8AttL80U3UY6kOix95CT87+XVpQ+csSR4+FOp31P8sZ
-         kO0YegScfFM5vyo9cn4cRtqTUu34scKJ+j8y4T0ZvYAGazsoKHvCIXGAZPA84MczwN7K
-         85Iw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796689669; x=1797294469;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=I8856SHx3s8yFJjBX+sJrdCALzMFkawL8wntL3QRmwY=;
-        b=ic+Udp/gXpsmPijzMoJoqjyAhkC6UL+tLCI37S2Ie48RQeoRPhkk6DPQoa0bM7u6wt
-         EthidraqwVXSw3JxeAQdp9gLDe902w8x+r1pX34zE/aQalaggyN48xRz2StT1/y0PXpd
-         7aNhyBpb/7R04k99TnLA99EiSod7AoW1PD1CFhmHLUl/vreGwSFiXOxD1zWRjGcSBg/m
-         gYCWoyi29fKJOHjFUwUp/iKYPodDsACOo0y1fZQQR1ubENDKQPMVwYNzfrFMV5J1tOwD
-         WYpIOs+ouEicq+RSqn1o+ZuZs8xEF1LcAIby7wkvud61gCn8xhwrcE+dYnuZYRTwqCHB
-         o8VA==
-X-Forwarded-Encrypted: i=1; AL+hErGdSS0Z3LdrEauqnl1RjHkudYTw4+kBh89puuB1RJ2smn0oAYyfpZvMsYebUfZn+wjUgPh6/356eh/F98j25ABw0Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/OQ4zRj3dZWVJGhfKhThZ4+6M33XWnbqQhgk2Rh0+ubEkb92Zh
-	ogDCvOivas9uX3qK+w5JEL0E5j4DlvqYLZso86qvq7YpMa7+YyROR1Trtfo57wYeq240tNEu9Pc
-	iuCgCPgCg/kT6M8phGwHVEiWU9Scm9Q==
-X-Received: from dlev17-n2.prod.google.com ([2002:a05:701b:4651:20b0:1b5:9e8:8738])
- (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7022:ea55:10b0:192:74cf:1db2 with SMTP id a92af1059eb24-1b5ed0cb45emr4318790c88.11.1796689668110;
- Mon, 07 Dec 2026 16:27:48 -0800 (PST)
-Date: Tue,  8 Dec 2026 00:27:04 +0000
-In-Reply-To: <20261208002704.2542659-1-samagazaryan@google.com>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=GUg8Kl+L
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=V8HG2yek5xyz1EolHzzxmgd7OY3Xyd/Jcf34ouiCvXbta3E/CLW9qj8ZXn6UYhKrwFBdzvUvbO6/TO67rerX5PG08BYGgr1dZv/lYWarQ1dRjXWqrxKbFQnaMfO7QuMuUixUNdIGe3DKc1oadtr6M+urQzdw1xoiAkILS+3E2WHnziMNqrH9HZGT8B0wSgNu6fOYXynNfpPnR2jAeCKgSbLKOerxliwV2l21c+zhiyTPedhQn0aXlt3p4fxXZJiKejXYLrWYeZX5Rn8nMKgpFlsI79oNl8Ll3dIsuHetwmBsUvimmLvSrENu7z+1wgi0p1XhPEtkqCUafqItLlyoUw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=goL7+cFXgsFXyZhizhx7Gu3wjHPEl2wUJsY59wOMSIU=;
+ b=k6OxskJng5+KkzzPemEUYroP/mYrh7np8TVxF5XJexxKIu0Rq5/xIy2C2gPlqv0jCrO9A/uwTbUZXgWYjplavd5r9Imd3vlt1nARHtnWetfsDc7291NwW6+99fsY7z0chp79B6ZsrCYC/KLfiGfVuJDKLGqHix+ZPMABemZNgxtLAvcC4yAyKcA/9/cdPJyr93KnginoUuVbd0uU3Dvkbi0QWGC77ldsbn/0hcDoKtEdJMPTS+ugFMBVtsOZkUr2dZ3JQjEUzOLv6/tn+Hb1hqlvTvk+KUJSQSC7BOOaKGciEdmD1eFYiWrRifMn7fCaOiz2iaqZ+BCSm77UAR8/4w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=goL7+cFXgsFXyZhizhx7Gu3wjHPEl2wUJsY59wOMSIU=;
+ b=GUg8Kl+Lx0i2hF9F6JjyUvutHbws/rtHgxRhB3UA6nNRgXFbPaKuI47WvDqjSKPHz8tnYp6fKw/cnerlfMTTUwh/iD8twDM6oWmODZ88jQfiRfQJdTpievaO/Amwzw4dMWFW0S5cFlgA8KZ6VwDtU6tBZIv4CyQaXRe5andip8BX4nqzZ65ls/CMrix/aWMlZ9GpPL3njGXViBnckS9hpcgbGFInkwZHNKOcrcTc1Wg7KpL2AbZt/8YmWQgPWvhE3g6ZZP0BxzcDBr9b1HVvcjnPfqEJUdajiwL32XVEcaKUIIPMl2++7nba4zCkmkEJ3zZucjjbbHWAgpNX13cfGQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
+ by PA4PR04MB9223.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
+ 00:33:12 +0000
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 00:33:12 +0000
+Date: Tue, 8 Dec 2026 08:38:26 +0800
+From: Peng Fan <peng.fan@oss.nxp.com>
+To: Konrad Dybcio <konradybcio@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Tan Siewert <tan.siewert@9elements.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Taichi Sugaya <sugaya.taichi@socionext.com>,
+	Takao Orito <orito.takao@socionext.com>,
+	Duje =?utf-8?Q?Mihanovi=C4=87?= <duje@dujemihanovic.xyz>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Gregory Clement <gregory.clement@bootlin.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
+	Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Martin Tuma <martin.tuma@digiteqautomotive.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>,
+	Mengyuan Lou <mengyuanlou@net-swift.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>,
+	linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	imx@lists.linux.dev, linux-media@vger.kernel.org,
+	mfd@lists.linux.dev, netdev@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH RFT 11/19] clk: imx: Pass struct device * in clock
+ registration
+Message-ID: <axdRgpptABbVUdj9@shlinux89>
+References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+ <20261207-topic-clk_chore_nulldev-v1-11-c6e928b44ea4@oss.qualcomm.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-11-c6e928b44ea4@oss.qualcomm.com>
+X-ClientProxiedBy: SI2PR02CA0016.apcprd02.prod.outlook.com
+ (2603:1096:4:194::9) To AM8PR04MB7874.eurprd04.prod.outlook.com
+ (2603:10a6:20b:24d::9)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -78,606 +143,88 @@ List-Subscribe: <mailto:linux-renesas-soc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208002704.2542659-1-samagazaryan@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261208002704.2542659-5-samagazaryan@google.com>
-Subject: [PATCH v6 4/4] tools: i3c: add i3ctransfer utility
-From: Sam Agazaryan <samagazaryan@google.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org
-Cc: Sam Agazaryan <samagazaryan@google.com>, Frank Li <Frank.Li@nxp.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Andy Shevchenko <andriy.shevchenko@intel.com>, 
-	Adrian Hunter <adrian.hunter@intel.com>, Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Meagan Lloyd <meaganlloyd@linux.microsoft.com>, Jonathan Cameron <jic23@kernel.org>, 
-	Asutosh Pathak <asutosh.pathak@linux.intel.com>, Vitor Soares <vitor.soares@toradex.com>, 
-	Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>, 
-	Bart Van Assche <bvanassche@acm.org>, Miquel Raynal <miquel.raynal@bootlin.com>, 
-	Jorge Marques <jorge.marques@analog.com>, 
-	"=?UTF-8?q?Przemys=C5=82aw=20Gaj?=" <pgaj@cadence.com>, Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
-	Jeremy Kerr <jk@codeconstruct.com.au>, Matt Johnston <matt@codeconstruct.com.au>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org, 
-	linux-doc@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-renesas-soc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|PA4PR04MB9223:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: cc3c2b05-94bf-4ee7-9c68-94cd3d77d7de
+request-id: 1ab3242d-bcb3-41d7-973d-08df54c2d752
+X-MS-Office365-Filtering-Correlation-Id: 1ab3242d-bcb3-41d7-973d-08df54c2d752
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|19092799006|376014|7416014|22082099003|18002099003|10067099003|56012099006|261102123227099003|261021121427099003|261009223027099003|11063799006|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	tsQKbeAvWSgjwSzu0F/SOCXSn3IzQClFdHOIng4EWgGdzVjuUV+hDNmgZ5YJPAPEQSUfupIwED/bQNxsKNQ3YTNWQX03JUut71MAuRtgWVZhb1fSQeDfOxXVhmrzBp5MwBHqCmgknnwSWAgtS++M3UcBe1ieboyexF7yuDoBniyHjSwocrl5lfrmzqFQBJgPuimvHYi9iMCuG6Bcx/XGnvlJLOU5ztA28MfSA3er9HLi2FVxBzzC+B92zZvSiOymNukiCsVfgAnDYuHeMTBYXEi+DCkmdPJcgZH/KbC8aoMubCS+hyQCbuialT7HQMWqHaPPlrWehCuJ220z37e6RJJec115Z59TrxV4pMHTWu8l60fCA/DMxvKOTJ7v7D31rXVSks3N2F0GoPvkfyHCrpi0EzE1XqqbuHjP0JrHW4b2TYcRZh1LWn0bxzeyMphwT4pQDMPscFcBN6UmzHr/+FfwZElZtBLht/yGoOLmcuuaGD6hb8l96/7M0X2zaE4164vUWocP6HLwbxTMhYDeLWFga+aZRhRMOZlGHnTO/Vr7sCNbCDdsaRucDmyS2pT2R9VaVIvE1yNQT4lT32b2Ld+tbRhOIG3Xj6hCecWNrIHlh7dzfdLB/Q6HRf9NfZKxC7iSfSaPgMr97Hu/wWXKEQ==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(19092799006)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261009223027099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?oGNNH7chYtCjoS4b95lXs3O9elCubD3l/tcmUwbx4JcDTWIM3Lh25QsecI3P?=
+ =?us-ascii?Q?nHr49xBvzizfUIfBEhdUBCxuADj2PQe3A5Cg/B2CC2UI1j4gfhBPF7aaKvkx?=
+ =?us-ascii?Q?hvm+7jU03JhPjDg8G1425VIBtC2tKlSgHr6QB2YHKgrFRcv3NwzB8wy3vkeg?=
+ =?us-ascii?Q?zrvTiCikxkfT+BfYk/G9TPEIyAtIt/HKQx/tHugVuyFeCt/FBQRBNnh0GlYc?=
+ =?us-ascii?Q?8GA0NBYlQKfIK0lBB0dXhxvsGPI224ItgXAfHw2mIUDBrYyMtzBlzTbsgQ8g?=
+ =?us-ascii?Q?MacX42b/uuG0tLH8pqoGgaCEzqE+Z8M5eH7LL2tRyRMtc6+spNk5mCEFYPMp?=
+ =?us-ascii?Q?dFROphrnRpvtF2QcRhBIhFw+iMGLLYvaNFWPkiEhSQbIhE8Rn+kQS8ZVMqAl?=
+ =?us-ascii?Q?WhmJ784XWN7qdjpCEpU12lqdu1PWMq9G6a+d/C5euy06cx++GSTypWlLiOK6?=
+ =?us-ascii?Q?sFMHlOba/5yR1B2LfhaiiID0PLa9sTAxrOObB9/fsqm2qp4Z+2/miQ3bfUZc?=
+ =?us-ascii?Q?1Hjrrpcp7AzWSb5WCqJMGCMCcNLWIm8GCNiaKW31nTKyvT1cWrcTCHx57rZ6?=
+ =?us-ascii?Q?A3+JKV8HwUWUMRhQJaEGaLJPlqMXpazqsDJ7WEORclL8kMGxJWPMbp2eh4zi?=
+ =?us-ascii?Q?zEXvp5W7vWYGjExPjzDVHUEeQVz5fZY6bOqOVD/XQmqTONgkFbEFIRzicUvH?=
+ =?us-ascii?Q?aSXSIkCVeI2EW875up2XA9wX2x94PqtRqpLabQS7Rp+eQK6wyEYpJvLByG16?=
+ =?us-ascii?Q?rcaqCMw116mVRh7b1nR3SN//lo9aYb9aTacwsuM02x0RyE426DNPaZGrEsIL?=
+ =?us-ascii?Q?ULE6K9eSuUp7qtT6R+nktjYgT5pImQL85d7bSugzjxKrb3E+nIhQU4J5F0Lq?=
+ =?us-ascii?Q?eGNaWYbG+5kbVVuniu/tBRw3dl4mBGhRzcZpwmIpi4q7KAKhZUPcClWpRBxk?=
+ =?us-ascii?Q?d9KaSvx39mr2fccjgJnnGQqPbpqweT0ZkhWwL8+mAaLnnFx7+uBxbBXnBgwm?=
+ =?us-ascii?Q?qkuMg3JuJk0z8Lp56UMoBaYfS5JVZGf+z00f4X3AWz6/xgj3czlnjhTRAQgx?=
+ =?us-ascii?Q?UbYf+Po9mbUk5VPlVzz0laAsjW5m6uZlWtrw8BcS2H9hR1qrO+k5t5kB0FSg?=
+ =?us-ascii?Q?CpFPMMNT/n+z2oTTSgcRYH5GVo86lChl93NYhlWnvKjKBQFmYDeapfgd/yJ0?=
+ =?us-ascii?Q?P4JnmQWNb6esVPikwAA8G1Gyl3ufDdx02EhWC8JMoTY6lI2Nec9qgSSsMIFX?=
+ =?us-ascii?Q?/D7DLZXhgGQzf0RbTg86d8xDRyn54DlwPDZm6PAL9NOR94cfUQGKGMxFvdok?=
+ =?us-ascii?Q?goZlTjrGFdm/LLWmm7dB/w4HRDtMfM3VFq+RrOmPk71pmpAom/05+dY77PHm?=
+ =?us-ascii?Q?AocZMffeIui1/x3LPyACjZYJUecwT6/wEkoY77GXwytkePYdTuW4ks2dPxYE?=
+ =?us-ascii?Q?/8S3slMCAF/MuBaFRG6uy9yMo3AhCSev+kPcUWR3GQyICrprnmhv9eCF8yRE?=
+ =?us-ascii?Q?8CwpBVcGNq05ECfRV7HnLKJH9/ZKMnrug573sFIIssZVzEXtgm/YoObeP9rB?=
+ =?us-ascii?Q?WoI5NZWBCs3LLJuFyEBW/IsuzJA5FLoL+OBqGLToOYYz/PznPLAO0PRzj8lS?=
+ =?us-ascii?Q?r8ypPv/npwCo4KjuFKbSPir8qFWWI0tvxyuRdJe7WRDtqaaZ6+RASlbK3/jx?=
+ =?us-ascii?Q?CKML9UFBQ5n9MNx+FduIDXKLxT5vbfgyvEvdWooeehNiJ6BKfmy7QnghHQ9c?=
+ =?us-ascii?Q?ioUxvQ9u0Lp6iurgEBcsMS1FEfGHpL48VaZGrWEgzCm3yBV1vsCV?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1ab3242d-bcb3-41d7-973d-08df54c2d752
+X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:33:12.4281
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: CVASnHraYBjfyWIBX0ZV/SzZCRqsQ/YZmOZ38RWPjU82tnW25pdDTwbCU8kd5CVifKI//3pL1uFT2rqb0Qj52GHwsUXJxF+RmjhR8ZZne//D8kLLL3OBscO74ZQF97MB
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR04MB9223
 
-Add the i3ctransfer userspace utility to tools/i3c/ for testing and
-interacting with I3C target devices via /dev/bus/i3c/* character
-devices.
+On Mon, Dec 07, 2026 at 05:40:48PM +0100, Konrad Dybcio wrote:
+>From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>
+>Clock registration functions allow the clocks to be associated with
+>their provider, e.g. to track their runtime PM state. Pass the nearby
 
-Based on the i3ctransfer tool from i3c-tools by Vitor Soares, updated
-for the unified I3C_IOC_XFER UAPI (struct i3c_ioc_xfer) and
-I3C_IOC_GET_CAPS:
-  - Supports SDR and HDR (HDR-DDR, HDR-TSP, HDR-TSL) transfer modes
-    via -m/--mode and -c/--command options.
-  - Reports actual_len bytes received on read transfers.
-  - Queries and prints device capabilities via -C/--caps.
+For the SoCs listed below, there is no runtime for clock generator, they
+are always on when SoC is powered up.
 
-Signed-off-by: Sam Agazaryan <samagazaryan@google.com>
----
- MAINTAINERS             |   1 +
- tools/Makefile          |  13 +-
- tools/i3c/.gitignore    |   3 +
- tools/i3c/Build         |   1 +
- tools/i3c/Makefile      |  58 ++++++
- tools/i3c/i3ctransfer.c | 385 ++++++++++++++++++++++++++++++++++++++++
- 6 files changed, 455 insertions(+), 6 deletions(-)
- create mode 100644 tools/i3c/.gitignore
- create mode 100644 tools/i3c/Build
- create mode 100644 tools/i3c/Makefile
- create mode 100644 tools/i3c/i3ctransfer.c
+Not sure whether there are other benifits.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 7eb9d7cd86d5..3305808521f5 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -12726,6 +12726,7 @@ F:	drivers/i3c/
- F:	include/dt-bindings/i3c/
- F:	include/linux/i3c/
- F:	include/uapi/linux/i3c/
-+F:	tools/i3c/
- 
- IBM Operation Panel Input Driver
- M:	Eddie James <eajames@linux.ibm.com>
-diff --git a/tools/Makefile b/tools/Makefile
-index cb40961a740f..7c17e7555fd7 100644
---- a/tools/Makefile
-+++ b/tools/Makefile
-@@ -20,6 +20,7 @@ help:
- 	@echo '  freefall               - laptop accelerometer program for disk protection'
- 	@echo '  gpio                   - GPIO tools'
- 	@echo '  hv                     - tools used when in Hyper-V clients'
-+	@echo '  i3c                    - I3C tools'
- 	@echo '  iio                    - IIO tools'
- 	@echo '  intel-speed-select     - Intel Speed Select tool'
- 	@echo '  kvm_stat               - top-like utility for displaying kvm statistics'
-@@ -70,7 +71,7 @@ acpi: FORCE
- cpupower: FORCE
- 	$(call descend,power/$@)
- 
--counter dma firewire hv guest bootconfig spi usb virtio mm bpf iio gpio objtool leds wmi firmware debugging tracing: FORCE
-+counter dma firewire hv guest bootconfig spi usb virtio mm bpf i3c iio gpio objtool leds wmi firmware debugging tracing: FORCE
- 	$(call descend,$@)
- 
- bpf/%: FORCE
-@@ -126,7 +127,7 @@ ynl: FORCE
- all: acpi counter cpupower dma gpio hv firewire \
- 		perf selftests bootconfig spi turbostat usb \
- 		virtio mm bpf x86_energy_perf_policy \
--		tmon freefall iio objtool kvm_stat wmi \
-+		tmon freefall i3c iio objtool kvm_stat wmi \
- 		debugging tracing thermal thermometer thermal-engine ynl
- 
- acpi_install:
-@@ -135,7 +136,7 @@ acpi_install:
- cpupower_install:
- 	$(call descend,power/$(@:_install=),install)
- 
--counter_install dma_install firewire_install gpio_install hv_install iio_install perf_install bootconfig_install spi_install usb_install virtio_install mm_install bpf_install objtool_install wmi_install debugging_install tracing_install:
-+counter_install dma_install firewire_install gpio_install hv_install i3c_install iio_install perf_install bootconfig_install spi_install usb_install virtio_install mm_install bpf_install objtool_install wmi_install debugging_install tracing_install:
- 	$(call descend,$(@:_install=),install)
- 
- selftests_install:
-@@ -166,7 +167,7 @@ ynl_install:
- 	$(call descend,net/$(@:_install=),install)
- 
- install: acpi_install counter_install cpupower_install dma_install gpio_install \
--		hv_install firewire_install iio_install \
-+		hv_install firewire_install i3c_install iio_install \
- 		perf_install selftests_install turbostat_install usb_install \
- 		virtio_install mm_install bpf_install x86_energy_perf_policy_install \
- 		tmon_install freefall_install objtool_install kvm_stat_install \
-@@ -179,7 +180,7 @@ acpi_clean:
- cpupower_clean:
- 	$(call descend,power/cpupower,clean)
- 
--counter_clean dma_clean hv_clean firewire_clean bootconfig_clean spi_clean usb_clean virtio_clean mm_clean wmi_clean bpf_clean iio_clean gpio_clean objtool_clean leds_clean firmware_clean debugging_clean tracing_clean:
-+counter_clean dma_clean hv_clean firewire_clean bootconfig_clean spi_clean usb_clean virtio_clean mm_clean wmi_clean bpf_clean i3c_clean iio_clean gpio_clean objtool_clean leds_clean firmware_clean debugging_clean tracing_clean:
- 	$(call descend,$(@:_clean=),clean)
- 
- libapi_clean:
-@@ -227,7 +228,7 @@ ynl_clean:
- 
- clean: acpi_clean counter_clean cpupower_clean dma_clean hv_clean firewire_clean \
- 		perf_clean selftests_clean turbostat_clean bootconfig_clean spi_clean usb_clean virtio_clean \
--		mm_clean bpf_clean iio_clean x86_energy_perf_policy_clean tmon_clean \
-+		mm_clean bpf_clean i3c_clean iio_clean x86_energy_perf_policy_clean tmon_clean \
- 		freefall_clean build_clean libbpf_clean libsubcmd_clean \
- 		gpio_clean objtool_clean leds_clean wmi_clean firmware_clean debugging_clean \
- 		intel-speed-select_clean tracing_clean thermal_clean thermometer_clean thermal-engine_clean \
-diff --git a/tools/i3c/.gitignore b/tools/i3c/.gitignore
-new file mode 100644
-index 000000000000..c915c062a04b
---- /dev/null
-+++ b/tools/i3c/.gitignore
-@@ -0,0 +1,3 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+i3ctransfer
-+include/
-diff --git a/tools/i3c/Build b/tools/i3c/Build
-new file mode 100644
-index 000000000000..6a22328ad983
---- /dev/null
-+++ b/tools/i3c/Build
-@@ -0,0 +1 @@
-+i3ctransfer-y += i3ctransfer.o
-diff --git a/tools/i3c/Makefile b/tools/i3c/Makefile
-new file mode 100644
-index 000000000000..104119516c64
---- /dev/null
-+++ b/tools/i3c/Makefile
-@@ -0,0 +1,58 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+include ../scripts/Makefile.include
-+
-+bindir ?= /usr/bin
-+
-+ifeq ($(srctree),)
-+srctree := $(patsubst %/,%,$(dir $(CURDIR)))
-+srctree := $(patsubst %/,%,$(dir $(srctree)))
-+endif
-+
-+# Do not use make's built-in rules
-+# (this improves performance and avoids hard-to-debug behaviour);
-+MAKEFLAGS += -r
-+
-+override CFLAGS += -O2 -Wall -g -D_GNU_SOURCE -I$(OUTPUT)include
-+
-+ALL_TARGETS := i3ctransfer
-+ALL_PROGRAMS := $(patsubst %,$(OUTPUT)%,$(ALL_TARGETS))
-+
-+all: $(ALL_PROGRAMS)
-+
-+export srctree OUTPUT CC LD CFLAGS
-+include $(srctree)/tools/build/Makefile.include
-+
-+#
-+# We need the following to be outside of kernel tree
-+#
-+$(OUTPUT)include/linux/i3c: ../../include/uapi/linux/i3c
-+	mkdir -p $(OUTPUT)include/linux/i3c 2>&1 || true
-+	ln -sf $(CURDIR)/../../include/uapi/linux/i3c/i3cdev.h $@
-+
-+prepare: $(OUTPUT)include/linux/i3c
-+
-+#
-+# i3ctransfer
-+#
-+I3CTRANSFER_IN := $(OUTPUT)i3ctransfer-in.o
-+$(I3CTRANSFER_IN): prepare FORCE
-+	$(Q)$(MAKE) $(build)=i3ctransfer
-+$(OUTPUT)i3ctransfer: $(I3CTRANSFER_IN)
-+	$(QUIET_LINK)$(CC) $(CFLAGS) $(LDFLAGS) $< -o $@
-+
-+clean:
-+	rm -f $(ALL_PROGRAMS)
-+	rm -rf $(OUTPUT)include/
-+	find $(or $(OUTPUT),.) -name '*.o' -delete
-+	find $(or $(OUTPUT),.) -name '\.*.o.d' -delete
-+	find $(or $(OUTPUT),.) -name '\.*.o.cmd' -delete
-+
-+install: $(ALL_PROGRAMS)
-+	install -d -m 755 $(DESTDIR)$(bindir);		\
-+	for program in $(ALL_PROGRAMS); do		\
-+		install $$program $(DESTDIR)$(bindir);	\
-+	done
-+
-+FORCE:
-+
-+.PHONY: all install clean FORCE prepare
-diff --git a/tools/i3c/i3ctransfer.c b/tools/i3c/i3ctransfer.c
-new file mode 100644
-index 000000000000..a98348d0a649
---- /dev/null
-+++ b/tools/i3c/i3ctransfer.c
-@@ -0,0 +1,385 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (c) 2019 Synopsys, Inc. and/or its affiliates.
-+ * Copyright (c) 2026 Google LLC
-+ *
-+ * Author: Vitor Soares <vitor.soares@synopsys.com>
-+ */
-+
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <getopt.h>
-+#include <stdbool.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/ioctl.h>
-+#include <unistd.h>
-+
-+#include <linux/i3c/i3cdev.h>
-+
-+#define VERSION "0.2"
-+
-+static const char *sopts = "d:m:c:r:w:Cvh";
-+static const struct option lopts[] = {
-+	{"device",		required_argument,	NULL,	'd' },
-+	{"mode",		required_argument,	NULL,	'm' },
-+	{"command",		required_argument,	NULL,	'c' },
-+	{"read",		required_argument,	NULL,	'r' },
-+	{"write",		required_argument,	NULL,	'w' },
-+	{"caps",		no_argument,		NULL,	'C' },
-+	{"help",		no_argument,		NULL,	'h' },
-+	{"version",		no_argument,		NULL,	'v' },
-+	{0, 0, 0, 0}
-+};
-+
-+static void print_usage(const char *name)
-+{
-+	fprintf(stderr, "usage: %s options...\n", name);
-+	fprintf(stderr, "  options:\n");
-+	fprintf(stderr, "    -d --device  <dev>    device to use.\n");
-+	fprintf(stderr,
-+		"    -m --mode    <mode>   sdr (default), hdr-ddr, hdr-tsp, hdr-tsl.\n");
-+	fprintf(stderr,
-+		"    -c --command <cmd>    HDR command byte (0x00-0x7f W, 0x80-0xff R).\n");
-+	fprintf(stderr, "    -r --read    <len>    read data length in bytes.\n");
-+	fprintf(stderr,
-+		"    -w --write   <block>  write comma-separated bytes (e.g. 0x01,0x02).\n");
-+	fprintf(stderr,
-+		"    -C --caps             query and print device capabilities.\n");
-+	fprintf(stderr, "    -h --help             output usage message and exit.\n");
-+	fprintf(stderr, "    -v --version          output version number and exit.\n");
-+}
-+
-+static int parse_mode(const char *arg, uint8_t *mode)
-+{
-+	char *endptr;
-+	long val;
-+
-+	if (!strcmp(arg, "sdr")) {
-+		*mode = I3C_SDR;
-+		return 0;
-+	}
-+	if (!strcmp(arg, "hdr-ddr") || !strcmp(arg, "ddr")) {
-+		*mode = I3C_HDR_DDR;
-+		return 0;
-+	}
-+	if (!strcmp(arg, "hdr-tsp") || !strcmp(arg, "tsp")) {
-+		*mode = I3C_HDR_TSP;
-+		return 0;
-+	}
-+	if (!strcmp(arg, "hdr-tsl") || !strcmp(arg, "tsl")) {
-+		*mode = I3C_HDR_TSL;
-+		return 0;
-+	}
-+
-+	val = strtol(arg, &endptr, 0);
-+	if (endptr != arg && *endptr == '\0' &&
-+	    (val == I3C_HDR_DDR ||
-+	     val == I3C_HDR_TSP ||
-+	     val == I3C_HDR_TSL ||
-+	     val == I3C_SDR)) {
-+		*mode = (uint8_t)val;
-+		return 0;
-+	}
-+
-+	fprintf(stderr, "Error: invalid transfer mode '%s'\n", arg);
-+	return -1;
-+}
-+
-+static int rx_args_to_xfer(struct i3c_ioc_xfer *xfer, char *arg,
-+			   uint8_t mode, int cmd)
-+{
-+	char *endptr;
-+	uint8_t *tmp;
-+	long len;
-+
-+	len = strtol(arg, &endptr, 0);
-+	if (endptr == arg || *endptr != '\0' || len <= 0 || len > UINT16_MAX) {
-+		fprintf(stderr, "Error: invalid read length '%s'\n", arg);
-+		return -1;
-+	}
-+
-+	if (mode == I3C_SDR) {
-+		xfer->direction = I3C_DEV_DIR_READ;
-+	} else {
-+		if (cmd < 0 || !(cmd & 0x80)) {
-+			fprintf(stderr,
-+				"Error: HDR read requires command (-c) in range 0x80..0xff\n");
-+			return -1;
-+		}
-+		xfer->cmd = (uint8_t)cmd;
-+	}
-+
-+	tmp = calloc(len, sizeof(uint8_t));
-+	if (!tmp)
-+		return -1;
-+
-+	xfer->mode = mode;
-+	xfer->len = (uint16_t)len;
-+	xfer->data = (uintptr_t)tmp;
-+
-+	return 0;
-+}
-+
-+static int w_args_to_xfer(struct i3c_ioc_xfer *xfer, char *arg,
-+			  uint8_t mode, int cmd)
-+{
-+	char *data_ptrs[256];
-+	int len, i = 0;
-+	char *p, *tok;
-+	uint8_t *tmp;
-+
-+	if (mode == I3C_SDR) {
-+		xfer->direction = I3C_DEV_DIR_WRITE;
-+	} else {
-+		if (cmd < 0 || (cmd & 0x80)) {
-+			fprintf(stderr,
-+				"Error: HDR write requires command (-c) in range 0x00..0x7f\n");
-+			return -1;
-+		}
-+		xfer->cmd = (uint8_t)cmd;
-+	}
-+
-+	if (!*arg) {
-+		fprintf(stderr, "Error: empty write data block\n");
-+		return -1;
-+	}
-+
-+	p = arg;
-+	while ((tok = strsep(&p, ",")) != NULL) {
-+		if (i >= 256) {
-+			fprintf(stderr,
-+				"Error: write data block exceeds 256 bytes\n");
-+			return -1;
-+		}
-+		data_ptrs[i++] = tok;
-+	}
-+
-+	tmp = calloc(i, sizeof(uint8_t));
-+	if (!tmp)
-+		return -1;
-+
-+	for (len = 0; len < i; len++) {
-+		char *endptr;
-+		long val = strtol(data_ptrs[len], &endptr, 0);
-+
-+		if (endptr == data_ptrs[len] || *endptr != '\0' ||
-+		    val < 0 || val > UINT8_MAX) {
-+			fprintf(stderr, "Error: invalid byte value '%s'\n",
-+				data_ptrs[len]);
-+			free(tmp);
-+			return -1;
-+		}
-+		tmp[len] = (uint8_t)val;
-+	}
-+
-+	xfer->mode = mode;
-+	xfer->len = (uint16_t)len;
-+	xfer->data = (uintptr_t)tmp;
-+
-+	return 0;
-+}
-+
-+static int print_caps(int file)
-+{
-+	static const struct {
-+		unsigned int mode;
-+		const char *name;
-+	} modes[] = {
-+		{ I3C_SDR,	"sdr" },
-+		{ I3C_HDR_DDR,	"hdr-ddr" },
-+		{ I3C_HDR_TSP,	"hdr-tsp" },
-+		{ I3C_HDR_TSL,	"hdr-tsl" },
-+		{ 0,		NULL },
-+	};
-+	struct i3c_ioc_caps caps = {
-+		.size = sizeof(caps),
-+	};
-+	bool first = true;
-+	size_t i;
-+
-+	if (ioctl(file, I3C_IOC_GET_CAPS, &caps) < 0) {
-+		fprintf(stderr, "Error: failed to get capabilities: %s\n",
-+			strerror(errno));
-+		return -1;
-+	}
-+
-+	fprintf(stdout, "capabilities:\n");
-+	fprintf(stdout, "  xfer_modes:    0x%08x",
-+		(unsigned int)caps.xfer_modes);
-+	for (i = 0; modes[i].name; i++) {
-+		if (!(caps.xfer_modes & (1U << modes[i].mode)))
-+			continue;
-+		fprintf(stdout, "%s%s", first ? " (" : " ", modes[i].name);
-+		first = false;
-+	}
-+	fprintf(stdout, "%s\n", first ? "" : ")");
-+	fprintf(stdout, "  features:      0x%llx%s\n",
-+		(unsigned long long)caps.features,
-+		(caps.features & I3C_CAP_XFER) ? " (xfer)" : "");
-+	fprintf(stdout, "  max_xfers:     %u\n", (unsigned int)caps.max_xfers);
-+	fprintf(stdout, "  max_total_len: %u\n",
-+		(unsigned int)caps.max_total_len);
-+	fprintf(stdout, "  max_write_len: %u\n",
-+		(unsigned int)caps.max_write_len);
-+	fprintf(stdout, "  max_read_len:  %u\n",
-+		(unsigned int)caps.max_read_len);
-+
-+	return 0;
-+}
-+
-+static void print_rx_data(const struct i3c_ioc_xfer *xfer)
-+{
-+	const uint8_t *tmp = (const uint8_t *)(uintptr_t)xfer->data;
-+	uint16_t len = xfer->actual_len <= xfer->len ?
-+		       xfer->actual_len : xfer->len;
-+	int i;
-+
-+	fprintf(stdout, "  received data (%u bytes):\n", len);
-+	for (i = 0; i < len; i++)
-+		fprintf(stdout, "    0x%02x\n", tmp[i]);
-+}
-+
-+int main(int argc, char *argv[])
-+{
-+	uint8_t mode = I3C_SDR;
-+	struct i3c_ioc_xfer *xfers;
-+	bool show_caps = false;
-+	char *device = NULL;
-+	int file, ret, opt, i;
-+	int nxfers = 0;
-+	int cmd = -1;
-+
-+	while ((opt = getopt_long(argc, argv, sopts, lopts, NULL)) != EOF) {
-+		switch (opt) {
-+		case 'h':
-+			print_usage(argv[0]);
-+			return EXIT_SUCCESS;
-+		case 'v':
-+			fprintf(stderr, "%s - %s\n", argv[0], VERSION);
-+			return EXIT_SUCCESS;
-+		case 'd':
-+			device = optarg;
-+			break;
-+		case 'm':
-+			if (parse_mode(optarg, &mode))
-+				return EXIT_FAILURE;
-+			break;
-+		case 'c': {
-+			char *endptr;
-+			long val = strtol(optarg, &endptr, 0);
-+
-+			if (endptr == optarg || *endptr != '\0' ||
-+			    val < 0 || val > UINT8_MAX) {
-+				fprintf(stderr, "Error: invalid command '%s'\n",
-+					optarg);
-+				return EXIT_FAILURE;
-+			}
-+			cmd = (int)val;
-+			break;
-+		}
-+		case 'C':
-+			show_caps = true;
-+			break;
-+		case 'r':
-+		case 'w':
-+			nxfers++;
-+			break;
-+		default:
-+			print_usage(argv[0]);
-+			return EXIT_FAILURE;
-+		}
-+	}
-+
-+	if (!device || (!nxfers && !show_caps)) {
-+		print_usage(argv[0]);
-+		return EXIT_FAILURE;
-+	}
-+
-+	file = open(device, O_RDWR);
-+	if (file < 0) {
-+		fprintf(stderr, "Error: failed to open %s: %s\n",
-+			device, strerror(errno));
-+		return EXIT_FAILURE;
-+	}
-+
-+	if (show_caps) {
-+		if (print_caps(file)) {
-+			close(file);
-+			return EXIT_FAILURE;
-+		}
-+		if (!nxfers) {
-+			close(file);
-+			return EXIT_SUCCESS;
-+		}
-+	}
-+
-+	xfers = calloc(nxfers, sizeof(*xfers));
-+	if (!xfers) {
-+		close(file);
-+		return EXIT_FAILURE;
-+	}
-+
-+	optind = 1;
-+	nxfers = 0;
-+	mode = I3C_SDR;
-+	cmd = -1;
-+
-+	while ((opt = getopt_long(argc, argv, sopts, lopts, NULL)) != EOF) {
-+		switch (opt) {
-+		case 'h':
-+		case 'v':
-+		case 'd':
-+		case 'C':
-+			break;
-+		case 'm':
-+			parse_mode(optarg, &mode);
-+			break;
-+		case 'c':
-+			cmd = (int)strtol(optarg, NULL, 0);
-+			break;
-+		case 'r':
-+			if (rx_args_to_xfer(&xfers[nxfers], optarg, mode, cmd)) {
-+				ret = EXIT_FAILURE;
-+				goto err_free;
-+			}
-+			nxfers++;
-+			break;
-+		case 'w':
-+			if (w_args_to_xfer(&xfers[nxfers], optarg, mode, cmd)) {
-+				ret = EXIT_FAILURE;
-+				goto err_free;
-+			}
-+			nxfers++;
-+			break;
-+		}
-+	}
-+
-+	if (ioctl(file, I3C_IOC_XFER(nxfers), xfers) < 0) {
-+		fprintf(stderr, "Error: transfer failed: %s\n", strerror(errno));
-+		ret = EXIT_FAILURE;
-+		goto err_free;
-+	}
-+
-+	for (i = 0; i < nxfers; i++) {
-+		bool is_read = (xfers[i].mode == I3C_SDR) ?
-+			       (xfers[i].direction == I3C_DEV_DIR_READ) :
-+			       (xfers[i].cmd & 0x80);
-+
-+		fprintf(stdout, "Success on message %d\n", i);
-+		if (is_read)
-+			print_rx_data(&xfers[i]);
-+	}
-+
-+	ret = EXIT_SUCCESS;
-+
-+err_free:
-+	for (i = 0; i < nxfers; i++)
-+		free((void *)(uintptr_t)xfers[i].data);
-+	free(xfers);
-+	close(file);
-+
-+	return ret;
-+}
--- 
-2.56.1.987.g2ec0ab4260-goog
+>struct device ptr to enable that.
+>
+>Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>---
+> drivers/clk/imx/clk-composite-93.c | 10 +++++-----
+> drivers/clk/imx/clk-frac-pll.c     |  7 +++----
+> drivers/clk/imx/clk-fracn-gppll.c  | 18 +++++++++---------
+> drivers/clk/imx/clk-imx8mm.c       | 24 ++++++++++++++++--------
+> drivers/clk/imx/clk-imx8mn.c       | 24 ++++++++++++++++--------
+> drivers/clk/imx/clk-imx8mp.c       | 30 ++++++++++++++++++++----------
+> drivers/clk/imx/clk-imx8mq.c       | 28 +++++++++++++++++++---------
 
+For i.MX8M, seems composite clks are not handled in your changes.
+
+Thanks
+Peng
