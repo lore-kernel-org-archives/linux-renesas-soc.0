@@ -1,61 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841067;
-	b=oHYQ8mnwDwBWQxLtgLGArcASkBTjfbmXcv76I7xtTVbqKyOqTv60mztcTaFrO8pIHUP2
-	 0Q6FnozsRJtGA9nHP73gNxcUCS3P1prv6S1KcJkahRLVmWlHAI6vRwjAp+CY8RiuaiAiu
-	 7aaok36UvFBg54ZP+g15+mDJU3i7hmIQYra8JxZgwGndcGzUGiDLQYNurErQaUXmSas0O
-	 9x+Y2nLml83S2pN53KXaaRQ2r3N6HTzsEZOOJkU5WNiZmf/3EUhFSBvUJJsMXWHi5qZ0G
-	 XhjvTxOHYhKQEyDPQUMEEZVM3P8W/EjON5EBGbuMJM18HVexadiGF1Im1SgnfZqMPRQ==
+	t=1796843963;
+	b=QAiBiuIOuEw104WHhjn6OZ71dGVW1DZcj9ESiGHhmXFxRKdmX+VXgk3rsCFr3aX9K/Jv
+	 iE0wjfZ2bdhbWZtLUcOHR1HCSiPmRCplNH0vC17jQMqyOUsC+xhN/w6o6gs2mGbqaEkSi
+	 iEljvYP3P//TmAPyPO0zVmxS/q8KeOnWwAs9def520EXh0awo/opEMnnnkQ/TreLbbR7l
+	 Klvr//5v/aX92TgYGMLU3OAgmkFLy6odLmRXhLxxNtXhwnRdF3rk60Q9WM/Q19jufFhYs
+	 Bylhb4aoPXV2b1J/8+iltlBjbflxFDdlxGYVzeIq6mUK2Dkro/LJo93Prf9y1q/fFOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841067;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YbS3eckGw2ckUeu5YsB2ozNdKBALPTKVrTjKWBCezV8=;
-	b=hsCslTj1UBnWcwFgpsxkaRijK2M7v5cLj1jp75eeOBV6BvdPUewUl8anRa7XpWFEMsi8
-	 OwRha/u74x3TT8sbG4kc9wsMYG5XiOhaQ/0n5C7ylKizSoRWemqqi/yjBgG3DX1Y4oh46
-	 aPvraTHhq1qq/NltS/foQzUZRy6Z/M/T5tuIW4uTtLUPavtSPB+YI+b4KZsGa/PuY94dn
-	 e7NQ2EIGyr0kLhldxS3eyXBapT27we6E2Gv5lpW3SJt1vm7qoct1+iJVN9iU9Rj5GCOQY
-	 FdatRskKKiUl/hTWQ50RgQ/vdYH793peuCI2gpLfdJCa0m8AN26xMOHfrz6AlfNJEow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843963;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=xS7XU04sltsVDCQ3vHiOzvjab0StOjFcw3NcbpJqxHY=;
+	b=Zql+JVdFC57Xxn9lf9V/zh5loStVAmvuAXFkRp3DaKQjEi/3Nt9jOCStSXFJ1SfIHT5w
+	 FwbBH8PP0yPvY50sh5mSdLTiKWtKEzOXorvg0ChPoBE4pU63lIsjmxXX9hZKowzjyqVlj
+	 TKZNGSpVMfxJaoMKvvsY2r+ipqIyDuEY2XlFjDrk087Fr8UNqx3sraLAowtVJTNz6hufl
+	 YgZvpGOyuXossdVQYW0s7kfTqDopph6Hz2WS9VLBmcTBewuPjftg7Aoysmtow0Fe9S7vC
+	 T0gCfrEoGH6GJsp7VURfeRcRJWjWQIzBZcEtJdD0f9jq6QKQPxaNes9tdlGNRxLhqBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2sn1miA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=HVNh3HqO;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 615AA606A31A;
-	Wed,  9 Dec 2026 18:31:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A30606A330
+	for <linux-renesas-soc@vger.kernel.org>; Wed,  9 Dec 2026 19:19:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7A30606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2sn1miA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E08891F0092B;
-	Wed,  9 Dec 2026 18:31:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841067;
-	bh=YbS3eckGw2ckUeu5YsB2ozNdKBALPTKVrTjKWBCezV8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=G2sn1miAfYMe6K2WDsrL3VRNd30Q2aEmspRh1Fn/V/J3PLmPkxL91fE04Ed8LNctT
-	 aex7bZoYyTR0lb922B5yjj7tnb1KT6NV5r7dDYIGmqn2qurRIYAQre/Dzb2x6ELUdR
-	 RdKnrj9bKwhZHPE0fdxiG8uKQu6l10ENIlenexOzJIq3mRkdXI/hX8uxJk3SkncvCu
-	 lkD3Fv2nE9XH7fn5q2np2+0K4C9LW5Y23HQWubJYGBVySrmRer+k5A4JieO/rbKahI
-	 74ZYe2MAb4XRHidtKA1GFS6Fu7winVsl5lsvfAeADWNKBC2agZkV6jo7IUwN58Uaaa
-	 PHUAPv6FnWR9g==
-Date: Wed, 9 Dec 2026 18:31:02 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: linux-renesas-soc@vger.kernel.org, linux-media@vger.kernel.org,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=HVNh3HqO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=xS7X
+	U04sltsVDCQ3vHiOzvjab0StOjFcw3NcbpJqxHY=; b=HVNh3HqOvttnbM5T9qtQ
+	2ZNqhQgSE4wfoBVkua18Bxw0JP9UveOi4taVE9VXURdMUNNhxkbBZhKe1V5tRn3Q
+	7S6SHxuGlJq0YyEsxmm46RP207b9Ht0j/iA+HW4Gki74W1qsDme4pmuPoGin8REF
+	TRXWF5Oz8ywSAVM2jq2nHWWAl3h84Y2BRMQ8hy0Kb1HKcrPbDKM597xiNK4NWYa0
+	uCv0SABbJ0L3qP+DeB3/po8xX9ViSBHAUVopDhS+3m13RSWitqqyXNuCzbGEO1AV
+	JGZ9wjuV3/4+KTb5D19N5OB4YxGvnsGV7zt9Fm5dofsQtHWsXll1nu8Val4rwYQw
+	dw==
+Received: (qmail 410877 invoked from network); 9 Dec 2026 20:19:17 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 9 Dec 2026 20:19:17 +0100
+X-UD-Smtp-Session: l3s3148p1@nBbMVThi6rcujnuP
+Date: Wed, 9 Dec 2026 20:19:15 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Yige Jiang <yigejiang86@gmail.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>,
 	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>, devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/2] media: dt-bindings: renesas,rzg2l-cru: Document
- RZ/V2H
-Message-ID: <20261209-little-clamp-aaa983a923f6@spud>
-References: <20261209-b4-mali-c55-renesas-cru-v1-0-af710f42ded2@kernel.org>
- <20261209-b4-mali-c55-renesas-cru-v1-1-af710f42ded2@kernel.org>
+	Magnus Damm <magnus.damm@gmail.com>,
+	linux-renesas-soc@vger.kernel.org, linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] i2c: rcar: release DMA channels in probe cleanup
+Message-ID: <axmpsDjHQGzH8B1P@shikoro>
+References: <rc-vc182-v2-20261209-20f566d68802@gmail.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -66,61 +67,51 @@ List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="d6+p26X0DTAaG92f"
+	protocol="application/pgp-signature"; boundary="en9jr+G276lYyDV+"
 Content-Disposition: inline
-In-Reply-To: <20261209-b4-mali-c55-renesas-cru-v1-1-af710f42ded2@kernel.org>
+In-Reply-To: <rc-vc182-v2-20261209-20f566d68802@gmail.com>
 
---d6+p26X0DTAaG92f
+--en9jr+G276lYyDV+
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 01:07:29AM +0100, Linus Walleij wrote:
-> The RZ/V2H(P) CRU uses the RZ/G3E register layout and resource
-> interface. Describe it with a SoC-specific compatible followed by the
-> RZ/G3E fallback.
+On Thu, Dec 10, 2026 at 01:55:38AM +0800, Yige Jiang wrote:
+> The out_del_device path in rcar_i2c_probe() cannot leak DMA channels
+> today. Only a Host Notify setup failure reaches that label. The driver
+> disables Host Notify on Gen3 and later controllers, and earlier
+> controllers do not support DMA.
 >=20
-> Signed-off-by: Linus Walleij <linusw@kernel.org>
-> ---
->  Documentation/devicetree/bindings/media/renesas,rzg2l-cru.yaml | 3 +++
->  1 file changed, 3 insertions(+)
+> As Wolfram Sang suggested, call rcar_i2c_release_dma() after deleting
+> the adapter. The call does nothing on the current path. If a future
+> caller reaches out_del_device with DMA channels allocated, the same
+> cleanup will release them.
 >=20
-> diff --git a/Documentation/devicetree/bindings/media/renesas,rzg2l-cru.ya=
-ml b/Documentation/devicetree/bindings/media/renesas,rzg2l-cru.yaml
-> index 47e18690fa57..e2768609eb9b 100644
-> --- a/Documentation/devicetree/bindings/media/renesas,rzg2l-cru.yaml
-> +++ b/Documentation/devicetree/bindings/media/renesas,rzg2l-cru.yaml
-> @@ -25,6 +25,9 @@ properties:
->                - renesas,r9a07g054-cru       # RZ/V2L
->            - const: renesas,rzg2l-cru
->        - const: renesas,r9a09g047-cru        # RZ/G3E
-> +      - items:
-> +          - const: renesas,r9a09g057-cru    # RZ/V2H(P)
-> +          - const: renesas,r9a09g047-cru
+> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 
-Sounds like this is not valid, so
-pw-bot: changes-requested
+Thanks, I like it! But I will give others some time to comment as well.
 
-Thanks,
-Conor.
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-> =20
->    reg:
->      maxItems: 1
->=20
-> --=20
-> 2.56.1
->=20
 
---d6+p26X0DTAaG92f
+--en9jr+G276lYyDV+
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxmeZgAKCRB4tDGHoIJi
-0kANAQDOggzahx2Pq+M6w/+aw3HaFeOybkvCLGj4x76wfsG8sAD/ZO6i8G6SbT4T
-QmDkvfGZF5xgzrBNpxtAl9X7UZA7pQ8=
-=GWwv
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsZqbAACgkQFA3kzBSg
+KbZwYQ/+MtwzG30SWAJ6TJ1NBn9blz8Jto4M8bSPcFzM/E6N0LZEQA1ATJ5GVjOX
+OdhFoFBpE364GFccKbWWn5cKGMzWghp7nepVBTA5Lmdk3G0UmqhamtAD5PGrOqdC
+0hgmg5FS3Txs7jEVGEMhIyEj3due1WpisLmgpHRoZ1soZ2Uyqohc3QTqLVPHEF/S
+70iNBJEDyEYhCWSa7FNqCzniwdAfa788xj6APO0QIQdsUQo7Y2yAGEu6Ukz9w23T
+4oVS5qpy+3/Q6xgska8HC4gnKmn8rYugTFDFQ6QAwDuAggHdpjRRVFbjFU0XIRWe
+/PLdmpLLWQtbuhAXWgbcr1FC9+uq1Ei5mfqo8jzUk/WC4DQsJ3RsLkGVa3wp8Tyx
+D93nr3hZ5I5LHiSD7UyxeI/lI4nGcifVJ+nmCcvhsqD69RWxaK2+UizZ991qNELT
+uxjqx8Vlx10rt66mzeV02x6RE3DWwAsUl8IyoxsUJr8sopivHg9ceYqf+12Cm4F9
+GUpMiYO29/zkMDGfxm5fhP3K0kijPNlqKfK61RGnFdnMsLUdwiXrsVFcrWwNjC0f
+du/xD7yRQqlaJzOHV6N5prfStWv/D+392AWnnLfPxPpFpnvl9Dm/glSUqbskbyRU
+sjT7wck8x24Sv5dRSDz2sjlWto2T8FPWmH+lSYqK2dmqFLI79aY=
+=cSXk
 -----END PGP SIGNATURE-----
 
---d6+p26X0DTAaG92f--
+--en9jr+G276lYyDV+--
