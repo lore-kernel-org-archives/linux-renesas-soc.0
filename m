@@ -1,32 +1,32 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836922;
-	b=qid89noNxWUCslgogVvhJI/XV0BdV5R53AgGAsTC+DM9btdwRIHBubPLgctk7Uo72EaJ
-	 d9UfeGgkk6vsKdrNC/wZeleb9ivrqh4NZLBEIuqoyVztRokm809unNg3RGFBhhfPoXlz/
-	 RJE7A2kLfQBorAovmrpHK3xLSZ8rNPoFdYm883Raalu2hTMgZ6OYBrzeC4o4sqo1Jjt5x
-	 08eMTwWc0/BvQ44KmzHVn/PM4xBvwS38jmTPmC6tz2Q1KWwUEj6+09Krs8FPsvaSjc10X
-	 S7IJjWRN1g6DRSX3VbnC0McBaxdsTXf8B2s3kYbfm0NPEX1T8T+kVBiFRw982Wh95sg==
+	t=1796837002;
+	b=5PG6vakUR69WLRpZSsCl6yPp6haKzkfPVFPFV4DziM1i4nphSSqYl4zudpJiuIDaSPQR
+	 BIG51HW3XS74LrQoQll3+iAJryzt+QnR5j8ND1puxxVK1NP2ZnnHDdFciLkWJBWQ3cOWp
+	 L3MCujMVhVadIsLSI40kZVSlO/l6XON0VsHHBrk4Kt2MhOMzo5IUehTHf0hzVN808teGm
+	 mlm+jl7hnXrT4VNRq7DDhvpp1OU/SPjnbD7S93th5s5X6LbbajmCp+79jBl+sntmyq1S3
+	 Gz+Ie9DmuEreYJ+4Tj8nQkj3nNIGiMvL0NjcYKrWOvZ7rSOUDawlnMeptJ366tzP8dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837002;
 	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
 	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=K5u9GA2nI5/Tv5zhcxZhKFbxn+Kg2F8p3pOAzsdCLig=;
-	b=32s82iFRk2pyq9XLBNq3o/a0+44l89DZFw3wYzhrI+ZIZrKbRvIW1xtSCH9YSg/Ol61l
-	 bHDKNybbSS7yoqTFX6f9z6Tqml0FVMwn3JvytxB1vsWTvzwIa6tbFj1zhg8x2lwiqMMqs
-	 nG3ZdroKewA5f8gS6fdo+sdsyDTnS+8air9ShSZZJXJovEQWfjopGAy7puPjRVjpW9Egk
-	 3+9qChZvDmvgs+hQaEA3cCrlIIQ+JOsTDrNlG5tCA/GtGxV9QMv7DYSGGRu+eib0yxisH
-	 qkq+7Ov3Am4c7GVdIe4g59nploGfXHuyNaXET00OcOEAaQ64o28k9A3F9FqjyMDSyLg==
+	bh=QpbSgOOovNMI7T0LkEN+hVe/Z9FpqZM7OQIg3cbtpRs=;
+	b=1lEmm+OzDrXkdI5WydBEOqU207BAp4IIO7Ud7/bDDabW9VprUKJR6a0kwNklwVMzchkS
+	 GxW5Yr9eQX6PO3beOHmlNFu+EoZaM+C4EbUPLRChC/kVTaLoWmZNnbRIn5AtGGjazrbFq
+	 mqJyrwF6eaqUTK9+i6PJEqWfmvTXmmq4FybHxOMMPmedo0b84bYNwACmpJ1S6quE7Yjr4
+	 8ye8lnQ2PBGjZozeBxHAUfctayd05+xCUgCoQ2rAtE9V3Sskju1Nq6eKRyGUEohxyaKMD
+	 K2xyzqnwSuhB0wC5EMb0rhy5BQ3EMZ7/KeqTLGiDiFnEK2y0vAQ4tdpiSunJmMMBfQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E20606A31D;
-	Wed,  9 Dec 2026 17:22:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 039FB1F00A12;
-	Wed,  9 Dec 2026 17:21:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0EBA606A32D;
+	Wed,  9 Dec 2026 17:23:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4FFB1F0092B;
+	Wed,  9 Dec 2026 17:23:17 +0000 (UTC)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -37,9 +37,9 @@ List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH] PCI: rcar-gen4: Use maximum link width from driver
- data
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] PCI: rcar-gen4: Clear common clock bit on R-Car Gen5
+ SoC controller
 From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 To: Marek Vasut <marek.vasut+renesas@mailbox.org>
 Cc: linux-pci@vger.kernel.org, 
@@ -51,52 +51,30 @@ Cc: linux-pci@vger.kernel.org,
  Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
  Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
  linux-renesas-soc@vger.kernel.org
-In-Reply-To: <20261129154412.278616-1-marek.vasut+renesas@mailbox.org>
-References: <20261129154412.278616-1-marek.vasut+renesas@mailbox.org>
-Date: Wed, 09 Dec 2026 22:51:54 +0530
-Message-Id: <179683691437.82809.11802319027253565008.b4-reply@b4>
+In-Reply-To: <20261129154046.277849-1-marek.vasut+renesas@mailbox.org>
+References: <20261129154046.277849-1-marek.vasut+renesas@mailbox.org>
+Date: Wed, 09 Dec 2026 22:53:13 +0530
+Message-Id: <179683699395.82809.7530941161975621627.b4-reply@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1375;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=278;
  i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=KZrSZtZPCvpjlboUAw3bV8tqpecoF0TCl26CLbUKFoo=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGY41nGBbZPhBPc4TtQ4jpdfgp7nhq4+WQpfnZ
- 7v3JKcA1uuJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxmONQAKCRBVnxHm/pHO
- 9aBUCACjVS99QaO+7EDuXiInZdPPLgJNBbA6gHUQUFxfMaXY+DZQIQ7RYy0SGjVIcduw5RiBOzv
- o8zdGq2fkYzEwnHNN1ioNQ77aEWTDvV0oOleO7J8csOp+JSvbk5wbSIIeEd/8k+Yxhch/fe4S7z
- /jQBLM3wGmxPO39fKZ1iQFxNw1zAZNM3bC6ltZon6FnYoWqNJf/Q1KTxMin+sAbd+IL7UbBhFVt
- GNjDnaffVwk+JBFll37mqBB+XfMUhitbMBHuWleM/8spH2HGR303er4qkUJs1zhKia1re77+reE
- H+1XB4l3mOekx2YJBNwswlJYDxYoal9Vjvz8nVl+MRqPpS2R
+ bh=zipyHBMh97A+dpPDJYLI5IGJcycePUTTVD6FAkN42CA=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGY6E7oT39TKqp63bbNrwcP/GZXUyfF6enGbdM
+ CblcdjyESqJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxmOhAAKCRBVnxHm/pHO
+ 9d2OCACX4aSMFFWdHSbblQteKGeycAauu7RoBgIgzeC89D17E0cfYwshwzZUBaWZDArXJizUmLL
+ nMrwgqKI5yQF16/EjZKMnVVu1GFKMRcBhol0wV58LHIppTO7QqcLFMr+aSO6A/6ArSCOBzUNg7F
+ j9kp+IYcGAldhuhBXtH8ll7SIRlQBIEGGoV3r4CiTRLF2PAmUipLsIzWgV6yQrxDt9qHyrHCk0h
+ RyHuriCO5HzYn3hV7Nn8AV8SamNCkA6vtwHOVp5OeCW00brzLz8D5uasg8bqgtJkBvMruOc0TYD
+ EtlNBvyV7h90wwaxmT961gMKgTKl+AK9oKVv/9vIPqtzJUhT
 X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
  fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-On 2026-11-29 16:43 +0100, Marek Vasut wrote:
-> Stop hard-coding comparison with a magic number, instead use maximum
-> link width from newly introduced .max_link_width driver data field.
-> Note that it is not possible to invoke dw_pcie_link_get_max_link_width()
-> to read out the maximum link width out of the controller registers,
-> because the controller is not yet initialized enough for that to pass
-> in rcar_gen4_pcie_common_init(), therefore the driver data approach.
-> No functional change.
+On 2026-11-29 16:40 +0100, Marek Vasut wrote:
+> The R-Car Gen5 SoC uses the controller in SRIS mode, without common
+> clock. Clear the common clock bit from link control register.
 > 
-> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
-> ---
-> Cc: "Krzysztof Wilczyński" <kwilczynski@kernel.org>
-> Cc: Bjorn Helgaas <bhelgaas@google.com>
-> Cc: Geert Uytterhoeven <geert+renesas@glider.be>
-> Cc: Koichiro Den <den@valinux.co.jp>
-> Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
-> Cc: Magnus Damm <magnus.damm@gmail.com>
-> Cc: Manivannan Sadhasivam <mani@kernel.org>
-> Cc: Rob Herring <robh@kernel.org>
-> Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
-> Cc: linux-pci@vger.kernel.org
-> Cc: linux-renesas-soc@vger.kernel.org
-> ---
-> DEPENDS: https://lore.kernel.org/linux-pci/20261129154135.277882-1-marek.vasut+renesas@mailbox.org/
->          patch ordering dependency, not functional dependency
 
-Since the dependent patch is not going to get merged, can you send this patch
-without that dependency?
+This patch also needs the new DT property that Niklas has proposed, isn't it?
 
 - Mani
 
