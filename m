@@ -1,45 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796807246;
-	b=LdEg+3lTIlHtbJmvkF1iOIUUuT8H+8KRoy8SojTWyeup0yFmoRk8ddvobAZ3c2dStH4l
-	 /l8xx3UHg71C0p/AHchvCZe22RkH3axQYvcm1vouoTnRvgJxB5E4SJpjLU9lFkLuWpsUL
-	 sqJpGsjeb3TLN3jp4eS54r8XsexjH+FTkVun9rkOZEtEbf7Mkfjf4Lai64w7kSBDJtBs9
-	 bEopO6WVUp+8bkjwjCQz+1iXHseQYIUZR16iM6l2jSTRutaQybHqd9XoXBHXZDTD2wXta
-	 CSeGkShpT6nbxGoMtS6M0tIez00FsNEbRk2utUPHiMP/iz3slGQVGQR8pdsmgPagQwg==
+	t=1796809762;
+	b=MAGWgYv3kJ9mkN3N0VqN7anp3DBi+N9imP2LHbamMPRy5AwyyI0A47AucJp6/6r4hWdj
+	 VwUe/spIgheWiL1bMFCJ/qJEIwgX/O7qsW9OCMsnUMngCIG5Z61pxiSiqDutkkXIPW64V
+	 iI/h9ZQ5+27Te6JUUmvKC+MLLfYU/meLaM9WWZzGwxGSFtu1+ng9usDCaRvsCDviFNnPi
+	 Lmcj3NoS9zZjzUKJj//7ICGc3QX4OA4C96BSguiwzlj7MI3EiLOSPaFBzfCDaXxWVp3sq
+	 i+0iKO/PCWcAEQ54SZTtwDq2s2vNa7MiPZwgFWytVrLLxvSIlctaugauuhqh4OqOWWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807246;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=uWRZ2zPTLypmDLmGcLfuPN4QcC485Gz43FU8jADMyag=;
-	b=shlEKwJXpHSwKz03Lt9UgNMI3JsWH3n6HxLTY7Do3Hh6mYVERXRnwa7JcS5syy66FHjT
-	 yEsg//zGW/0D6gdGk0RNZimxMgXy5owDdx4O7nDsgLlXNA8zKqOkOmyT6UoQYnCbiiZ/8
-	 hdaQseX1ihxksPjZmr3SqgJBvgJj0oHx5ZahN9Bv8jwqcN1xynyn/B4+dyZEyOoSTMjqb
-	 GOkW6FvGcIW/dJ0VHRLsBYXEi23RV9C7a4OAMlTDfXbFKYEPXnkj+W5m5h/b6RuRDFyjE
-	 0l7keANKu3re7hvcE1gbRdErWgO03YLaDN0ka4i4/sTKe3YxizrDU4GUXL+t8rawnAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796809762;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=+D1eW3PRfU+KiiIakNFMUF2sX4U2w9IwwbyQ/R8Yg88=;
+	b=dWMda5weC0CeOma5d9dSED1WOFze4I0R3vkmQZbX3+gAPo0bxyM7h/jbvLZigASr/RUg
+	 zjLmcKSJ3kVP1m/Uarbqzbrals37S5V0iBDT20s3MFoNHRVZ7CdqtcK8S8QJhtzxbsPxK
+	 CFjkO4sbxOYfZUwXcc3+Pz6rpN8VeWxPAZgeLJfKOkienKc62gOJZiavZExkyy7Idbb++
+	 wQKfyZaeYhgUOpmghlxbY4LYj3duDR9DK5yqdrdMGEFLkMlyIogLBvfpc+2JNwMAjjx6/
+	 rtwoUYZEuc0pSB5XsrpXPebrq84nbZOeiXOU18kgTCVAgcj7ppoljVaz+VY3SXerTdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eYBCGiaA;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b="in/eOUxv";
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BB3B606A31D;
-	Wed,  9 Dec 2026 09:07:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BB3B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BADA2606A33F
+	for <linux-renesas-soc@vger.kernel.org>; Wed,  9 Dec 2026 09:49:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BADA2606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eYBCGiaA
-Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 704a38e3a;
-	Wed, 9 Dec 2026 17:07:18 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=in/eOUxv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=+D1e
+	W3PRfU+KiiIakNFMUF2sX4U2w9IwwbyQ/R8Yg88=; b=in/eOUxvs92yFJWDbxh4
+	a6XsWiox/j59UQoVxXgblEOWL2mqZmi7kYs/1+0a5iNmUSCvefgydNftwff7y8ut
+	TAHcNn0ILlICRbfqNUoSQK1ff83dE+/JIiTC16rghzJPHJQQog3EgovsIujh2Owf
+	k6v3WmJUA1STcmdT4THngZkwic71ObL+sCF6mArWd4kO2S9rYLNved9MmkZH9Vls
+	TQhODMJSJw4BTY8DMLOjsi6RP8uS6n6mtsGuKO9wR0tuJ/UqPVIFHI1tOvDVAZCK
+	uDTOMdyBXMDmEBXkldRfKxJ7/bzlbdOLfugLtcNpGNFjyfL+v5ZILrwgs2Z1j2nN
+	hA==
+Received: (qmail 236820 invoked from network); 9 Dec 2026 10:49:11 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 9 Dec 2026 10:49:11 +0100
+X-UD-Smtp-Session: l3s3148p1@1y/tXjBi6IkujnuP
+Date: Wed, 9 Dec 2026 10:49:10 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Biju Das <biju.das.au@gmail.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
+Subject: Re: [PATCH v4 0/3] Add RZ/G3L HS400 support
+Message-ID: <axkkEiat29MCW4up@shikoro>
+References: <20261124-sdhi_hs400-v4-0-df452ccd9bca@bp.renesas.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -48,175 +63,46 @@ List-Subscribe: <mailto:linux-renesas-soc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] thermal: rcar_thermal: release the IRQs before the sensors in
- ->remove()
-Message-Id: <96ACCE72-CF79-4C6F-91CB-60C57EB0B3C4@stu.pku.edu.cn>
-Date: Wed, 9 Dec 2026 17:07:07 +0800
-Cc: linux-kernel@vger.kernel.org,
- Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
-To: =?utf-8?Q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.com>,
- Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Magnus Damm <magnus.damm@gmail.com>,
- linux-renesas-soc@vger.kernel.org,
- linux-pm@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa25a0ea2a103a1kunm45f4c0e43bda5
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTh9IVh8ZGkxKSB9MQkkeS1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=eYBCGiaAX/Db2w4owFHP/Kw00wzdS/djJ/hdXroSWIRTn6yoyPFVMParaWpvFqKG45VbHscEKnlVw+iPQq1oKI2wujUXuBSs3lKKzkobdMdmPleU2m6O+zNAg+DRZPoF+UYwFHDMPZ1eFDekAIK7w3KSdf+hMuWKCzK3ZQ9zIuE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=uWRZ2zPTLypmDLmGcLfuPN4QcC485Gz43FU8jADMyag=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="QTJIgK9Ob8UIoeW2"
+Content-Disposition: inline
+In-Reply-To: <20261124-sdhi_hs400-v4-0-df452ccd9bca@bp.renesas.com>
 
-rcar_thermal_remove() only masks the interrupts and cancels the work;
-the IRQs stay requested until the devres list is released after =
-->remove()
-returns.  That list is torn down in reverse order, so the per-sensor
-structs (allocated after the IRQs) are freed before devm_irq_release()
-drops the handler.  rcar_thermal_irq() walks common->head without any
-guard, so an interrupt arriving in that window - and, with
-CONFIG_DEBUG_SHIRQ, the synchronous call made by free_irq() itself -
-reads the freed sensor structs.
+--QTJIgK9Ob8UIoeW2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-KASAN reports a slab-use-after-free in rcar_thermal_irq+0xbb/0x120 (read
-of size 4, priv->id in rcar_thermal_had_changed), reached from =
-free_irq()
-via release_nodes(), devres_release_all() and device_unbind_cleanup().
-An excerpt of the report is included below the --- line.  It was
-reproduced by unbinding the driver in a QEMU VM running 7.4-rc6 with
-CONFIG_KASAN=3Dy and CONFIG_DEBUG_SHIRQ=3Dy.
+On Tue, Nov 24, 2026 at 04:31:18PM +0000, Biju Das wrote:
+> RZ/G3L SDHI IP support HS400 and HS400 ES mode. This patch
+> series aims to add support for HS400 mode. HS400 ES mode
+> support will be added later.
+>=20
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 
-Remember the IRQ numbers that were requested successfully and release
-them with devm_free_irq() at the start of ->remove(), while the sensors
-are still alive.  Disable the channels (ENR =3D 0) before that, guarding
-the MMIO against the error pointer that common->base holds when the
-probe fails early, because ->remove() is reused for the probe rollback.
+Just to make sure: did you test these changes on the non-G3L platforms
+like the other G3L-SDHI patches so far?
 
-Fixes: e0a5172e9eec ("thermal: rcar: add interrupt support")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested in QEMU on 7.4-rc6 (KASAN, CONFIG_DEBUG_SHIRQ=3Dy) with the =
-in-tree
-rcar_thermal module and a stub device-tree node.  Unbinding the driver
-gives the report below in 3 of 3 boots of the unmodified driver; with
-this patch applied, the same unbind produces no warning or KASAN report
-(1 boot).  With a device node that makes the probe fail, so that the
-probe error path calls ->remove(), the probe returns -EINVAL before and
-with the patch (1 boot each).
 
-A reproducer is available privately on request.
+--QTJIgK9Ob8UIoeW2
+Content-Type: application/pgp-signature; name=signature.asc
 
-[    5.089536] BUG: KASAN: slab-use-after-free in =
-rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
-[    5.089541] Read of size 4 at addr ffff88800b765198 by task =
-init.sh/76
-[    5.089543]=20
-[    5.089546] CPU: 1 UID: 0 PID: 76 Comm: init.sh Tainted: G           =
-O        7.4.0-rc6 #2 PREEMPT(lazy)=20
-[    5.089550] Tainted: [O]=3DOOT_MODULE
-[    5.089551] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, =
-arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-[    5.089553] Call Trace:
-[    5.089554]  <TASK>
-[    5.089555]  dump_stack_lvl+0x68/0xa0
-[    5.089564]  print_report+0xcb/0x5f0
-[    5.089569]  ? __virt_addr_valid+0x19b/0x300
-[    5.089574]  ? rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
-[    5.089577]  kasan_report+0x96/0xd0
-[    5.089580]  ? rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
-[    5.089585]  rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
-[    5.089589]  free_irq+0x350/0x4c0
-[    5.089595]  release_nodes+0x5a/0x90
-[    5.089600]  devres_release_all+0xec/0x140
-[    5.089604]  ? __pfx_devres_release_all+0x10/0x10
-[    5.089609]  device_unbind_cleanup+0x4d/0x120
-[    5.089613]  device_release_driver_internal+0x25a/0x2f0
-[    5.089617]  unbind_store+0xb1/0xc0
- ...
-[    5.089745] Freed by task 76:
-[    5.089746]  kasan_save_stack+0x24/0x50
-[    5.089748]  kasan_save_track+0x14/0x40
-[    5.089750]  kasan_save_free_info+0x3b/0x60
-[    5.089753]  __kasan_slab_free+0x57/0x80
-[    5.089755]  kfree+0x324/0x510
-[    5.089757]  release_nodes+0x72/0x90
-[    5.089759]  devres_release_all+0xec/0x140
-[    5.089762]  device_unbind_cleanup+0x4d/0x120
-[    5.089764]  device_release_driver_internal+0x25a/0x2f0
-[    5.089767]  unbind_store+0xb1/0xc0
-[    5.089769]  kernfs_fop_write_iter+0x1f3/0x2b0
-[    5.089773]  vfs_write+0x5fd/0x7d0
-[    5.089776]  ksys_write+0xc9/0x160
-[    5.089777]  do_syscall_64+0x11a/0x610
-[    5.089780]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
----
- drivers/thermal/renesas/rcar_thermal.c | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+-----BEGIN PGP SIGNATURE-----
 
-diff --git a/drivers/thermal/renesas/rcar_thermal.c =
-b/drivers/thermal/renesas/rcar_thermal.c
-index af6d09a75bb6..afe967e4c61d 100644
---- a/drivers/thermal/renesas/rcar_thermal.c
-+++ b/drivers/thermal/renesas/rcar_thermal.c
-@@ -39,11 +39,14 @@
- /* THSSR */
- #define CTEMP	0x3f
-=20
-+#define RCAR_THERMAL_MAX_IRQS	2
-+
- struct rcar_thermal_common {
- 	void __iomem *base;
- 	struct device *dev;
- 	struct list_head head;
- 	spinlock_t lock;
-+	int irqs[RCAR_THERMAL_MAX_IRQS];
- };
-=20
- struct rcar_thermal_chip {
-@@ -376,9 +379,22 @@ static void rcar_thermal_remove(struct =
-platform_device *pdev)
- 	struct rcar_thermal_common *common =3D =
-platform_get_drvdata(pdev);
- 	struct device *dev =3D &pdev->dev;
- 	struct rcar_thermal_priv *priv;
-+	int i;
-=20
--	rcar_thermal_for_each_priv(priv, common) {
-+	if (!IS_ERR_OR_NULL(common->base))
-+		rcar_thermal_common_write(common, ENR, 0);
-+
-+	rcar_thermal_for_each_priv(priv, common)
- 		rcar_thermal_irq_disable(priv);
-+
-+	for (i =3D 0; i < RCAR_THERMAL_MAX_IRQS; i++) {
-+		if (common->irqs[i] > 0) {
-+			devm_free_irq(dev, common->irqs[i], common);
-+			common->irqs[i] =3D 0;
-+		}
-+	}
-+
-+	rcar_thermal_for_each_priv(priv, common) {
- 		cancel_delayed_work_sync(&priv->work);
- 		if (priv->chip->use_of_thermal)
- 			thermal_remove_hwmon_sysfs(priv->zone);
-@@ -448,6 +464,7 @@ static int rcar_thermal_probe(struct platform_device =
-*pdev)
- 				       IRQF_SHARED, dev_name(dev), =
-common);
- 		if (ret)
- 			goto error_unregister;
-+		common->irqs[i] =3D irq;
-=20
- 		/* update ENR bits */
- 		if (chip->irq_per_ch)
---=20
-2.43.0
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsZJBIACgkQFA3kzBSg
+Kba8qA/8CM2Ayl2AeuJn0semNQNDA9Ojd3qoURMSscfM3wuRR9yH5uEMtINP5AW4
+wu+vGImF7Tb5DzdZJF1WDsuresDrkzRWxhD2MR68cHn81wgizb4cKoFmjywDY53/
+w6lgijkDhl2r857nAqnuKZyF/JYvMGArn7Oxnd61ddZFLExXraWy5dEO8dqLKgdQ
+Sg79P1y0ttI6A7dtt9p7TtUKOTmTxCMpiCr0x7NxKeGXbgCFfFnTBJdmshkfHBfk
+Ep/W6tDPCVqYhzMmlCWmCXbDE+3tXvaOxUE9q3UMV6oj+92FLI95+uhwCmy+juPU
+zn2drhnSAasxKFvyItcLgtIjBZOAIoYoJO+1rF9CAFq6iunmh76D3IPV5JWnHyiG
+BlL0iBKTwK2zHbkMbA/UgdScFjABT7rs+tlvT8cMlxHrhNCpbjN/tCiWQhZy6GuO
+hHNbQr5OfjTyKB7BQKdHDq7XUG9j17cgeecjwohf3k5qU7XgHQfti41vFj3p2SDe
+oKb/iQFhkTJb8vl9qVBNG4pd4A0Hv4ZPFsKrCEABT50AOch7v6uV/lPZunBYdtqi
+icshTVHFKQNCMn9DibHYK15ZSq0bVt6OYj+ktejiCyTft8OZ10V4IEJTtg19aRVC
+7nmaz/E/wpTu6YuHCe4rcKGVj5nJbNCg3Zw6C5OO9jRMUdQy8/Q=
+=fox8
+-----END PGP SIGNATURE-----
 
+--QTJIgK9Ob8UIoeW2--
