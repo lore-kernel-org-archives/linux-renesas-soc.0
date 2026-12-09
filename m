@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809762;
-	b=MAGWgYv3kJ9mkN3N0VqN7anp3DBi+N9imP2LHbamMPRy5AwyyI0A47AucJp6/6r4hWdj
-	 VwUe/spIgheWiL1bMFCJ/qJEIwgX/O7qsW9OCMsnUMngCIG5Z61pxiSiqDutkkXIPW64V
-	 iI/h9ZQ5+27Te6JUUmvKC+MLLfYU/meLaM9WWZzGwxGSFtu1+ng9usDCaRvsCDviFNnPi
-	 Lmcj3NoS9zZjzUKJj//7ICGc3QX4OA4C96BSguiwzlj7MI3EiLOSPaFBzfCDaXxWVp3sq
-	 i+0iKO/PCWcAEQ54SZTtwDq2s2vNa7MiPZwgFWytVrLLxvSIlctaugauuhqh4OqOWWw==
+	t=1796810456;
+	b=RlOMAftGAeb7F2vOX3o3CRZGgxQw8IcBMOv3uKw62lxwv/awnSYbCQdlWWLOh+R5DBiJ
+	 91fOwwooOvSac/rb4DaY4Whbb98olHppNOfWSFeQz5F5FZnslMRXzZ1PEKZNTVtr4XCR7
+	 MCPNxjcfEzSsA1OCxX8HOFpJoTwVTXqjJc45RNbZW2VgnOxK+0v/cForDR++BITCl88t4
+	 cc+xTJwe0UtYJ2RpXbt4KIpf/lKPhoijqAYmF2xbZudNzGA5iBLjT9TgXYlWEM8aNefDI
+	 4MKSW3GR4mkA5veQ1YKV72gAf2l/UteiRjPImOhZFYEi/N3LWTv4KPBrMxgN1ADjX6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810456;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
 	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=+D1eW3PRfU+KiiIakNFMUF2sX4U2w9IwwbyQ/R8Yg88=;
-	b=dWMda5weC0CeOma5d9dSED1WOFze4I0R3vkmQZbX3+gAPo0bxyM7h/jbvLZigASr/RUg
-	 zjLmcKSJ3kVP1m/Uarbqzbrals37S5V0iBDT20s3MFoNHRVZ7CdqtcK8S8QJhtzxbsPxK
-	 CFjkO4sbxOYfZUwXcc3+Pz6rpN8VeWxPAZgeLJfKOkienKc62gOJZiavZExkyy7Idbb++
-	 wQKfyZaeYhgUOpmghlxbY4LYj3duDR9DK5yqdrdMGEFLkMlyIogLBvfpc+2JNwMAjjx6/
-	 rtwoUYZEuc0pSB5XsrpXPebrq84nbZOeiXOU18kgTCVAgcj7ppoljVaz+VY3SXerTdA==
+	bh=7yANWlkYw4I1NdOKxE7fDPgvUd6FWBU6SODjJraIt/8=;
+	b=vhEINOl8SSCCHQtHijyr51EOTQZDvdiAsZDirgP4/TJ9MFwOtZ/IKnxKThT1Eqe7dF+Q
+	 5X3oXqPehb/hUNAs/E4On0hss9GqIJ5Vkf/VyQy99FpqxOcdDG1Ay2IyKJAZI4JTS+Aan
+	 Qq8cRw1EyfogA55qBuiYyTBb2IMxNpeQxixfSz/byez/WGyNnHGG1WiRzZ2pcorqfFQ+s
+	 ccWlWCNXAMBHVFCgAj2FX+rPPCFPONMrPangzIUwx/a3m7D+1u3+EP/5TPvK8F2oyyPsT
+	 cmrigNFc/HnFnV5CJhFMidBODjBzRARmIUOgo1uogKpMVviNfC5tc5pixV+pc7ef6pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=sang-engineering.com;
 	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b="in/eOUxv";
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=fqwhQbE8;
 	arc=none smtp.remote-ip=194.117.254.33
 Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BADA2606A33F
-	for <linux-renesas-soc@vger.kernel.org>; Wed,  9 Dec 2026 09:49:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BADA2606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18154606A334
+	for <linux-renesas-soc@vger.kernel.org>; Wed,  9 Dec 2026 10:00:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18154606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=in/eOUxv
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=fqwhQbE8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=+D1e
-	W3PRfU+KiiIakNFMUF2sX4U2w9IwwbyQ/R8Yg88=; b=in/eOUxvs92yFJWDbxh4
-	a6XsWiox/j59UQoVxXgblEOWL2mqZmi7kYs/1+0a5iNmUSCvefgydNftwff7y8ut
-	TAHcNn0ILlICRbfqNUoSQK1ff83dE+/JIiTC16rghzJPHJQQog3EgovsIujh2Owf
-	k6v3WmJUA1STcmdT4THngZkwic71ObL+sCF6mArWd4kO2S9rYLNved9MmkZH9Vls
-	TQhODMJSJw4BTY8DMLOjsi6RP8uS6n6mtsGuKO9wR0tuJ/UqPVIFHI1tOvDVAZCK
-	uDTOMdyBXMDmEBXkldRfKxJ7/bzlbdOLfugLtcNpGNFjyfL+v5ZILrwgs2Z1j2nN
-	hA==
-Received: (qmail 236820 invoked from network); 9 Dec 2026 10:49:11 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 9 Dec 2026 10:49:11 +0100
-X-UD-Smtp-Session: l3s3148p1@1y/tXjBi6IkujnuP
-Date: Wed, 9 Dec 2026 10:49:10 +0100
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=7yAN
+	WlkYw4I1NdOKxE7fDPgvUd6FWBU6SODjJraIt/8=; b=fqwhQbE8t018bTlJFjzC
+	aRO5iLIoGg+pRKcGlj4za1kQi8eY8f0I8P+etxX2gq5Hy+c0d88TV/ciKJ3O6Bx/
+	Qp7oNOLfk1ow+hjhhMv3cYLAJRa/xQdMC/EGldJYQpVgnxoxJzDtgV3KiRuLLOFB
+	S6DN79KdXWV0oz0TUJXUoZBZDTJZ44GpeuqZV1lm9SrKcZKtyetIlZCcfvfWyoC5
+	8iOt8yBjsXLMHexgx4vhDkbRt7LeZS5L7FxxkmQQpOjbAc0Qet3fe8WXWlI9Cc5A
+	i/FBvqqYBnKg8UvWQAx5AsmyI7XpZhpczGfSTAK6qi5oMzTlfn7aT1faLBLnihQ4
+	Gw==
+Received: (qmail 241372 invoked from network); 9 Dec 2026 11:00:52 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 9 Dec 2026 11:00:52 +0100
+X-UD-Smtp-Session: l3s3148p1@dH25iDBiRpUujnuP
+Date: Wed, 9 Dec 2026 11:00:51 +0100
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
 To: Biju Das <biju.das.au@gmail.com>
 Cc: Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
 	linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
 	linux-kernel@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
-Subject: Re: [PATCH v4 0/3] Add RZ/G3L HS400 support
-Message-ID: <axkkEiat29MCW4up@shikoro>
+Subject: Re: [PATCH v4 3/3] mmc: renesas_sdhi: Add RZ/G3L HS400 support
+Message-ID: <axkm0_wwFdE3FdXu@shikoro>
 References: <20261124-sdhi_hs400-v4-0-df452ccd9bca@bp.renesas.com>
+ <20261124-sdhi_hs400-v4-3-df452ccd9bca@bp.renesas.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -65,44 +66,94 @@ List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="QTJIgK9Ob8UIoeW2"
+	protocol="application/pgp-signature"; boundary="3cG4R0fudc7FuARF"
 Content-Disposition: inline
-In-Reply-To: <20261124-sdhi_hs400-v4-0-df452ccd9bca@bp.renesas.com>
+In-Reply-To: <20261124-sdhi_hs400-v4-3-df452ccd9bca@bp.renesas.com>
 
---QTJIgK9Ob8UIoeW2
+--3cG4R0fudc7FuARF
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Nov 24, 2026 at 04:31:18PM +0000, Biju Das wrote:
-> RZ/G3L SDHI IP support HS400 and HS400 ES mode. This patch
-> series aims to add support for HS400 mode. HS400 ES mode
-> support will be added later.
->=20
-> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 
-Just to make sure: did you test these changes on the non-G3L platforms
-like the other G3L-SDHI patches so far?
+> +static void __renesas_sdhi_reset_hs400_mode(struct tmio_mmc_host *host,
+> +					    struct renesas_sdhi *priv);
+> +
+
+Okay, I don't like this forward declaration, but I think we can live
+with it for a while. It seems the SDHI driver could need some
+refactoring again to be less messy. This needs some experiments,
+however, and I don't want to impose that on you. I will try some
+approaches when adding X5H support to the driver. It would be great if
+you could assist with review / testing then.
+
+=2E..
+
+> +static void renesas_sdhi_set_tmpport(struct tmio_mmc_host *host, u32 tmp=
+port)
+
+'tmpport2' as it only handles TMPPORT2.
+
+> +{
+> +	struct renesas_sdhi *priv =3D host_to_priv(host);
+> +	u32 val =3D tmpport;
+> +
+> +	if (host->pdata->flags & TMIO_MMC_HS400MODE2)
+> +		val |=3D sd_scc_read32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2) &
+> +		       ~RZG2L_SDHI_SCC_TMPPORT2_TMPOUT;
+> +
+> +	sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2, val);
+> +}
+> +
+>  static void renesas_sdhi_set_hw_adjustment_delay(struct tmio_mmc_host *h=
+ost,
+>  						 bool force_clear)
+>  {
+> @@ -374,12 +427,12 @@ static void renesas_sdhi_set_hw_adjustment_delay(st=
+ruct tmio_mmc_host *host,
+>  		return;
+> =20
+>  	if (host->mmc->ios.signal_voltage =3D=3D MMC_SIGNAL_VOLTAGE_330 || forc=
+e_clear) {
+> -		sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2, 0x0);
+> +		renesas_sdhi_set_tmpport(host, 0x0);
+>  		if (hwadj2)
+>  			sd_scc_write32(host, priv, RZG3L_SDHI_SCC_HWADJ2,
+>  				       RZG3L_SDHI_SCC_HWADJ2_3_3V);
+>  	} else {
+> -		sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2, 0x1);
+> +		renesas_sdhi_set_tmpport(host, 0x1);
+
+I know you are only refactoring this but in case 0x0 and 0x1 are magic
+numbers, could you prepend an additional patch with useful macros?
 
 
---QTJIgK9Ob8UIoeW2
+>  		if (hwadj2)
+>  			sd_scc_write32(host, priv, RZG3L_SDHI_SCC_HWADJ2,
+>  				       RZG3L_SDHI_SCC_HWADJ2_1_8V);
+
+Rest looks good, especially the comments you added are really helpful, I
+think.
+
+
+--3cG4R0fudc7FuARF
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsZJBIACgkQFA3kzBSg
-Kba8qA/8CM2Ayl2AeuJn0semNQNDA9Ojd3qoURMSscfM3wuRR9yH5uEMtINP5AW4
-wu+vGImF7Tb5DzdZJF1WDsuresDrkzRWxhD2MR68cHn81wgizb4cKoFmjywDY53/
-w6lgijkDhl2r857nAqnuKZyF/JYvMGArn7Oxnd61ddZFLExXraWy5dEO8dqLKgdQ
-Sg79P1y0ttI6A7dtt9p7TtUKOTmTxCMpiCr0x7NxKeGXbgCFfFnTBJdmshkfHBfk
-Ep/W6tDPCVqYhzMmlCWmCXbDE+3tXvaOxUE9q3UMV6oj+92FLI95+uhwCmy+juPU
-zn2drhnSAasxKFvyItcLgtIjBZOAIoYoJO+1rF9CAFq6iunmh76D3IPV5JWnHyiG
-BlL0iBKTwK2zHbkMbA/UgdScFjABT7rs+tlvT8cMlxHrhNCpbjN/tCiWQhZy6GuO
-hHNbQr5OfjTyKB7BQKdHDq7XUG9j17cgeecjwohf3k5qU7XgHQfti41vFj3p2SDe
-oKb/iQFhkTJb8vl9qVBNG4pd4A0Hv4ZPFsKrCEABT50AOch7v6uV/lPZunBYdtqi
-icshTVHFKQNCMn9DibHYK15ZSq0bVt6OYj+ktejiCyTft8OZ10V4IEJTtg19aRVC
-7nmaz/E/wpTu6YuHCe4rcKGVj5nJbNCg3Zw6C5OO9jRMUdQy8/Q=
-=fox8
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsZJtMACgkQFA3kzBSg
+KbYF7Q//bJfbk8UhVX/w4XFZNv3WW/3NlimHPdCmGxkLuBssYCo7w4zXDRbiYSHT
+TiNCc/H/m4KHnDKKE1VrJlOMjP/KVp+br18jq7xPKrkNN6uESvReDXWXpFc7lk7p
+PcNtbRkLn091t0Q8wdQecwo/mtRZCSqKZMBmtjURHHhJsvh4P3pxlhTVjG0HcnWs
+9aSkzZeMkbSltHoGGsSb9MmjGZTbUJD+1P3HIPEE1m8Zrz/JFthODD/TF6mQ1+Qn
+7FxXMGpW4ecxkZ0wftAbW4pe/3qvKOKiFpfWIrK/vHNTL6SuFvhkSO68pCcC8G33
+n+i/Jwn/jYOXNRGFgKwEFacaHBwlivKIemRSVgvUNmNZIZJBvDBGCPljur+tSetg
+ztx3l73WWGeJ9sV1Ru0fpn8OKVrpQ1NmA55iCful9XyhUXSax64fsMGTA0/dEQag
+2We4cREESxOLWIVzElsoIgkS51bgHmda19mySaa1+Z0Clxxd8D+YCvWAwKNucJkz
+IgHC62QtD4CQa7zPy7QO+K88F7XgC5ASPDf5FLmTq7Rq88aIhWujXTVh7dm9RSXO
+CU8wYHH7UarXRuS8DcBwtaQBDmFWHivtwoNa+bUuX93qenH/lFO3jTHZJFMCcDxE
+8hnnaAdJKZzmU/rMFkwL0C3uf7HJaQgLdISf9vbvucK9dqQkORQ=
+=CNb/
 -----END PGP SIGNATURE-----
 
---QTJIgK9Ob8UIoeW2--
+--3cG4R0fudc7FuARF--
