@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796774856;
-	b=dtimQ1RzM+R3UPq6F4jR/jFwYnFPMVhrDrCggNvK5r5NgB+JbP+rzzaByEP8HUqxEISy
-	 IQlQYUOOpfqLwrbyh9vj7YM1xXK0rQx1kyHfk7kgl++u5cRUcI9EiAb93p2ZZiEsnZP1u
-	 urNhkqnLzkp/EfzdRgwAdeEagEF6h3e1FjxKsx3XK3R9HN5ejlXEELhEoBE4AQ5+6ZfIi
-	 pKC5n8Ap9B7S+AqBoyGkJOZPbFWMsH3YIIsCM5WaZ5n5ZtF2DxH7xMLjkafPGCcMuS0Ic
-	 DLl3G/ZWJuJmEtOZBEXHrHPPzALCKnlM8q5A//A9JhA0toH1TxqaT0HmHs3Mw34i7Vg==
+	t=1796774859;
+	b=jfiAtiIwJyDjvIfnd/qTors5104YyEYQGJD+LhWQ/WkvLR0KtjvgZVX1o7IKEormkShi
+	 sgxpS5WVEkMOQd6gusBBdmrBfn5DHsLFEKeUrANZs0+XAfCWh7YAcy4ZB7LRTg8kOkpPx
+	 AszbaqZyJZouyAedK2MrirAw9qw48pK/jWDoYhnI3Y85ANOolcl18CxAJ8Z8LTCh1khI5
+	 lIhOaDQbFH9c59++echodHkt0SrAyzzRGAifg/cJE677Ns/oxyiTrFdm/kvWbT6o5Tfkc
+	 tPXabdLQNAmGf9n7Z14Hqsj8404aJ8UQuNcLkiHLoV/i25M7SwqIqZA7G0+jS9cV2Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796774856;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer;
-	bh=gzWgpswmqgtyAGclMi89BjjASD3pAAw3tC2THc3DroU=;
-	b=MTHwDP/j4L/8C+h5WgS71CLFOUmvGU20F+QvER3HfOsj56+JHIgirld+aYIIWz8bWftb
-	 wHlQJ8UBiFqC79pO25bqCPWoqkRUMKj3xr/W+n4I6bVYSAbf7JGDiLsQQN8QpTjNNSNgF
-	 lh7MA4d3WoG22XiadLyYa/vOwDFGJoxgjUlTO5VmPNUYgnIu5tHEuzi3smNczmO8UcoNh
-	 FAgrK0igq3WdTMuAODJKTCTa9AoYUwQJswYAJxg3FT9hGBT+nzPVhm+atVcOaNjjMO6mV
-	 5nzEgNWgEQ39GfwnbiY7IltzjfX0XurhGWBVMis15vU8Jtw95cZHKfQVGkw33mLvx6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796774859;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer;
+	bh=89bYMv2pjTullqH4Cg8XBPL5TwgNAjAvDCEPNndyCxk=;
+	b=S4vPdPidtFFj3c5u7qm5FPgiZBbcEVTRnThBLIJ4v72s3oucd20GJC1um4NH4RgNhshA
+	 XV44lMA3dmpqoFujrYuZSO+dS/LgqB7oiV+56eykmFQt/iY7HVri6MTGDlJtMaGaV+TVr
+	 aK1JAQ7jYzYzVMTHo61Pl+smO+NIIyq9qv6oZ0KeKZQuRXF64B9g1TkMwLaN8/4hDdaev
+	 Amg1qqcGaqw/U9VhPPMG9j218Lp3+ZJGStAeADg7tcZS8tOBySr1Mq16DcRGNUDhjWsW6
+	 xLqpAYm0Vd16k4AziXS/EQWLw5sOgdL3AN1l1INdDn8GN6HG+pO0BDMdHm4qnqWbZ9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3nPARi5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2LmvDjf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58725606A31D;
-	Wed,  9 Dec 2026 00:07:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30B37606A31D;
+	Wed,  9 Dec 2026 00:07:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3nPARi5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 798681F0092B;
-	Wed,  9 Dec 2026 00:07:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2LmvDjf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AB3A1F00936;
+	Wed,  9 Dec 2026 00:07:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796774856;
-	bh=gzWgpswmqgtyAGclMi89BjjASD3pAAw3tC2THc3DroU=;
-	h=From:Subject:Date:To:Cc;
-	b=k3nPARi5gvOvrdZfiLgGxfHAZRGX89CDA/jTPaDisKAChvAXBYWzl4OWabHEtDfVn
-	 rg0dvs4o91Bo+6WzYZ9BNm6U9BqrXQvoMlpMtzqIEAVDXqyv0Zk13DOVzkutksP5dL
-	 tfwOw+gLvPZfPYeyz9TI/h4DNwUX2tMIKoqnwWwGAcTqjDCpSemA1scOMK7/gQoOih
-	 iSaYArHExCseLhD1gz/9DBfATMNHfYd3STd4fitwgYPGq16qoCErYkDn9SviJ30Rp/
-	 QRccAIM/tNfi8/x36ihgCX+zm3+1yMq+W1ILEe+NpUKJwWBv+g7XpOgUSHYfYkco29
-	 +uICDOcAtBYVg==
+	s=k20260515; t=1796774859;
+	bh=89bYMv2pjTullqH4Cg8XBPL5TwgNAjAvDCEPNndyCxk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=a2LmvDjfNT38DoMq3osPQ+mI7TwrGqzRP+IjyNoxIBEKZYRGBdoQhziVmhoPNIRjh
+	 2kh3a2fGjlBK+TUYzMhI2nbPf0SGRMFmZVFlCkgBNbwgxVoFozH9o5lfgP9DrI0K1D
+	 AkCXQyBXAfLNOIxU7mAGml0tg9SMx2h44z2InrfHYP10c1lMDPyDJQdwV+Fuuo21+2
+	 kWgNMvvFihVdJOEws7q4B4gd8187ggOsDw1ZvGW6h63ne/ZsXJFybVmeCOsrWe63fB
+	 sPlKpVAs69vp+jGYcR0iXKLMbhvwmZfQlpEn9BLx0hYPz2sVXSUmbFcVJXXghIS5FO
+	 3LTCPbe9JYENg==
 From: Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 0/2] Add CRU and CSI-2 nodes for Renesas RZ/V2H
-Date: Wed, 09 Dec 2026 01:07:28 +0100
-Message-Id: <20261209-b4-mali-c55-renesas-cru-v1-0-af710f42ded2@kernel.org>
+Date: Wed, 09 Dec 2026 01:07:29 +0100
+Subject: [PATCH 1/2] media: dt-bindings: renesas,rzg2l-cru: Document RZ/V2H
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -55,10 +54,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQrCQAwF0KuErBtogx1xriIuxvSrAR0lQRFK7
- y74DvBWToQjudLKgY+nPztXmgZiu7V+hfjClVhHLZOOBznv5NHuLjbPEujIlmLxFmtFdY+lQI0
- H4lfg4t//fDxt2w/w8LCEaQAAAA==
-X-Change-ID: 20261209-b4-mali-c55-renesas-cru-ca6227ed6e2c
+Message-Id: <20261209-b4-mali-c55-renesas-cru-v1-1-af710f42ded2@kernel.org>
+References: <20261209-b4-mali-c55-renesas-cru-v1-0-af710f42ded2@kernel.org>
+In-Reply-To: <20261209-b4-mali-c55-renesas-cru-v1-0-af710f42ded2@kernel.org>
 To: linux-renesas-soc@vger.kernel.org, linux-media@vger.kernel.org
 Cc: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
  Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
@@ -70,25 +68,30 @@ Cc: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
  Linus Walleij <linusw@kernel.org>
 X-Mailer: b4 0.16.0
 
-These nodes are needed to connect cameras to the RZ/V2H.
+The RZ/V2H(P) CRU uses the RZ/G3E register layout and resource
+interface. Describe it with a SoC-specific compatible followed by the
+RZ/G3E fallback.
 
-Tested with the Sony imx415 camera sensor on connector CN7.
-
-Patches assisted by LLM.
-
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 ---
-Linus Walleij (2):
-      media: dt-bindings: renesas,rzg2l-cru: Document RZ/V2H
-      arm64: dts: renesas: r9a09g057: Add CRU and CSI-2 channels 0 and 1
+ Documentation/devicetree/bindings/media/renesas,rzg2l-cru.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
 
- .../bindings/media/renesas,rzg2l-cru.yaml          |   3 +
- arch/arm64/boot/dts/renesas/r9a09g057.dtsi         | 130 +++++++++++++++++++++
- 2 files changed, 133 insertions(+)
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261209-b4-mali-c55-renesas-cru-ca6227ed6e2c
+diff --git a/Documentation/devicetree/bindings/media/renesas,rzg2l-cru.yaml b/Documentation/devicetree/bindings/media/renesas,rzg2l-cru.yaml
+index 47e18690fa57..e2768609eb9b 100644
+--- a/Documentation/devicetree/bindings/media/renesas,rzg2l-cru.yaml
++++ b/Documentation/devicetree/bindings/media/renesas,rzg2l-cru.yaml
+@@ -25,6 +25,9 @@ properties:
+               - renesas,r9a07g054-cru       # RZ/V2L
+           - const: renesas,rzg2l-cru
+       - const: renesas,r9a09g047-cru        # RZ/G3E
++      - items:
++          - const: renesas,r9a09g057-cru    # RZ/V2H(P)
++          - const: renesas,r9a09g047-cru
+ 
+   reg:
+     maxItems: 1
 
-Best regards,
---  
-Linus Walleij <linusw@kernel.org>
+-- 
+2.56.1
 
