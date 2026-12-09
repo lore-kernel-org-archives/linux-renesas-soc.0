@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772745;
-	b=aYIYgYseDxXSLm5IqieOZCU2CsmREcpOy+bVHRpbCQwmOjuzsMl6bpM1CgDDSLy+tsgc
-	 +MGiV9fCepIxqX0gKIUDAusq7AUyRUOabaoJVmFRqrcSYwuXTG9sLo8kD533o5hyHxAgz
-	 42BElqdD8vS12QHQxEocfGRhO7GL+BAM7mI83x8RUGxKS+dIcB2ZZ7t+99hsVId6bIqre
-	 PQwJTYkSxjn5MMpXjrHGLvhODe0PlNAImx2mQmh+pC7HNcDda53wvWdhXLrM11lPB8bw1
-	 RjwCsdUuDdT9rig4anMEfPPkNqHAw5znaswxnQFrBB91+jtExBhMU3MjGQSpEAA2sEQ==
+	t=1796774856;
+	b=dtimQ1RzM+R3UPq6F4jR/jFwYnFPMVhrDrCggNvK5r5NgB+JbP+rzzaByEP8HUqxEISy
+	 IQlQYUOOpfqLwrbyh9vj7YM1xXK0rQx1kyHfk7kgl++u5cRUcI9EiAb93p2ZZiEsnZP1u
+	 urNhkqnLzkp/EfzdRgwAdeEagEF6h3e1FjxKsx3XK3R9HN5ejlXEELhEoBE4AQ5+6ZfIi
+	 pKC5n8Ap9B7S+AqBoyGkJOZPbFWMsH3YIIsCM5WaZ5n5ZtF2DxH7xMLjkafPGCcMuS0Ic
+	 DLl3G/ZWJuJmEtOZBEXHrHPPzALCKnlM8q5A//A9JhA0toH1TxqaT0HmHs3Mw34i7Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772745;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer;
-	bh=kOwjc+bjWxHd0C1aaFUrkayRJrUIFs+DK/LL5l/XIEc=;
-	b=o2vNbQofj3SM5+SmfL6vHh7jr7eyNE6B1R7JsS4POb8TnWihkGwGMLpMaDMHDjIYNgW3
-	 iWcJreLx9fMZH230UxfTzTafwMHc2DQBvjAJUPa65uQKFk0niRjA+c8BTFmPxTV7xS9jZ
-	 CSVLINx4uoxUKrCq5sHHTTgxHb3uiTBeX9PAtbldPoWh90/XYXRfZUHIw0rIojW+9lJBZ
-	 FQ7ZDdfNsgypHsgi0idsI5n8jYsr3WLGpccp+rDr+pcdE+ZV+zkWuROVTo2V9OCY82PME
-	 BJykQfZUJUqrvpdalMhV3ccteKGFL65vNhD6ktGmFC8Bd/v6zKwGkKPgIK2kvo2a37g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796774856;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer;
+	bh=gzWgpswmqgtyAGclMi89BjjASD3pAAw3tC2THc3DroU=;
+	b=MTHwDP/j4L/8C+h5WgS71CLFOUmvGU20F+QvER3HfOsj56+JHIgirld+aYIIWz8bWftb
+	 wHlQJ8UBiFqC79pO25bqCPWoqkRUMKj3xr/W+n4I6bVYSAbf7JGDiLsQQN8QpTjNNSNgF
+	 lh7MA4d3WoG22XiadLyYa/vOwDFGJoxgjUlTO5VmPNUYgnIu5tHEuzi3smNczmO8UcoNh
+	 FAgrK0igq3WdTMuAODJKTCTa9AoYUwQJswYAJxg3FT9hGBT+nzPVhm+atVcOaNjjMO6mV
+	 5nzEgNWgEQ39GfwnbiY7IltzjfX0XurhGWBVMis15vU8Jtw95cZHKfQVGkw33mLvx6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqxgDBIv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3nPARi5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27828606A334;
-	Tue,  8 Dec 2026 23:32:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58725606A31D;
+	Wed,  9 Dec 2026 00:07:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqxgDBIv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7E7B1F00A14;
-	Tue,  8 Dec 2026 23:32:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3nPARi5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 798681F0092B;
+	Wed,  9 Dec 2026 00:07:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796772744;
-	bh=kOwjc+bjWxHd0C1aaFUrkayRJrUIFs+DK/LL5l/XIEc=;
-	h=From:Date:Subject:To:Cc;
-	b=kqxgDBIvPSzxIUD7D/fcM7dR05Kmm/wKll5rPf1nr/R1+2Rwt/JBIjvjq5DgBuzGM
-	 g45I4+04ArWf8BFxgHhWM/KaJ8FImddhlnvdB0YctGdsU/4XqHCDrnjXgQE6a9Lo28
-	 WP39BW8PXyqGij1tk9Sb/SybHWVAil34EOiKEaH9MgqKKJPqMlCBqXQL3KikZ88IFU
-	 bG52EwsC1TKf8iO1jZFLzQa/86tU8GynThL3aYCw4iu6+0uZOK7YqpNcM26MxlTruL
-	 6jtVxPpyX763Veqf0G56RWbBzcrzpVTT5sNhCa5G3iDzSQvTxSeYHwBBsCLzgsduP3
-	 ITB7YUbbDmv4g==
+	s=k20260515; t=1796774856;
+	bh=gzWgpswmqgtyAGclMi89BjjASD3pAAw3tC2THc3DroU=;
+	h=From:Subject:Date:To:Cc;
+	b=k3nPARi5gvOvrdZfiLgGxfHAZRGX89CDA/jTPaDisKAChvAXBYWzl4OWabHEtDfVn
+	 rg0dvs4o91Bo+6WzYZ9BNm6U9BqrXQvoMlpMtzqIEAVDXqyv0Zk13DOVzkutksP5dL
+	 tfwOw+gLvPZfPYeyz9TI/h4DNwUX2tMIKoqnwWwGAcTqjDCpSemA1scOMK7/gQoOih
+	 iSaYArHExCseLhD1gz/9DBfATMNHfYd3STd4fitwgYPGq16qoCErYkDn9SviJ30Rp/
+	 QRccAIM/tNfi8/x36ihgCX+zm3+1yMq+W1ILEe+NpUKJwWBv+g7XpOgUSHYfYkco29
+	 +uICDOcAtBYVg==
 From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 09 Dec 2026 00:32:21 +0100
-Subject: [PATCH] clk: renesas: rzv2h: Select generic PM domains
+Subject: [PATCH 0/2] Add CRU and CSI-2 nodes for Renesas RZ/V2H
+Date: Wed, 09 Dec 2026 01:07:28 +0100
+Message-Id: <20261209-b4-mali-c55-renesas-cru-v1-0-af710f42ded2@kernel.org>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -54,54 +55,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-b4-mali-c55-renesas-clk-deps-v1-1-d96c96d266f9@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQrCMBAF0KsMs+5AEmzRXEVcpMlPHayxZECE0
- rsLfQd4Oxu6wjjSzh1fNf00juQH4vxMbYFo4UgcXJh8cDeZL/JOq0oeR+losGSS15cUbCalVj+
- 7hKleMw/EW0fV39nfH8fxByPRxjJuAAAA
-X-Change-ID: 20261209-b4-mali-c55-renesas-clk-deps-dff1b0ae6f8c
-To: linux-clk@vger.kernel.org
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
- linux-renesas-soc@vger.kernel.org, Linus Walleij <linusw@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQrCQAwF0KuErBtogx1xriIuxvSrAR0lQRFK7
+ y74DvBWToQjudLKgY+nPztXmgZiu7V+hfjClVhHLZOOBznv5NHuLjbPEujIlmLxFmtFdY+lQI0
+ H4lfg4t//fDxt2w/w8LCEaQAAAA==
+X-Change-ID: 20261209-b4-mali-c55-renesas-cru-ca6227ed6e2c
+To: linux-renesas-soc@vger.kernel.org, linux-media@vger.kernel.org
+Cc: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
+ Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>, devicetree@vger.kernel.org, 
+ Linus Walleij <linusw@kernel.org>
 X-Mailer: b4 0.16.0
 
-The RZ/V2H CPG probe unconditionally registers a generic power domain.
+These nodes are needed to connect cameras to the RZ/V2H.
 
-With a board configuration that selects CLK_RZV2H but leaves
-PM_GENERIC_DOMAINS disabled, pm_genpd_init() returns -ENOSYS.
-On the RZ/V2H EVK this prevents the clock and reset providers from
-coming up, leaving the serial console and SD root device unavailable.
+Tested with the Sony imx415 camera sensor on connector CN7.
 
-Select PM and PM_GENERIC_DOMAINS with CLK_RZV2H so the driver can
-register its power domain independently of the other SoCs selected.
+Patches assisted by LLM.
 
-Fixes: dd22e5621749 ("clk: renesas: Add family-specific clock driver for RZ/V2H(P)")
-Signed-off-by: Linus Walleij <linusw@kernel.org>
 ---
-Helped by LLM.
----
- drivers/clk/renesas/Kconfig | 2 ++
- 1 file changed, 2 insertions(+)
+Linus Walleij (2):
+      media: dt-bindings: renesas,rzg2l-cru: Document RZ/V2H
+      arm64: dts: renesas: r9a09g057: Add CRU and CSI-2 channels 0 and 1
 
-diff --git a/drivers/clk/renesas/Kconfig b/drivers/clk/renesas/Kconfig
-index a02ca6b096c0..1257beca7aad 100644
---- a/drivers/clk/renesas/Kconfig
-+++ b/drivers/clk/renesas/Kconfig
-@@ -274,6 +274,8 @@ config CLK_RZG2L
- config CLK_RZV2H
- 	bool "RZ/{G3E,V2H(P)} family clock support" if COMPILE_TEST
- 	select CLK_RZV2H_CPG_LIB
-+	select PM
-+	select PM_GENERIC_DOMAINS
- 	select RESET_CONTROLLER
- 
- config CLK_RZV2H_CPG_LIB
-
+ .../bindings/media/renesas,rzg2l-cru.yaml          |   3 +
+ arch/arm64/boot/dts/renesas/r9a09g057.dtsi         | 130 +++++++++++++++++++++
+ 2 files changed, 133 insertions(+)
 ---
 base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261209-b4-mali-c55-renesas-clk-deps-dff1b0ae6f8c
+change-id: 20261209-b4-mali-c55-renesas-cru-ca6227ed6e2c
 
 Best regards,
 --  
