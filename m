@@ -1,69 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834782;
-	b=OhAKciPp94WC/fJ4Sr5sTNJEpjK4AiFI5Hlx71+VjK+84nzLvQZkqTxAIdNf7bUS+OWs
-	 5fiNBmLqojXFRflnV/Om1w0YzYgSZrc1/dt8IaedlOjOImhNcbDr66ghZygHFkfPtVIZo
-	 CEzA1fs8MXfWcl9Ho1DzHctkYXVqsp0Mug9HMpMRhM3UmChgkoLCvuSvmox4zDlsf4M//
-	 TMc9uzW60FOYZ1zJoB8znMPjQu6IP1tVzyZa+vmDObHgFUT4L2j15FCkQMyo1xAfii7qB
-	 3LGLpOKXI8t1cOB3EQkN7GcxiybEVYpD/W39dXX8SHWX9Pq14HtuHPnSLo/LkiBpyhw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834782;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=YT3K4dvsgWHZKuxp8y9+A7XhTuQjxTQEg4w+lB7GDY8=;
-	b=FvPufNyYKTzlCKASjGI26yapbRtjIxJc7Pb9AN+mkNTtvaJQSXIwwP5L6qiNAfSTr7jZ
-	 9g4fIhX7EOok5GlxpJ0q0sovEZK+AaCkGtxeWxZCgzp9ebFk49+ZPgN2Y9RR55oYbAnR+
-	 UuVLXTS1blt+/0tw6anIk1qyf3g6bdNWxb/zsLC9F1jBWe9WDdEF4kbqhczj78fv3RKPo
-	 DSaJ3ysFFNAD1LyYs2nGZuQerc2S7grabJ/RoEjSKT1I/s+P/5N5d4F384cVKjQ5Smjq9
-	 q9uLC8YDhX/IBbcgfJPO0Gl3B15JcBt+vfRgJGbJrrdNeuiIvu+k8eszwiqKsvby50w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=P63ZNwcq;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796835127;
+	b=1VW0f3XhXCAMj+Y/OhuF5kFCryiRXZT4o8UpMPBvmZc63Gc0DNbLJ6aLs9fOulvhCor6
+	 PQp//hcyyS8N/vz/HHAnr0K7wg8I8FOu6ajYNr+k2zSJBkJwq0P4rRSkDF4Yf8a8VwJZd
+	 Rgrsyo8aamcwJ5GZqvtHw9MLVZpHhO30Kr8wfssRXLXbFjBdbN92e29G1ImD7YGUnmaBj
+	 8LzITUBV/UBWSTv25pRE6rzxvFMwujd03XEzG1XQezHXQG5SgL5KAf+EL/t6KVREZY13a
+	 tB7+6ITXydrWP6AYsBsceZeCp/2KVY0aVGzMmZwVIzVafpNo0dEjBr9CxjB0567txiw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835127;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=OGtgDFQavXwwe8fSiAfX5VFWfgtrdN+s/Fcmsu3eOq8=;
+	b=PqaGu6Cs3oQBuLDICc7p4UOExq98vLnZBZGgpdlfx7t/0B2GfIlqepim75tEtDCQevzy
+	 itKbA+x+YQU73PNWJN7IP+i9t0nF8rMxPJ4KpQd9laVbUOIn1iDnzbXcF4tzD51/uA70/
+	 TsvDcw6zmB96tgtDsvSG2A4hejZWvPoE0JjcRIYvwgu0MIr3UokgipFhmvqp+7dmhPQSh
+	 fbBpgu13/ZcpxrMWVLc/YCp+jMAItczsgr5s+lmMjhNv7LCkz9EaUCGkfBwOZrsY6sADD
+	 BGLsHviXvRZmLnbcJz190PBljidqPVvPAuZPpbNqQFdQTG/80MYeLCr9m+ji2VQ8MaA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ZYZJTO6C;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.53
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012053.outbound.protection.outlook.com [52.101.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98524606A31D
-	for <linux-renesas-soc@vger.kernel.org>; Wed,  9 Dec 2026 16:46:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98524606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25822606A31D;
+	Wed,  9 Dec 2026 16:52:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25822606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=P63ZNwcq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=YT3K
-	4dvsgWHZKuxp8y9+A7XhTuQjxTQEg4w+lB7GDY8=; b=P63ZNwcq83Kt7ECsZtEK
-	OSHwA6ViISr2zXJHdo9AfKRC8EJSAwa+/0zRIgX9p0x79GDWdGwSQk7y+COl+SK9
-	cpjunUFIw/Yc7yCIgil/gepuJJsoJOnVAqO13CktyA5lxM2WrewTS2YgIXGXfsac
-	oJie1vwslUwgR1DqYuDqrMU2OhiyTjh4xNqeY3p3d0/pOSgY3i7onTXFvurYakNO
-	D4EX5JHUMaMlw93yoMshq60I0eygzD5QN2kO7b23W69TwUjzsdz1AV8eZNQbHqYc
-	4AvvmPTxHX9pRyOdYYLEGnlSQtXJphtx1f0Hkn/Y0Jbsp290yHmma+w0ljLSPn21
-	rA==
-Received: (qmail 366238 invoked from network); 9 Dec 2026 17:46:16 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 9 Dec 2026 17:46:16 +0100
-X-UD-Smtp-Session: l3s3148p1@xzCJMjZiarIujnuP
-Date: Wed, 9 Dec 2026 17:46:15 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Andi Shyti <andi.shyti@kernel.org>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	Carlos Munoz <carlos@kenati.com>,
-	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
-	linux-renesas-soc@vger.kernel.org, linux-i2c@vger.kernel.org,
-	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 3/9] i2c: sh_mobile: Terminate DMA before freeing
- bounce buffer in sh_mobile_xfer()
-Message-ID: <axmF0oMsCPJ5B_12@shikoro>
-References: <20261208163248.1658285-1-lee@kernel.org>
- <20261208163248.1658285-4-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ZYZJTO6C
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NUEL3KFGGfEEfx5XHUkaxVxX7nvTWtqd9I5NmkMnfwv37LAmjrNfgz5WjK7MVGmCR2IbEV6WqQMCzQNqEKaN09ifJVDm81NXZuAugq2lgga0JqRGa/UdR5xKA6INsa4F9GtUNeuaxXmw0rwborNlmQAbbDeox3DSd21vBevCxlXj4ed2s3ZKur9OLArAl8lDrjLdtwZQ/e0Jc3iCgfndInDRy1X3s1BNLcaJc6YiaZERwXhSh4PbHeoiUkcczDp9AOf/1G+WqYIsNXltUBoH+phmBdeDSaGVUyW0qN5uggnl0gxpmqgbh32cSTNnt/MA2CTvjIFkgG9Z2cw8dCosuA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=OGtgDFQavXwwe8fSiAfX5VFWfgtrdN+s/Fcmsu3eOq8=;
+ b=Rr4EliyPXZg6SczKtWb4Op+FiX1XiITi95pkRNCXWve3kiDpNcvM3ZWPvOEtfB7k5cblYDNVOVwG+c5ZfqgJLx08yHmSmt1i9vFxRmkFgE8m1T8gC+xaXzYrMD8XT5JA7Xevte/nkSaXjhZ20m7f1fyMEeO0csvCRF/484y1Jb2ab107FKTJTCTExA/oI4F1KYKSD+wm1cqZWDVX6pYuZiqMKB2HLuURDwm9WU+UBmC0h6cx5xkug5pQDYYDCUVpcGzNEFfumTEhyHvSx/W2pCvgJFXMc6YLNAuOzRJc3WZATkyvbFv8pZdeWv05K2De5HCVZn6y1T2yweKkQtHSTw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=OGtgDFQavXwwe8fSiAfX5VFWfgtrdN+s/Fcmsu3eOq8=;
+ b=ZYZJTO6CzTHUpILZQqABgM2Sem+xJ9NIiwGHGQoI64PFILUGMBCNq3M2dcH0DwhkpCQ8vFWdZH5x7SQPuw+3fla65DvBpA52jrJk63McXA4A2dkqpeGQ8WPGn7Zi21ilu+TNOFmKOuoopO3u0iMH6kb3HhwQU/C8DzdxNiDoUAMbBN9hJOv25pC+8ISkbykL8fNNLScx6gyrFyZ3+yA9ZRCzsGF5oybDqtJemghBAorCvVX05PHJwDKeMhm7VtuiLqEKMfBjPsOXcumvygamoY+k+NbbCRwfpFKyYFsIuLN1X7s0kfpxv2752OEY/KLy8XIza8ZRbi/TK+Ek04LL+A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AM0PR04MB12033.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
+ 2026 16:52:04 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 16:52:04 +0000
+Date: Wed, 9 Dec 2026 11:51:50 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Sam Agazaryan <samagazaryan@google.com>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	linux-i3c@lists.infradead.org, Frank Li <Frank.Li@nxp.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Meagan Lloyd <meaganlloyd@linux.microsoft.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Asutosh Pathak <asutosh.pathak@linux.intel.com>,
+	Vitor Soares <vitor.soares@toradex.com>,
+	Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Jorge Marques <jorge.marques@analog.com>,
+	=?utf-8?Q?Przemys=C5=82aw?= Gaj <pgaj@cadence.com>,
+	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+	Jeremy Kerr <jk@codeconstruct.com.au>,
+	Matt Johnston <matt@codeconstruct.com.au>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, netdev@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH v6 1/4] i3c: use actual_len for read transfers
+Message-ID: <axmHJo52PkPPLXV8@lizhi-Precision-Tower-5810>
+References: <20261208002704.2542659-1-samagazaryan@google.com>
+ <20261208002704.2542659-2-samagazaryan@google.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208002704.2542659-2-samagazaryan@google.com>
+X-ClientProxiedBy: PH7PR17CA0027.namprd17.prod.outlook.com
+ (2603:10b6:510:323::13) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -73,141 +119,125 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="+GYpQ2XCAf5cSnei"
-Content-Disposition: inline
-In-Reply-To: <20261208163248.1658285-4-lee@kernel.org>
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM0PR04MB12033:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 4cf5d7d0-98ae-4f95-9df2-116025a182b0
+request-id: 34349bc5-e4ed-4570-d5ba-08df5614c05a
+X-MS-Office365-Filtering-Correlation-Id: 34349bc5-e4ed-4570-d5ba-08df5614c05a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|7416014|376014|19092799006|23010399003|366016|18002099003|22082099003|10067099003|56012099006|261022105027099003|261102123227099003|261021121427099003|261028144727099003|261026121527099003|261022115727099003|261026140227099003|261009223027099003|4143699003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	HCsH9WyrKnBMeeWJNASdQJk2bjFkpRV0jXSS7HsFQsKFBvN2RAgNFoRLMlXx64XI5WMQDZNYS381iejt9n5nV9RxjkZ0XMpg/uWaVAaRpU7G9FbQarc/fkjsLyX89fTHY33MA+//pQFMFGB/Sd0Rmv1TVSNSypZivviHiUMIjF9OUgBfuBkt58ZxVcPRMXkezh7Wjs0nxnWcngdM4ieH3hhL7Q3VeV3CqUc8D8Bx8Jpb/yB5bU3MHtScocZBiuDHLjc/WQQMZvVLDWvrQU33JLrN/s+/3lIBdQSUicFD0+EH5+Wwjl7AF9gqFyn3DycBB74DzVw9z+usjgnsAPLqPp84eVrpLlqzMDvboisy/L8ZXrpeJv2tLWGmNGoqv7I4bYNIhxR6aXn/a/QPtq1EcuZhKOhmGOMyR/ANLvaMYIYHlWVHELjHBwAwzX237pQT7hBOCvyVQbPpmpNph7n+e3iFhjEZnnu2qXmYDscyRuEk3lb825vFRaFbmoTR9uC/zYGExAEh/yBezg+7vBG7T/jqsLDTigYFQiK299AD/NuGmlGfopP4uoadVlISR3cq5QUVOkrKbtoLmo9YmuyrP5Susy8RoBP3cOONpNrXE+2F33cM9FoUcJAS9vg3uGKh8Tal6I7HNVRSlomhTsf/1iZjlM74a7au1KTYAomKQCM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(19092799006)(23010399003)(366016)(18002099003)(22082099003)(10067099003)(56012099006)(261022105027099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261022115727099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?IKrKPHP3dCvsCqi0B3hUg/o9F1rnmpBt1W+lKUV+Feh+ATa0EXBx4+6VCUgc?=
+ =?us-ascii?Q?e18JK+tQq2led+UkNSPM8tZqiBdsiqzFqE88ja2QiUpcZR73S3CQKrwMH4Dt?=
+ =?us-ascii?Q?z3RV6kCVrvUhUD/PMBR5MCWjQcO5CKGJGII9jFDKz8aRxXhWCGT0NkbCNIlt?=
+ =?us-ascii?Q?vxik5C2CBsj94uGFVjWkoMUGQ2Wepmwi6bUskyoxgbGcC5C9Ysuu+O0a4EhD?=
+ =?us-ascii?Q?YOVZnaaycSV0w2mpX7iG3zwE2WD52zlLt7SCzGuwawIrwK2J7oU2+XgsWO2T?=
+ =?us-ascii?Q?nuPzVGZMWHVDwWaD++OUiU85npMRxTkiYtyoQR8cfjbinDSHS/G7t4P8ZAlV?=
+ =?us-ascii?Q?6m9HrWBOk2kpNOvp4trb/8jKcFTLutDH3ze3eERv4yqQeTwKuD54veTIhuE9?=
+ =?us-ascii?Q?uP9yArqOfcoangRVPxpZpVcgU4gRk6qE2SLBINttjkp3UqMw+9viIDPhxpcE?=
+ =?us-ascii?Q?RHMk5Aity9Ft4Or9+UtQjSgB/p3eD+HhYi8UbfEyyOxtEGwEfrKuHPuO3FiF?=
+ =?us-ascii?Q?d+zWMnC4h8p5KzUPuBjPt8YsGEAt71gcoQzP5TuPEcikfMIRoAoy/mwgZbxw?=
+ =?us-ascii?Q?NEXC8DZDL+Nl3f7v+t/2CkhF0vgxMaZ+6kgTgqIYjq2Bmiga5b4tZB0hd+M8?=
+ =?us-ascii?Q?XxTaAkgxWp0h3ON3TC5Mhe+YmuNIXJFfmZVR7pDuEJMSTmOaQvCybyOkmQZD?=
+ =?us-ascii?Q?qskT6ZEssFRFb5GCV/0vvWYo4SrVE0QKTXsHMxoDoW97j4a0+BmImPfBP6xt?=
+ =?us-ascii?Q?PaP+S9EhRvxvbMzOxG0zBEPdHj42Vca9augY5gawdRXCPn8RKhKDUcizWweU?=
+ =?us-ascii?Q?VlSeY7tGrTK/6qnsGoh9LiziXKMsmQ0o8oLliZWus9J38HgT74hhoVscf0As?=
+ =?us-ascii?Q?qntREOBxIUuEKi+Oct2v9I0mdqa0/6iqFv+sAQZloWMmX+u0J2KW1RU8t7in?=
+ =?us-ascii?Q?QX8444rSo8OiZ61Cc7FUY1hu3EpNLQ8NoAkPjakNVSXuuL3O0lxgGnPUdGsQ?=
+ =?us-ascii?Q?dSwaeyXi+wbN2h8aW67s/3RYCTlzrBo6uM6Bnd1pvgMtLg+MYgUdzo0JJPmG?=
+ =?us-ascii?Q?GvueNZk2Fey19dmmDcMUCoyRbgd0CUgh+gK86Qo5jxJoiKfsoFsXCGmXzpg9?=
+ =?us-ascii?Q?eAukv+oUYTD7mojNxUOQrxlYATQ+f/TFa+z148CwNo/YNQFOXiNjZ5isrnd5?=
+ =?us-ascii?Q?ZlPB27N++20xO3/BzmCuNNtDnssmNitnRJDe9740KSgvT+MSUGmBoVpM2WmQ?=
+ =?us-ascii?Q?KKGqahKAYbbDi12amhWApI7w36aGdPtBd3wl+78aIsZGuRcYdSBqNuhAD5cc?=
+ =?us-ascii?Q?IZOCgzdAY2669eotOT3vUxBxF1BYczOdczfWsyUjohJbrEUTxizA7tWy8zuL?=
+ =?us-ascii?Q?Iivplom0elp0caLhV21qzJltzrb9PjsclpOQAJmezqz9lrgfj1zkbe5L6aVA?=
+ =?us-ascii?Q?smqE3H0LJCOGN3TOiBAMtiWEFgrQ3k7fHuq6cV+MP9X/spLbaOYH7xkqMCNL?=
+ =?us-ascii?Q?3nAvS96EGgMtPeVs0oYdmzvQAYBHjzGuUFjswAnq2QuK+UwetryHGBhMK0Iv?=
+ =?us-ascii?Q?Ym9/XL3F9zdnPHXw8lW49JneJ0r5X9dZ4nJW9ugGKWf48zkHac38uqyOV68E?=
+ =?us-ascii?Q?VRjTjwLcSNi+3QWsNOZXdCpyeuQ3KFYQ4prqpIbZkDLsaeactgvJxc+NAvkG?=
+ =?us-ascii?Q?Q3UJymxu86L5b8azLn81CBbszNYMBZSMWlCpp6FX6+WcVYI+s/ZR93HJ3WHy?=
+ =?us-ascii?Q?zlP2icYcPdZJg+zBiwCU2smQKHFzaES/8SLvmEbhHHiAzvIiXa6C?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 34349bc5-e4ed-4570-d5ba-08df5614c05a
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:52:03.7633
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 41617fqwMNH3cyhUzvKvV6kQVesbGf0VnNinXEj4a741SL3YvfaPsAptoh3DjrlzOqeNnAFryaOirIAU6p0eAt0bWogj1PnyK8Tw6uMstK/eXXZu2Ss97fuJWn6edDqo
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR04MB12033
 
---+GYpQ2XCAf5cSnei
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Tue, Dec 08, 2026 at 04:31:46PM +0000, Lee Jones wrote:
-> sh_mobile_xfer() calls i2c_put_dma_safe_msg_buf() before checking
-> time_left and calling sh_mobile_i2c_cleanup_dma(pd, true).  On timeout
-> or early NACK (ICSR_TACK), the DMA bounce buffer is freed while the DMA
-> channel is still active or its callback is running, causing a
-> use-after-free.  In addition, sh_mobile_i2c_cleanup_dma() reads
-> pd->dma_direction before dmaengine_terminate_sync() and without
-> re-checking it afterwards, which can race with
-> sh_mobile_i2c_dma_callback() to select the wrong channel or double
-> unmap the buffer.
-
-That are two different issues then?
-
->=20
-> Select the DMA channel from the immutable message direction flag rather
-> than mutable pd->dma_direction, terminate and synchronise the channel
-> on timeout or NACK before calling i2c_put_dma_safe_msg_buf(), and
-> re-check pd->dma_direction after dmaengine_terminate_sync() to avoid
-> double unmapping.  Normal completions continue to unmap in
-> sh_mobile_i2c_dma_callback() before advancing pd->pos and
-> pd->stop_after_dma without incurring dmaengine_terminate_sync()
-> overhead.
->=20
-> Fixes: cebc07d84ad7 ("i2c: sh_mobile: fix leak when using DMA bounce buff=
-er")
-> Closes: https://sashiko.dev/#/bug/linux-af86edab-c752-40c1-9d09-2abb42f14=
-0f3
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+On Tue, Dec 08, 2026 at 12:27:01AM +0000, Sam Agazaryan wrote:
+> I3C controller drivers report the length of a read in two different
+> ways. The amd and svc drivers set i3c_xfer.actual_len to the number of
+> bytes received, while the dw and mipi-i3c-hci drivers overwrite
+> i3c_xfer.len with it and leave actual_len at 0. The adi, cdns and
+> renesas drivers report neither. A target can end a read early, so a
+> device driver cannot tell how many bytes it returned without knowing
+> which controller it sits behind.
+>
+> mctp-i3c relies on the dw and mipi-i3c-hci behavior: it reads len after
+> the transfer. On the other controllers it treats every read as
+> MRL-sized and fails the PEC check on shorter packets.
+>
+> Make actual_len the one way to report the received length:
+> - Clarify in <linux/i3c/device.h> that actual_len is the number of
+>   bytes received on a read, valid only if the transfer succeeded.
+> - Make the adi, cdns, dw, mipi-i3c-hci and renesas drivers set
+>   actual_len on reads and leave len unchanged. The renesas driver
+>   returns 0 even when a transfer fails, so it sets actual_len only
+>   for reads that completed without an error.
+> - In i3c_dev_do_xfers_locked(), zero actual_len before the transfer
+>   and clamp it to len afterwards. It is then 0 for writes and when
+>   the controller driver returns an error, and a misbehaving
+>   controller driver cannot make callers read past their buffers.
+> - Make mctp-i3c use actual_len.
+>
+> The mctp-i3c change has to be in the same patch as the dw and
+> mipi-i3c-hci changes: with only one side applied, mctp-i3c would read
+> the wrong length on those controllers.
+>
+> The i3cdev driver added later in this series relies on this to report
+> how many bytes a target returned, both from read() and in the
+> actual_len field of I3C_IOC_XFER.
+>
+> Fixes: e5e3df06ac98 ("i3c: add actual_len in i3c_priv_xfer")
+> Co-developed-by: Meagan Lloyd <meaganlloyd@linux.microsoft.com>
+> Signed-off-by: Meagan Lloyd <meaganlloyd@linux.microsoft.com>
+> Signed-off-by: Sam Agazaryan <samagazaryan@google.com>
 > ---
->=20
-> v1 =3D> v2:
->  - Call sh_mobile_i2c_cleanup_dma(pd, true) only on timeout or NACK so no=
-rmal DMA completions avoid dmaengine_terminate_sync() overhead
->  - Preserve original sh_mobile_i2c_dma_callback() ordering so DMA unmap f=
-inishes before SW_DONE can wake sh_mobile_xfer()
->=20
->  drivers/i2c/busses/i2c-sh_mobile.c | 15 ++++++++++-----
->  1 file changed, 10 insertions(+), 5 deletions(-)
->=20
-> diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-=
-sh_mobile.c
-> index 0d10742a8ec0..cf4552c61df4 100644
-> --- a/drivers/i2c/busses/i2c-sh_mobile.c
-> +++ b/drivers/i2c/busses/i2c-sh_mobile.c
-> @@ -445,12 +445,17 @@ static irqreturn_t sh_mobile_i2c_isr(int irq, void =
-*dev_id)
-> =20
->  static void sh_mobile_i2c_cleanup_dma(struct sh_mobile_i2c_data *pd, boo=
-l terminate)
->  {
-> -	struct dma_chan *chan =3D pd->dma_direction =3D=3D DMA_FROM_DEVICE
-> +	struct dma_chan *chan =3D (pd->msg->flags & I2C_M_RD)
->  				? pd->dma_rx : pd->dma_tx;
-> =20
->  	/* only allowed from thread context! */
-> -	if (terminate)
-> +	if (terminate) {
-> +		if (IS_ERR_OR_NULL(chan))
-> +			return;
->  		dmaengine_terminate_sync(chan);
-> +		if (pd->dma_direction =3D=3D DMA_NONE)
-> +			return;
-> +	}
+...
+> diff --git a/include/linux/i3c/device.h b/include/linux/i3c/device.h
+> index cb3374e4f9fa..22f51df69cb6 100644
+> --- a/include/linux/i3c/device.h
+> +++ b/include/linux/i3c/device.h
+> @@ -59,7 +59,9 @@ enum i3c_xfer_mode {
+>   * @rnw: encodes the transfer direction. true for a read, false for a write
+>   * @cmd: Read/Write command in HDR mode, read: 0x80 - 0xff, write: 0x00 - 0x7f
+>   * @len: transfer length in bytes of the transfer
+> - * @actual_len: actual length in bytes are transferred by the controller
+> + * @actual_len: number of bytes received on a read, valid only if the
+> + *		transfer succeeded. Set by the controller driver and clamped
+> + *		to @len by the core; 0 for a write
 
-Basically OK, but I think this logic is easier to understand:
+0 for write is not what expected, suppose it should be the same as len for
+SDR. after support HDR, some target may reject some data, which may less
+than len.
 
-	if (terminate && !IS_ERR_OR_NULL(chan))
-		dmaengine_terminate_sync(chan);
+Frank
 
-	if (pd->dma_direction !=3D DMA_NONE) {
-		unmap();
-		direction =3D NONE;
-	}
-
-> =20
->  	dma_unmap_single(chan->device->dev, sg_dma_address(&pd->sg),
->  			 pd->msg->len, pd->dma_direction);
-> @@ -682,15 +687,15 @@ static int sh_mobile_xfer(struct sh_mobile_i2c_data=
- *pd,
->  					pd->sr & (ICSR_TACK | SW_DONE),
->  					pd->adap.timeout);
-> =20
-> +			if (pd->dma_buf && (!time_left || (pd->sr & ICSR_TACK)))
-> +				sh_mobile_i2c_cleanup_dma(pd, true);
-> +
-
-Hmm, instead of handling all these corner cases when to do cleanup, why
-not move i2c_put_dma_safe_msg_buf() to a later point when we know that
-the cleanup has definitely been done?
-
->  			/* 'stop_after_dma' tells if DMA xfer was complete */
->  			i2c_put_dma_safe_msg_buf(pd->dma_buf, pd->msg,
->  						 pd->stop_after_dma);
->  		}
-> =20
->  		if (!time_left) {
-> -			if (pd->dma_direction !=3D DMA_NONE)
-> -				sh_mobile_i2c_cleanup_dma(pd, true);
-> -
->  			err =3D -ETIMEDOUT;
->  			break;
->  		}
-> --=20
+>   * @data: input/output buffer
+>   * @data.in: input buffer. Must point to a DMA-able buffer
+>   * @data.out: output buffer. Must point to a DMA-able buffer
+> --
 > 2.56.1.987.g2ec0ab4260-goog
->=20
-
---+GYpQ2XCAf5cSnei
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsZhdIACgkQFA3kzBSg
-KbZAiw//e/fLJ63pMVNIUMIoKM5o8GuDn6E6Ju68WgHtdz0J8lnygyoORD/khw/O
-Bn1UsFlaAYhy+qLFWoC0jqjp9jRK9Iwf4ovduShoayB5wL2zaK7GDn1X6lX9S2vH
-/ROixPeB/nZRyTtQG2R2fFm0fOJ/YoW0QAnOGY+ZC7bHTq/fvvkD4iP4mJmPG6lK
-4PCu2ATa2bCtD8s7QKrRFYUFCtqVPxwZyyTkK/AjMh4n6i/EbZvvB4t5V8u5AajC
-m5Bxviw75+T09c8m3OlavfI2HRYs7O6M5OfIhGamdcaK7B+uwi+ZPTlAtUEAsMtA
-8hd0yzPYcT7spquNeA5HdJVBMTBgPhPO06Tm58C6JYrzf6dCa14BGRjpUy/aChMf
-ifJzMjy6TIs+PKwY63nypz77VxMj9EDwEom/IvBoxlO+c78Ul93BJB5DIBO6bOeX
-udbniokFmi8gRbHZWG5wrCCH0m8vB4P0QwGfMDpqlcaOwggmYfhvxsP6obYHz5w6
-+W3ydtr7MMoNefQ7EcFoqQQr10YrFjzTP/Of56xq/NQObkWOjdoxIQWz0bCO/+HX
-D+PHZsRKkpy1gmP6TvFlGflP7/yKTqdUqGDQzmmagM4Dlu9JOCHTEkVTZGE04xRi
-vtdRqpQiHzY5y49pX1IltWdmwltsT77VT/dWr2SdjK1wktK4ZOs=
-=7IFf
------END PGP SIGNATURE-----
-
---+GYpQ2XCAf5cSnei--
+>
