@@ -1,66 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906819;
-	b=0NqOFX5ES1kXkTyKNSSMYxt0KQQWUMdyQujf55gB5PSfE4BfA2ZO665P2fShZVGFiTCc
-	 X66uprHjEYKnKNn6BmjV6ByF9RBecTSI2hgxFfUtTZMGxTOfV8BPNCYZva7mq48n4QU3f
-	 DKjOU47W/NaTy9tYVgE13LgUV33yEnradNlAYgOopxKvV9qZTCZB2NPa2uKXamvXXXhln
-	 IUK6BMfanxCGN3b3NbVhopBVwp1LE7xD6bRUttG6qhdgj2576QRvQKwghT59GdX/pHQdX
-	 70ShCzM/rx53KLn8OUWp/ggvB8R+vswGYjxebqp+gXZFFr0L1zHkUk4HziYlZTB3W2Q==
+	t=1796909799;
+	b=MiYwnk88ocOwSzq39H/V48mpoaAaKctgt9dRv5aRC1GbfEBMkHgTLVj3Eab0AuqKVWtl
+	 +mcw6D32dKnjQj5YdVMW3AGZC0wyE/kn3HOoHNQTFIJmMMll70kq+pSCZa4sbuaT9B/6q
+	 peK8aMlLH0znadsaK7TQQsEtz1lryDblmuUMBMhYDKxwqiEezHq9S7Th6eZYHh/qBxEgc
+	 8qxIJlPnz4FNa+agePwejGoUgtkjMgS7aZ+3sm/RupijmdpzORYZ90AVuXCu6R3t2PTTx
+	 TZHUPwH9LQQgEhZZxoHhX674rGKGsHIgE0MX/8DBdFAe3IXnNTkMTv8M3pqWMDXxw+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906819;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=5pLdajf/4Zb5sfmpDl9YeiMTXwK7b2uk2lFsrE/V/CI=;
-	b=aGDo7mOmUspnSATiTTRV8oLUPrencxoMhZfPhNieKmhQFdgtTSNi7KEnJkTgOiCJrApN
-	 qem0kMOXKDYTzTV7l9VF7yKaHcH5xi7VtJQvolSGzpFWxTuix2B6Ya3Un59CigZiGShCu
-	 9kgLBtsq1WR6OzdX45SMuEgWzAZVbhRvc2TEq+Y6CIlqr0mlQJlQuCotg+xFU3ivMZpEP
-	 CpYMbZcsh9wK0jhqRkf5NqzyEscSyh/AcHiFEpdWj89jgSHPHUzYA6Qtcl77WWXU+enqt
-	 VFHIXL0JgD6GNR2jpSnLfBnmht8SNXmbMgqfPhQA3XyL4Jhl5DukT54FLw8iKbbLlOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909799;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=sNwqYHBnYC6rdBmgUJGgdDNGJXeTtJZ6C9116LmjSyM=;
+	b=NRsyp+8gRdbx1dSucELhakxs5yUNgV2tneK4vWiVzY4XrI1SUXFErsQGJtqCL+AeJuIR
+	 GbE11CkyZEZqcCZshAgTq1Elo5uEvmVXj51Ln16Xu0WEFwLB9sG/cyWjWgQygakevdBiS
+	 DM1oOqTZnOvE7kfEJNaC/frwTqvy83GZGm3Ai4aqpV0HCldkVkY97ScYxDmSTLgawTEY6
+	 PKYYAluMXh8FNI01yt+qzU7SN3gUhMn+B2xJtIuCuqC6tWj2Q3ZCEskL0jtHaq1bfqIwN
+	 N07Tmos6XVZIFpXSJ4IBrFHyWzoMA0J3TS+HvSsDD+NOskSnpqQvphO6FeKoTTufwEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=HwrmF7j+;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=meRLD3h7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AA59606A330;
-	Thu, 10 Dec 2026 12:46:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AA59606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FACC606A31D;
+	Thu, 10 Dec 2026 13:36:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=HwrmF7j+
-Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 49B4A227;
-	Thu, 10 Dec 2026 13:44:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796906651;
-	bh=KDHMEtvd2Yb+rPFSp/phMEh0k7nYFvTCew145GRMU8A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=HwrmF7j+NUd23glKOUxiexvQIlkaPx5sUN+/bEnVAuMQx/j1nDDwj3DqsDCj217rI
-	 Ua0oi/eyTKDG7MgtNucN3+fTfzR1qiuvZSyC3AUCX/D5/WfZp68QozUP7UbrZN8GtN
-	 9ySViXK6MxAuQwo7Mz9ODEh/+13LnrHN8SZlqA5M=
-Date: Thu, 10 Dec 2026 21:46:49 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Prabhakar <prabhakar.csengg@gmail.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Paul Elder <paul.elder+renesas@ideasonboard.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	Prabhakar <prabhakar.csengg+renesas@gmail.com>,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Subject: Re: [PATCH] media: rcar-fcp: Request the shared reset control
-Message-ID: <20261210124649.GA1668597@killaraus.ideasonboard.com>
-References: <20261206151210.64756-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
- <0526650f7b02f0a0a3c81792eae48e4a900f4725.camel@pengutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=meRLD3h7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF2FF1F0092B;
+	Thu, 10 Dec 2026 13:36:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796909799;
+	bh=sNwqYHBnYC6rdBmgUJGgdDNGJXeTtJZ6C9116LmjSyM=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=meRLD3h7vfAl+7ooBqGQcGf0t8UQCrT4/SGTjT0b42HnE3Gl9KcIlSBxbP4Isg/2+
+	 lSP7KiwX8EEvPMPuN3strZVAPFDfpIKZGShNBcjWG9UUe9Io9+sEd5d70GEU1cexF4
+	 AssPnjd9TidewuUJeqUWIVQFVrnIBiOx+NxNXTmIuyZsVuPx7KMbBg0+lQdagZJNU/
+	 zc1zZuxb6a2CPkSNUIwYENfbYMeT8I2HZ9xXQkBYnX73KIFqgpXq1V5kOGnCTsNqaL
+	 NWLF+lmt8rWXYX3ofJb+4koZGuy6iX0xGWDd1XcMtNfB50tJrODRrjyY4RHsGCWSvf
+	 8mMKJA3nNEWLA==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: lpieralisi@kernel.org, kwilczynski@kernel.org, robh@kernel.org, 
+ bhelgaas@google.com, p.zabel@pengutronix.de, 
+ Claudiu Beznea <claudiu.beznea@kernel.org>
+Cc: claudiu.beznea@tuxon.dev, linux-pci@vger.kernel.org, 
+ linux-renesas-soc@vger.kernel.org, 
+ Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+In-Reply-To: <20261208201605.4099948-1-claudiu.beznea@kernel.org>
+References: <20261208201605.4099948-1-claudiu.beznea@kernel.org>
+Subject: Re: (subset) [PATCH v2 0/7] PCI: rzg3s-host: Fixes
+Message-Id: <179690979530.798630.1173037558076317883.b4-ty@b4>
+Date: Thu, 10 Dec 2026 19:06:35 +0530
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -70,73 +61,40 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <0526650f7b02f0a0a3c81792eae48e4a900f4725.camel@pengutronix.de>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
 
-On Thu, Dec 10, 2026 at 11:57:11AM +0100, Philipp Zabel wrote:
-> On So, 2026-12-06 at 15:12 +0000, Prabhakar wrote:
-> > From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-> > 
-> > Several RZ SoCs have an FCP and VSP that share a reset line. FCP
-> > requests it exclusively, while VSP requests it shared. On RZ/V2N,
-> > this causes VSP probe to fail with -EBUSY:
-> > 
-> >   vsp1 16480000.vsp: error -EBUSY: failed to get reset control
-> > 
-> > Request the FCP reset as shared so both drivers can acquire it and
-> > the reset remains deasserted while either consumer needs it.
-> > 
-> > Fixes: b6b2f3d5779f ("media: rcar-fcp: Handle resets")
-> > Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-> > ---
-> >  drivers/media/platform/renesas/rcar-fcp.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> > 
-> > diff --git a/drivers/media/platform/renesas/rcar-fcp.c b/drivers/media/platform/renesas/rcar-fcp.c
-> > index 157d4d697571..ab5d792372ad 100644
-> > --- a/drivers/media/platform/renesas/rcar-fcp.c
-> > +++ b/drivers/media/platform/renesas/rcar-fcp.c
-> > @@ -172,7 +172,7 @@ static int rcar_fcp_probe(struct platform_device *pdev)
-> >  
-> >  	dma_set_max_seg_size(fcp->dev, UINT_MAX);
-> >  
-> > -	fcp->rstc = devm_reset_control_get_optional_exclusive(&pdev->dev, NULL);
-> > +	fcp->rstc = devm_reset_control_get_optional_shared(&pdev->dev, NULL);
-> >  	if (IS_ERR(fcp->rstc))
-> >  		return dev_err_probe(&pdev->dev, PTR_ERR(fcp->rstc),
-> >  				     "failed to get reset control\n");
+
+On Tue, 08 Dec 2026 22:15:58 +0200, Claudiu Beznea wrote:
+> This series adds fixes for the Renesas rzg3s-host PCIe controller driver,
+> identified while working on support for handling link up/down events [1].
 > 
-> I think this may let us run into the shared reset bug reported in [1]
-> (and fixed in [2] for GPIO resets only): shared resets are not properly
-> locked against simultaneous deassertion if the reset controller driver
-> doesn't set can_sleep, such that the later deassert may see the
-> refcount already incremented and return early, while the earlier one
-> still spins around in __rzv2[lh]_cpg_assert().
-
-I think it's fine here. reset_control_deassert() is called by the FCP
-driver in fcp_pm_runtime_resume(), which gets invoked from the
-pm_runtime_resume_and_get() call in rcar_fcp_enable(). rcar_fcp_enable()
-is called explicitly from vsp1_pm_runtime_resume(), which calls
-reset_control_deassert() first. The VSP and FCP reset deassert can't
-race. The situation is similar for reset_control_assert().
-
-Can the two devices be runtime-resumed concurrently in other contexts ?
-Maybe at system suspend time where the PM core runtime-resumes devices
-on suspend, can that ever run in parallel or are all devices serialized
-?
-
-> [1] https://lore.kernel.org/all/20261010084058.2365291-1-shengjiu.wang@oss.nxp.com/
-> [2] https://lore.kernel.org/all/20261019055301.3234571-1-shengjiu.wang@oss.nxp.com/
+> The patches were previously part of [1]. Following the discussion there,
+> they were split out into this series.
 > 
-> Setting can_sleep in the reset controller driver would enable mutex
-> locking around shared reset control refcounting and ops, but that
-> requires that no consumer operates on shared reset controls in atomic
-> context.
+> This series also includes Ovidiu's patch, as suggested by him, since it
+> is needed for our testing.
+> 
+> [...]
 
-Setting can_sleep seems to be a good idea regardless.
+Applied, thanks!
 
+[1/7] PCI: rzg3s-host: Track the controller suspend state
+      commit: f1222ec3acffd92697887dd363064dc78ff6ecbd
+[2/7] PCI: rzg3s-host: Follow hardware manual clock/reset initialization order
+      commit: ae9e14def5e08329720ffe7cda997d4ac9483dfc
+[3/7] PCI: rzg3s-host: Fix runtime PM handling in the NOIRQ suspend/resume phase
+      commit: 34bc98e4e93e2620d26b019009ffcb3ae745c9ce
+[4/7] PCI: rzg3s-host: Create the INTx IRQ domain before setting the chained handlers
+      commit: 96bf17efc5402ce4b41305ead406102b19ed81be
+[5/7] PCI: rzg3s-host: Initialize the IRQ domains after the IRQs are masked
+      commit: 22aa841729a95bd7b44e27e8dcad9daa27d459d1
+[6/7] PCI: rzg3s-host: Drop read-modify-write approach for the R/W1C registers
+      commit: 77c9418e785ca61ffe49907b3daed72196194cb8
+
+Best regards,
 -- 
-Regards,
+மணிவண்ணன் சதாசிவம்
 
-Laurent Pinchart
+
