@@ -1,90 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796886747;
-	b=dXvQtroxwfHswz+oyRCWAIpwFXyKDxLtgdjpLDcvF3TMyi04TsT8RltMggOExw6HTGvY
-	 PdjT6DIEJFEJN3R+JL5VIwhA2MbFg+sWEe7qMaQGEEJICgCSgDVNh6+9RE5fSTCls9FxJ
-	 Nrz5ELJ7ZlPbg+F71+tlxrYzKmZzVhOmoog1uMXYSTi517/jZPjP5nUnKmp2jri5bPar4
-	 4xG1UmawNXP8BkwjwL55Wnfgc9wfkHZyxfIF8uPMQgWHK9VXk+0yRC/iM0yjcx3YDx66p
-	 hkucQYi15v1jBxQbEZyvhpUlWAccr3KKOj0FmaCHlmCGhN/8ONGk7fHzn9h8jivdEvg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796886747;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=OswiYF0PEG1Krdo4iTsTLz/qmp7gzH8fDTlln7k59/U=;
-	b=2IjoPET8o+L/5gUdk7mZLTTYp9zRESKBdeZmBvWfU7Cs5P3Ko/XNTDErCJjOfFdgd0lQ
-	 sweT044Vzv8041dCVwUncDzkC804q/0RTO/yppOAmkLauYCxgnZHsUoEAN/l87grQqCZE
-	 qiznpUpN73TKzpcOn/RLPf/zieNqcy3rj0Y9dDPdxJtfs99pd2/3CnAygrzH8xv/hjrEs
-	 RCZJh5LVr/VgOFEX+pvIfhle5ZzbM6godn6PynsMRLv0aJKIt3/YXt/vdhBrlaCml0cEg
-	 7wxSo/BrZR2jPO2h8uxIoh9skfvW77qeOiT01NSE/dmMBwKC8lThlw+6ha6AoMuTKpg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JzgAdUyo;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.135
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796887803;
+	b=tVYmm3p1pwt+F9USFkwheYTvFdhyTJ+Rg2uYCy+B/M5PP5vvdvrC9mxGa+T3vv+QOAKs
+	 jjTuzg7S+H/vXbxfckW/2bYD9Y0TWaLpsZW3XWhFADyn8t0glvYEsDSqdyYTlFhips3xL
+	 +kb6Z2eh2cDGErt6OQAs4xh7SMjUXFfk9NcuXubgzkRl/l71ttnZpnXsyx1DKma+5BbM2
+	 DyCWU9mKhIUXBxXGkNFOs0WGJ0h3VSvQb7kDWArRP9ZDB5mIsBPJbhIgyxnhtkkUQMW2l
+	 CGsEj+x7deDzIga3qSoWlyXwYYTeLrcO8Nc0CbS4QDJSnxPuUDKXeklLoav2wrrUAOQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796887803;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=zKUod6tswehvRUJa7eUJuhvsuXvq9vSTDN/SaacKYNA=;
+	b=C20HS4IB6BiU3Gi/nBe1kmsBYEJ28dLTsLR+btPVXfJf4rToi3ec4z2JMTp0qzowfqsy
+	 AKLkVSaoG/rX//0wfNgFWtVmxmMaxrfE5328JRuszHwGplIZZ4KZ9vGBZOJZLcwBpggIq
+	 HiInmpN1yrWauEqQLAPFVCV19U/i+V1cRtHbGjW60fKOi/YY1Jp3FzBYYK7pxVczHc29y
+	 vyxW10bW5122Cgfzn6qD8n4Hvw2vkU8i+itzUPUeuSjaS6Dh7SiceFhMnBzKEmUQ0JTDh
+	 KmUdNHqEOTVsvxO0Ex6fVY/gQ4Fm/+YbCr8wmI3JG0SterBbVrAoy0HaGtODKDVENfw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=valinux.co.jp;
+	spf=pass smtp.mailfrom=valinux.co.jp;
+	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=o7Z3YGT2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.135
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11021135.outbound.protection.outlook.com [40.107.74.135])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74124606A325
-	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 07:12:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74124606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CED6606A323;
+	Thu, 10 Dec 2026 07:30:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CED6606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valinux.co.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valinux.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JzgAdUyo
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a32576da88so1028939f8f.3
-        for <linux-renesas-soc@vger.kernel.org>; Wed, 09 Dec 2026 23:12:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796886746; x=1797491546; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OswiYF0PEG1Krdo4iTsTLz/qmp7gzH8fDTlln7k59/U=;
-        b=JzgAdUyoHaJXXlb3nwWP/pQDayN9TGmD6sdOH5jXUTl5s3FBDag3Tm3aiq2hv6gEV+
-         97mpaUtto+28vKxvFymcChv+FMgKhvRtxy8V2FTNSa1YJQtJXYiRcLfD1Qu0R+XYDufc
-         +lXUoKGsB0GyRRmM3bA4ke01yYUxLU/BBKw4uz/kDI0YTAGCo3IDM49sFgjxZ3eqBj3H
-         CFFZXYJMqxgWpWg1P06iPF09AMjp9L3iHZlc1ibJAZzWX4GVDdemgIJmJ6dDTx/fg8p0
-         7JB4O86DIAzmXAyfqNNOdv7wTcHnh/NE2WlGBfHUuG8Jurb6ReoYff35AhVPl2Q5FoCu
-         LSyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796886746; x=1797491546;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OswiYF0PEG1Krdo4iTsTLz/qmp7gzH8fDTlln7k59/U=;
-        b=YyqYAyZ6g59Iceq/U1MUTLD4Wrdt9j8BDE9xppXnn1zvTegN3rvLqPcyox6Ja2kH38
-         DM5cfeC4izO/MfGWQbpaF3OOGRcscSBR/1wLMcLfL4K3U3qj9bW/OuLdZQ5XxecOtH9n
-         8NVTyUGwex4qbAse3dKcUZUSUcOYonajlsOT7g+Zjt9XAYoeKcsK5em8lMQpNOQxJQRq
-         2QPlBZU2MPXcfMDZhW3qlSzUtDrhmGr9kuxGeJ2zYgdEpAZ/34Bb9oKq6kinxGGZptz1
-         xlpSBtnlP0p9oh7AAZQyTGW1K4scrJmE0RdPzRI62tRuRK8CRF/CSOwXcshkahu51Asz
-         fskA==
-X-Forwarded-Encrypted: i=1; AL+hErHFz5LPwcmQM/zjbx8qBNwiQsA9xSpP2jaYXna4pP+x9Qj6XmlqJxiwG8HspX+CA1LZdL/UJV9Bm1L58RdctAYiTA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9XKBPmkInbO9TRN8QQazAJMkSIsGGjVjaPF/g2yVUR0DLH8ruX
-	O45uNq5yy9SHUdmBUlLi/cODE8UQG4aklLMX++F0oVI3CAWCj96otmO1
-X-Gm-Gg: AZFdTZcO1joAeqTlw1+VeC1CGlVdsxZG97ipGRcMMTg1/Je/FX0aCWNhnnd6R5wx9QT
-	FelklOSz9/I+Rh4MsBokiR2nqBSARwAwaTDmOBTjXNEisn7vd23FMrEPHu4vQbxzcirDseKAXU5
-	AU2GQ6qpNuhY7SgTc7IKGaIrUMCGK++vc8Fn7RCME9A9EE5Gs/tCQGbQrp4AWchtEawPH+CV/lx
-	A8nMhwVFvMtzGLNFkbL4dBCQNz1lhr9YL1jeG0mHlA+QbRsopgnk5utHhbdjQbRd9MMqbEPWUHe
-	Q6WdmEUIh9bT40bEWwMihpX5dSzWTYo3pSurkdZQZVHxuUDZUi/rk15nXrDd9FhnUtewcmvCgKL
-	P+o2RPjcVlFaHv9ETa8A6yABn2iqtQQLTp1Bb+E0SSecVyoaer+MmAl59QjPVh0EDosCuge3ljQ
-	gZFpLKM7MqIJG0egJXgobvOlboSlb18JPHBUcfqz2zIYFgC+AG1DFuaiIdltfHH/50sl8WTbjef
-	Q9x+XgGVX7ReviQkYFNlsudB1FvOyJoMgn/mTPqfDKjqmTDKhcjwf0SVYBKl5kDvzsNQ0QDLAI2
-	Qz7fGDb30b/pKneFYC5qzCmIehGx4C/hLYZo2Yvvw/ngGHRx/6t7qZOkmffADvCFAJAXTnawWeb
-	deL4Dv98WNg==
-X-Received: by 2002:a05:600c:c11c:b0:4bb:6651:9eda with SMTP id 5b1f17b1804b1-4bc0ed1e228mr73950875e9.14.1796886745746;
-        Wed, 09 Dec 2026 23:12:25 -0800 (PST)
-Received: from [127.0.1.1] ([2a00:23c4:a702:d301:437b:4096:be3d:538])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4d5569sm31149915e9.13.2026.12.09.23.12.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 23:12:25 -0800 (PST)
-From: Biju Das <biju.das.au@gmail.com>
-Date: Thu, 10 Dec 2026 07:12:23 +0000
-Subject: [PATCH 4/4] arm64: dts: renesas: rzt2n-evk: Enable Ethernet
- support
+	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=o7Z3YGT2
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lB+Nc9pBAkLbwprn4hwWnTrcpbSMupXJHYO/PTRghZie4/osjmS/hROt6PSk/ykR8+h2mQWOGRCkRyaYsAVIrekYamPa2c/sYZ09fOA6eGCVN+3YEcQN5s6fT3komykAyP/ryuM7c/PXHCHDbaU3pGgf/X0tpDOr3L19jin4FW8Z1YwFuRGtNwQ0cS06zIymsUp3dekT42O4zNa80zmcdH4MkgnjtKJymR/ggK6LHf/4mO3dmjoxuklndZvFpWIq4gJe0KxszhvBwxjqKyvbiBpZ4GQ8M4ZRrzMT5Ofgze6MjMtbyTLeTLLUhmddVe0GJgt9Zk/ZiMGvKkboDRdkAw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=zKUod6tswehvRUJa7eUJuhvsuXvq9vSTDN/SaacKYNA=;
+ b=xuEpnk0L18r6a8/AB6jDsUaroxVXBUbk5uCRCvVgAUoP5TnwxisA6UX+KsA93GBYspT1uxznWHK1GSLs45Dp4mJCIbjomeb/bZQTth1UiwU+hzb99vdkV1+J5y+hGTJd0JhegG8Omr4njqL4Q9ZKA6E3bdl2lOCDpvf6V0dkKPSBMy/dgx7mcgIODPNkKYnr2NxB7i9ltkB2h/vZLA+cvopg346jAjBZa4xq/nhhAG6esgNLT3u2PCY7jH//uuqjDw+82JGi7v2C6447hGEpVz2iSkfKyatGW/gEejXzww92ePZw4jTeLuIzirYkQa1ZcB8hHdIxASifWsFPY3DOlA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
+ header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=zKUod6tswehvRUJa7eUJuhvsuXvq9vSTDN/SaacKYNA=;
+ b=o7Z3YGT2LnOCGHqngT+pSG8Svsp9yNiGFnJPDhilukAoLJBjx07sGRJO6PknETvbAECKrug735bPmeA7ZSL1OnX76Y/HVOLNr6LOSEgpx8gjCfVN4lTvJiDljCKZrUIMATPTf8L8t2YHww43ePqfUifv+OwLFH97PK+JE1/f9BQ=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=valinux.co.jp;
+Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:325::11)
+ by TYCP286MB2146.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:158::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
+ 2026 07:29:58 +0000
+Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ ([fe80::cce5:2aa8:53f9:dba9]) by TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ ([fe80::cce5:2aa8:53f9:dba9%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
+ 07:29:57 +0000
+From: Koichiro Den <den@valinux.co.jp>
+To: Manivannan Sadhasivam <mani@kernel.org>,
+	Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	Shawn Lin <Shawn.lin@rock-chips.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Jingoo Han <jingoohan1@gmail.com>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>,
+	Niklas Cassel <cassel@kernel.org>,
+	Wilfred Mallawa <wilfred.mallawa@wdc.com>,
+	Serge Semin <fancer.lancer@gmail.com>,
+	linux-pci@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v7 00/17] PCI: rcar-gen4: Recover from link down and route Root Port interrupts
+Date: Thu, 10 Dec 2026 16:29:34 +0900
+Message-ID: <20261210072951.3662349-1-den@valinux.co.jp>
+X-Mailer: git-send-email 2.54.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TY4P301CA0106.JPNP301.PROD.OUTLOOK.COM
+ (2603:1096:405:37b::17) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:325::11)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -94,68 +114,201 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-eth_t2n-v1-4-9ff9eaf34098@bp.renesas.com>
-References: <20261210-eth_t2n-v1-0-9ff9eaf34098@bp.renesas.com>
-In-Reply-To: <20261210-eth_t2n-v1-0-9ff9eaf34098@bp.renesas.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-renesas-soc@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796886740; l=1125;
- i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
- bh=sYOLTWP2+iGYcfoLkPuZdihjjbv/1Y6dzJDMsguqF7g=;
- b=Cm4tJRYB6MIhh7U0v7xF6e67VY8w9ejX1T5MBdk+hkThSU0BVRZJG/SAd0Xm3KELEvxQ63UNC
- cXyidElg7rbDI4xduk0WX6Y9247IqJKfGvIp2wpRHrR2HlzArSCweYV
-X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
- pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TY7P286MB6866:EE_|TYCP286MB2146:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9abebf74-0a1a-4c78-73b0-08df568f646e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|10070799003|1800799024|7416014|376014|23010399003|6133799003|18002099003|921020|261022075727099003|260925021311599003|260925022911599003|10067099003|260925021911599003|56012099006|261022105027099003|261026140227099003|261026121527099003|261021123027099003|261028144727099003|261102130727099003|261009223027099003|261021121427099003|261102123227099003|261026135527099003;
+X-Microsoft-Antispam-Message-Info:
+	sfw7Y0sALXUFnf8t8dxF6tasgGtC1g3lE09fkAkyrBhtppXBmlLzk+GEoTG1s40TRkd7IvoPFC+g9v+tnF6ukD0OyxEtIQzV7Hp/QCfegZi/OB8gr+6/+hSb5fHsGYZ41oLEROsu5kbQ6x//wEbAtlgaqDuOKg6s/k8L7oU8LQCbGLUNRSc+pXPjbUbSFWPJmcZwwW3i6pEINQmZrXS4RAweLw9ZyR6WeWC8C7mXHG5KsdMfU4vjdqQRIx2HBPmtSjg6VD+8gEqk9vqsvhQsXzrKfoP7nyTOhrm/2D5b3nmfGj2hT6sb8GD+paei+WMjiweHStCnneV4hhdDFUsM6zCoCzhrkn7zh8JRFORRfiyaXvBBHcVYDKPwNqDP/PdRuUgve0tJk69bDicFvcWO3nxr4aF+y6hOv5zWLrPYAsAVggaXiN8BE+Arbgxf/hP3b3W2WuU2OI811PKtGc2QJZNc3JJ2hCb9G8R4Y71lXXR14on3ZnhKAU3vxlriHp5NcG7wAEIr2164B1VzxSc7CKzOQ2aCYtJ8MdaadApnK3xhb2h2KU+AlH8P+w4IdpjvCN5ksasbyCcCkQyFIcgT0+4Lr/9xPKx8TjMmjZSHXrrdVe5barbLsqZ/lSzBI/B1IeWX7GOODbTGybIKWeqAuiEBk1V8dQvjxZ1aClTDq+g=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(10070799003)(1800799024)(7416014)(376014)(23010399003)(6133799003)(18002099003)(921020)(261022075727099003)(260925021311599003)(260925022911599003)(10067099003)(260925021911599003)(56012099006)(261022105027099003)(261026140227099003)(261026121527099003)(261021123027099003)(261028144727099003)(261102130727099003)(261009223027099003)(261021121427099003)(261102123227099003)(261026135527099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?/dC98w3VNkmNTM0kyATt+v6bM3Szx8HEA7vaJZjvnN4u75c4A592eDfndsQK?=
+ =?us-ascii?Q?QD6dvE4Z8vuVek5uezYADkbiZ1Nvd3vAuveMsvmyfMKejm9VwbSVeWgpk8P2?=
+ =?us-ascii?Q?SKjh9HqIMiYq9fOXcxpJhWo8wTiFWPjf++dMuq68mHyaFqDpvMFscPzIgnkE?=
+ =?us-ascii?Q?wKb3UF2QcTm5H/up4upwQTiUtcnAnmtWbeSqO6BMdph9ZuhKH9RH0rZBWiC/?=
+ =?us-ascii?Q?fnga+ynF0DGgOQGGiN5cbCMz8EPj+xbn10cwvlVw5UPTwm28rktLa+Meywed?=
+ =?us-ascii?Q?8uMLa4A3h2gnZ7baAhxi5S5jvWo/DVz4sgMFrgdB5IFgZcvd1lcKfPTX+gye?=
+ =?us-ascii?Q?N5h2xiBDjWn3GoGOjVYlo8NJRjCCpVauf9Y3lvnN9Qux4obmMlXQz5SYabNy?=
+ =?us-ascii?Q?HJtpi/JjjzW+4veRI5DkLu3dt0r5oVcM5qI4N/vg0bzvY/K4uymjMcaBngvp?=
+ =?us-ascii?Q?yrWB2tal71tdMHjgPYGYiE2aHcAXM2TiNFmdkBdYK/FqIKDaeR7w7WNI8aQX?=
+ =?us-ascii?Q?PMtI7OXwUv4rdj0V25n87U/1IKKx+mtsXC9zQ+ubftnwQkpA2OhTT9raHxSo?=
+ =?us-ascii?Q?YiJ2DjdddESj+Sy0S+j1z9iZbRCDplTtGOJZWxM5gbgfsPLJADKySXmG0A7Y?=
+ =?us-ascii?Q?VuMkXZ/oyRPX5XSJUz4goINCrt79ewK51VP/0Igjg3P1qUoep40J/bgpOz6e?=
+ =?us-ascii?Q?OSkiLgmHVDwWYc+aFB0XbezWdj8g2gTYVn3ZkUDRsKBFbzh6L2Gri8jbtr4L?=
+ =?us-ascii?Q?+Dlg4urQbcEl0dgrbqP/woHRFTqB6SsRHhi55HSTI5WIh0Y3YPC4lVoR7XyE?=
+ =?us-ascii?Q?IdefSl1crlzNfrV/uly4KxQCfKInU85+vMWy6sRU414qcwRx6CxC0zlgFBwD?=
+ =?us-ascii?Q?H5auGskiqZyxrsBoXpLIbdOAlyVsEMymoSSt8IwALervPC2kxSzqrBFtTG1G?=
+ =?us-ascii?Q?7tB8M2vquLE2NYZU/SN0w5EGbdlkU0uH5jgRa9uFqM6ZAK4ZPrDziUtfb1Hf?=
+ =?us-ascii?Q?0DnIa75pEilxTIGp5BerB4EfNu83Yx+CGTlJ/kAPhtjLHasyMppp+mkJtB+A?=
+ =?us-ascii?Q?qXnCa3WdqPhqZsPiZp8Tdw+jKvW1KtHPsiMkDaIYgfl24I0a4h+LL2zZ1O6N?=
+ =?us-ascii?Q?A0+3e7wLy7+i0FienjJAcebgWMEyx6t/0rI7+12efNOkJhNuF9pD9OTBoc7K?=
+ =?us-ascii?Q?20aja4Byh8LU8yqYQf5imcPnVzuu61kuoVBRcveOAs3hNHDDSP204ZDsjco9?=
+ =?us-ascii?Q?D6Tpk1YBgqNRYqX3/5HrZqS2/3U684F5KB8zNFubMPwayA9TY889MBKNGpFx?=
+ =?us-ascii?Q?wEB6twRrPMUgFgwe3+dbaeQwXsnulASICcOxFk0OkOCJyEeDs3Pxyxg380+U?=
+ =?us-ascii?Q?IMXRy8vdNPLSzmvS/xoUEwbdR3VgQCAMl/FBdktpxsHheuf6PE2BWRZ7Bmod?=
+ =?us-ascii?Q?20LjlvDxc6OcLUc5G1GEjEfrgjOxqgN96CVrNbyIEq+SiU8ruoSZ5+CbjXmi?=
+ =?us-ascii?Q?DWO08rSu8riSMnskAnH6foWWWZlSKFA/84db2PrqAcf3qcVOBfsXMqPrNf4f?=
+ =?us-ascii?Q?Ok4Ux+GCFg9w4idtd4feEEvtmQBFNJE7BJculKSybwfnsWfoJJiOJyouPnZR?=
+ =?us-ascii?Q?Md/vcwp1oXo5PkRApvOMdMESrJssM1luH2IaFMinAgyWeA0QtQ88m2ZndTeB?=
+ =?us-ascii?Q?1uOXx9ytyvKXVvpcq249CxX7Sff0KiWC+nOuG0SDZHmAm36H2URKL7SvMO95?=
+ =?us-ascii?Q?pHjDtkfyfQBky6dOzSYq9/6F4vlxw91t3OTLSyaxzRZRSQpwUiBn?=
+X-OriginatorOrg: valinux.co.jp
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9abebf74-0a1a-4c78-73b0-08df568f646e
+X-MS-Exchange-CrossTenant-AuthSource: TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 07:29:57.7321
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: tM3o/gkwhbWeTi9qfNIly9uqQLak5nkpr454Ym/HtbeqKeChxeaIRhmTEv+erkS5itv1g1QKKa2XMTblUQMXFw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYCP286MB2146
 
-From: Biju Das <biju.das.jz@bp.renesas.com>
+Hi,
 
-Enable Ethernet (GMAC1) on the RZ/T2N EVK, with the PHY connected over
-RGMII (rgmii-id), for minimal boot with the bootloader settings.
+This series improves error handling in the pcie-rcar-gen4 driver, which
+supports PCIe controllers in R-Car Gen4 SoCs and the PCIe4 controller
+in R-Car Gen5 SoCs. It fixes unexpected link-down handling so the host
+doesn't hang, and wires up missing Root Port interrupts (AER, PME,
+bandwidth notifications) so port services actually work.
 
-The bootloader is expected to:
- - configure the MIIC converter in mode 0x0, and
- - set up the pin control settings for the GMAC1 port.
+v7 is functionally unchanged from v6 but just the small context
+adjustment for the latest pci/next, where Krishna's shutdown series:
+https://lore.kernel.org/r/20261126-shutdown-v10-0-fed60d9687f2@oss.qualcomm.com/
+recently landed. Just in case, I re-tested v7 on an R-Car S4 Spider with
+GIC ITS and the "aer" interrupt in DT (configuration b in the v6
+cover letter).
 
-Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+Applies cleanly to pci/next.
+
+As to the merge plan, here's what I have in mind:
+  - Patches 1-14 to go the pci tree, and
+  - once patch 4 lands in pci/next, ask Geert to take patches 15-17.
+
+Thank you for all the reviews.
+
+Best regards,
+Koichiro
 ---
- arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+Changes in v7:
+  - Rebase onto pci/next. Context adjustments needed, but no functional
+    changes.
 
-diff --git a/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts b/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
-index f786be88926f..79bfeefcb302 100644
---- a/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
-+++ b/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
-@@ -37,6 +37,20 @@ &extal {
- 	clock-frequency = <25000000>;
- };
- 
-+&gmac1 {
-+	phy-handle = <&mdio1_phy>;
-+	phy-mode = "rgmii-id";
-+	status = "okay";
-+};
-+
-+&mdio1 {
-+	status = "okay";
-+	mdio1_phy: ethernet-phy@0 {
-+		compatible = "ethernet-phy-id0007.0772", "ethernet-phy-ieee802.3-c22";
-+		reg = <0>;
-+	};
-+};
-+
- &sci1 {
- 	status = "okay";
- };
+Changes in v6:
+  - Rebase onto controller/dwc-rcar-gen4 and adapt patch 10 to the
+    DWC MSI renames. (Shawn, Geert)
+  - Adjust patch 4 for the final shape of Marek's patch:
+    https://lore.kernel.org/r/20261026224447.606715-1-marek.vasut+renesas@mailbox.org/
+  - Correct the DTS merge dependency in this cover letter. (Geert)
+  - Add Reviewed-by tags from Marek (patch 4) and Geert (patches 15-17).
 
+Changes in v5:
+  - Drop no_rp_msi patch; handle it in R-Car host setup instead. (Shawn)
+  - Use scoped_guard() in the MSI setup error path. (Marek)
+  - Collect R-b tags from Marek, Shawn and Rob.
+
+Changes in v4:
+  - Rebase onto next-20261014 with Marek's Gen5 AER binding fix.
+    Only patch 4 needed changes.
+
+Changes in v3:
+  - Rebase onto next-20261002 with Marek's PM ops v5 applied first.
+  - Keep parent IRQs registered across suspend/resume to fix the
+    unbalanced enable Geert reported. Request them in probe with
+    IRQF_NO_AUTOEN and enable/disable them in .init()/.deinit().
+  - Use a freezable workqueue for recovery and reject suspend while
+    reinitialization is pending. Re-arm Root Port events only after
+    resume has set up the link.
+  - Factor out the PORT_LINK_DEBUG1 check (patch 2) and reuse it in
+    patch 3. (Marek)
+  - Replace .reinit() with .configure, folding v2 patch 8 into patch 9.
+    Drop the reset mutex and rely on PCI core serialization. (Marek)
+  - Free the MSI domain after host .deinit(), so the driver can stop
+    its parent IRQ first (patch 10). This closes the known gap in v2.
+  - Reset the controller if recovery finds no Root Port, so a successful
+    reset can restore interrupt delivery.
+  - Drop the raw lock around virtual IRQ dispatch. Preserve MSI-form
+    latches in irq_ack() while the IRQ is in progress or disabled,
+    avoiding lost notifications without nesting port service locks.
+  - Add patch 7's Fixes tag, clarify SoC generations, separate guard()
+    from goto-based cleanup, and simplify IRQ return statements.
+    (Marek, Sashiko)
+  - Add the V4H and V4M DTS patches 17 and 18. (Marek)
+  - Collect Reviewed-by (Marek, Krzysztof) and Tested-by (Marek) tags.
+    Drop Marek's Reviewed-by from the reworked patches 12 and 14.
+
+Changes in v2:
+  - Rebased onto next-20260925, including Marek's R-Car X5H support.
+  - Keep .link_up() and require both the APP link-up events and the
+    PORT_DEBUG1 live link check. Clear the APP latches before enabling
+    LTSSM and reuse the DWC core's polling on the RC side. (Marek)
+  - Let the R-Car driver own intreq_pcim_sub in all configurations (new
+    patch 10) and check the reset request from its own handler instead
+    of hooking into the DWC chained handler. Replace the pre_msi_irq host
+    op from v1 with an export of dw_handle_msi_irq() (patch 4). (Marek)
+  - Keep the reset_control_status() check before asserting the power
+    reset. (Marek)
+  - Separate controller reinitialization from .init()/.deinit() and split
+    out preparatory changes.
+  - Use bool flags instead of a state bitmask. (Marek)
+  - Keep Root Port AER notifications masked until .post_init, after
+    enumeration. In v1, they could be enabled during port-service probing.
+  - Keep APP interrupt sources masked if the Root Port reset callback
+    fails, regardless of the reset trigger.
+  - Hold a reference on the Root Port in the link-down recovery work.
+  - Clear only the MSI-form Root Port latches through PCIEINTSTS0CLR;
+    the INTx bits are reserved there.
+  - Serialize dispatches to the virtual Root Port IRQ from its two
+    parent interrupts.
+  - Collected Marek's Reviewed-by on patches 1, 3 and 15.
+
+v6: https://lore.kernel.org/r/20261127031145.2521228-1-den@valinux.co.jp/
+v5: https://lore.kernel.org/r/20261020031049.969895-1-den@valinux.co.jp/
+v4: https://lore.kernel.org/r/20261015033103.3076869-1-den@valinux.co.jp/
+v3: https://lore.kernel.org/r/20261006084638.3821710-1-den@valinux.co.jp/
+v2: https://lore.kernel.org/r/20260928165230.3397664-1-den@valinux.co.jp/
+v1: https://lore.kernel.org/r/20260918032038.2216471-1-den@valinux.co.jp/
+
+
+Koichiro Den (17):
+  PCI: dwc: Add Renesas to the RAS DES VSEC list
+  PCI: dwc: Factor out the PORT_LINK_DEBUG1 link-up check
+  PCI: rcar-gen4: Check live link status in link_up()
+  dt-bindings: PCI: rcar-gen4: Add optional "aer" interrupt for R-Car
+    Gen4 SoCs
+  PCI: dwc: Export dw_handle_msi_irq()
+  PCI: rcar-gen4: Move deinitialization helpers before SoC
+    initialization
+  PCI: rcar-gen4: Assert resets when Gen5 SoC PHY initialization fails
+  PCI: rcar-gen4: Separate hardware setup from resource acquisition
+  PCI: rcar-gen4: Add Root Port reset support
+  PCI: dwc: Free the MSI domain after the host .deinit() callback
+  PCI: rcar-gen4: Take over the iMSI-RX interrupt
+  PCI: rcar-gen4: Recover the Root Port on link down
+  PCI: rcar-gen4: Route Root Port AER to a virtual Root Port IRQ
+  PCI: rcar-gen4: Route Root Port PME and bandwidth notifications
+  arm64: dts: renesas: r8a779f0: Describe the PCIe AER interrupts
+  arm64: dts: renesas: r8a779g0: Describe the PCIe AER interrupts
+  arm64: dts: renesas: r8a779h0: Describe the PCIe AER interrupt
+
+ .../bindings/pci/rcar-gen4-pci-host.yaml      |  16 +-
+ arch/arm64/boot/dts/renesas/r8a779f0.dtsi     |  10 +-
+ arch/arm64/boot/dts/renesas/r8a779g0.dtsi     |  10 +-
+ arch/arm64/boot/dts/renesas/r8a779h0.dtsi     |   5 +-
+ .../pci/controller/dwc/pcie-designware-host.c |  29 +-
+ drivers/pci/controller/dwc/pcie-designware.c  |  15 +-
+ drivers/pci/controller/dwc/pcie-designware.h  |   1 +
+ drivers/pci/controller/dwc/pcie-rcar-gen4.c   | 725 ++++++++++++++++--
+ include/linux/pcie-dwc.h                      |   2 +
+ 9 files changed, 719 insertions(+), 94 deletions(-)
+
+
+base-commit: 96609a399e2d77626bd3c995a6d2dd3287031910
 -- 
-2.43.0
+2.54.0
 
