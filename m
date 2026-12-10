@@ -1,148 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.32
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796922182;
-	b=bD8rIeep+HKMuBukYM22kTGTUH6+4/tCA3C1bA4QTSp0Cu0SnmEB+qLlHadkoJ3wLdsG
-	 W+1qeoKiK6pErDHjGbjq1PJtXlj/ozeSdNtcgH7WEINUtgId7NSDh2TmLf8Rb8RUXu8qV
-	 pVBCy5jibRhDCzQfIdvKwRe0E8Y7X2NovqG8mRbhlgT1WNO9EonK8azOb3GRmyeoKme+G
-	 njiX/2aHSZl2wAksMmzwsGFCJgJ1YjES3+UtP0ZJ0QMIpu64yLUaz4AfwJ94sAyz69eGN
-	 w1Q2BAxFZUar0lH82p05TkWcw1u+aeHbh9wGTxOVWvwBWC8W7dgRMRqFPS+OJIp+oqg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922182;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=FEHNwwp4LIdhZfAiGOT/eTTS0mIHDW+YsxpPT0fPi4k=;
-	b=mV1KTso0VLLC1MLgYSQhiA1oEiPYoXX3zd1E10cj/o8rniKF6psLe5dYoTq9IejNWrPL
-	 LgfQ6/Lk5hxR5ayrdhOkQKtnUtSszFPBdALq+9Jppdf9l9kxwL6YA/pTnpU7qjaJkEIVw
-	 8TFZx5+mPUpBh4EtXlzKJpFgksJeMWViN6AS4a20YHXbR/m57lqvz9tU9oXnnFQmZSbqz
-	 Wj3Zk+XM4AWbVnzoZgUvWQEABKX8MzN4noyERPwGZ0beOFjhabSl1Es6qK5P1+e6u/SVJ
-	 GUOcWQ7Diz+LYcQXtF0Oe22ZXdVtwUZ23VbWHQ6RU25mEKogkP9EBBO/qJlnhFooMyQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=vqaZxVUc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.32
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011032.outbound.protection.outlook.com [52.101.125.32])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796922628;
+	b=CzCA0yeDQPWrtzvHiAZdPqNu+vrCEbTDQHyC3UFyHwhXjkZfPnAGov3jJqT2GDL6JmvL
+	 Ddlb6672htnPiy5hlkIBA842MnnGXmfNuo5jH4TDQV19a5IdZ1Kuq4mLVD30c31wlPvgW
+	 8Ak5hihbBlf/KzaqRCDtrPVqZII6GN5gFgjD2Y90rJMc6oee37E5ZS9uXdoBKwK0RZ6Rt
+	 jDKaVr0W3Yvq0x4KON9NXo1JymSgZeEAC2ZMXGVxqpGRGjlcJ7tcPZmX8OhUPW7g5pE8j
+	 tONtI4lAbRr5aBpuOrpIYU6YhkS80MjE/c/WKWsB6BL8z8+8sWCtUeNc/VYwk0F+MEQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922628;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=1i/IkoScnReDKMIa3gxBqZ4K9ZEXW8Z30y5dFf+g6XI=;
+	b=R5Dr68wa30N640t5edxlDWTrcYlIQck+oXIty7n925534MqthCqfPzTzSgiKZDLFqynQ
+	 K9qI6DyvlmJgaj14QapHf3FcbVNHqFXWyJhbCK2cUYgoLp0CUpm2OSHl7y7FMQCT5Tqxa
+	 UvW0V9fy7QsgWTq1HH6Tdszra08+zgn1+FyV3wrBPwHmHxwfhV6Ar2PO7wSGhzqCDjfS5
+	 ZaQlbzdrVs9KGXiJzlLGvq/hmFoADmwBREqChgWtw3ln/oALCYlNwRaow7bsnuEf9dccb
+	 2Neaes6pMbPOk4NmRUDdmS4/41mrDzQE5SwAnEUF1tfR9Q25Cfipn4IcwqOXNJnZFSQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=fehyUve6;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="fNKC+/cp";
+	arc=none smtp.remote-ip=202.12.124.140
+Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86501606A31A;
-	Thu, 10 Dec 2026 17:03:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86501606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F58606A339
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 17:10:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60F58606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=vqaZxVUc
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Q5Semlah6mEj28J/2dOCfs52gKG3iVGk0D3I1FSJ+5DiseI1MZRhQW2fGQ3RFkI7/hTGOScrNjMXfPhffwodli9UBhQW8K6U+A80wLEt17QWzl9i+F31eSR+V9B+m4EhQEqrZIYd1sTF8dEZMOrYiYdocsfTdN5Lvmfezj8mNtNKsO3yZibx2iD12HOqeh7evROlWz75BriPj53mFVUYzfUFbPn9r78W4ydJNTOBV8wY9k/1yg2aZYGCtN/cGPh355kZlt6UzSlAHf4q+0IdiWWvTZAytkDB5RPImkvzZ0FWitcpR3ACysWIlKKTo6fyhCSPVsJyLVVKRnq9eluV7A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FEHNwwp4LIdhZfAiGOT/eTTS0mIHDW+YsxpPT0fPi4k=;
- b=QNe0fmKjStZykEJMKZCzUZjNPUpVr7XUcUMmTOwm4/HrlvpMduw2vkyG1AQLg4NR873FMtboHwL5q1Wrq/z7/3EdKo07/r0cNiW/JCGCnQKm/2o0KtFOx2JspCaXiv/L2HJMHs85KEM4ez7TVlcnAXgKiXLEGXHjmm+1kP53GCnzu+hhDBOxxxnx/QKNnnrEpKEpK55WoS+C2f2GBe+ZCA76XBgh6ZTEVcXuTOe3G49UqzXMD8n9Z0cj165ZNWP37wqOoch+bXlDmqbyUJUDTbzgr2ECBpNme0SxWHx+9gWVl3K4krgWM90Ulp+utzEA385/1gzZwYwO5LsDQ1Yzwg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FEHNwwp4LIdhZfAiGOT/eTTS0mIHDW+YsxpPT0fPi4k=;
- b=vqaZxVUcxa5IKXiBTTRpgqi1kkxu4HG9u844MMwl0ECByxNdgieGb4EfG9XjKtgL5XGT8D+vzuNyfArf3YAw/dF/dQgAgJj5snisKTIW5mXxDPg9GMKAku+Llm8rLw60GF/I5lKdVPYijmSSd32Q7LdZ9qsJHnZBnVrwOckZLnI=
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
- by OSCPR01MB14485.jpnprd01.prod.outlook.com (2603:1096:604:3a6::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 17:02:57 +0000
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.011; Thu, 10 Dec 2026
- 17:02:57 +0000
-From: Biju Das <biju.das.jz@bp.renesas.com>
-To: wsa+renesas <wsa+renesas@sang-engineering.com>, "biju.das.au"
-	<biju.das.au@gmail.com>
-CC: Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
-	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>,
-	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v4 1/3] mmc: renesas_sdhi: Save and restore IOVS across
- suspend/resume
-Thread-Topic: [PATCH v4 1/3] mmc: renesas_sdhi: Save and restore IOVS across
- suspend/resume
-Thread-Index: AQHdfDFAX/SuDJZhXECoKpDxcXjUR7dS+RoAgAOYEwA=
-Date: Thu, 10 Dec 2026 17:02:57 +0000
-Message-ID:
- <TYYPR01MB6603D9E13600BCB9FCE9E77D86542@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-References: <20261124-sdhi_hs400-v4-0-df452ccd9bca@bp.renesas.com>
- <20261124-sdhi_hs400-v4-1-df452ccd9bca@bp.renesas.com>
- <axfRg66a93c_oQ3G@shikoro>
-In-Reply-To: <axfRg66a93c_oQ3G@shikoro>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|OSCPR01MB14485:EE_
-x-ms-office365-filtering-correlation-id: 209f064a-f27f-4d96-317e-08df56df705f
-x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|11063799006|4143699003|6133799003|261021121427099003|22082099003|18002099003|260925021911599003|260925022911599003|260925021311599003|56012099006|261102123227099003|261022115727099003|261026121527099003|261022105027099003|261022075727099003|261028144727099003|261026140227099003|10067099003|38070700021;
-x-microsoft-antispam-message-info:
- dz54+CJFHQnfntAjN80Nw5/fS7zBYxVxXi+To0eub74YX/jkAKzuY/m2fmU7Q0zgl7qYwoZ1eWpyuqsWj2DMAPpmsgFGxpNprARA5432YEG0Q4TU6E/KAEio2Ii79hKxXLg3fWObMseam3WxbpCEc5f4jqDDExFi6cPK2R7XFQVABk2e2WqKBRWy9qwoZnXF0RMFWT7s8evoFJFofvsmDqA+cOIAXGNk3WeMo7MAucMCzSavGUDW7lF7t2CXhJoNFgnvZxAkC8mjFgIdumW6YNLOKp9fyoGEcrllgHjlgRle/RtsJFh29GXcz0umVJ7rkf5RW5tFbfsfkvoEF/tXaI8M+dXNB3U3+GWj7b54F7NAdjZlfCOQ0vwb8tgyXlkTAj6osWQOmxww8d/pRythY3NzJHbR/3weICvOj87jY723CH3ZqrRqwHbhLlKtnf8cngE3TCKJiQulJOzlBGDQ8OyMMfAd/VwIy26rHpCt8EwhVbGttOKiuleJwMb01Wd6ZXXI8YHF4JfyPySdrToBBp9oOFkvbXKD9Zi1UQ8NdH3WM3rFpfyOon45iE4IfxAMrA95OYoDckUWSYLvE7ixyZnFnT1sxIFIv8UXwwGBY+S5QkiRpQvR7no2GljTt4A3KFlXGiU6EnPrOZZVmIAkHTwtixDnSMEMAotXsW9qVXcczL99oUbBkIjbjSIf+mjznL5QQcNgSMNPpB9//OfOJxdqTHtOeAnQVsqUS0zwCzc=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(11063799006)(4143699003)(6133799003)(261021121427099003)(22082099003)(18002099003)(260925021911599003)(260925022911599003)(260925021311599003)(56012099006)(261102123227099003)(261022115727099003)(261026121527099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026140227099003)(10067099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?3qbdy2cIt15xvUvNmvmfhduSnT16LznrliUDIX4DUQkkK8HR7bjPQnaEc+C2?=
- =?us-ascii?Q?qYicY0x5pyBbeCFY613DaA6o9ZqeLwGt2HufuvZoUqPaGm/1wkOS+gcS0FLa?=
- =?us-ascii?Q?zniZA0SFB9VD2+N/CPyAUfPuRXnlsWs0fopGO2Ps9g3JVCBhnXI9Xb61gNt5?=
- =?us-ascii?Q?TQ3ljtN4B/Jpf5UPD6WjbePmcOePNrha9jkyyV3MNxEH8oe9vyxnGP1tKMxe?=
- =?us-ascii?Q?bdQzb6l/snBG99AyuOABu5I7DL5cIVj2zedMYF2W5e6bMiOwQyRfwkcy7vzi?=
- =?us-ascii?Q?klSuEeVukR2DEmp7XLcS4V7hgxr3tMjmyZ+mzUqFDgyU6Yhyhonh7aQoHjcv?=
- =?us-ascii?Q?NHeg1rp3s6JPJOzkgAGsEB20XnIfmPPeAB/PxsPKpkP2NX821s1RWV45uCXX?=
- =?us-ascii?Q?2NCzpVxwxtE9ZkHZBG6wBm5gZu2WEaNcLtS4uyssVIChcKX4/aY5fftAfKsm?=
- =?us-ascii?Q?qz4c12l0/XsXWY9SSnh7lOFjrACBmBmmEKsxl3X0As1BYRiITC95TGp8sGgO?=
- =?us-ascii?Q?Y5GmrVMZJEBwqd+T6sVX7pty3M7OXGkzi2UJtLIUt7S6ILBSt6sxYSz+xHNY?=
- =?us-ascii?Q?7PiF0qVwHD9orIZ7FeggOiU1r8hwRtNlTQ4Wcs7ratM9M0Ony7Pj0VugIbDK?=
- =?us-ascii?Q?e5/oGsIs+dW0vUU5/UFKB9Vdbaj4AKCwf49WEX5Fq3YuQaBvLbXctUNzBcPm?=
- =?us-ascii?Q?hjCqMknWKFCBDrQCdy8I7K14WUcjpDGZXXQX/dFVl2BuVTVZ4sY8O8sfwsSI?=
- =?us-ascii?Q?6TVjtZ5QELxcFIYnwop1fnKaArBiIFt4caaKLBi3/EKW0kkOtZXVXiYAQeID?=
- =?us-ascii?Q?Iw1e1Buar9XHq4vgOxfbn85mXrWwP6MBDW1taGbw/wC+dFdWHzvd/LJujTaw?=
- =?us-ascii?Q?cztT8VrsxOHUA+jOvq/0fvFunPtGFN4X37DI6lXMNkpQKRcK2QApabhFnGuJ?=
- =?us-ascii?Q?4vuwsyplUUUOaR/NXgy/PAdTo5MOWYWNhehK6010q29Ve7wou2CbMDjHJfkM?=
- =?us-ascii?Q?t6pq51fzUTWaNppNp2my0S55PmsewswojcYww0vTHt3zU2M6R+ERld7uKfj2?=
- =?us-ascii?Q?4su2EtNOU4ZpFuNii4ZQ+duYK2c4VT8q81MjjBBp3eZTYmEetVRQ5qmziSX9?=
- =?us-ascii?Q?ykIzK0/BnrbgUf02f/B+2DyeknXP7oS/4x9Q/WJ1OMDzVVdIAT9mDisbjw1F?=
- =?us-ascii?Q?Omk0IYHyWD1+nOKPPIchHt+tS640MoHZoR0SqE23C1gEQWRuwgOXOXFXbxQg?=
- =?us-ascii?Q?yt3ZaL0eCgSVB+D9CSMfLS3KWPvUbRhSZbhbljxRdlo6OM4J9rcGHKKRO8TY?=
- =?us-ascii?Q?iPAccHpzhUnlEFdlq/L+3fUyf6WC8pSiMcRhInb6O7O1WaZ6wxLeTq5C9OFN?=
- =?us-ascii?Q?44oQ/9J72ykWocBLcTnPA23ubVAYEazALSBujr/+MNP6jgxbFNMcxNG3swWP?=
- =?us-ascii?Q?dc1bQYSllPTkN4Qd4LV978+ZMwfyvrth5JIIsT8YhRFMJJAWoWKHLpPoJZ27?=
- =?us-ascii?Q?6Mfz5v1ZM/IHkmlUAi+tQjDQRdT9ei5Tuk/UuApIC7viFAonrbiwM1oHEXzC?=
- =?us-ascii?Q?kpNCvDO+FPeNxCiXqRwgbA33QBtOmzIIQz4X8/gg4Ch4mYGNhYLDco/4nSkX?=
- =?us-ascii?Q?8q7TGOedVfQcKHN9itSAqWLaaBuhVH9bukLGuwq6DQPnmrHXPls9mu7IQxQ+?=
- =?us-ascii?Q?nZwRDGZuKAOsOZqDbkeB2IBla3+gmXFaPswT/iR7XE4vxh4NzsKTwIx2SsVM?=
- =?us-ascii?Q?N7lKS0pVOg=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=fehyUve6;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fNKC+/cp
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id 7BD9D1300D0C
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 12:10:26 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 12:10:26 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796922612;
+	 x=1796926212; bh=1i/IkoScnReDKMIa3gxBqZ4K9ZEXW8Z30y5dFf+g6XI=; b=
+	fehyUve6gXJv+h9MdiWGrEz84fB2780rexEoOuVKtVQSlMdOVctrCSU5sgnzHLo8
+	U+g1qqogts53WNBkfTTS+DLlOGmcfezTruPE1IU14WEVN6hZiTT/aJrw5DC64H6F
+	w2haosqGqZn2rHXL0jOeJkyhhxdVB74fbgHFV6cD1gadcY0WlcfXs6SwSyvlCm3Q
+	sllzPSh9aKghsut4oWyoz+qIwjMPi+NHnAkhGVnNBR1pBfwERcpVKWbE9GSovo7R
+	I5JYFLEtxBz7fxpdnE1p+zY+QB3+ZTCjXcR8aPoMm3Ps21iatppeY3cJzopafRjW
+	z9SYCKUpg0lEdO11v4k71w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796922612; x=
+	1796926212; bh=1i/IkoScnReDKMIa3gxBqZ4K9ZEXW8Z30y5dFf+g6XI=; b=f
+	NKC+/cpnuAVBt5dpJB9ZhzlsxbkuabilgOsU8SGKJjnX/UjPcaz4s0eGfMolJxrS
+	iKuuA3qm9Y5CKlbwPj1O8XCsGr7k8wEmESO8rz50lavx2rs7jiwYB/1iI4ao8bB4
+	VZZ5K8495iAXk2czaYVj4HSc5C4a6nJoaCgGxPqfDGz/NxyLmI9Mi6rTMAVH1dtI
+	aO1HJ4OBwDzPOGm6LrM+IaAeO/qJeA+xYsGvotstgB17W9O6eh+5yKG+A4bIdubs
+	9SJDHQCfUzcBmRM1J5G9Kf/CkZK2NPEnL64L3NM8WCU53pq1Mjx4hhzD+usK4/lX
+	mK256pcA9a5trmOSaQFcA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796922612; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:afBc7e0uI6d45JusrJwY3UAQM2CYcoQJJ+P36NInY8u24UC
+	PE0un/bVQRG3ax93rR8DBxTXxyvuvwEJebiia3+H51OyF9JnbxrxJfRO1M0SIGWs
+	6RVbWPPDFIVLsXO1uXVPzSDN+5CUYdeDLbnPFQWtvOnMD0o1Umpp4ynwR4/Z7xiN
+	b8GYNx6SpGV5kQnmV4H718oFMug9ZQo1qPN2hzv8eQXg2RSgMYqrjPuBcM3h8qNs
+	Uzl9FzYIb8oJQ4bRljF+qKI7psWyf902CARQHNtJyEBzOys5Z5irqg0IO3I7/ccL
+	TtW3phwudOk1KmCTC2S49YOGUn7mbUXFLIRS9qw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:wfEf80GrzSgeMVMI8vokO3nHkxjtwrO9sFsLs1RL8Go=:dY9J1CM6n7vI+iNiNzzp5it6dl4VJaR/oaHJ2zUMyU4=;
+X-ME-Sender: <xms:7NwaaxjWWWmBD_wa5wPgwD97dNrSISj3IQxwmDWS2oxpCh3SEmidbA>
+    <xme:7Nwaaw2MSJtBVlWt4VHXGCakuZq7Pa1rpdC8jBRj9XuqkbRqKQz4aEmfitnejsBYV
+    2P-v5IUxauZpEf63J6wF9nndZ4AoVw8CwFkSh8XMy6BgF1h2WIGCLDp>
+X-ME-Proxy-Cause: dmFkZTFosIuxlHzYnRBB8pZ8S91lRFezzF3E8/OxSKWHbN4iLIf/R9N6qEKTmqnq9kCC4I
+    GQEAkYud4+UujUWk27TBZUQ5HvjpJ9R0VE0XSauc5plSrAhbpt110vTB0ym9cKsmglofHw
+    8CC3+7t6Xxhi+D1yX9kQb/7E0WySXPRpcMiLfViOA9kgQLf8UB+TgxD/gp+CQbxY0FkCHh
+    o216tDkWHB0LLXNNG2WWou/lRzR8J8K5dRjwIoP+X8r+pVthY/VzTCZ6m5nE4LrPmnkzRz
+    279G5ek3VSkEX7ugAoPluqHjyWsHcKQOFbCzK7VRz6Q/QjfgqKQfK3Jp+2RiPQa+/5RQaB
+    KqNJJCDQwnzrxfzpZhcVzISq+72KmBhGs2ZUBkg9mud6bWoIjmXLrU01Ysid/EocrK77jk
+    PcCz6PGZ8j9ZSPsdE2xMT3MtEzPKiRtazqVnbLiHlk3wngom2ZkA4jHQdkQFF/ZA5J1V3H
+    NZ96cDeQIQnL1BwWN8WwXMX04257bRzSsbzZfq38ZWqnfwKCT/qQ9x0qya6B1cTVYnM6lz
+    PMyR07th8if1Gtgf/qXRFqUyiuJuQwd4NarMPElgu1NzqHAbnrGiuu2Xq6S4Lc7TkG+IFY
+    8WEL2M4G5KvtOiIvMRunsileJiMepzEi1e7F+NTni/THHbhH/71hR7G+eAnw
+X-ME-Proxy: <xmx:8NwaaxSIp1Z2BwgdD1Mivzos2D5qnMnnc63L4adLshP3ocYV9E2frQ>
+    <xmx:8Nwaa7Ovc096l0R6Ulm7OtR62TlrLbR7XebdPyvOCTfzkQIR94jcpg>
+    <xmx:8Nwaa8Tk3ssVFh9w4-WnTGTecIO90tWfF09Spt1ka87gPSqPqx-X7Q>
+    <xmx:8Nwaa2_WVwLaGDBuiA9LFliBk3L115Qncw-ExmWcELWcBzpzxVd_6Q>
+    <xmx:9Nwaa_tR_906bE8HZWWcuT5s1pnwJfT1haJ93dB-NJwe_2MdVBEqZ4YX>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id CCE77F8009C; Thu, 10 Dec 2026 12:10:04 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -152,195 +115,727 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 209f064a-f27f-4d96-317e-08df56df705f
-X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 17:02:57.2533
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: U02Wvetp3tmahU0l8veviowFK33UyyUHSmCe2seZ6VkfU0oZvZJRpsIsbYEWJMp+g3cXsJtqdtBAVsXrWGBSbKtM85XjbBzj+V6Jhrmbg9g=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSCPR01MB14485
+X-ThreadId: A8YGS35KSVus
+Date: Thu, 10 Dec 2026 18:09:44 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>
+Cc: "Thanh Quan" <thanh.quan.xn@renesas.com>,
+ "Phong Hoang" <phong.hoang.wz@renesas.com>,
+ "Hai Pham" <hai.pham.ud@renesas.com>,
+ "Yoshihiro Shimoda" <yoshihiro.shimoda.uh@renesas.com>,
+ "Arnd Bergmann" <arnd@arndb.de>, "Biju Das" <biju.das.jz@bp.renesas.com>,
+ "Conor Dooley" <conor+dt@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Magnus Damm" <magnus.damm@gmail.com>,
+ "Manivannan Sadhasivam" <mani@kernel.org>,
+ "Neil Armstrong" <neil.armstrong@linaro.org>,
+ "Rob Herring" <robh@kernel.org>, "Tam Nguyen" <tam.nguyen.xa@renesas.com>,
+ "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>,
+ "Vinh Nguyen" <vinh.nguyen.xz@renesas.com>, "Vinod Koul" <vkoul@kernel.org>,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, linux-phy@lists.infradead.org
+Message-Id: <85a0ab38-1ff8-4fcc-bedf-2ce07caab5e0@app.fastmail.com>
+In-Reply-To: <20261201002008.413380-2-marek.vasut+renesas@mailbox.org>
+References: <20261201002008.413380-1-marek.vasut+renesas@mailbox.org>
+ <20261201002008.413380-2-marek.vasut+renesas@mailbox.org>
+Subject: Re: [PATCH v3 2/3] phy: renesas: Add Renesas Multi-Protocol PHY driver for
+ R-Car X5H
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Wolfram,
+Hi Marek et al,
 
-Thanks for the feedback.
+On Tue, Dec 1, 2026, at 01:19, Marek Vasut wrote:
+> From: Thanh Quan <thanh.quan.xn@renesas.com>
+>
+> Add Renesas Multi-Protocol PHY driver for R-Car X5H (R8A78000) SoC.
+>
+> This is a multiplexing PHY block with inputs from five IPs, and outputs
+> to four separate IO blocks. The five inputs are two PCIe4, two USB 3.2,
+> and ethernet PCS, each connected into the PHY with up to 4 times 2 lanes.
+> The inputs can be multiplexed to the four IO blocks as needed.
+>
+> The datasheet describes initialization procedure without many information
+> about registers' name/bits. So, this driver does contain a bit of magic
+> to initialize the hardware.
+>
+> Signed-off-by: Thanh Quan <thanh.quan.xn@renesas.com>
+> Co-developed-by: Phong Hoang <phong.hoang.wz@renesas.com>
+> Signed-off-by: Phong Hoang <phong.hoang.wz@renesas.com>
+> Co-developed-by: Hai Pham <hai.pham.ud@renesas.com>
+> Signed-off-by: Hai Pham <hai.pham.ud@renesas.com>
+> Co-developed-by: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
+> Signed-off-by: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
+> Co-developed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 
-> -----Original Message-----
-> From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-> Sent: 08 December 2026 09:45
-> Subject: Re: [PATCH v4 1/3] mmc: renesas_sdhi: Save and restore IOVS acro=
-ss suspend/resume
->=20
-> On Tue, Nov 24, 2026 at 04:31:19PM +0000, Biju Das wrote:
-> > From: Biju Das <biju.das.jz@bp.renesas.com>
-> >
-> > The SD_STATUS register, specifically the IOVS (I/O Voltage Switch)
-> > bit, is not automatically restored after a suspend/resume cycle,
-> > causing the regulator to report an incorrect voltage on resume.
-> >
-> > Fix this by caching the CTL_SD_STATUS register value in the
-> > renesas_sdhi private struct at suspend time and writing it back during
-> > resume. The whole register is saved and restored, as IOVS shares it wit=
-h other bits.
-> > The save/restore is only performed when a regulator device (rdev) is
-> > present, as the IOVS bit is only relevant in that context.
-> >
-> > Fixes: dcbce328d3a2 ("mmc: renesas_sdhi: Add suspend/resume hooks")
-> > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
->=20
-> I am not very up-to-date regarding PM, it seems, because the used macros =
-here are new to me. I agree,
-> though, that caching that register makes sense. So:
->=20
-> Acked-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
->=20
-> I trust Ulf and you for the details :)
+Thanks for the update!
 
-Previously I got voltage switch failed message during wakeup from deep slee=
-p.
-But I don't see this message anymore. I will drop this patch for now.
+> --- /dev/null
+> +++ b/drivers/phy/renesas/phy-rcar-gen5-mpphy.c
 
-S2ram:
+> +struct mp_phy_priv {
+> +	void __iomem *base;
+> +	struct device *dev;
+> +	struct dev_pm_domain_list *pd_list;
+> +	struct reset_control *reset_core;
+> +	struct reset_control_bulk_data reset_phy[MPPHY_NUM_CHANNELS];
+> +	struct clk *clk_core;
 
-root@smarc-rzg3l:~# echo mem > /sys/power/state
-[  239.494807] PM: suspend entry (deep)
-[  239.555731] Filesystems sync: 0.056 seconds
-[  239.563741] Freezing user space processes
-[  239.571434] Freezing user space processes completed (elapsed 0.003 secon=
-ds)
-[  239.578950] OOM killer disabled.
-[  239.582523] Freezing remaining freezable tasks
-[  239.589824] Freezing remaining freezable tasks completed (elapsed 0.002 =
-seconds)
-[  239.597810] printk: Suspending console(s) (use no_console_suspend to deb=
-ug)
-NOTICE:  BL2: v2.10.5(release):2.10.5/rzg3l_1.0.1_rc2
-NOTICE:  BL2: Built : 11:18:41, Jul 15 2026
-INFO:    BL2: Doing platform setup
-INFO:    Configuring TrustZone Controller
-INFO:    Total 3 regions set.
-INFO:    Configuring TrustZone Controller
-INFO:    Total 1 regions set.
-INFO:    Configuring TrustZone Controller
-INFO:    Total 1 regions set.
-INFO:    Loading image id=3D39 at address 0x44428
-INFO:    Image id=3D39 loaded: 0x44428 - 0x45428
-INFO:    DDR: Retention Exit (Rev. 02.05)
-NOTICE:  BL2: SYS_LSI_MODE: 0x12061
-NOTICE:  BL2: SYS_LSI_DEVID: 0x87d9447
-INFO:    BL2: Skip loading image id 3
-INFO:    BL2: Skip loading image id 5
-NOTICE:  BL2: Booting BL31
-INFO:    Entry point address =3D 0x44000000
-INFO:    SPSR =3D 0x3cd
-[  239.682159] renesas-gbeth 11c30000.ethernet end0: Link is Down
-[  239.687784] Disabling non-boot CPUs ...
-[  239.690321] psci: CPU3 killed (polled 0 ms)
-[  239.693806] psci: CPU2 killed (polled 4 ms)
-[  239.696185] psci: CPU1 killed (polled 0 ms)
-[  239.697677] Enabling non-boot CPUs ...
-[  239.697976] GICv3: CPU1: found redistributor 100 region 0:0x000000001246=
-0000
-[  239.698030] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
-[  239.699293] CPU1 is up
-[  239.699475] GICv3: CPU2: found redistributor 200 region 0:0x000000001248=
-0000
-[  239.699509] CPU2: Booted secondary processor 0x0000000200 [0x412fd050]
-[  239.700550] CPU2 is up
-[  239.700730] GICv3: CPU3: found redistributor 300 region 0:0x00000000124a=
-0000
-[  239.700766] CPU3: Booted secondary processor 0x0000000300 [0x412fd050]
-[  239.702124] CPU3 is up
-[  239.713792] dwmac4: Master AXI performs fixed burst length
-[  239.713839] renesas-gbeth 11c30000.ethernet end0: No Safety Features sup=
-port found
-[  239.713883] renesas-gbeth 11c30000.ethernet end0: IEEE 1588-2008 Advance=
-d Timestamp supported
-[  239.714944] renesas-gbeth 11c30000.ethernet end0: configuring for phy/rg=
-mii-id link mode
-[  239.721810] dwmac4: Master AXI performs fixed burst length
-[  239.721840] renesas-gbeth 11c40000.ethernet end1: No Safety Features sup=
-port found
-[  239.721872] renesas-gbeth 11c40000.ethernet end1: IEEE 1588-2008 Advance=
-d Timestamp supported
-[  239.723935] renesas-gbeth 11c40000.ethernet end1: configuring for phy/rg=
-mii-id link mode
-[  239.854795] usb usb2: root hub lost power or was reset
-[  239.854838] usb usb1: root hub lost power or was reset
-[  239.938769] usb usb3: root hub lost power or was reset
-[  239.938805] usb usb4: root hub lost power or was reset
-[  240.196765] usb 1-1: reset high-speed USB device number 2 using ehci-pla=
-tform
-[  240.232861] usb 4-1: reset high-speed USB device number 2 using ehci-pla=
-tform
-[  240.760768] usb 4-1.1: reset high-speed USB device number 3 using ehci-p=
-latform
-[  241.000775] usb 4-1.2: reset high-speed USB device number 4 using ehci-p=
-latform
-[  241.299180] OOM killer enabled.
-[  241.302330] Restarting tasks: Starting
-[  241.306930] Restarting tasks: Done
-[  241.310554] random: crng reseeded on system resumption
-[  241.316096] PM: suspend exit
-root@smarc-rzg3l:~# [  242.483377] renesas-gbeth 11c30000.ethernet end0: Li=
-nk is Up - 1Gbps/Full - flow control rx/tx
+Do you need to obtain and manage this clock?
+The bus clock is S0D8_HSCN_PCI4, which is always-on.
 
-s2idle:
+> +	struct clk_bulk_data *clk_phy;
+> +	int num_clks;
 
-root@smarc-rzg3l:~# echo freeze > /sys/power/state
-[  320.863549] PM: suspend entry (s2idle)
-[  320.883069] Filesystems sync: 0.014 seconds
-[  320.889434] Freezing user space processes
-[  320.895093] Freezing user space processes completed (elapsed 0.001 secon=
-ds)
-[  320.902145] OOM killer disabled.
-[  320.905384] Freezing remaining freezable tasks
-[  320.911338] Freezing remaining freezable tasks completed (elapsed 0.001 =
-seconds)
-[  320.918768] printk: Suspending console(s) (use no_console_suspend to deb=
-ug)
-[  320.994133] renesas-gbeth 11c30000.ethernet end0: Link is Down
-[  322.852927] dwmac4: Master AXI performs fixed burst length
-[  322.852976] renesas-gbeth 11c30000.ethernet end0: No Safety Features sup=
-port found
-[  322.853020] renesas-gbeth 11c30000.ethernet end0: IEEE 1588-2008 Advance=
-d Timestamp supported
-[  322.854080] renesas-gbeth 11c30000.ethernet end0: configuring for phy/rg=
-mii-id link mode
-[  322.871074] dwmac4: Master AXI performs fixed burst length
-[  322.871103] renesas-gbeth 11c40000.ethernet end1: No Safety Features sup=
-port found
-[  322.871136] renesas-gbeth 11c40000.ethernet end1: IEEE 1588-2008 Advance=
-d Timestamp supported
-[  322.871172] renesas-gbeth 11c40000.ethernet end1: configuring for phy/rg=
-mii-id link mode
-[  323.002779] usb usb2: root hub lost power or was reset
-[  323.002822] usb usb1: root hub lost power or was reset
-[  323.086773] usb usb3: root hub lost power or was reset
-[  323.086811] usb usb4: root hub lost power or was reset
-[  323.344774] usb 1-1: reset high-speed USB device number 2 using ehci-pla=
-tform
-[  323.380866] usb 4-1: reset high-speed USB device number 2 using ehci-pla=
-tform
-[  323.908773] usb 4-1.1: reset high-speed USB device number 3 using ehci-p=
-latform
-[  324.172774] usb 4-1.2: reset high-speed USB device number 4 using ehci-p=
-latform
-[  324.403364] OOM killer enabled.
-[  324.406521] Restarting tasks: Starting
-[  324.413188] Restarting tasks: Done
-[  324.416692] random: crng reseeded on system resumption
-[  324.422177] PM: suspend exit
-root@smarc-rzg3l:~# [  325.437660] renesas-gbeth 11c30000.ethernet end0: Li=
-nk is Up - 1Gbps/Full - flow control rx/tx
+There is only one other clock (USBSSPCLK_HSCN_PCI4), s
+ "struct clk *clk_usbssp" should suffice.
 
-Cheers,
-Biju
+> +	const struct firmware *fw;
+> +	struct regmap *map;
+> +	struct mp_phy_chan_priv chan[MPPHY_NUM_CHANNELS];
+> +	u32 num_lanes[MPPHY_NUM_PCIE];
+> +	u32 pcs0reg5_mask;
+> +	u32 cmncnt[2];
+> +	u8 sramcnt[MPPHY_NUM_CHANNELS];
+> +};
 
+> +static void mp_phy_update_firmware(struct phy *phy)
+> +{
+> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+> +
+> +	for (int i = 0; i < priv->fw->size; i += 2) {
 
+unsigned int
 
+> +		writew(get_unaligned_le16(priv->fw->data + i),
+> +		       priv->base + MPPHY_FW_BASE + (MPPHY_FW_CH_OFFSET * phy->id) + 
+> i);
+> +	}
+> +}
 
+> +static void mp_phy_init_pcie4_ch_req(struct mp_phy_priv *priv,
+> +				     unsigned int ch_first, unsigned int ch_last,
+> +				     const u32 cntxt2, const u32 txreq)
+> +{
+> +	int ch;
+> +
+> +	for (ch = ch_first; ch <= ch_last; ch++) {
 
+unsigned int ch
+
+> +		regmap_set_bits(priv->map, MPPHY_PXCNTXT1(ch), 0x2010002);
+> +		regmap_set_bits(priv->map, MPPHY_PXCNTXT2(ch), cntxt2);
+> +		regmap_set_bits(priv->map, MPPHY_PXTXREQ(ch), txreq);
+> +	}
+> +}
+> +
+> +static void mp_phy_init_pcie4_ch_clk(struct mp_phy_priv *priv,
+> +				     unsigned int ch_first, unsigned int ch_last)
+> +{
+> +	for (int ch = ch_first; ch <= ch_last; ch++) {
+
+unsigned int
+
+> +		regmap_set_bits(priv->map, MPPHY_PXREFCLK(ch), 0x30);
+> +		regmap_set_bits(priv->map, MPPHY_PXREFCLK(ch), 0x4);
+> +		regmap_set_bits(priv->map, MPPHY_PXREFCLK(ch), 0x1);
+> +	}
+> +}
+> +
+> +static void mp_phy_init_pcie4_ch_rst(struct mp_phy_priv *priv,
+> +				     unsigned int ch_first, unsigned int ch_last)
+> +{
+> +	for (int ch = ch_first; ch <= ch_last; ch++)
+
+unsigned int
+
+> +		regmap_set_bits(priv->map, MPPHY_PXRXCNT(ch),  MPPHY_PXRXCNT_RESET_VAL);
+> +
+> +	for (int ch = ch_first; ch <= ch_last; ch++)
+
+unsigned int
+
+> +		regmap_clear_bits(priv->map, MPPHY_PXRXCNT(ch), MPPHY_PXRXCNT_RESET_VAL);
+> +}
+> +
+> +static int mp_phy_init_pcie4(struct phy *phy)
+> +{
+> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+> +
+> +	if (phy->id != 0 && phy->id != 1) {
+> +		dev_err(priv->dev, "Invalid PHY ID for PCIe 0 or 1\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	switch (priv->num_lanes[phy->id]) {
+> +	case 2:
+> +		if (phy->id == 0) {
+> +			mp_phy_init_pcie4_ch_req(priv, 0, 0, 0x2020201, 0x80004);
+> +			mp_phy_init_pcie4_ch_clk(priv, 0, 0);
+> +			mp_phy_init_pcie4_ch_rst(priv, 0, 0);
+> +		} else {
+> +			mp_phy_init_pcie4_ch_req(priv, 2, 2, 0x2020202, 0x8);
+> +			mp_phy_init_pcie4_ch_clk(priv, 2, 2);
+> +			mp_phy_init_pcie4_ch_rst(priv, 2, 2);
+
+"0, 0" and "2, 2" are actually "first, last", with
+
+    first = phy->id * priv->num_lanes[phy->id]
+    last = first + priv->num_lanes[phy->id] / 4
+
+right?
+
+> +		}
+> +		break;
+> +	case 4:
+> +		if (phy->id == 0) {
+> +			mp_phy_init_pcie4_ch_req(priv, 0, 1, 0x2020201, 0x80008);
+> +			mp_phy_init_pcie4_ch_clk(priv, 0, 1);
+
+Same rule for first and last?
+
+> +			/* No reset pulse here. */
+> +		} else {
+> +			mp_phy_init_pcie4_ch_req(priv, 2, 3, 0x2020202, 0x8);
+> +			mp_phy_init_pcie4_ch_clk(priv, 2, 3);
+> +			mp_phy_init_pcie4_ch_rst(priv, 2, 3);
+
+Same rule for first and last?
+
+> +		}
+> +		break;
+> +	case 8:
+> +		mp_phy_init_pcie4_ch_req(priv, 0, 0, 0x2020201, 0x8);
+> +		mp_phy_init_pcie4_ch_req(priv, 1, 3, 0x2020202, 0x8);
+> +		/* No clk settings here. */
+> +		mp_phy_init_pcie4_ch_rst(priv, 0, 3);
+> +		break;
+> +	default:
+> +		dev_err(priv->dev, "Invalid lane count for PCIe 0 or 1\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	return 0;
+> +}
+
+> +static int mp_phy_init(struct phy *phy)
+> +{
+> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+> +	struct mp_phy_chan_priv *chan = &priv->chan[phy->id];
+> +	int ret;
+> +
+> +	if (chan->initialized)
+> +		return 0;
+> +
+> +	/*
+> +	 * Note: Current source code support for Ethernet, PCIe initialization
+> +	 * is based on the bare metal code shared by the board team.
+> +	 */
+> +	ret = pm_runtime_get_sync(priv->pd_list->pd_devs[phy->id]);
+
+"[phy->id + 1]" (see .probe()))
+
+> +	if (ret < 0) {
+> +		dev_err(priv->dev,
+> +			"Failed to power on domain for channel %d: %d\n",
+
+%pe?
+
+> +			phy->id, ret);
+
+ERR_PTR(ret)?
+
+> +		return ret;
+> +	}
+> +
+> +	switch (chan->phy_type) {
+> +	case PHY_TYPE_PCIE:
+> +		ret = mp_phy_init_pcie4(phy);
+> +		break;
+> +	case PHY_TYPE_XPCS:
+> +		ret = mp_phy_init_ethernet(phy);
+> +		break;
+> +	case PHY_TYPE_USB3:
+> +		ret = mp_phy_init_usb(phy);
+> +		break;
+> +	default:
+> +		ret = -EINVAL;
+> +		break;
+> +	}
+> +
+> +	if (ret)
+> +		goto err_init;
+> +
+> +	chan->initialized = true;
+> +	dev_dbg(priv->dev,
+> +		"Channel %d successfully initialized for protocol %d\n",
+> +		phy->id, chan->phy_type);
+> +
+> +	return 0;
+> +
+> +err_init:
+> +	pm_runtime_put_sync(priv->pd_list->pd_devs[phy->id]);
+
+Why the sync-variant?
+
+"[phy->id + 1]" (see .probe())
+
+> +	return ret;
+> +}
+> +
+> +static int mp_phy_exit(struct phy *phy)
+> +{
+> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+> +	struct mp_phy_chan_priv *chan = &priv->chan[phy->id];
+> +
+> +	if (!chan->initialized)
+> +		return 0;
+> +
+> +	chan->initialized = false;
+> +
+> +	pm_runtime_put_sync(priv->pd_list->pd_devs[phy->id]);
+
+Likewise.
+
+> +
+> +	return 0;
+> +}
+> +
+> +static int mp_phy_read_poll_pcie4(struct phy *phy)
+> +{
+> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+> +	u32 rx_ack = 0, tx_ack = 0;
+> +	int id;
+> +
+> +	for (int i = 0; i < priv->num_lanes[phy->id] / 2; i++) {
+
+unsigned int
+
+> +		id = (2 * phy->id) + i;
+
+unsigned int id
+
+> +		tx_ack |= readl(priv->base + MPPHY_PXTXREQ(id));
+> +		rx_ack |= readl(priv->base + MPPHY_PXRXREQ1(id));
+> +	}
+> +
+> +	return !(tx_ack & BIT(9)) && !(rx_ack & BIT(1));
+> +}
+> +
+> +static int mp_phy_power_on_pcie4(struct phy *phy)
+> +{
+> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+> +	int id, ret;
+
+unsigned int id (or declare inside loops below)
+
+> +	u32 status;
+> +
+> +	if (phy->id != 0 && phy->id != 1) {
+> +		dev_err(priv->dev, "Invalid PHY ID for PCIe 0 or 1\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	if (priv->num_lanes[phy->id] != 2 && priv->num_lanes[phy->id] != 4 &&
+> +	    priv->num_lanes[phy->id] != 8) {
+
+switch()?
+
+> +		dev_err(priv->dev, "Invalid lane count for PCIe 0 or 1\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	for (int i = 0; i < priv->num_lanes[phy->id] / 2; i++) {
+
+unsigned int
+
+> +		id = (2 * phy->id) + i;
+> +		ret = mp_phy_update_firmware_sram(priv->chan[id].phy);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	for (int i = 0; i < priv->num_lanes[phy->id] / 2; i++) {
+
+unsigned int
+
+> +		id = (2 * phy->id) + i;
+> +		ret = mp_phy_reg_wait(priv, MPPHY_PXSRAMCNT(id),
+> +				      SRAM_INIT_DONE, SRAM_INIT_DONE);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	for (int i = 0; i < priv->num_lanes[phy->id] / 2; i++) {
+
+unsigned int
+
+> +		id = (2 * phy->id) + i;
+> +		ret = mp_phy_reg_wait(priv, MPPHY_PXRXREQ1(id), 0x2, 0);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	ret = read_poll_timeout(mp_phy_read_poll_pcie4, status, status,
+> +				20, 2000000, false, phy);
+> +	if (ret)
+> +		dev_err(priv->dev, "TX/RX ack timeout\n");
+> +
+> +	return ret;
+> +}
+
+> +static int mp_phy_power_on(struct phy *phy)
+> +{
+> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
+> +	struct mp_phy_chan_priv *chan = &priv->chan[phy->id];
+> +
+> +	if (!chan->initialized) {
+> +		dev_err(priv->dev, "Channel %d not initialized\n", phy->id);
+> +		return -EINVAL;
+> +	}
+> +
+> +	/*
+> +	 * The datasheet describes initialization procedure without full
+> +	 * information about the registers. Therefore, the source code is
+> +	 * based on the bare metal code shared by the board team.
+> +	 */
+> +	switch (chan->phy_type) {
+> +	case PHY_TYPE_PCIE:
+> +		return mp_phy_power_on_pcie4(phy);
+> +	case PHY_TYPE_XPCS:
+> +		regmap_set_bits(priv->map, MPPHY_PXSRAMCNT(phy->id), SRAM_EXT_LD_DONE);
+> +		return mp_phy_reg_wait(priv, MPPHY_PXRXREQ1(phy->id), 0x2, 0);
+
+Use a helper function for symmetry with the other cases/
+
+> +	case PHY_TYPE_USB3:
+> +		return mp_phy_power_on_usb(phy);
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+
+> +static int mp_phy_suspend(struct device *dev)
+> +{
+> +	struct mp_phy_priv *priv = dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	ret = reset_control_bulk_assert(ARRAY_SIZE(priv->reset_phy), priv->reset_phy);
+> +	if (ret) {
+> +		dev_err(dev, "Failed to assert PHY resets\n");
+> +		return ret;
+> +	}
+> +
+> +	clk_bulk_disable_unprepare(priv->num_clks, priv->clk_phy);
+
+"clk_disable_unprepare(priv->clk_usbssp)", as there's just one
+additional clock.
+
+> +
+> +	return 0;
+> +}
+
+> +static int mp_phy_resume(struct device *dev)
+> +{
+> +	struct mp_phy_priv *priv = dev_get_drvdata(dev);
+> +	int i, ret;
+> +
+> +	ret = clk_bulk_prepare_enable(priv->num_clks, priv->clk_phy);
+> +	if (ret) {
+> +		dev_err(dev, "Failed to enable PHY clocks\n");
+> +		return ret;
+> +	}
+
+clk_prepare_enable(priv->clk_usbssp) ...
+
+> +
+> +	ret = reset_control_bulk_reset(ARRAY_SIZE(priv->reset_phy), 
+> priv->reset_phy);
+> +	if (ret) {
+> +		dev_err(dev, "Failed to deassert PHY resets\n");
+> +		goto err_reset;
+> +	}
+> +
+> +	/* Reload configuration */
+> +	regmap_set_bits(priv->map, MPPHY_CMNCNT1, priv->cmncnt[0]);
+> +	regmap_write(priv->map, MPPHY_CMNCNT2, priv->cmncnt[1]);
+> +
+> +	for (i = 0; i < MPPHY_NUM_CHANNELS; i++) {
+
+unsigned int i
+
+> +		regmap_set_bits(priv->map, MPPHY_PXTEST(i), MPPHY_PXTEST_BIT);
+> +		regmap_write(priv->map, MPPHY_PXSRAMCNT(i), priv->sramcnt[i]);
+> +
+> +		if (priv->chan[i].phy_type == PHY_TYPE_XPCS) {
+> +			regmap_write(priv->map, MPPHY_PCS0CFGOVRD4(i), 0xff0ff);
+> +			regmap_write(priv->map, MPPHY_PXCNTXT1(i), 0x180023);
+> +		}
+> +
+> +		regmap_clear_bits(priv->map, MPPHY_PXTEST(i), MPPHY_PXTEST_BIT);
+> +	}
+> +
+> +	regmap_clear_bits(priv->map, MPPHY_PCS0REG1, MPPHY_PCS0REG1_VAL);
+> +	/*
+> +	 * Release only the PCIe PHYs here. Ethernet PCS released while its
+> +	 * PHY is still not initialized blocks the PCIe40 rate change (link
+> +	 * stuck at Gen1).
+> +	 */
+> +	regmap_clear_bits(priv->map, MPPHY_PCS0REG5, priv->pcs0reg5_mask);
+> +
+> +	return 0;
+> +
+> +err_reset:
+> +	clk_bulk_disable_unprepare(priv->num_clks, priv->clk_phy);
+> +	return ret;
+> +}
+> +
+> +static struct phy *mp_phy_xlate(struct device *dev,
+> +				const struct of_phandle_args *args)
+> +{
+> +	struct mp_phy_priv *priv = dev_get_drvdata(dev);
+> +	u32 id;
+> +
+> +	if (args->args_count != 2) {
+> +		dev_err(dev, "Invalid args_count: %d\n", args->args_count);
+
+%u for unsigned
+
+> +		return ERR_PTR(-EINVAL);
+> +	}
+> +
+> +	id = args->args[0];
+> +
+> +	if (id >= MPPHY_NUM_CHANNELS) {
+> +		dev_err(dev, "Invalid channel ID: %u\n", id);
+> +		return ERR_PTR(-EINVAL);
+> +	}
+> +
+> +	return priv->chan[id].phy;
+> +}
+> +
+> +static int mp_phy_parse_dt(struct platform_device *pdev, struct mp_phy_priv *priv)
+> +{
+> +	u32 phy_type[2 * MPPHY_NUM_CHANNELS];
+> +	u32 ext_ref_clk[MPPHY_NUM_CHANNELS];
+> +	u32 out_ref_clk[MPPHY_NUM_CHANNELS];
+> +	struct device *dev = &pdev->dev;
+> +	int i, ret;
+
+unsigned int i
+
+> +	/* Test whether the supplied configuration is valid. */
+> +	for (i = 0; i < ARRAY_SIZE(mp_phy_valid_configs); i++) {
+> +		if (phy_type[0] == mp_phy_valid_configs[i].phy_type[0] &&
+> +		    phy_type[1] == mp_phy_valid_configs[i].phy_type[1] &&
+> +		    phy_type[2] == mp_phy_valid_configs[i].phy_type[2] &&
+> +		    phy_type[3] == mp_phy_valid_configs[i].phy_type[3] &&
+> +		    phy_type[4] == mp_phy_valid_configs[i].phy_type[4] &&
+> +		    phy_type[5] == mp_phy_valid_configs[i].phy_type[5] &&
+> +		    phy_type[6] == mp_phy_valid_configs[i].phy_type[6] &&
+> +		    phy_type[7] == mp_phy_valid_configs[i].phy_type[7])
+> +			break;
+> +	}
+> +
+> +	if (i == ARRAY_SIZE(mp_phy_valid_configs))
+> +		return dev_err_probe(dev, -EINVAL, "Incorrect PHY configuration\n");
+> +
+> +	/* Infer PCIe lane count from renesas,phy-type DT property. */
+> +	priv->num_lanes[0] = mp_phy_valid_configs[i].num_lanes[0];
+> +	priv->num_lanes[1] = mp_phy_valid_configs[i].num_lanes[1];
+> +
+> +	priv->cmncnt[0] = 0;
+> +	priv->cmncnt[1] = 0x33330000;	/* All res_{ack,req}_in_sel are 1 */
+> +
+> +	for (i = 0; i < MPPHY_NUM_CHANNELS; i++) {
+
+> +	}
+> +
+> +	return 0;
+> +}
+
+> +static int mp_phy_request_fw(struct platform_device *pdev, struct 
+> mp_phy_priv *priv)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	int ret;
+> +
+> +	ret = request_firmware(&priv->fw, MPPHY_FW_NAME, dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_add_action_or_reset(dev, mp_phy_release_fw, (void 
+> *)(priv->fw));
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* Firmware blob size must be even. */
+> +	if (priv->fw->size % 2) {
+> +		return dev_err_probe(dev, -EINVAL, "Firmware blob size %zu is 
+> odd!\n",
+> +				     priv->fw->size);
+> +	}
+> +
+> +	/* Firmware blob size must be even. */
+
+not be too large
+
+> +	if (priv->fw->size > MPPHY_FW_CH_SIZE) {
+> +		return dev_err_probe(dev, -EINVAL, "Firmware blob size %zu too 
+> large!\n",
+> +				     priv->fw->size);
+> +	}
+> +
+> +	return 0;
+> +}
+
+> +static int mp_phy_probe(struct platform_device *pdev)
+> +{
+> +	static const char *const pd_names[] = { "mpp0", "mpp1", "mpp2", "mpp3" };
+
+There are 5 power domains, best put the common one first.
+Note that all existing indexing needs to be adjusted by + 1!
+
+> +	const struct dev_pm_domain_attach_data pd_attach_data = {
+> +		.pd_names = pd_names,
+> +		.num_pd_names = ARRAY_SIZE(pd_names),
+> +		.pd_flags = 0,
+> +	};
+> +	struct device *dev = &pdev->dev;
+> +	struct phy_provider *provider;
+> +	struct mp_phy_priv *priv;
+> +	int ret;
+> +
+> +	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
+> +	if (!priv)
+> +		return -ENOMEM;
+> +
+> +	priv->dev = dev;
+> +
+> +	ret = mp_phy_parse_dt(pdev, priv);
+> +	if (ret)
+> +		return ret;
+> +
+> +	priv->base = devm_platform_ioremap_resource(pdev, 0);
+> +	if (IS_ERR(priv->base))
+> +		return dev_err_probe(dev, PTR_ERR(priv->base), "Failed to map PHY registers\n");
+> +
+> +	priv->map = devm_regmap_init_mmio(dev, priv->base, &mp_phy_regmap_config);
+> +	if (IS_ERR(priv->map))
+> +		return PTR_ERR(priv->map);
+> +
+> +	priv->clk_core = devm_clk_get(dev, "mpphy02");
+
+"bus"? But do you need to obtain and manage it, as it is always-on?
+
+> +	if (IS_ERR(priv->clk_core))
+> +		return dev_err_probe(dev, PTR_ERR(priv->clk_core),
+> +				     "Failed to get PHY core clock\n");
+> +
+> +	priv->num_clks = devm_clk_bulk_get_all(dev, &priv->clk_phy);
+> +	if (priv->num_clks < 0)
+> +		return dev_err_probe(dev, priv->num_clks, "Failed to get PHY clocks\n");
+
+There is only one extra clock, USBSSP.
+
+> +
+> +	priv->reset_core = devm_reset_control_get_exclusive(dev, "mpphy02");
+> +	if (IS_ERR(priv->reset_core))
+> +		return dev_err_probe(dev, PTR_ERR(priv->reset_core),
+> +				     "Failed to get PHY core reset\n");
+> +
+> +	priv->reset_phy[0].id = "mpphy01";
+> +	priv->reset_phy[1].id = "mpphy11";
+> +	priv->reset_phy[2].id = "mpphy21";
+> +	priv->reset_phy[3].id = "mpphy31";
+> +	ret = devm_reset_control_bulk_get_exclusive(dev, ARRAY_SIZE(priv->reset_phy),
+> +						    priv->reset_phy);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to get PHY resets\n");
+> +
+> +	ret = mp_phy_request_fw(pdev, priv);
+> +	if (ret)
+> +		return ret;
+> +
+> +	platform_set_drvdata(pdev, priv);
+> +
+> +	ret = devm_pm_domain_attach_list(dev, &pd_attach_data, &priv->pd_list);
+> +	if (ret < 0)
+> +		return dev_err_probe(dev, ret, "Failed to attach power domains\n");
+> +
+> +	for (unsigned int i = 0; i < MPPHY_NUM_CHANNELS; i++) {
+> +		priv->chan[i].phy = devm_phy_create(dev, NULL, &mp_phy_ops);
+> +		if (IS_ERR(priv->chan[i].phy)) {
+> +			return dev_err_probe(dev, PTR_ERR(priv->chan[i].phy),
+> +					     "Failed to create PHY %d\n", i);
+> +		}
+> +
+> +		phy_set_drvdata(priv->chan[i].phy, priv);
+> +	}
+> +
+> +	ret = mp_phy_resume_early(dev);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to resume PHY\n");
+> +
+> +	ret = pm_runtime_get_sync(dev);
+
+This powers on all subdomains, so the individual pm_runtime_get_sync()
+in mp_phy_init() is moot.
+You want to power on the first (common) subdomain instead.
+
+> +	if (ret < 0) {
+> +		dev_err_probe(dev, ret, "Failed to get runtime PM\n");
+> +		goto err_resume;
+> +	}
+> +
+> +	provider = devm_of_phy_provider_register(dev, mp_phy_xlate);
+> +	if (IS_ERR(provider)) {
+> +		ret = dev_err_probe(dev, PTR_ERR(provider),
+> +				    "Failed to register PHY provider\n");
+> +		goto err_resume;
+
+goto err_pm_put;
+
+> +	}
+> +
+> +	return 0;
+> +
+
+Missing:
+
+    err_pm_put:
+            pm_runtime_put_sync(priv->pd_list->pd_devs[0]);
+
+> +err_resume:
+
+err_suspend?
+
+> +	mp_phy_suspend_late(dev);
+> +	return ret;
+> +}
+> +
+> +static void mp_phy_remove(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +
+> +	pm_runtime_get_sync(dev);
+
+pm_runtime_put_sync(priv->pd_list->pd_devs[0]);
+
+Missing:
+
+    mp_phy_suspend_late(dev);
+
+> +}
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
