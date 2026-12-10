@@ -1,111 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922628;
-	b=CzCA0yeDQPWrtzvHiAZdPqNu+vrCEbTDQHyC3UFyHwhXjkZfPnAGov3jJqT2GDL6JmvL
-	 Ddlb6672htnPiy5hlkIBA842MnnGXmfNuo5jH4TDQV19a5IdZ1Kuq4mLVD30c31wlPvgW
-	 8Ak5hihbBlf/KzaqRCDtrPVqZII6GN5gFgjD2Y90rJMc6oee37E5ZS9uXdoBKwK0RZ6Rt
-	 jDKaVr0W3Yvq0x4KON9NXo1JymSgZeEAC2ZMXGVxqpGRGjlcJ7tcPZmX8OhUPW7g5pE8j
-	 tONtI4lAbRr5aBpuOrpIYU6YhkS80MjE/c/WKWsB6BL8z8+8sWCtUeNc/VYwk0F+MEQ==
+	t=1796928015;
+	b=FT2kxzyGSXsVuxWz9fSyXICot5SFMW2IVzKf682HG9p4LRnTcj2Ugsgr8cziO4mOpJB7
+	 6YfW02JRa6nlDYxuhTHXTaIKBaxh9F8mCZxhETa+x/Bjv+T2jQjAY9NmZR2u8TOmuN/cd
+	 fS1h0hVdmI/cZRIzkHXTjwVO23WXdXvEzSR6kdoHOQZXVm93r7K7lNl3OLKSO2g3s4kyA
+	 wW/bjXgp7sUKJmPtwP1cRm0tj0JUyu9UFsru8C2eSNqZWw/wZrYW+4oWNXT0dv/+9B1zZ
+	 KJxip7JfnKER4PKHgjCiKJuJBVjMoa8G6j1FlW6l1Q77y6V64CtbJhCTfiQErahnDMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922628;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=1i/IkoScnReDKMIa3gxBqZ4K9ZEXW8Z30y5dFf+g6XI=;
-	b=R5Dr68wa30N640t5edxlDWTrcYlIQck+oXIty7n925534MqthCqfPzTzSgiKZDLFqynQ
-	 K9qI6DyvlmJgaj14QapHf3FcbVNHqFXWyJhbCK2cUYgoLp0CUpm2OSHl7y7FMQCT5Tqxa
-	 UvW0V9fy7QsgWTq1HH6Tdszra08+zgn1+FyV3wrBPwHmHxwfhV6Ar2PO7wSGhzqCDjfS5
-	 ZaQlbzdrVs9KGXiJzlLGvq/hmFoADmwBREqChgWtw3ln/oALCYlNwRaow7bsnuEf9dccb
-	 2Neaes6pMbPOk4NmRUDdmS4/41mrDzQE5SwAnEUF1tfR9Q25Cfipn4IcwqOXNJnZFSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928015;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oXkrzDSFQTf1S6ifFt5LrJRPzPVR8kE3ukIs4jvwPG4=;
+	b=1p2YlswhvR7dhVy3FDETnpR+BV6GNZakyhQSJ3Wts027rQWBJ7ACSg/eZB9VMTxsZd7w
+	 p6XhK/S8siqE8OodzSukaaDyhX9ZKl16UmmJnBR830mIhDWtqIEIMLaHpcS20fghfKosq
+	 kGiQm5W/zRmJZaJqQZZc3+yiDEfKwPmru8jPuibZGl3lhsyw836DIJRxvF/yKTQJKLw80
+	 Vz/8OJSr7BcZGzdl9VpujhRPd3HnW12HiYbtGh2xYjNUcC1UvK8nN7YQ7CXiQr+ZFoYyO
+	 LA5vTGgLs6RMqXWQsyfGzZU0+kGZmdRvYbP7SqYiH/0idvhnkBKF1/ZlC2+VrCOaktw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=fehyUve6;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="fNKC+/cp";
-	arc=none smtp.remote-ip=202.12.124.140
-Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eddnmR6H;
+	arc=none smtp.remote-ip=209.85.219.72
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F58606A339
-	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 17:10:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60F58606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA6CD606A31D
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 18:40:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA6CD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=fehyUve6;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fNKC+/cp
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 7BD9D1300D0C
-	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 12:10:26 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 12:10:26 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796922612;
-	 x=1796926212; bh=1i/IkoScnReDKMIa3gxBqZ4K9ZEXW8Z30y5dFf+g6XI=; b=
-	fehyUve6gXJv+h9MdiWGrEz84fB2780rexEoOuVKtVQSlMdOVctrCSU5sgnzHLo8
-	U+g1qqogts53WNBkfTTS+DLlOGmcfezTruPE1IU14WEVN6hZiTT/aJrw5DC64H6F
-	w2haosqGqZn2rHXL0jOeJkyhhxdVB74fbgHFV6cD1gadcY0WlcfXs6SwSyvlCm3Q
-	sllzPSh9aKghsut4oWyoz+qIwjMPi+NHnAkhGVnNBR1pBfwERcpVKWbE9GSovo7R
-	I5JYFLEtxBz7fxpdnE1p+zY+QB3+ZTCjXcR8aPoMm3Ps21iatppeY3cJzopafRjW
-	z9SYCKUpg0lEdO11v4k71w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796922612; x=
-	1796926212; bh=1i/IkoScnReDKMIa3gxBqZ4K9ZEXW8Z30y5dFf+g6XI=; b=f
-	NKC+/cpnuAVBt5dpJB9ZhzlsxbkuabilgOsU8SGKJjnX/UjPcaz4s0eGfMolJxrS
-	iKuuA3qm9Y5CKlbwPj1O8XCsGr7k8wEmESO8rz50lavx2rs7jiwYB/1iI4ao8bB4
-	VZZ5K8495iAXk2czaYVj4HSc5C4a6nJoaCgGxPqfDGz/NxyLmI9Mi6rTMAVH1dtI
-	aO1HJ4OBwDzPOGm6LrM+IaAeO/qJeA+xYsGvotstgB17W9O6eh+5yKG+A4bIdubs
-	9SJDHQCfUzcBmRM1J5G9Kf/CkZK2NPEnL64L3NM8WCU53pq1Mjx4hhzD+usK4/lX
-	mK256pcA9a5trmOSaQFcA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796922612; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:afBc7e0uI6d45JusrJwY3UAQM2CYcoQJJ+P36NInY8u24UC
-	PE0un/bVQRG3ax93rR8DBxTXxyvuvwEJebiia3+H51OyF9JnbxrxJfRO1M0SIGWs
-	6RVbWPPDFIVLsXO1uXVPzSDN+5CUYdeDLbnPFQWtvOnMD0o1Umpp4ynwR4/Z7xiN
-	b8GYNx6SpGV5kQnmV4H718oFMug9ZQo1qPN2hzv8eQXg2RSgMYqrjPuBcM3h8qNs
-	Uzl9FzYIb8oJQ4bRljF+qKI7psWyf902CARQHNtJyEBzOys5Z5irqg0IO3I7/ccL
-	TtW3phwudOk1KmCTC2S49YOGUn7mbUXFLIRS9qw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:wfEf80GrzSgeMVMI8vokO3nHkxjtwrO9sFsLs1RL8Go=:dY9J1CM6n7vI+iNiNzzp5it6dl4VJaR/oaHJ2zUMyU4=;
-X-ME-Sender: <xms:7NwaaxjWWWmBD_wa5wPgwD97dNrSISj3IQxwmDWS2oxpCh3SEmidbA>
-    <xme:7Nwaaw2MSJtBVlWt4VHXGCakuZq7Pa1rpdC8jBRj9XuqkbRqKQz4aEmfitnejsBYV
-    2P-v5IUxauZpEf63J6wF9nndZ4AoVw8CwFkSh8XMy6BgF1h2WIGCLDp>
-X-ME-Proxy-Cause: dmFkZTFosIuxlHzYnRBB8pZ8S91lRFezzF3E8/OxSKWHbN4iLIf/R9N6qEKTmqnq9kCC4I
-    GQEAkYud4+UujUWk27TBZUQ5HvjpJ9R0VE0XSauc5plSrAhbpt110vTB0ym9cKsmglofHw
-    8CC3+7t6Xxhi+D1yX9kQb/7E0WySXPRpcMiLfViOA9kgQLf8UB+TgxD/gp+CQbxY0FkCHh
-    o216tDkWHB0LLXNNG2WWou/lRzR8J8K5dRjwIoP+X8r+pVthY/VzTCZ6m5nE4LrPmnkzRz
-    279G5ek3VSkEX7ugAoPluqHjyWsHcKQOFbCzK7VRz6Q/QjfgqKQfK3Jp+2RiPQa+/5RQaB
-    KqNJJCDQwnzrxfzpZhcVzISq+72KmBhGs2ZUBkg9mud6bWoIjmXLrU01Ysid/EocrK77jk
-    PcCz6PGZ8j9ZSPsdE2xMT3MtEzPKiRtazqVnbLiHlk3wngom2ZkA4jHQdkQFF/ZA5J1V3H
-    NZ96cDeQIQnL1BwWN8WwXMX04257bRzSsbzZfq38ZWqnfwKCT/qQ9x0qya6B1cTVYnM6lz
-    PMyR07th8if1Gtgf/qXRFqUyiuJuQwd4NarMPElgu1NzqHAbnrGiuu2Xq6S4Lc7TkG+IFY
-    8WEL2M4G5KvtOiIvMRunsileJiMepzEi1e7F+NTni/THHbhH/71hR7G+eAnw
-X-ME-Proxy: <xmx:8NwaaxSIp1Z2BwgdD1Mivzos2D5qnMnnc63L4adLshP3ocYV9E2frQ>
-    <xmx:8Nwaa7Ovc096l0R6Ulm7OtR62TlrLbR7XebdPyvOCTfzkQIR94jcpg>
-    <xmx:8Nwaa8Tk3ssVFh9w4-WnTGTecIO90tWfF09Spt1ka87gPSqPqx-X7Q>
-    <xmx:8Nwaa2_WVwLaGDBuiA9LFliBk3L115Qncw-ExmWcELWcBzpzxVd_6Q>
-    <xmx:9Nwaa_tR_906bE8HZWWcuT5s1pnwJfT1haJ93dB-NJwe_2MdVBEqZ4YX>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id CCE77F8009C; Thu, 10 Dec 2026 12:10:04 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=eddnmR6H
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921de759a01so2447336d6.1
+        for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 10:40:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796928014; x=1797532814; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=oXkrzDSFQTf1S6ifFt5LrJRPzPVR8kE3ukIs4jvwPG4=;
+        b=eddnmR6Hov0wQIsMeOyLU+6dFwXvPgQA19FnkVuBsuO+xVeFN9ineH6H5iFpOdxyqm
+         ZYOUG0oLa1LuaJ5q9XW0qjuBcewnxJhTBFSY5dctLcvGPXSXXKvu0tS0RomRbr7qjcOf
+         LTebgRTVd50kUu6uvkE4wE8QHHJkrlM0I2Km2htzhaKjfFcPzdulJu6L6yCpTbcicsFR
+         kmgvFOmZ2020zOtvV8sKKnPimOgf8lEBxgOrexjABgsc0uPnZcSy9ci2DgkC0q4xXs+f
+         ZaI62/cs+1vxccr1LlJk9uzJZpsTn5BltShgqzevA1/7gRoY8WLv5A1JBrXcUBk+3ISR
+         wBPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796928014; x=1797532814;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oXkrzDSFQTf1S6ifFt5LrJRPzPVR8kE3ukIs4jvwPG4=;
+        b=QOvr6NzZdK3xFX5XIPWNGiQCNtt/QSln4n3T9tiANFTfiC3Vtcbk4lLIzXaE6iPhHC
+         iOpsSbwL1xFGXqmMU9GaR20j9jsAIOlHzoS+DF2mPQHWy93U2Xz1vmUaH+Cf24VU5S74
+         0aNe56Rq1oBxVAGa6r8zmyxsQimweymYVf7f5oYeMov1XwkyVHO8qLlq0gr6Iio8ghLq
+         pAyrucVzQZxv+QpzjS/O3FhPLWf3NRhmqAI2nXvqzn3FjqmCn/of4BB4joafZ34e5SBr
+         7GIXoM55QDvclKHMuA9cB4ESX8H6cYmUijtyLr1IChPL0ScTOimnxX8LwdSZXB0JT26f
+         vjEQ==
+X-Forwarded-Encrypted: i=1; AL+hErHIB10tKbDAxRsjQ+LLIn+ydtD4n5LOa579NZriiWIq9kHMXya8HWphRwnsqracu1mO2u4hggPA2iaWfuT9LoPz3A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtyvbOQsPn75sEPQiCaxec/YUJjk274RHamo8hvCKkdmuT0RdM
+	JejSGn1wMqv6rgnwO9cyGMsDA3qnARGP7SIoFOUSLllnthJDTgkEoVPUQZpvsxFKpX2NveanEnO
+	j0aG9NBb3iw==
+X-Received: from qvoi3.prod.google.com ([2002:a0c:f943:0:b0:921:f124:1b49])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:2623:b0:923:e1fb:9557
+ with SMTP id 6a1803df08f44-923e1fbb2a3mr11101436d6.40.1796928013608; Thu, 10
+ Dec 2026 10:40:13 -0800 (PST)
+Date: Thu, 10 Dec 2026 13:40:12 -0500
+In-Reply-To: <CA+V-a8sNjJoROvDEaoQDuWZEiig6uJFYJ25ppz1KrGMFhJTH8w@mail.gmail.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -114,728 +79,150 @@ List-Subscribe: <mailto:linux-renesas-soc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: A8YGS35KSVus
-Date: Thu, 10 Dec 2026 18:09:44 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>
-Cc: "Thanh Quan" <thanh.quan.xn@renesas.com>,
- "Phong Hoang" <phong.hoang.wz@renesas.com>,
- "Hai Pham" <hai.pham.ud@renesas.com>,
- "Yoshihiro Shimoda" <yoshihiro.shimoda.uh@renesas.com>,
- "Arnd Bergmann" <arnd@arndb.de>, "Biju Das" <biju.das.jz@bp.renesas.com>,
- "Conor Dooley" <conor+dt@kernel.org>,
- "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
- "Magnus Damm" <magnus.damm@gmail.com>,
- "Manivannan Sadhasivam" <mani@kernel.org>,
- "Neil Armstrong" <neil.armstrong@linaro.org>,
- "Rob Herring" <robh@kernel.org>, "Tam Nguyen" <tam.nguyen.xa@renesas.com>,
- "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>,
- "Vinh Nguyen" <vinh.nguyen.xz@renesas.com>, "Vinod Koul" <vkoul@kernel.org>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, linux-phy@lists.infradead.org
-Message-Id: <85a0ab38-1ff8-4fcc-bedf-2ce07caab5e0@app.fastmail.com>
-In-Reply-To: <20261201002008.413380-2-marek.vasut+renesas@mailbox.org>
-References: <20261201002008.413380-1-marek.vasut+renesas@mailbox.org>
- <20261201002008.413380-2-marek.vasut+renesas@mailbox.org>
-Subject: Re: [PATCH v3 2/3] phy: renesas: Add Renesas Multi-Protocol PHY driver for
- R-Car X5H
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-
-Hi Marek et al,
-
-On Tue, Dec 1, 2026, at 01:19, Marek Vasut wrote:
-> From: Thanh Quan <thanh.quan.xn@renesas.com>
->
-> Add Renesas Multi-Protocol PHY driver for R-Car X5H (R8A78000) SoC.
->
-> This is a multiplexing PHY block with inputs from five IPs, and outputs
-> to four separate IO blocks. The five inputs are two PCIe4, two USB 3.2,
-> and ethernet PCS, each connected into the PHY with up to 4 times 2 lanes.
-> The inputs can be multiplexed to the four IO blocks as needed.
->
-> The datasheet describes initialization procedure without many information
-> about registers' name/bits. So, this driver does contain a bit of magic
-> to initialize the hardware.
->
-> Signed-off-by: Thanh Quan <thanh.quan.xn@renesas.com>
-> Co-developed-by: Phong Hoang <phong.hoang.wz@renesas.com>
-> Signed-off-by: Phong Hoang <phong.hoang.wz@renesas.com>
-> Co-developed-by: Hai Pham <hai.pham.ud@renesas.com>
-> Signed-off-by: Hai Pham <hai.pham.ud@renesas.com>
-> Co-developed-by: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
-> Signed-off-by: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
-> Co-developed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
-> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
-
-Thanks for the update!
-
-> --- /dev/null
-> +++ b/drivers/phy/renesas/phy-rcar-gen5-mpphy.c
-
-> +struct mp_phy_priv {
-> +	void __iomem *base;
-> +	struct device *dev;
-> +	struct dev_pm_domain_list *pd_list;
-> +	struct reset_control *reset_core;
-> +	struct reset_control_bulk_data reset_phy[MPPHY_NUM_CHANNELS];
-> +	struct clk *clk_core;
-
-Do you need to obtain and manage this clock?
-The bus clock is S0D8_HSCN_PCI4, which is always-on.
-
-> +	struct clk_bulk_data *clk_phy;
-> +	int num_clks;
-
-There is only one other clock (USBSSPCLK_HSCN_PCI4), s
- "struct clk *clk_usbssp" should suffice.
-
-> +	const struct firmware *fw;
-> +	struct regmap *map;
-> +	struct mp_phy_chan_priv chan[MPPHY_NUM_CHANNELS];
-> +	u32 num_lanes[MPPHY_NUM_PCIE];
-> +	u32 pcs0reg5_mask;
-> +	u32 cmncnt[2];
-> +	u8 sramcnt[MPPHY_NUM_CHANNELS];
-> +};
-
-> +static void mp_phy_update_firmware(struct phy *phy)
-> +{
-> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
-> +
-> +	for (int i = 0; i < priv->fw->size; i += 2) {
-
-unsigned int
-
-> +		writew(get_unaligned_le16(priv->fw->data + i),
-> +		       priv->base + MPPHY_FW_BASE + (MPPHY_FW_CH_OFFSET * phy->id) + 
-> i);
-> +	}
-> +}
-
-> +static void mp_phy_init_pcie4_ch_req(struct mp_phy_priv *priv,
-> +				     unsigned int ch_first, unsigned int ch_last,
-> +				     const u32 cntxt2, const u32 txreq)
-> +{
-> +	int ch;
-> +
-> +	for (ch = ch_first; ch <= ch_last; ch++) {
-
-unsigned int ch
-
-> +		regmap_set_bits(priv->map, MPPHY_PXCNTXT1(ch), 0x2010002);
-> +		regmap_set_bits(priv->map, MPPHY_PXCNTXT2(ch), cntxt2);
-> +		regmap_set_bits(priv->map, MPPHY_PXTXREQ(ch), txreq);
-> +	}
-> +}
-> +
-> +static void mp_phy_init_pcie4_ch_clk(struct mp_phy_priv *priv,
-> +				     unsigned int ch_first, unsigned int ch_last)
-> +{
-> +	for (int ch = ch_first; ch <= ch_last; ch++) {
-
-unsigned int
-
-> +		regmap_set_bits(priv->map, MPPHY_PXREFCLK(ch), 0x30);
-> +		regmap_set_bits(priv->map, MPPHY_PXREFCLK(ch), 0x4);
-> +		regmap_set_bits(priv->map, MPPHY_PXREFCLK(ch), 0x1);
-> +	}
-> +}
-> +
-> +static void mp_phy_init_pcie4_ch_rst(struct mp_phy_priv *priv,
-> +				     unsigned int ch_first, unsigned int ch_last)
-> +{
-> +	for (int ch = ch_first; ch <= ch_last; ch++)
-
-unsigned int
-
-> +		regmap_set_bits(priv->map, MPPHY_PXRXCNT(ch),  MPPHY_PXRXCNT_RESET_VAL);
-> +
-> +	for (int ch = ch_first; ch <= ch_last; ch++)
-
-unsigned int
-
-> +		regmap_clear_bits(priv->map, MPPHY_PXRXCNT(ch), MPPHY_PXRXCNT_RESET_VAL);
-> +}
-> +
-> +static int mp_phy_init_pcie4(struct phy *phy)
-> +{
-> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
-> +
-> +	if (phy->id != 0 && phy->id != 1) {
-> +		dev_err(priv->dev, "Invalid PHY ID for PCIe 0 or 1\n");
-> +		return -EINVAL;
-> +	}
-> +
-> +	switch (priv->num_lanes[phy->id]) {
-> +	case 2:
-> +		if (phy->id == 0) {
-> +			mp_phy_init_pcie4_ch_req(priv, 0, 0, 0x2020201, 0x80004);
-> +			mp_phy_init_pcie4_ch_clk(priv, 0, 0);
-> +			mp_phy_init_pcie4_ch_rst(priv, 0, 0);
-> +		} else {
-> +			mp_phy_init_pcie4_ch_req(priv, 2, 2, 0x2020202, 0x8);
-> +			mp_phy_init_pcie4_ch_clk(priv, 2, 2);
-> +			mp_phy_init_pcie4_ch_rst(priv, 2, 2);
-
-"0, 0" and "2, 2" are actually "first, last", with
-
-    first = phy->id * priv->num_lanes[phy->id]
-    last = first + priv->num_lanes[phy->id] / 4
-
-right?
-
-> +		}
-> +		break;
-> +	case 4:
-> +		if (phy->id == 0) {
-> +			mp_phy_init_pcie4_ch_req(priv, 0, 1, 0x2020201, 0x80008);
-> +			mp_phy_init_pcie4_ch_clk(priv, 0, 1);
-
-Same rule for first and last?
-
-> +			/* No reset pulse here. */
-> +		} else {
-> +			mp_phy_init_pcie4_ch_req(priv, 2, 3, 0x2020202, 0x8);
-> +			mp_phy_init_pcie4_ch_clk(priv, 2, 3);
-> +			mp_phy_init_pcie4_ch_rst(priv, 2, 3);
-
-Same rule for first and last?
-
-> +		}
-> +		break;
-> +	case 8:
-> +		mp_phy_init_pcie4_ch_req(priv, 0, 0, 0x2020201, 0x8);
-> +		mp_phy_init_pcie4_ch_req(priv, 1, 3, 0x2020202, 0x8);
-> +		/* No clk settings here. */
-> +		mp_phy_init_pcie4_ch_rst(priv, 0, 3);
-> +		break;
-> +	default:
-> +		dev_err(priv->dev, "Invalid lane count for PCIe 0 or 1\n");
-> +		return -EINVAL;
-> +	}
-> +
-> +	return 0;
-> +}
-
-> +static int mp_phy_init(struct phy *phy)
-> +{
-> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
-> +	struct mp_phy_chan_priv *chan = &priv->chan[phy->id];
-> +	int ret;
-> +
-> +	if (chan->initialized)
-> +		return 0;
-> +
-> +	/*
-> +	 * Note: Current source code support for Ethernet, PCIe initialization
-> +	 * is based on the bare metal code shared by the board team.
-> +	 */
-> +	ret = pm_runtime_get_sync(priv->pd_list->pd_devs[phy->id]);
-
-"[phy->id + 1]" (see .probe()))
-
-> +	if (ret < 0) {
-> +		dev_err(priv->dev,
-> +			"Failed to power on domain for channel %d: %d\n",
-
-%pe?
-
-> +			phy->id, ret);
-
-ERR_PTR(ret)?
-
-> +		return ret;
-> +	}
-> +
-> +	switch (chan->phy_type) {
-> +	case PHY_TYPE_PCIE:
-> +		ret = mp_phy_init_pcie4(phy);
-> +		break;
-> +	case PHY_TYPE_XPCS:
-> +		ret = mp_phy_init_ethernet(phy);
-> +		break;
-> +	case PHY_TYPE_USB3:
-> +		ret = mp_phy_init_usb(phy);
-> +		break;
-> +	default:
-> +		ret = -EINVAL;
-> +		break;
-> +	}
-> +
-> +	if (ret)
-> +		goto err_init;
-> +
-> +	chan->initialized = true;
-> +	dev_dbg(priv->dev,
-> +		"Channel %d successfully initialized for protocol %d\n",
-> +		phy->id, chan->phy_type);
-> +
-> +	return 0;
-> +
-> +err_init:
-> +	pm_runtime_put_sync(priv->pd_list->pd_devs[phy->id]);
-
-Why the sync-variant?
-
-"[phy->id + 1]" (see .probe())
-
-> +	return ret;
-> +}
-> +
-> +static int mp_phy_exit(struct phy *phy)
-> +{
-> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
-> +	struct mp_phy_chan_priv *chan = &priv->chan[phy->id];
-> +
-> +	if (!chan->initialized)
-> +		return 0;
-> +
-> +	chan->initialized = false;
-> +
-> +	pm_runtime_put_sync(priv->pd_list->pd_devs[phy->id]);
-
-Likewise.
-
-> +
-> +	return 0;
-> +}
-> +
-> +static int mp_phy_read_poll_pcie4(struct phy *phy)
-> +{
-> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
-> +	u32 rx_ack = 0, tx_ack = 0;
-> +	int id;
-> +
-> +	for (int i = 0; i < priv->num_lanes[phy->id] / 2; i++) {
-
-unsigned int
-
-> +		id = (2 * phy->id) + i;
-
-unsigned int id
-
-> +		tx_ack |= readl(priv->base + MPPHY_PXTXREQ(id));
-> +		rx_ack |= readl(priv->base + MPPHY_PXRXREQ1(id));
-> +	}
-> +
-> +	return !(tx_ack & BIT(9)) && !(rx_ack & BIT(1));
-> +}
-> +
-> +static int mp_phy_power_on_pcie4(struct phy *phy)
-> +{
-> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
-> +	int id, ret;
-
-unsigned int id (or declare inside loops below)
-
-> +	u32 status;
-> +
-> +	if (phy->id != 0 && phy->id != 1) {
-> +		dev_err(priv->dev, "Invalid PHY ID for PCIe 0 or 1\n");
-> +		return -EINVAL;
-> +	}
-> +
-> +	if (priv->num_lanes[phy->id] != 2 && priv->num_lanes[phy->id] != 4 &&
-> +	    priv->num_lanes[phy->id] != 8) {
-
-switch()?
-
-> +		dev_err(priv->dev, "Invalid lane count for PCIe 0 or 1\n");
-> +		return -EINVAL;
-> +	}
-> +
-> +	for (int i = 0; i < priv->num_lanes[phy->id] / 2; i++) {
-
-unsigned int
-
-> +		id = (2 * phy->id) + i;
-> +		ret = mp_phy_update_firmware_sram(priv->chan[id].phy);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	for (int i = 0; i < priv->num_lanes[phy->id] / 2; i++) {
-
-unsigned int
-
-> +		id = (2 * phy->id) + i;
-> +		ret = mp_phy_reg_wait(priv, MPPHY_PXSRAMCNT(id),
-> +				      SRAM_INIT_DONE, SRAM_INIT_DONE);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	for (int i = 0; i < priv->num_lanes[phy->id] / 2; i++) {
-
-unsigned int
-
-> +		id = (2 * phy->id) + i;
-> +		ret = mp_phy_reg_wait(priv, MPPHY_PXRXREQ1(id), 0x2, 0);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	ret = read_poll_timeout(mp_phy_read_poll_pcie4, status, status,
-> +				20, 2000000, false, phy);
-> +	if (ret)
-> +		dev_err(priv->dev, "TX/RX ack timeout\n");
-> +
-> +	return ret;
-> +}
-
-> +static int mp_phy_power_on(struct phy *phy)
-> +{
-> +	struct mp_phy_priv *priv = phy_get_drvdata(phy);
-> +	struct mp_phy_chan_priv *chan = &priv->chan[phy->id];
-> +
-> +	if (!chan->initialized) {
-> +		dev_err(priv->dev, "Channel %d not initialized\n", phy->id);
-> +		return -EINVAL;
-> +	}
-> +
-> +	/*
-> +	 * The datasheet describes initialization procedure without full
-> +	 * information about the registers. Therefore, the source code is
-> +	 * based on the bare metal code shared by the board team.
-> +	 */
-> +	switch (chan->phy_type) {
-> +	case PHY_TYPE_PCIE:
-> +		return mp_phy_power_on_pcie4(phy);
-> +	case PHY_TYPE_XPCS:
-> +		regmap_set_bits(priv->map, MPPHY_PXSRAMCNT(phy->id), SRAM_EXT_LD_DONE);
-> +		return mp_phy_reg_wait(priv, MPPHY_PXRXREQ1(phy->id), 0x2, 0);
-
-Use a helper function for symmetry with the other cases/
-
-> +	case PHY_TYPE_USB3:
-> +		return mp_phy_power_on_usb(phy);
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +}
-
-> +static int mp_phy_suspend(struct device *dev)
-> +{
-> +	struct mp_phy_priv *priv = dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	ret = reset_control_bulk_assert(ARRAY_SIZE(priv->reset_phy), priv->reset_phy);
-> +	if (ret) {
-> +		dev_err(dev, "Failed to assert PHY resets\n");
-> +		return ret;
-> +	}
-> +
-> +	clk_bulk_disable_unprepare(priv->num_clks, priv->clk_phy);
-
-"clk_disable_unprepare(priv->clk_usbssp)", as there's just one
-additional clock.
-
-> +
-> +	return 0;
-> +}
-
-> +static int mp_phy_resume(struct device *dev)
-> +{
-> +	struct mp_phy_priv *priv = dev_get_drvdata(dev);
-> +	int i, ret;
-> +
-> +	ret = clk_bulk_prepare_enable(priv->num_clks, priv->clk_phy);
-> +	if (ret) {
-> +		dev_err(dev, "Failed to enable PHY clocks\n");
-> +		return ret;
-> +	}
-
-clk_prepare_enable(priv->clk_usbssp) ...
-
-> +
-> +	ret = reset_control_bulk_reset(ARRAY_SIZE(priv->reset_phy), 
-> priv->reset_phy);
-> +	if (ret) {
-> +		dev_err(dev, "Failed to deassert PHY resets\n");
-> +		goto err_reset;
-> +	}
-> +
-> +	/* Reload configuration */
-> +	regmap_set_bits(priv->map, MPPHY_CMNCNT1, priv->cmncnt[0]);
-> +	regmap_write(priv->map, MPPHY_CMNCNT2, priv->cmncnt[1]);
-> +
-> +	for (i = 0; i < MPPHY_NUM_CHANNELS; i++) {
-
-unsigned int i
-
-> +		regmap_set_bits(priv->map, MPPHY_PXTEST(i), MPPHY_PXTEST_BIT);
-> +		regmap_write(priv->map, MPPHY_PXSRAMCNT(i), priv->sramcnt[i]);
-> +
-> +		if (priv->chan[i].phy_type == PHY_TYPE_XPCS) {
-> +			regmap_write(priv->map, MPPHY_PCS0CFGOVRD4(i), 0xff0ff);
-> +			regmap_write(priv->map, MPPHY_PXCNTXT1(i), 0x180023);
-> +		}
-> +
-> +		regmap_clear_bits(priv->map, MPPHY_PXTEST(i), MPPHY_PXTEST_BIT);
-> +	}
-> +
-> +	regmap_clear_bits(priv->map, MPPHY_PCS0REG1, MPPHY_PCS0REG1_VAL);
-> +	/*
-> +	 * Release only the PCIe PHYs here. Ethernet PCS released while its
-> +	 * PHY is still not initialized blocks the PCIe40 rate change (link
-> +	 * stuck at Gen1).
-> +	 */
-> +	regmap_clear_bits(priv->map, MPPHY_PCS0REG5, priv->pcs0reg5_mask);
-> +
-> +	return 0;
-> +
-> +err_reset:
-> +	clk_bulk_disable_unprepare(priv->num_clks, priv->clk_phy);
-> +	return ret;
-> +}
-> +
-> +static struct phy *mp_phy_xlate(struct device *dev,
-> +				const struct of_phandle_args *args)
-> +{
-> +	struct mp_phy_priv *priv = dev_get_drvdata(dev);
-> +	u32 id;
-> +
-> +	if (args->args_count != 2) {
-> +		dev_err(dev, "Invalid args_count: %d\n", args->args_count);
-
-%u for unsigned
-
-> +		return ERR_PTR(-EINVAL);
-> +	}
-> +
-> +	id = args->args[0];
-> +
-> +	if (id >= MPPHY_NUM_CHANNELS) {
-> +		dev_err(dev, "Invalid channel ID: %u\n", id);
-> +		return ERR_PTR(-EINVAL);
-> +	}
-> +
-> +	return priv->chan[id].phy;
-> +}
-> +
-> +static int mp_phy_parse_dt(struct platform_device *pdev, struct mp_phy_priv *priv)
-> +{
-> +	u32 phy_type[2 * MPPHY_NUM_CHANNELS];
-> +	u32 ext_ref_clk[MPPHY_NUM_CHANNELS];
-> +	u32 out_ref_clk[MPPHY_NUM_CHANNELS];
-> +	struct device *dev = &pdev->dev;
-> +	int i, ret;
-
-unsigned int i
-
-> +	/* Test whether the supplied configuration is valid. */
-> +	for (i = 0; i < ARRAY_SIZE(mp_phy_valid_configs); i++) {
-> +		if (phy_type[0] == mp_phy_valid_configs[i].phy_type[0] &&
-> +		    phy_type[1] == mp_phy_valid_configs[i].phy_type[1] &&
-> +		    phy_type[2] == mp_phy_valid_configs[i].phy_type[2] &&
-> +		    phy_type[3] == mp_phy_valid_configs[i].phy_type[3] &&
-> +		    phy_type[4] == mp_phy_valid_configs[i].phy_type[4] &&
-> +		    phy_type[5] == mp_phy_valid_configs[i].phy_type[5] &&
-> +		    phy_type[6] == mp_phy_valid_configs[i].phy_type[6] &&
-> +		    phy_type[7] == mp_phy_valid_configs[i].phy_type[7])
-> +			break;
-> +	}
-> +
-> +	if (i == ARRAY_SIZE(mp_phy_valid_configs))
-> +		return dev_err_probe(dev, -EINVAL, "Incorrect PHY configuration\n");
-> +
-> +	/* Infer PCIe lane count from renesas,phy-type DT property. */
-> +	priv->num_lanes[0] = mp_phy_valid_configs[i].num_lanes[0];
-> +	priv->num_lanes[1] = mp_phy_valid_configs[i].num_lanes[1];
-> +
-> +	priv->cmncnt[0] = 0;
-> +	priv->cmncnt[1] = 0x33330000;	/* All res_{ack,req}_in_sel are 1 */
-> +
-> +	for (i = 0; i < MPPHY_NUM_CHANNELS; i++) {
-
-> +	}
-> +
-> +	return 0;
-> +}
-
-> +static int mp_phy_request_fw(struct platform_device *pdev, struct 
-> mp_phy_priv *priv)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	int ret;
-> +
-> +	ret = request_firmware(&priv->fw, MPPHY_FW_NAME, dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = devm_add_action_or_reset(dev, mp_phy_release_fw, (void 
-> *)(priv->fw));
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Firmware blob size must be even. */
-> +	if (priv->fw->size % 2) {
-> +		return dev_err_probe(dev, -EINVAL, "Firmware blob size %zu is 
-> odd!\n",
-> +				     priv->fw->size);
-> +	}
-> +
-> +	/* Firmware blob size must be even. */
-
-not be too large
-
-> +	if (priv->fw->size > MPPHY_FW_CH_SIZE) {
-> +		return dev_err_probe(dev, -EINVAL, "Firmware blob size %zu too 
-> large!\n",
-> +				     priv->fw->size);
-> +	}
-> +
-> +	return 0;
-> +}
-
-> +static int mp_phy_probe(struct platform_device *pdev)
-> +{
-> +	static const char *const pd_names[] = { "mpp0", "mpp1", "mpp2", "mpp3" };
-
-There are 5 power domains, best put the common one first.
-Note that all existing indexing needs to be adjusted by + 1!
-
-> +	const struct dev_pm_domain_attach_data pd_attach_data = {
-> +		.pd_names = pd_names,
-> +		.num_pd_names = ARRAY_SIZE(pd_names),
-> +		.pd_flags = 0,
-> +	};
-> +	struct device *dev = &pdev->dev;
-> +	struct phy_provider *provider;
-> +	struct mp_phy_priv *priv;
-> +	int ret;
-> +
-> +	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
-> +	if (!priv)
-> +		return -ENOMEM;
-> +
-> +	priv->dev = dev;
-> +
-> +	ret = mp_phy_parse_dt(pdev, priv);
-> +	if (ret)
-> +		return ret;
-> +
-> +	priv->base = devm_platform_ioremap_resource(pdev, 0);
-> +	if (IS_ERR(priv->base))
-> +		return dev_err_probe(dev, PTR_ERR(priv->base), "Failed to map PHY registers\n");
-> +
-> +	priv->map = devm_regmap_init_mmio(dev, priv->base, &mp_phy_regmap_config);
-> +	if (IS_ERR(priv->map))
-> +		return PTR_ERR(priv->map);
-> +
-> +	priv->clk_core = devm_clk_get(dev, "mpphy02");
-
-"bus"? But do you need to obtain and manage it, as it is always-on?
-
-> +	if (IS_ERR(priv->clk_core))
-> +		return dev_err_probe(dev, PTR_ERR(priv->clk_core),
-> +				     "Failed to get PHY core clock\n");
-> +
-> +	priv->num_clks = devm_clk_bulk_get_all(dev, &priv->clk_phy);
-> +	if (priv->num_clks < 0)
-> +		return dev_err_probe(dev, priv->num_clks, "Failed to get PHY clocks\n");
-
-There is only one extra clock, USBSSP.
-
-> +
-> +	priv->reset_core = devm_reset_control_get_exclusive(dev, "mpphy02");
-> +	if (IS_ERR(priv->reset_core))
-> +		return dev_err_probe(dev, PTR_ERR(priv->reset_core),
-> +				     "Failed to get PHY core reset\n");
-> +
-> +	priv->reset_phy[0].id = "mpphy01";
-> +	priv->reset_phy[1].id = "mpphy11";
-> +	priv->reset_phy[2].id = "mpphy21";
-> +	priv->reset_phy[3].id = "mpphy31";
-> +	ret = devm_reset_control_bulk_get_exclusive(dev, ARRAY_SIZE(priv->reset_phy),
-> +						    priv->reset_phy);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "Failed to get PHY resets\n");
-> +
-> +	ret = mp_phy_request_fw(pdev, priv);
-> +	if (ret)
-> +		return ret;
-> +
-> +	platform_set_drvdata(pdev, priv);
-> +
-> +	ret = devm_pm_domain_attach_list(dev, &pd_attach_data, &priv->pd_list);
-> +	if (ret < 0)
-> +		return dev_err_probe(dev, ret, "Failed to attach power domains\n");
-> +
-> +	for (unsigned int i = 0; i < MPPHY_NUM_CHANNELS; i++) {
-> +		priv->chan[i].phy = devm_phy_create(dev, NULL, &mp_phy_ops);
-> +		if (IS_ERR(priv->chan[i].phy)) {
-> +			return dev_err_probe(dev, PTR_ERR(priv->chan[i].phy),
-> +					     "Failed to create PHY %d\n", i);
-> +		}
-> +
-> +		phy_set_drvdata(priv->chan[i].phy, priv);
-> +	}
-> +
-> +	ret = mp_phy_resume_early(dev);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "Failed to resume PHY\n");
-> +
-> +	ret = pm_runtime_get_sync(dev);
-
-This powers on all subdomains, so the individual pm_runtime_get_sync()
-in mp_phy_init() is moot.
-You want to power on the first (common) subdomain instead.
-
-> +	if (ret < 0) {
-> +		dev_err_probe(dev, ret, "Failed to get runtime PM\n");
-> +		goto err_resume;
-> +	}
-> +
-> +	provider = devm_of_phy_provider_register(dev, mp_phy_xlate);
-> +	if (IS_ERR(provider)) {
-> +		ret = dev_err_probe(dev, PTR_ERR(provider),
-> +				    "Failed to register PHY provider\n");
-> +		goto err_resume;
-
-goto err_pm_put;
-
-> +	}
-> +
-> +	return 0;
-> +
-
-Missing:
-
-    err_pm_put:
-            pm_runtime_put_sync(priv->pd_list->pd_devs[0]);
-
-> +err_resume:
-
-err_suspend?
-
-> +	mp_phy_suspend_late(dev);
-> +	return ret;
-> +}
-> +
-> +static void mp_phy_remove(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +
-> +	pm_runtime_get_sync(dev);
-
-pm_runtime_put_sync(priv->pd_list->pd_devs[0]);
-
-Missing:
-
-    mp_phy_suspend_late(dev);
-
-> +}
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+Mime-Version: 1.0
+References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+ <willemb.17b39b0157e48@google.com> <CA+V-a8sNjJoROvDEaoQDuWZEiig6uJFYJ25ppz1KrGMFhJTH8w@mail.gmail.com>
+Message-ID: <willemb.21ccac13286a6@google.com>
+Subject: Re: [PATCH net-next v6 00/15] Add ETHSW support for Renesas RZ/T2H
+ and RZ/N2H SoCs
+From: Willem de Bruijn <willemb@google.com>
+To: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>, Willem de Bruijn <willemb@google.com>
+Cc: "=?UTF-8?B?Q2zDqW1lbnQgTMOpZ2Vy?=" <clement.leger@linux.dev>, Andrew Lunn <andrew@lunn.ch>, 
+	Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Simon Horman <horms@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
+	linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org, 
+	devicetree@vger.kernel.org, Prabhakar <prabhakar.csengg+renesas@gmail.com>, 
+	Biju Das <biju.das.jz@bp.renesas.com>, 
+	Fabrizio Castro <fabrizio.castro.jz@renesas.com>, 
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Lad, Prabhakar wrote:
+> Hi Willem,
+>=20
+> On Thu, Dec 10, 2026 at 2:09=E2=80=AFAM Willem de Bruijn <willemb@google.=
+com> wrote:
+> >
+> > Prabhakar wrote:
+> > > From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+> > >
+> > > Hi all,
+> > >
+> > > The RZ/T2H and RZ/N2H SoCs integrate an Ethernet switch derived from =
+the
+> > > RZ/N1 A5PSW, but with a different port topology, additional clock and
+> > > reset resources, and different tag control-data semantics.
+> > >
+> > > This series extends the existing A5PSW DSA driver to support the ETHS=
+W
+> > > variant while preserving RZ/N1 behavior. It adds a distinct DSA tag
+> > > protocol for ETHSW, selects switch topology and tag protocol through
+> > > SoC match data, handles the ETHSW clock and reset resources, and appl=
+ies
+> > > a management-port frame-length workaround for an ETHSW hardware issue=
+.
+> > > The binding and Kconfig entries are updated to describe and enable th=
+e
+> > > new variants.
+> > >
+> > > v5->v6:
+> > > - Dropped the fixes patches which were part of v5 as they were posted
+> > >   separately (and now are merged)
+> > > - Patch #2 is newely added to fix module alias.
+> > > - In patch #3
+> > >   - Squashed the kconfig changes into this patch
+> > >   - Updated commit message to reflect the Kconfig changes
+> > > - In patch #4
+> > >   - Updated the comment to clarify the SWCTRL port speed selection
+> > >     mechanism
+> > > -In patch #6
+> > >   - Added reviewed-by tag
+> > > - In patch #11
+> > >   - Squashed patch #15 and #16 from v5 to limit the number of patches
+> > >   - Updated the commit message
+> > >   - Added reviewed-by tag
+> > > - In patch #13
+> > >   - Squashed patches #18, #19 and #20 from v5 to limit the number
+> > >     of patches
+> > >   - Updated the commit message
+> > >   - Dropped reviewed-by tag as patches were squashed and patch #20 wa=
+sn't
+> > >     reviewed
+> > > - In patch #14
+> > >   - Added comment about TX_ENA being kept set on RZ/T2H
+> > >     of patches
+> > >   - In a5psw_setup, explicitly set TX_ENA while disabling RX_ENA
+> > > - In patch #15
+> > >   - Squashed patches #21 and #24 to limit the number of patches in
+> > >     the series
+> > >   - Updated commit message
+> > >
+> > > v4->v5: https://lore.kernel.org/all/20261120002549.1908299-1-prabhaka=
+r.mahadev-lad.rj@bp.renesas.com/
+> > > - Rebased on next so DSA_TAG_PROTO_RZT2H_ETHSW_VALUE is updated
+> > > - patch #4. #8, #9, #10, #11, #18, #19, #20, #21 and #22 are new
+> > > - Added RB tag from Rob for patch #5
+> > > - Updated patch #6
+> > >   - Replaced the patternProperties expression
+> > >   - Added maximum constraint for reg values
+> > >   - Updated commit subject and description
+> > > - Updated patch #7
+> > >   - Rebased the patch due to previous changes in the binding
+> > >   - Replaced the patternProperties expression for ethernet-ports
+> > >   - Set the maximum constraint for reg values on ethernet-ports
+> > >   - Restored the RB tag from Rob
+> > > - Updated rzt2h_of_data to match the RZ/T2H hardware configuration
+> > >
+> > > v3->v4: https://lore.kernel.org/all/20261104182105.1102555-1-prabhaka=
+r.mahadev-lad.rj@bp.renesas.com/
+> > > - Added new patch to DT binding to restrict to use only ethernet port=
+s
+> > > - Added restriction to validate the reg property in ethernet ports
+> > > - Restricted the reg property for ethernet-ports to maximum 3 for RZ/=
+T2H
+> > > - Added RB tag from Rob for the DT binding changes
+> > > - Added return value check for of_device_get_match_data()
+> > >
+> > > v2->v3: https://lore.kernel.org/all/20261014131906.990077-1-prabhakar=
+.mahadev-lad.rj@bp.renesas.com/
+> > > - Added new patch to restrict ports beyond port@4
+> > > - Added a restriction to disallow port@4 on T2H SoC
+> > > - Updated commit message for patch #5
+> > > - Fixed typo in commit message: swicth -> switch
+> > > - Marked of_data as const pointer to avoid build warning
+> > >
+> > > v1->v2: https://lore.kernel.org/all/20261001154326.754314-1-prabhakar=
+.mahadev-lad.rj@bp.renesas.com/
+> > > - Added RB tag
+> > > - Fixed review comments from Vladimir.
+> > > - Added info about the IP issue and the workaround
+> > >
+> > > v1: https://lore.kernel.org/all/20251121113553.2955854-1-prabhakar.ma=
+hadev-lad.rj@bp.renesas.com/
+> > >
+> > > Cheers,
+> > > Prabhakar
+> >
+> > This fails to apply cleanly against current net-next in
+> > include/net/dsa.h:63.
+> >
+> > Please rebase onto latest net-next
+> > and repost as v7 (preserving the existing Reviewed-by tags and includin=
+g
+> > testing details per the netdev-bot+sinfo query).
+> >
+> I checked against the current public net-next tip (9bdf19a2c247,
+> "Merge branch 'seg6-add-end-x-psp-flavor-support-and-selftests'"), and
+> the v6 series currently applies cleanly there without conflicts in
+> include/net/dsa.h.
+>=20
+> Please let me know if I'm missing something.
+
+Good point. The conflict reported on patchwork was with other patches
+in the queue. Which may or may not be obsolete. I changed state back
+to New and will take a look.
