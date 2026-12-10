@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896887;
-	b=q9O177sppdhvhAcUwmyAm2rk+F0isPYcgGpXkw8J49OwlOdFgXYX80CwgxpQEzS4gfAy
-	 zX13/8TltlvHn2T0Fub+JxoxWSPgAPge8Gqj2Qbxn01Nx0n1PyixICpvSBNb0L5VaOM1k
-	 4TmTd4o01iN3kvHIxeaTaHQS0giqFjvIUoQydsP6nSwb++HzYSqFLJFYKr3PllhtufSEi
-	 nYugpsXTxRax09hd1iGS79+ZQe8tT2An2by4kYF8Je29VUQrUy7jNKAc3RzEk1pm75N80
-	 trduP49Y19GfUHyG0+esFeQIWlB1TRWATilmmf7/Oyto4QuT9r1tTRggAWM6nR9oX1Q==
+	t=1796896891;
+	b=kIMgcSrTIgh1VGpDo95bj9oXNEbSigL1xM+aZDarf8MeLkbxDol9lLxYGX/jSRpAtIMU
+	 lYy5QJ04ew4QPs3CEs7aEToV0kwIucCvEbUJKopBsT7aKLxAnbWJETkehi6GAjlQzVzZR
+	 a4OamX1onLq1xxbpVL1pdpEr1VRTLM67dOZ/k9/eyS87RUGbdH5LH9+Zfutv29r2m2Dih
+	 +jtI6B5eidgEL+bfLMS0jaw9rALHRuivA4rgaPAqov6hRrUZL8rRs25fq1mRI9zMDnonG
+	 ouNOhXI4yLEDcubALww6iswprutAPFz0aY34KFzzKJxLYn4QYc3LwNmjGCI/2vmZA9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896891;
 	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy:X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
-	bh=OJueAydUD3Han7CV8AvW30fHzKx5crhTJREkJQmwZzY=;
-	b=TBehyqsUr1Db5EyYxnkM4/knjS+oRwHq7QDy+bFYBB89tN1W3X1N+/Rp0eE5TPSoUBJ+
-	 1K7WSmsZMqPvUC+VtR3WrMraxyOXhSxtwJyrdJ9gwbpx0Cxz7+9oSVRLPAHbDuB5LIGmC
-	 DrvePLSRVbSp/Ar2ujTqi+/wffXRouz2b2etGSsJ9NTI6whzI3yZhY78DBL+i8s1m6bNJ
-	 LvdhianL68npkA93rMqWvO1l+3owfqHMMKGqDQ5RYpDBVDsHTcqu2kbJ9m52Gi6deK4JD
-	 U6dkq8K07zgTOnY+UKfmRLx0uuRfpwduRODjlnljU6BavSp7Es6wefiUwh0D3KNjOmA==
+	bh=0RCasDK3oweCUHxXlZWJq7plMCNTIcKISny7caYRhwQ=;
+	b=5Eyq1bOwu0BdyIl8NlSgUACs6x9475LEaawt6lALfjGEbqgZyK6oFIuiVwZfeE4fyAFP
+	 Y9HECWqtSfDCIKHhj3MDPixwjG+PZhAf3wZqlYbyzol6uWaTWU+kv2FdCafTmeJ67i7tv
+	 ZSDxTQUDryzH2fNmBWqlKmaMSu9iaD61Q27+INpLuSeKR72JrDyPWUJFakb49y4mBD9MY
+	 Q0yUH4rRqEjA70mDwHuBzbLe/mM66L0ESfrfSgFzXoSpQWhDZe1grGb8dBpSpzChAOIdK
+	 RYxJ1zNKqC39ho19zz6dY1h3sSsWmfpEVgIiOGjhG/Y18NgVYFz2dw+JRVQXXf5ya1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=andestech.com;
 	spf=pass smtp.mailfrom=andestech.com;
@@ -26,24 +26,24 @@ Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FB6F606A685
-	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 10:01:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FB6F606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14A13606A330
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 10:01:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14A13606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
 Received: from mail.andestech.com (atcpcs55.andestech.com [10.0.1.155])
-	by Atcsqr.andestech.com with ESMTPS id 6BAA0eN0065769
+	by Atcsqr.andestech.com with ESMTPS id 6BAA0ec1065763
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
 	Thu, 10 Dec 2026 18:00:40 +0800 (+08)
 	(envelope-from randolph@andestech.com)
 Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs55.andestech.com
  (10.0.1.155) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Thu, 10 Dec
- 2026 18:00:41 +0800
+ 2026 18:00:40 +0800
 Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
  (10.0.1.134) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Thu, 10 Dec
- 2026 18:00:40 +0800
+ 2026 18:00:39 +0800
 From: Randolph Lin <randolph@andestech.com>
 To: Conor Dooley <conor@kernel.org>
 CC: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -61,9 +61,9 @@ CC: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
         <linux-renesas-soc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
         Mina Hui-Min Chou <minachou@andestech.com>,
         Randolph Lin <randolph@andestech.com>
-Subject: [PATCH v3 11/16] cache: andes_llcache: use the hart ID to index the CCTL registers
-Date: Thu, 10 Dec 2026 18:00:03 +0800
-Message-ID: <20261210100008.3628967-12-randolph@andestech.com>
+Subject: [PATCH v3 04/16] cache: ax45mp_cache: add shared header for Andes CSRs
+Date: Thu, 10 Dec 2026 17:59:56 +0800
+Message-ID: <20261210100008.3628967-5-randolph@andestech.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210100008.3628967-1-randolph@andestech.com>
 References: <20261210100008.3628967-1-randolph@andestech.com>
@@ -83,107 +83,80 @@ X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
 X-DKIM-Results: atcpcs55.andestech.com; dkim=none;
 X-DNSRBL: 
 X-SPAM-SOURCE-CHECK: pass
-X-MAIL:Atcsqr.andestech.com 6BAA0eN0065769
+X-MAIL:Atcsqr.andestech.com 6BAA0ec1065763
 
 From: Mina Hui-Min Chou <minachou@andestech.com>
 
-The LLC has one set of CCTL registers for each core, and software
-indexes the sets by hart ID: U-Boot, for example, issues its LLC
-operations through the set of the boot hart. The driver selects the
-set with smp_processor_id(), which returns the logical CPU number, not
-the hart ID.
+Add linux/soc/andes/csr.h as a central place for Andes vendor-specific
+CSR definitions, and update the cache driver to use
+ANDES_CSR_UCCTLBEGINADDR and ANDES_CSR_UCCTLCOMMAND from the new header
+instead of local definitions. More Andes CSR definitions will be added
+here as needed.
 
-The two numbers differ when some harts are not used by Linux, or when
-Linux boots on a hart other than 0, as the boot hart is always CPU 0.
-A CPU then issues its LLC operations through the registers of another
-hart, which may be in use by that hart at the same time.
-
-RZ/Five has a single core with hart ID 0, so the two numbers always
-match there and the problem never showed up.
-
-Convert the logical CPU number to the hart ID with
-cpuid_to_hartid_map(). The LLC has CCTL registers for four cores only,
-and the command register of a fifth core would be the CCTL status
-register, so do not register the cache ops when a hart ID is 4 or
-above.
+The ANDES_CSR_ prefix follows linux/soc/andes/irq.h and keeps these
+names apart from the standard CSR_ names in asm/csr.h.
 
 Signed-off-by: Mina Hui-Min Chou <minachou@andestech.com>
-[randolph@andestech.com: add a hart ID upper bound check]
+[randolph@andestech.com: use the ANDES_CSR_ prefix]
 Co-developed-by: Randolph Lin <randolph@andestech.com>
 Signed-off-by: Randolph Lin <randolph@andestech.com>
 ---
- drivers/cache/andes_llcache.c | 29 ++++++++++++++++++++++++-----
- 1 file changed, 24 insertions(+), 5 deletions(-)
+ drivers/cache/ax45mp_cache.c  |  8 +++-----
+ include/linux/soc/andes/csr.h | 12 ++++++++++++
+ 2 files changed, 15 insertions(+), 5 deletions(-)
+ create mode 100644 include/linux/soc/andes/csr.h
 
-diff --git a/drivers/cache/andes_llcache.c b/drivers/cache/andes_llcache.c
-index 0b22a4e833c1..fa3f5b6998df 100644
---- a/drivers/cache/andes_llcache.c
-+++ b/drivers/cache/andes_llcache.c
-@@ -38,6 +38,7 @@
+diff --git a/drivers/cache/ax45mp_cache.c b/drivers/cache/ax45mp_cache.c
+index 0ee8218d5a82..abd571cc438f 100644
+--- a/drivers/cache/ax45mp_cache.c
++++ b/drivers/cache/ax45mp_cache.c
+@@ -10,6 +10,7 @@
+ #include <linux/dma-direction.h>
+ #include <linux/of_address.h>
+ #include <linux/of_platform.h>
++#include <linux/soc/andes/csr.h>
  
- #define ANDES_LLC_REG_CCTL_CORE_OFFSET		0x10
- #define ANDES_LLC_CCTL_STATUS_MASK_CORE_OFFSET	0x4
-+#define ANDES_LLC_CCTL_MAX_CORES		4
+ #include <asm/dma-noncoherent.h>
  
- #define ANDES_LLC_REG_CCTL_CMD_OFFSET_BY_CORE(n)	\
- 	(ANDES_LLC_REG_CCTL_CMD_OFFSET_C0 + ((n) * ANDES_LLC_REG_CCTL_CORE_OFFSET))
-@@ -66,7 +67,7 @@ static void andes_cpu_cache_operation(unsigned long start, unsigned long end,
- {
- 	unsigned long line_size = andes_priv.andes_cache_line_size;
- 	void __iomem *base = andes_priv.llc_base;
--	int mhartid = smp_processor_id();
-+	unsigned long hartid = cpuid_to_hartid_map(smp_processor_id());
- 	phys_addr_t pa;
+@@ -44,9 +45,6 @@
+ #define ANDES_CCTL_LLC_STATUS_CN_MASK(n)	\
+ 	(ANDES_CCTL_LLC_STATUS_C0_MASK << ((n) * ANDES_CCTL_LLC_STATUS_PER_CORE_OFFSET))
+ 
+-#define ANDES_CCTL_REG_UCCTLBEGINADDR_NUM	0x80b
+-#define ANDES_CCTL_REG_UCCTLCOMMAND_NUM	0x80c
+-
+ #define ANDES_CACHE_LINE_SIZE			64
+ 
+ struct andes_priv {
+@@ -71,8 +69,8 @@ static void andes_cpu_cache_operation(unsigned long start, unsigned long end,
+ 	unsigned long pa;
  
  	while (end > start) {
-@@ -75,10 +76,10 @@ static void andes_cpu_cache_operation(unsigned long start, unsigned long end,
+-		csr_write(ANDES_CCTL_REG_UCCTLBEGINADDR_NUM, start);
+-		csr_write(ANDES_CCTL_REG_UCCTLCOMMAND_NUM, l1_op);
++		csr_write(ANDES_CSR_UCCTLBEGINADDR, start);
++		csr_write(ANDES_CSR_UCCTLCOMMAND, l1_op);
  
  		pa = virt_to_phys((void *)start);
- 		/* The access line register is 64 bits; written lo-hi on RV32 */
--		writeq(pa, base + ANDES_LLC_REG_CCTL_ACC_OFFSET_BY_CORE(mhartid));
--		writel(llc_op, base + ANDES_LLC_REG_CCTL_CMD_OFFSET_BY_CORE(mhartid));
-+		writeq(pa, base + ANDES_LLC_REG_CCTL_ACC_OFFSET_BY_CORE(hartid));
-+		writel(llc_op, base + ANDES_LLC_REG_CCTL_CMD_OFFSET_BY_CORE(hartid));
- 		while ((andes_cpu_llc_get_cctl_status() &
--			ANDES_LLC_CCTL_STATUS_MASK_BY_CORE(mhartid)) !=
-+			ANDES_LLC_CCTL_STATUS_MASK_BY_CORE(hartid)) !=
- 			ANDES_LLC_CCTL_STATUS_IDLE)
- 			;
- 
-@@ -161,6 +162,22 @@ static int andes_get_llc_line_size(struct device_node *np)
- 	return 0;
- }
- 
-+static int __init andes_check_llc_hartids(unsigned long num_cores)
-+{
-+	unsigned long hartid;
-+	unsigned int cpu;
+ 		writel(pa, base + ANDES_LLC_REG_CN_ACC_OFFSET(mhartid));
+diff --git a/include/linux/soc/andes/csr.h b/include/linux/soc/andes/csr.h
+new file mode 100644
+index 000000000000..93c95db1656e
+--- /dev/null
++++ b/include/linux/soc/andes/csr.h
+@@ -0,0 +1,12 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2026 Andes Technology Corporation.
++ */
++#ifndef __LINUX_SOC_ANDES_CSR_H
++#define __LINUX_SOC_ANDES_CSR_H
 +
-+	for_each_possible_cpu(cpu) {
-+		hartid = cpuid_to_hartid_map(cpu);
-+		if (hartid >= num_cores) {
-+			pr_err("No LLC CCTL registers for hart %lu\n", hartid);
-+			return -EINVAL;
-+		}
-+	}
++/* User mode control registers */
++#define ANDES_CSR_UCCTLBEGINADDR	0x80b
++#define ANDES_CSR_UCCTLCOMMAND		0x80c
 +
-+	return 0;
-+}
-+
- static const struct riscv_nonstd_cache_ops andes_cmo_ops __initconst = {
- 	.wback = &andes_dma_cache_wback,
- 	.inv = &andes_dma_cache_inv,
-@@ -195,7 +212,9 @@ static int __init andes_cache_init(void)
- 	if (!andes_priv.llc_base)
- 		return -ENOMEM;
- 
--	ret = andes_get_llc_line_size(np);
-+	ret = andes_check_llc_hartids(ANDES_LLC_CCTL_MAX_CORES);
-+	if (!ret)
-+		ret = andes_get_llc_line_size(np);
- 	if (ret) {
- 		iounmap(andes_priv.llc_base);
- 		return ret;
++#endif /* !__LINUX_SOC_ANDES_CSR_H */
 -- 
 2.34.1
 
