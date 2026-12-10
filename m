@@ -1,76 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796858456;
-	b=KbeeQ6vO7qI+/mHElSCw6fdvdCZOqvDWMjpnRGyfOtiWz0hkepns3jR7qJTkXdTaOjzL
-	 +zyEqS/gpXeChXFPSA817Xw+I+sNiDgdS94SnGKnguXASRDQXJ4p8Khx3N1S3VaNZejht
-	 LyRe97dlaVUwXM40PejcL4wOIdn/S+oLDQRzRA41n0pKOgkLOl2Zv0xb+nMjiYOwycx4j
-	 w/2JJJ9JyT1De3F+0EeZCzZbF2Ecl6lfJaRrm14UqXkxzVvUxcCcsPNdZhtavhi0xSxN0
-	 XQBTseFv8zPnFjOXEbfDnWtl7FF41d1O7l/YVLqWX4Xmjnl/b3V8lwacD6uRwpDq5gA==
+	t=1796868558;
+	b=BHAhgb8xhfH8wNaePxtXJEKseVaMGRzkX9GzAq8FOZgtakOBWrI2lbV75s/cqiX1T6KL
+	 NuLAzyW758gqBIrG244YTP5l7wF/SJrS2n5UJXLjF08+//11qdSIS0VzMGQXnkKhXJvX2
+	 sqKXQJgEiV1q4v6Q/4VSPX4STQ291n6KqjyI2LUUNgxSfLz2kUkVrONHjTktOJoCs8mLJ
+	 zA92+R19xCmasyoCw9hx+uYD/iWTzorVIdcIfoFPBx7Z8vuam9XffgagLJn1ki2Ji7uxq
+	 IGPmdfKQEKtdAfBpHRmzzN5BNskS6SYrOkK0k1G+MjdqxB5E7thc9pCnCTtOFlXRCeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796858456;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Yuxz7jv/Jb7K+RqAZpI03TApoxdU61nsvuLajJnoP5U=;
-	b=tMN+fVmeVKbIwNHJxAVQi5kLnFTWcBJHompwXdUzNMuHbwQK13/Sl9fuJ6N+4dFPHIJb
-	 7H1ZI1Mv556NfWX1KUgRjty3NxeFK7oBa5Nbku0tw5XiJfcrXd2QT1ej8RFwlJaNGjBoB
-	 i2FIQR3vE6ti+nDvUvHNbaMuAs/t6MxShlJoUQs2YFv1KsSJdogXIaFOA0oIV2sJwOHNZ
-	 Gu5UjJYtVlvmxwFi1r2/HtfCloS82fyDU/NV1sasZ0IzaK7HSsSChr7IdfFmtJIJs9IOP
-	 cZ7k1uUfRQDOjIZRirAUskmzk/5DkS7iYlDFyxAj5rzptBktBgl1WX1TUULghDkjqzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868558;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=BGF4ANtRd79Vu/xKrZN0kUAmjYqqccLFuTmh9JFsXkM=;
+	b=Rsea66yzZ+nDsw3LTy5vo1YxS4g+AIS/DlipAbnGZFx/qand6k774goSbKo/ShfEkCxR
+	 sJJkNJM8IIvpwgNxh/jzuJbEUYa+5MLr8jeycPbXpzjVzcKxPKhf5m85ciBvaTiVGlZaX
+	 uz7vFpUHhGH370/5KJKVnee+Mwx+iLMzcvPkIqSgmefYQwDJB0h/2cCdW8Bw5urVjGb3i
+	 V/WQc2/BS0sfNFGmjxHubzURaoBnLj/nC87lRg0ePyRYMX4jBpWN4rXZlfk0ciwFWKAnc
+	 z/rR+BFwdYLUmBJusmqtK+f7EVUvyxuzoTd2RRdIzjXuPXHcVwQE+CPNiWItJX8e5Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oygBm6Ja;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W2VcSGSh;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31B8606A31A;
-	Wed,  9 Dec 2026 23:20:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B990606A31D
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 02:09:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B990606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oygBm6Ja
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 262431F0092B;
-	Wed,  9 Dec 2026 23:20:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796858456;
-	bh=Yuxz7jv/Jb7K+RqAZpI03TApoxdU61nsvuLajJnoP5U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oygBm6JaviqTcwLGfkXGOItARpV086/VvbRF1jeQvRrWxjItzy32ou4Rj/Q4YydVf
-	 ZWAxZ+FzV5cEe3cWhnVfFf5VczGKA+6K4+KQ8ZF5KZioP7ErU1Q9T0MaMkOzo7inIX
-	 Pjgw16eLfM6+5Se966RdMiIlezCWd+m9uCtn8AHR73hUCSyTSc971CJZFk6vA9tOPn
-	 UrGVh6nqbJlGf6p1WynQtEPzxPyXuoadnWsV3fJW5peWJcpYWQzLir+oZrgLtkykwq
-	 6Dj760ps0afLmUiB85V4y9T5E2zU/zNBPRUZPelyehpvdFMu4e+4Nz6m2Si1H99CJw
-	 fYdWOKIThkAsg==
-Date: Thu, 10 Dec 2026 00:20:52 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: Sumit Semwal <sumit.semwal@linaro.org>, 
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, linux-media@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org, 
-	=?utf-8?Q?Cl=C3=A9ment?= Le Goffic <clement.legoffic@foss.st.com>, 
-	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>, Akash Asthana <akashast@codeaurora.org>, 
-	Alain Volmat <alain.volmat@foss.st.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Antti Laakso <antti.laakso@linux.intel.com>, Asmaa Mnebhi <asmaa@nvidia.com>, 
-	Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>, Carlos Munoz <carlos@kenati.com>, 
-	Carlos Song <carlos.song@nxp.com>, Cedric Madianga <cedric.madianga@gmail.com>, 
-	Dong Aisheng <aisheng.dong@nxp.com>, Elie Morisse <syniurge@gmail.com>, 
-	Enrico Zanda <e.zanda1@gmail.com>, Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
-	Gao Pan <pandy.gao@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Hans de Goede <hansg@kernel.org>, imx@lists.linux.dev, 
-	Israel Cepeda <israel.a.cepeda.lopez@intel.com>, Johan Hovold <johan@kernel.org>, 
-	Khalil Blaiech <kblaiech@nvidia.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>, Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, 
-	Piyush Malgujar <pmalgujar@marvell.com>, Robert Richter <rric@kernel.org>, 
-	Roja Rani Yarubandi <rojay@codeaurora.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Shyam Sundar S K <shyam-sundar.s-k@amd.com>, 
-	Siemens Networks <michael.lawnick.ext@nsn.com>, Suneel Garapati <sgarapati@marvell.com>, 
-	Vadim Pasternak <vadimp@mellanox.com>, Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>, 
-	Wolfram Sang <wsa+renesas@sang-engineering.com>
-Subject: Re: [PATCH v2 0/9] i2c: Fix 9 critical and high bugs across I2C bus
- drivers
-Message-ID: <axniCDnkOnPp2RCj@zenone.zhora.eu>
-References: <20261208163248.1658285-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=W2VcSGSh
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-923c1fae708so8217316d6.1
+        for <linux-renesas-soc@vger.kernel.org>; Wed, 09 Dec 2026 18:09:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796868557; x=1797473357; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BGF4ANtRd79Vu/xKrZN0kUAmjYqqccLFuTmh9JFsXkM=;
+        b=W2VcSGShf25zD+oHrFUhQYb9kSvyK0bb1GBj2CC2D9q5re5fc9noE2i1oOEwIJoSm7
+         FTf+7m8NAThPLiy7lU5ROu4nktv0CNyzzRQRJuNcKSNVJOhHBjfX9sgzKTkVy/KBY56Q
+         5kErL1dz3Smsc9XCXqoCPLjG2/zpe4bJj3PMyskiNoua1R7SANJkOyso9pMGdUUOCmNm
+         73xeC7CGnx2Bx76DYZUKeVf+3JwHFMVWPlxECHkX2WodnLcwQoTWBItObYVsLki+Fi2E
+         NvWVt2yTAfMzPvRrBU0GwqFkwcdVxMkBywYAto7rqAstcbypYzxu9XYcCjJ2aias2mCe
+         Uujw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796868557; x=1797473357;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BGF4ANtRd79Vu/xKrZN0kUAmjYqqccLFuTmh9JFsXkM=;
+        b=Z9Xh/UDhrnFmfvyPHd8g/KgAvD+BHvBczHw/cGLtqijamlp1ws8kgvz0o1zpNIHJ0D
+         r0wZa9daiz8BVBM7YzyFnRGWkCpMFJmSTPGppFpVxfhBwsZ9fso+0YQGwTMmWqmzNTlI
+         SDLf6QnSZDpUIpleoI0I6PWM3ffhJFFIFtaO6ge+pLjkrtN8Orgdanowmebvgjm5Zd/v
+         WkYnqxnA+KJ/WMopSWZYa4smKWQFGIKZWNITQ+FooNsP5jkb1sxcuSGOH6sOD5qmcvFq
+         rW3wmDVdwFvsnwr6AOr0ides5Us/jssh2ui6xpefdxN4fa6Rf065PHs6c4BcMWfDBoRt
+         /pwg==
+X-Gm-Message-State: AB4q+uHXhNeoq2k/fMCIMTB/wV6sWSsCEqccNG6NKzjpCtIyU/gLGBvV
+	C54/gyp1XTqNDVv6U62t5ti3PmLjHuh355WjMtPijaK78r1MSl9edg1KeVhTyGZPqyiiG7kJv4F
+	Sp5XHGtb4zw==
+X-Received: from qvbgm15.prod.google.com ([2002:a05:6214:268f:b0:91f:312d:d5c6])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:1bca:b0:923:c21b:d3c8
+ with SMTP id 6a1803df08f44-923d270b36emr22520626d6.12.1796868556959; Wed, 09
+ Dec 2026 18:09:16 -0800 (PST)
+Date: Wed, 09 Dec 2026 21:09:16 -0500
+In-Reply-To: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -79,33 +76,121 @@ List-Subscribe: <mailto:linux-renesas-soc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208163248.1658285-1-lee@kernel.org>
+Mime-Version: 1.0
+References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Message-ID: <willemb.17b39b0157e48@google.com>
+Subject: Re: [PATCH net-next v6 00/15] Add ETHSW support for Renesas RZ/T2H
+ and RZ/N2H SoCs
+From: Willem de Bruijn <willemb@google.com>
+To: Prabhakar <prabhakar.csengg@gmail.com>, 
+	"=?UTF-8?B?Q2zDqW1lbnQgTMOpZ2Vy?=" <clement.leger@linux.dev>, Andrew Lunn <andrew@lunn.ch>, 
+	Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Geert Uytterhoeven <geert+renesas@glider.be>, 
+	Magnus Damm <magnus.damm@gmail.com>
+Cc: linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org, 
+	devicetree@vger.kernel.org, Prabhakar <prabhakar.csengg+renesas@gmail.com>, 
+	Biju Das <biju.das.jz@bp.renesas.com>, 
+	Fabrizio Castro <fabrizio.castro.jz@renesas.com>, 
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Content-Type: text/plain; charset="utf-8"
 
-Hi Lee,
+Prabhakar wrote:
+> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+> 
+> Hi all,
+> 
+> The RZ/T2H and RZ/N2H SoCs integrate an Ethernet switch derived from the
+> RZ/N1 A5PSW, but with a different port topology, additional clock and
+> reset resources, and different tag control-data semantics.
+> 
+> This series extends the existing A5PSW DSA driver to support the ETHSW
+> variant while preserving RZ/N1 behavior. It adds a distinct DSA tag
+> protocol for ETHSW, selects switch topology and tag protocol through
+> SoC match data, handles the ETHSW clock and reset resources, and applies
+> a management-port frame-length workaround for an ETHSW hardware issue.
+> The binding and Kconfig entries are updated to describe and enable the
+> new variants.
+> 
+> v5->v6:
+> - Dropped the fixes patches which were part of v5 as they were posted
+>   separately (and now are merged)
+> - Patch #2 is newely added to fix module alias.
+> - In patch #3
+>   - Squashed the kconfig changes into this patch
+>   - Updated commit message to reflect the Kconfig changes
+> - In patch #4
+>   - Updated the comment to clarify the SWCTRL port speed selection
+>     mechanism
+> -In patch #6
+>   - Added reviewed-by tag
+> - In patch #11
+>   - Squashed patch #15 and #16 from v5 to limit the number of patches
+>   - Updated the commit message
+>   - Added reviewed-by tag
+> - In patch #13
+>   - Squashed patches #18, #19 and #20 from v5 to limit the number
+>     of patches
+>   - Updated the commit message
+>   - Dropped reviewed-by tag as patches were squashed and patch #20 wasn't
+>     reviewed
+> - In patch #14
+>   - Added comment about TX_ENA being kept set on RZ/T2H
+>     of patches
+>   - In a5psw_setup, explicitly set TX_ENA while disabling RX_ENA
+> - In patch #15
+>   - Squashed patches #21 and #24 to limit the number of patches in
+>     the series
+>   - Updated commit message
+> 
+> v4->v5: https://lore.kernel.org/all/20261120002549.1908299-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
+> - Rebased on next so DSA_TAG_PROTO_RZT2H_ETHSW_VALUE is updated
+> - patch #4. #8, #9, #10, #11, #18, #19, #20, #21 and #22 are new
+> - Added RB tag from Rob for patch #5
+> - Updated patch #6
+>   - Replaced the patternProperties expression
+>   - Added maximum constraint for reg values
+>   - Updated commit subject and description
+> - Updated patch #7
+>   - Rebased the patch due to previous changes in the binding
+>   - Replaced the patternProperties expression for ethernet-ports
+>   - Set the maximum constraint for reg values on ethernet-ports
+>   - Restored the RB tag from Rob
+> - Updated rzt2h_of_data to match the RZ/T2H hardware configuration
+> 
+> v3->v4: https://lore.kernel.org/all/20261104182105.1102555-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
+> - Added new patch to DT binding to restrict to use only ethernet ports
+> - Added restriction to validate the reg property in ethernet ports
+> - Restricted the reg property for ethernet-ports to maximum 3 for RZ/T2H
+> - Added RB tag from Rob for the DT binding changes
+> - Added return value check for of_device_get_match_data()
+> 
+> v2->v3: https://lore.kernel.org/all/20261014131906.990077-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
+> - Added new patch to restrict ports beyond port@4
+> - Added a restriction to disallow port@4 on T2H SoC
+> - Updated commit message for patch #5
+> - Fixed typo in commit message: swicth -> switch
+> - Marked of_data as const pointer to avoid build warning
+> 
+> v1->v2: https://lore.kernel.org/all/20261001154326.754314-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
+> - Added RB tag
+> - Fixed review comments from Vladimir.
+> - Added info about the IP issue and the workaround
+> 
+> v1: https://lore.kernel.org/all/20251121113553.2955854-1-prabhakar.mahadev-lad.rj@bp.renesas.com/
+> 
+> Cheers,
+> Prabhakar
 
-meanwhile...
+This fails to apply cleanly against current net-next in
+include/net/dsa.h:63.
 
-> Lee Jones (9):
->   i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in
->     lpi2c_imx_dma_xfer()
->   i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
+Please rebase onto latest net-next
+and repost as v7 (preserving the existing Reviewed-by tags and including
+testing details per the netdev-bot+sinfo query).
 
-... I pushed these first two patches to i2c/i2c-fixes while we
-sort out the reviews elsewhere.
+pw-bot: cr
 
-Thanks,
-Andi
-
->   i2c: sh_mobile: Terminate DMA before freeing bounce buffer in
->     sh_mobile_xfer()
->   i2c: stm32f7: Prevent duplicate execution of
->     stm32f7_i2c_dma_callback()
->   i2c: stm32f7: Allocate smbus_buf separately for DMA safety
->   i2c: usbio: Validate full reply length in split-read loop
->   i2c: amd-mp2: Synchronise IRQ completion with command timeout
->   i2c: mlxbf: Reject zero-length SMBus reads to prevent stack overflow
->   i2c: octeon: Guard to_pci_dev() with dev_is_pci() in
->     octeon_i2c_set_clock()
