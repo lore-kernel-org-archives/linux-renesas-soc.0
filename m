@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911359;
-	b=nowx2FC58bXoigsd6z19LXqn4FDl+DoErcCBKqIkFNEzQC1GQ9FmiuolG1rJyu7lFd2o
-	 0Kp62oE6DKTxTUCp5kAnWPkH2y8lUrypJaBd7g7cjln4kXdy09YnWiBEU3EJWjN0IQ0NX
-	 dzqweDwNGIvpfej8r/drMp1j54bDDs9FAVddZlBpwcZLax99s9cOM30zRVT3nT4KwxKbd
-	 yiOT5ei9Oi55EVJxTQDWZZEN/Pudekycta1CfGcPmviveiU3Fz23+zptpqzkoUp3aPVnq
-	 6kP4R3yQnQeFFED3R/Duk3KtFbpruH0OO8d4RGw3NWuyaQY5jTTIIzqeAsvBevePZhQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911359;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=cn2AKSHNIb2VECaTDnxfWp+KVoM4XmokVvQ56GeIbj8=;
-	b=DCb+yT97Mms9WwnYSPF5xXqiC//7X0h+pMWkvC3RZBpedgvtW7nHy02gXSYAel93jjdo
-	 B0sySItsqEwDB0tfvbAUgT706jwqBNLMSaYLRYNIh0v7gXBaohJIswCMyFAALMV1k4wfw
-	 zCSBt8Hapk9EoldXnxVA0c5c1AL0Pps/UajCNdLJRMESHJLjyK949DKUkXy6Obpjkvhw1
-	 gYTZASvw8ZHQkh2cYQrAGfv2xM0xZQGTy6/RWcuj4qnpLbRqpISR05brCCBEOnsVgIu1g
-	 IsP1maV3SgVUw/nXmLn49BPn3brs5Os3oZOt1BVZx9fgFEH4+OuJH8ZbQ37Bu94NU6A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CStF3OYD;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796912870;
+	b=TDq8r67jOng9FbWLrpHzXWz1SxZDa/zRI3+SR5NXGQySGF+zFOZ6267RtmZsNtSVjf+g
+	 4ceFTuyRJGwCmgX7khlfSvVt0gTppLfICakLQTQzK7xVJyU/DdYyoK2O7EPxByWjwAPci
+	 xm2X7tyO6ToNMnkoOLJkeBIjIz0McnNndR70r+Ot4mCOkERkV1l7uVgOOsTB3GsmCZmEk
+	 532rY+p7ZRonYbuYj7Sc9bDlXEdAdajBy5oWEoDCnL17ypZHu/mvV4H4bjh0i3ANTYFAb
+	 YcBGFi9CxhtYCK4RBbMLa6IkizTvMrnT/yCTh4VRlF7SgyHPgYnWbRgQ4mH1FkyVnDQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912870;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=eiNOZlqTmyMut7zBaCzcce+QzGsEgxpTAbkBDmhVWbs=;
+	b=CIt8Jy2hK7lv59K/mA2LHV9VnCo1AQbVCtazcKejeV2aRly0/z/UP3dkbEQMq+TJgMsv
+	 IErXDJKKR6T/Ez60GxkYjwNpPomHJrIZLWJPY0N08IfXTN2fix4EpWHdta5qRh8lb9wul
+	 EzhlEv7j3Ta5n4wIVcVrjStKe3/skpP14BJAZNdj364/nZDQWS1Nbsb1hen0Aq882qW97
+	 L2igPjEw1bI4Tyq+yX0l9Aii/v8sGNuCucjRH2fpwLZlNx0QvuRug6BlA3NZqAkvccIy2
+	 znlGkkjxJBZYczjMN9BiYlze/ixXAV3F2Ayua+tgaKr3foO9kpFP1ns/GqTPlISb8Rw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqdyeU6Y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 216FB606A32E
-	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 14:02:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2294B606A31D;
+	Thu, 10 Dec 2026 14:27:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CStF3OYD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46691F00A1E
-	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 14:02:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqdyeU6Y
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796912869;
+	b=jC2s+HQtMOPDwttXVXpxXVrPIGfkUZh1x1fZoMLgwNOmlSy2bEaMiEpBN95Am/73T1rV
+	 6HDRr/CJ6uQGELFm6rFk+UTioHfqWoB9WvIW5A6g04HkxQH/xfg7PtYbQCDGCfiR6R7zJ
+	 CEFJWvSNxhkXYJqCr2yH2X4MIZ2NZTlrrep5zFx465FWZVo2EXTDjHd8nDzriTTTUv9MP
+	 UONHsEehaH26hwONGEd8GN/id6WSOvh/gO2FlPiXYrL1AixIWjS8qsNJI9xZLuZkhPmNd
+	 KmH2DsKNVOxb+DHvl5UMGsNenx3Z+Vv1N6VTc9WJ4PLD0b+1sh6u/5crFKXvu0B4srw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796912869;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=eiNOZlqTmyMut7zBaCzcce+QzGsEgxpTAbkBDmhVWbs=;
+	b=PLHjZnGrjyyQzf/AYD5ClvWvE/s/+DINfkpPRPr/rXRXKC633W66Xex0dgYttsla2PP1
+	 qeVyLFzJAzGaCuWXJ38BnUIJDFHuZv8nrxmG2BlE4+IRZE63MwTlAquc3KOWRWqm4lQWX
+	 OlK376oVIYBayD5D3TScWR9RsHbxw6rl5ys6Utr+slt7vuJS3aQ+turZ55j7KSa4rodiP
+	 eTKfXbhHsBzi70DtpbqDhHHArtGMpVyQU9mv8A+1wwvl5EEMXpYhwNENxBIJaud1708v9
+	 vTryZ/tjICGnOYuEtkC0wyzuLK0r9pCquSWwCXMgD1wyT4WHnQ+SNXIhPkSrtcU02lg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E99A51F00936;
+	Thu, 10 Dec 2026 14:27:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796911358;
-	bh=cn2AKSHNIb2VECaTDnxfWp+KVoM4XmokVvQ56GeIbj8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=CStF3OYDAitKqoE9TsspWLsFkFCNcGnXWyZyRgCgPB5Mblo3+lc8E9bdF21XST2Xo
-	 +HCzDJuL+fuWGlbm1XXCoCiAUpgrkSu5g6BA4a8ojd/YzjK6vfSLrc2BydWM8a6UD9
-	 D4nCWFV9SUTD/xG/6P2p8zFcJTcDTH8Uf16Ca+4gt9BaZ2N0RRCcKn1tGbEYw5uEQG
-	 ouMA83seG8FbvyNWMaGgyjg1vgyA2xzWzibvIgh++1J8g6zYEKdSdZbBrWIltiGgtc
-	 MDLFfOYdRM02B0bHzMlWoHZCeytWXk6J7Y7HOKDc5VOTdSnytVOwKDwn8LnVFGQx/k
-	 EcAUZDmg6tmrA==
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c39d7480d3so1796968e87.2
-        for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 06:02:38 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH71S1uGw4j+Sje7PlaUDI3OKHbob+gdWm2W4uSntMgxmOuQ3mOqhMGioLkv08pdzmS8rAdY+V+1bDFTfHE3WLWUA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0RZSl0IG6kvoTY1YvBNLarl38EKsih8kKgU1784Et//C6vpIu
-	wRkUC4oEB1vPMye3H6zjOEk6WWuFn8h2di47r2DfFtRcyTn2xumQznRaCUsTgU+H6EKugcFg7tP
-	f4TrnQE++84IHPWbOyFZNW3eSmt5dPio=
-X-Received: by 2002:a05:6512:3a8b:b0:5c3:a2dc:172f with SMTP id
- 2adb3069b0e04-5c3b4b2c94bmr1521458e87.14.1796911357681; Thu, 10 Dec 2026
- 06:02:37 -0800 (PST)
+	s=k20260515; t=1796912869;
+	bh=eiNOZlqTmyMut7zBaCzcce+QzGsEgxpTAbkBDmhVWbs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=hqdyeU6YtiGXjCAQVBwOIUJVkE1tfCcJxjF6obMIcGUla1H9BN1jyG1loNDPoJT44
+	 JWn858fa606A4ica42Iv7bWbew1A8qnqvWxQR6U5grJwD6WBvXrnqZxQs32XK3pXx/
+	 fMFdbup7N158ftIro4P+ZqNAUq9jBstcyWr3wr37PR/RYdyfZJYA62JUqD9WwsszdT
+	 xKAw+Us/T/fDmFPm2ZaccChKvNXbxedA3giyE+94G4OQYmCzL4ERIFPMhzwRGAQNck
+	 BUSbq499PA5uIkQjeQjJwKMTMPtzqrNkUxuTqW1Wm1IZFIkXkraSk9/iTbzMfvcNj+
+	 06Ea+QLdeQqEg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 75ACD520E9;
+	Thu, 10 Dec 2026 14:27:48 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Thu, 10 Dec 2026 14:27:47 +0000
+Subject: [PATCH 1/4] clocksource/drivers/sh_cmt: Disable runtime PM on
+ probe failure
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -59,43 +83,91 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-0-2e76b87209bb@renesas.com> <20261026-divo-ssgrlpcsrc-2966-i3c-v2-6-2e76b87209bb@renesas.com>
-In-Reply-To: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-6-2e76b87209bb@renesas.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 15:02:24 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkKUitToh5x2aiWL=JHZVfdHDJ10XzDDw0bVKd=acER+w@mail.gmail.com>
-X-Gm-Features: Aa3M54rd61j3slgSDC6dTSS9j9rlG3x1ZREnrrt0YlR02dYGz9Az0XaepC6fni0
-Message-ID: <CAD++jLkKUitToh5x2aiWL=JHZVfdHDJ10XzDDw0bVKd=acER+w@mail.gmail.com>
-Subject: Re: [PATCH v2 6/7] pinctrl: renesas: rzg2l: Add RZ/G3L support for
- selecting I3C power source
-To: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li <Frank.Li@nxp.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-i3c@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-sh-timers-v1-1-b3725a0b28cd@gmail.com>
+References: <20261210-sh-timers-v1-0-b3725a0b28cd@gmail.com>
+In-Reply-To: <20261210-sh-timers-v1-0-b3725a0b28cd@gmail.com>
+To: daniel.lezcano@kernel.org, tglx@kernel.org
+Cc: niklas.soderlund+renesas@ragnatech.se, linux-kernel@vger.kernel.org, 
+ damm@opensource.se, linux-renesas-soc@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912867; l=1895;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=V1A7f4dnaKfEO9y3m/VLZHfp9JYg6wh6OExyS6im8Os=;
+ b=Pp2CeD6HHYhLXHLQMV/eBXhRaHxwtO7fn0tEKhXDmTBfvr4b4arsxuf8lVARTUxOpfBuF1fhy
+ yYxoTuUhDDJCCfpmSDOy25K3cMQ0BAjmg5kVnsx5Yeofk7T90nTEt+G
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-On Mon, Oct 26, 2026 at 12:36=E2=80=AFPM Diogo Ivo <diogo.ivo.sx@renesas.co=
-m> wrote:
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-> The Renesas RZ/G3L I3C pins can be powered at either 1.8V or 1.2V.  The
-> pin controller provides a register to select between these two options.
-> On RZ/G3L the I3C signals are multiplexed on the P2 port pins.  Update
-> the Renesas RZ/G2L pin controller driver to allow selecting the I3C
-> power source on RZ/G3L SoC.
->
-> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+sh_cmt_probe() enables runtime PM for non-early devices at the start:
 
-I suppose Geert will merge this?
+	pm_runtime_set_active(&pdev->dev);
+	pm_runtime_enable(&pdev->dev);
 
-Or does it need to absolutely go in with the rest of the series?
+If the kzalloc() or sh_cmt_setup() fails, probe returns without calling
+pm_runtime_disable(). When probe runs again, for example after
+-EPROBE_DEFER from clk_get(), pm_runtime_set_active() fails with -EAGAIN
+because runtime PM is still enabled, and pm_runtime_enable() warns about
+an unbalanced enable.
 
-Yours,
-Linus Walleij
+Disable runtime PM on these error paths. Early platform devices never
+enabled it, so skip them like the enable path does.
+
+Found with a static analysis tool and checked by hand.
+
+Fixes: bad813831e29 ("sh: CMT: Basic runtime PM support")
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+ drivers/clocksource/sh_cmt.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/clocksource/sh_cmt.c b/drivers/clocksource/sh_cmt.c
+index 7977507f6ce3..b0e085f84ce5 100644
+--- a/drivers/clocksource/sh_cmt.c
++++ b/drivers/clocksource/sh_cmt.c
+@@ -1139,14 +1139,16 @@ static int sh_cmt_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	cmt = kzalloc_obj(*cmt);
+-	if (cmt == NULL)
+-		return -ENOMEM;
++	if (!cmt) {
++		ret = -ENOMEM;
++		goto err_pm_disable;
++	}
+ 
+ 	ret = sh_cmt_setup(cmt, pdev);
+ 	if (ret) {
+ 		kfree(cmt);
+ 		pm_runtime_idle(&pdev->dev);
+-		return ret;
++		goto err_pm_disable;
+ 	}
+ 	if (is_sh_early_platform_device(pdev))
+ 		return 0;
+@@ -1156,6 +1158,11 @@ static int sh_cmt_probe(struct platform_device *pdev)
+ 		pm_runtime_irq_safe(&pdev->dev);
+ 
+ 	return 0;
++
++err_pm_disable:
++	if (!is_sh_early_platform_device(pdev))
++		pm_runtime_disable(&pdev->dev);
++	return ret;
+ }
+ 
+ static struct platform_driver sh_cmt_device_driver = {
+
+-- 
+2.34.1
+
+
