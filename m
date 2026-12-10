@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896856;
-	b=yJfy+PTsskgnxhXjhbtKd2PhaZloetggp7klp2iAyOqSieUAnp2dx96W4gzSeS/x0mIR
-	 tw0wuq/HQOagrctdFSLtz/gx8Efby0WeJsIlIAglfI00m860lRCmxLIUK3urc6KGclVJQ
-	 cPMfAovy7IFW2e2243Wz+652jzNV3qASL6xRgJT2ZjE7QKztAJzjAyVBPI7C52vwq9guS
-	 QEzMJDoDpsu29PyIqIp4VBxgclkXjcbNykLrRo78kLaPo81hIfHnj4hdC8c2HINsMgUNi
-	 N8Ys5l9Q3RlfjFpdQYn6Sb4aPZFlMh1kpnVmixE5xarhFleE4iO1ZOQOR2UTAISbUzA==
+	t=1796896857;
+	b=UMC6eUmgvxyavTwcjsgt9h9DEorAr7ftfFNq9Fi1uAB5SZwmt9YI892e92TLTKb5+N1i
+	 fc9kcGWGYNXU4pOoP5INEchaRlarWbHjJ8NucZeKsqxJ+mFFnPnHTTts2kFCwZRYZdwrB
+	 Oh7mBbVWwSJtJoFNCHbh8arlFEVu1w2GLb4SLVOn0UX9cQr5GyYLUSQYjukM6o01lt8TC
+	 gwE5ef5H8Izo2iW+gZBb09TW8JTuIYz/ZcLzB1Kp4jYZKDQ5c12VZRB3x1uxMjPYGDxwJ
+	 K/h1f1dXMBpDzTiJwExNBw0alTAy8FuaYbhJkNGYQhYOa9H8hJE2mpNXMbVCpkljvyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896857;
 	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
-	bh=v18rXQbOlnAkBvywiEIACUBpcB196VU3yMnHnM0G7do=;
-	b=sjzVX03e0ymliY0KpmeEeoj/PXYpVyCoc49DfWZxrhqh94zg971QCcN76WCWDNffJ0BS
-	 yDHBjT6wMiFNy46phUV0z2+8xl1yzl7el95InYpBS6CxiCk+biA5f1LwdowxiYMcHnYsr
-	 4yZjf9oOzpFhXg/WDWDnbBTt0fvw8v5VMwQcbgD8k2Txl/Dj4/9XCO/nZVZ9NzfDbfBN3
-	 ggBi04OaEE9uX2Li4R/ZojH4EXa1h+FKkmYhsXfxQKgXRWkYfgZqeX7efSggSzNpypbMv
-	 lq77/3nsrDGUhOkULMrvwxpJE9i7OI8/uxvkKVi//6YTdIGOXHvnFwrKGMWPOpuLsBw==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy:X-DKIM-Results:
+	 X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
+	bh=Rb5Js8vHWnNyVT894xrj1TkG1HjZd5q0CmDnznVkBtA=;
+	b=uid0aMQLRN/ToHZAigwYAxEp2GMei0EsrpyrDSCHRrRs+kXz/IbXVp1J9xK9nATpzGMS
+	 U/1is1GZJvew75tYAyETW4GiQZEtsZ08ndSArHtwEprpq5ld9Bljzx528yGybP5d9Z9j7
+	 MLwUwmwkoZb68VXb3RLNE6E872gDEbPifmqFhLfmUoIr36oqU1zknxEQwY0XJ6aAqDsKT
+	 QJMA+ztP1lAu6LWyc+XQfFDx+FBbCzmVrb26xrOAsLSfLqhjHexDZsDya0w1HC6cYrF7s
+	 gkagtNpLcXLAe3BqUet9cRnseDRUyJInlC5cNFZHpjn8z78t5/ild6y6dC196JPA/bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=andestech.com;
 	spf=pass smtp.mailfrom=andestech.com;
@@ -26,18 +26,18 @@ Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C7B8606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41CAD606A327
 	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 10:00:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C7B8606A334
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41CAD606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
-Received: from mail.andestech.com (atcpcs53.andestech.com [10.0.1.153])
-	by Atcsqr.andestech.com with ESMTPS id 6BAA0dpA065762
+Received: from mail.andestech.com (atcpcs55.andestech.com [10.0.1.155])
+	by Atcsqr.andestech.com with ESMTPS id 6BAA0dFq065760
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
 	Thu, 10 Dec 2026 18:00:39 +0800 (+08)
 	(envelope-from randolph@andestech.com)
-Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs53.andestech.com
- (10.0.1.153) with Microsoft SMTP Server (version=TLS1_2,
+Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs55.andestech.com
+ (10.0.1.155) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Thu, 10 Dec
  2026 18:00:39 +0800
 Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
@@ -59,14 +59,11 @@ CC: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
 	<randolph.sklin@gmail.com>,
         <linux-riscv@lists.infradead.org>, <devicetree@vger.kernel.org>,
         <linux-renesas-soc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-        Mina Hui-Min Chou <minachou@andestech.com>,
         Randolph Lin <randolph@andestech.com>
-Subject: [PATCH v3 03/16] cache: ax45mp_cache: rename L2 identifiers to LLC
-Date: Thu, 10 Dec 2026 17:59:55 +0800
-Message-ID: <20261210100008.3628967-4-randolph@andestech.com>
+Subject: [PATCH v3 00/16] riscv: andes: make the LLC driver and cache errata generic
+Date: Thu, 10 Dec 2026 17:59:52 +0800
+Message-ID: <20261210100008.3628967-1-randolph@andestech.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210100008.3628967-1-randolph@andestech.com>
-References: <20261210100008.3628967-1-randolph@andestech.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -80,185 +77,96 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
  ATCPCS34.andestech.com (10.0.1.134)
-X-DKIM-Results: atcpcs53.andestech.com; dkim=none;
+X-DKIM-Results: atcpcs55.andestech.com; dkim=none;
 X-DNSRBL: 
 X-SPAM-SOURCE-CHECK: pass
-X-MAIL:Atcsqr.andestech.com 6BAA0dpA065762
+X-MAIL:Atcsqr.andestech.com 6BAA0dFq065760
 
-From: Mina Hui-Min Chou <minachou@andestech.com>
+Mina has handed this series over to me during her long vacation, so I
+am sending v3. Her patches keep her as the author, and she stays the
+maintainer of the driver.
 
-Rename all L2-related identifiers to LLC to accurately reflect the
-cache's role as the system's last-level cache.
+This series turns the AX45MP L2 cache driver into a driver for the last
+level cache (LLC) of Andes cores in general, and lets the Andes cache
+errata run on all Andes SoCs. RZ/Five behaves as before.
 
-This is a mechanical rename with no functional change:
-- macros: ANDES_L2C_* -> ANDES_LLC_*
-- struct: l2c_base -> llc_base
-- function: andes_*_l2_*() -> andes_*_llc_*()
-- comments: L2 cache -> LLC
+The Allwinner V821 needs this series, as its A27L2 core has neither
+IOCP nor Zicbom.
 
-Signed-off-by: Mina Hui-Min Chou <minachou@andestech.com>
-Signed-off-by: Randolph Lin <randolph@andestech.com>
----
- drivers/cache/ax45mp_cache.c | 80 ++++++++++++++++++------------------
- 1 file changed, 40 insertions(+), 40 deletions(-)
+Each patch builds without warnings with W=1 for RV64 (defconfig with
+RZ/Five enabled) and RV32 (rv32_defconfig with the driver enabled).
 
-diff --git a/drivers/cache/ax45mp_cache.c b/drivers/cache/ax45mp_cache.c
-index 4f9b8a9ad969..0ee8218d5a82 100644
---- a/drivers/cache/ax45mp_cache.c
-+++ b/drivers/cache/ax45mp_cache.c
-@@ -13,36 +13,36 @@
- 
- #include <asm/dma-noncoherent.h>
- 
--/* L2 cache registers */
--#define ANDES_L2C_REG_CTL_OFFSET		0x8
-+/* LLC registers */
-+#define ANDES_LLC_REG_CTL_OFFSET		0x8
- 
--#define ANDES_L2C_REG_C0_CMD_OFFSET		0x40
--#define ANDES_L2C_REG_C0_ACC_OFFSET		0x48
--#define ANDES_L2C_REG_STATUS_OFFSET		0x80
-+#define ANDES_LLC_REG_C0_CMD_OFFSET		0x40
-+#define ANDES_LLC_REG_C0_ACC_OFFSET		0x48
-+#define ANDES_LLC_REG_STATUS_OFFSET		0x80
- 
- /* D-cache operation */
- #define ANDES_CCTL_L1D_VA_INVAL		0 /* Invalidate an L1 cache entry */
- #define ANDES_CCTL_L1D_VA_WB			1 /* Write-back an L1 cache entry */
- 
--/* L2 CCTL status */
--#define ANDES_CCTL_L2_STATUS_IDLE		0
-+/* LLC CCTL status */
-+#define ANDES_CCTL_LLC_STATUS_IDLE		0
- 
--/* L2 CCTL status cores mask */
--#define ANDES_CCTL_L2_STATUS_C0_MASK		0xf
-+/* LLC CCTL status cores mask */
-+#define ANDES_CCTL_LLC_STATUS_C0_MASK		0xf
- 
--/* L2 cache operation */
--#define ANDES_CCTL_L2_PA_INVAL			0x8 /* Invalidate an L2 cache entry */
--#define ANDES_CCTL_L2_PA_WB			0x9 /* Write-back an L2 cache entry */
-+/* LLC operation */
-+#define ANDES_CCTL_LLC_PA_INVAL			0x8 /* Invalidate an LLC entry */
-+#define ANDES_CCTL_LLC_PA_WB			0x9 /* Write-back an LLC entry */
- 
--#define ANDES_L2C_REG_PER_CORE_OFFSET		0x10
--#define ANDES_CCTL_L2_STATUS_PER_CORE_OFFSET	4
-+#define ANDES_LLC_REG_PER_CORE_OFFSET		0x10
-+#define ANDES_CCTL_LLC_STATUS_PER_CORE_OFFSET	4
- 
--#define ANDES_L2C_REG_CN_CMD_OFFSET(n)	\
--	(ANDES_L2C_REG_C0_CMD_OFFSET + ((n) * ANDES_L2C_REG_PER_CORE_OFFSET))
--#define ANDES_L2C_REG_CN_ACC_OFFSET(n)	\
--	(ANDES_L2C_REG_C0_ACC_OFFSET + ((n) * ANDES_L2C_REG_PER_CORE_OFFSET))
--#define ANDES_CCTL_L2_STATUS_CN_MASK(n)	\
--	(ANDES_CCTL_L2_STATUS_C0_MASK << ((n) * ANDES_CCTL_L2_STATUS_PER_CORE_OFFSET))
-+#define ANDES_LLC_REG_CN_CMD_OFFSET(n)	\
-+	(ANDES_LLC_REG_C0_CMD_OFFSET + ((n) * ANDES_LLC_REG_PER_CORE_OFFSET))
-+#define ANDES_LLC_REG_CN_ACC_OFFSET(n)	\
-+	(ANDES_LLC_REG_C0_ACC_OFFSET + ((n) * ANDES_LLC_REG_PER_CORE_OFFSET))
-+#define ANDES_CCTL_LLC_STATUS_CN_MASK(n)	\
-+	(ANDES_CCTL_LLC_STATUS_C0_MASK << ((n) * ANDES_CCTL_LLC_STATUS_PER_CORE_OFFSET))
- 
- #define ANDES_CCTL_REG_UCCTLBEGINADDR_NUM	0x80b
- #define ANDES_CCTL_REG_UCCTLCOMMAND_NUM	0x80c
-@@ -50,23 +50,23 @@
- #define ANDES_CACHE_LINE_SIZE			64
- 
- struct andes_priv {
--	void __iomem *l2c_base;
-+	void __iomem *llc_base;
- 	u32 andes_cache_line_size;
- };
- 
- static struct andes_priv andes_priv;
- 
--/* L2 Cache operations */
--static inline uint32_t andes_cpu_l2c_get_cctl_status(void)
-+/* LLC operations */
-+static inline uint32_t andes_cpu_llc_get_cctl_status(void)
- {
--	return readl(andes_priv.l2c_base + ANDES_L2C_REG_STATUS_OFFSET);
-+	return readl(andes_priv.llc_base + ANDES_LLC_REG_STATUS_OFFSET);
- }
- 
- static void andes_cpu_cache_operation(unsigned long start, unsigned long end,
--				      unsigned int l1_op, unsigned int l2_op)
-+				      unsigned int l1_op, unsigned int llc_op)
- {
- 	unsigned long line_size = andes_priv.andes_cache_line_size;
--	void __iomem *base = andes_priv.l2c_base;
-+	void __iomem *base = andes_priv.llc_base;
- 	int mhartid = smp_processor_id();
- 	unsigned long pa;
- 
-@@ -75,29 +75,29 @@ static void andes_cpu_cache_operation(unsigned long start, unsigned long end,
- 		csr_write(ANDES_CCTL_REG_UCCTLCOMMAND_NUM, l1_op);
- 
- 		pa = virt_to_phys((void *)start);
--		writel(pa, base + ANDES_L2C_REG_CN_ACC_OFFSET(mhartid));
--		writel(l2_op, base + ANDES_L2C_REG_CN_CMD_OFFSET(mhartid));
--		while ((andes_cpu_l2c_get_cctl_status() &
--			ANDES_CCTL_L2_STATUS_CN_MASK(mhartid)) !=
--			ANDES_CCTL_L2_STATUS_IDLE)
-+		writel(pa, base + ANDES_LLC_REG_CN_ACC_OFFSET(mhartid));
-+		writel(llc_op, base + ANDES_LLC_REG_CN_CMD_OFFSET(mhartid));
-+		while ((andes_cpu_llc_get_cctl_status() &
-+			ANDES_CCTL_LLC_STATUS_CN_MASK(mhartid)) !=
-+			ANDES_CCTL_LLC_STATUS_IDLE)
- 			;
- 
- 		start += line_size;
- 	}
- }
- 
--/* Write-back L1 and L2 cache entry */
-+/* Write-back L1 and LLC entry */
- static inline void andes_cpu_dcache_wb_range(unsigned long start, unsigned long end)
- {
- 	andes_cpu_cache_operation(start, end, ANDES_CCTL_L1D_VA_WB,
--				  ANDES_CCTL_L2_PA_WB);
-+				  ANDES_CCTL_LLC_PA_WB);
- }
- 
--/* Invalidate the L1 and L2 cache entry */
-+/* Invalidate the L1 and LLC entry */
- static inline void andes_cpu_dcache_inval_range(unsigned long start, unsigned long end)
- {
- 	andes_cpu_cache_operation(start, end, ANDES_CCTL_L1D_VA_INVAL,
--				  ANDES_CCTL_L2_PA_INVAL);
-+				  ANDES_CCTL_LLC_PA_INVAL);
- }
- 
- static void andes_dma_cache_inv(phys_addr_t paddr, size_t size)
-@@ -146,7 +146,7 @@ static void andes_dma_cache_wback_inv(phys_addr_t paddr, size_t size)
- 	andes_dma_cache_inv(paddr, size);
- }
- 
--static int andes_get_l2_line_size(struct device_node *np)
-+static int andes_get_llc_line_size(struct device_node *np)
- {
- 	int ret;
- 
-@@ -200,13 +200,13 @@ static int __init andes_cache_init(void)
- 	if (!riscv_cbom_block_size)
- 		return 0;
- 
--	andes_priv.l2c_base = ioremap(res.start, resource_size(&res));
--	if (!andes_priv.l2c_base)
-+	andes_priv.llc_base = ioremap(res.start, resource_size(&res));
-+	if (!andes_priv.llc_base)
- 		return -ENOMEM;
- 
--	ret = andes_get_l2_line_size(np);
-+	ret = andes_get_llc_line_size(np);
- 	if (ret) {
--		iounmap(andes_priv.l2c_base);
-+		iounmap(andes_priv.llc_base);
- 		return ret;
- 	}
- 
+I prepared v3 with the help of the Claude AI coding assistant.
+
+v3:
+- drop the A27L2 CPU compatible, it has been applied
+- drop the binding patches and the andestech,llcache compatible, other
+  Andes cores can use andestech,ax45mp-cache as their fallback since
+  their LLC has the same programming interface
+- drop the ANDES_LLCACHE and CACHEMAINT_FOR_DMA selects from
+  ARCH_R9A07G043, ERRATA_ANDES_CMO selects them now
+- explain in the commit message why non-coherent DMA is marked as
+  supported on every Andes core without Zicbom
+- update the riscv_cbom_block_size comment in the errata in the patch
+  that gives the value its meaning
+- probe the errata through an errata list with generic names, so the
+  next erratum needs no rename
+- check for RZ/Five with of_machine_is_compatible() only, instead of the
+  AX45MP marchid, mimpid and ARCH_R9A07G043
+- patch 4: use the ANDES_CSR_ prefix, as linux/soc/andes/irq.h does
+- patch 10: don't report a missing LLC node as an error on platforms
+  that don't need the driver, warn when the errata needs the CCTL ops
+  but no LLC node is available, and name the riscv_cbom_block_size
+  marker with helpers in include/linux/soc/andes/cache.h
+- patch 11: don't register the cache ops when a hart has no CCTL
+  registers
+- patch 12: add linux-riscv and include/linux/soc/andes/cache.h to the
+  MAINTAINERS entry
+
+v2: https://lore.kernel.org/all/20261113071143.1446167-1-minachou@andestech.com/
+v1: https://lore.kernel.org/all/20260330102724.1012470-1-minachou@andestech.com/
+
+Mina Hui-Min Chou (16):
+  cache: ax45mp_cache: use __initconst for ax45mp_cmo_ops
+  cache: ax45mp_cache: rename AX45MP-specific identifiers to generic
+    ANDES
+  cache: ax45mp_cache: rename L2 identifiers to LLC
+  cache: ax45mp_cache: add shared header for Andes CSRs
+  cache: ax45mp_cache: standardize macro naming for LLC and L1D
+    registers
+  cache: ax45mp_cache: rename ax45mp_cache.c to andes_llcache.c
+  cache: andes_llcache: clean up cache inv/wback functions
+  cache: andes_llcache: use u32 and fix the cache-line-size error
+    message
+  cache: andes_llcache: write the full physical address for CCTL
+  cache: andes_llcache: register cache ops only when the errata needs
+    them
+  cache: andes_llcache: use the hart ID to index the CCTL registers
+  MAINTAINERS: Add maintainer for Andes cache driver
+  riscv: errata: andes: allow ERRATA_ANDES_CMO on all Andes SoCs
+  riscv: errata: andes: generalize cache errata for Andes cores
+  riscv: errata: andes: probe errata through an errata list
+  riscv: errata: andes: limit the IOCP workaround to RZ/Five
+
+ MAINTAINERS                                  |   9 +
+ arch/riscv/Kconfig.errata                    |   6 +-
+ arch/riscv/errata/andes/errata.c             |  90 ++++++--
+ arch/riscv/include/asm/errata_list_vendors.h |   2 +-
+ drivers/cache/Kconfig                        |   9 +-
+ drivers/cache/Makefile                       |   2 +-
+ drivers/cache/andes_llcache.c                | 227 +++++++++++++++++++
+ drivers/cache/ax45mp_cache.c                 | 217 ------------------
+ drivers/soc/renesas/Kconfig                  |   2 -
+ include/linux/soc/andes/cache.h              |  27 +++
+ include/linux/soc/andes/csr.h                |  12 +
+ 11 files changed, 360 insertions(+), 243 deletions(-)
+ create mode 100644 drivers/cache/andes_llcache.c
+ delete mode 100644 drivers/cache/ax45mp_cache.c
+ create mode 100644 include/linux/soc/andes/cache.h
+ create mode 100644 include/linux/soc/andes/csr.h
+
+
+base-commit: d14d00a5fea1ee2540be6a2238314b7ba1e41f86
 -- 
 2.34.1
 
