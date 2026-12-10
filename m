@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796896918;
-	b=DQptbOUxPevoQui7w0Lt77Edg+ph8gi1sJ5TPZcw5GX0+TDL2sOUrHqyHYxKSoMV5Vzc
-	 JNVgxa2CudJTKuVdmz0zlUjPVFMPb8BPgtpwTp04FyfPqpRjMVTGArNG2YKX0VYjJMUGG
-	 AjIiq4ceK5Cp5xekMQVBkpDuYkHcltE9pinS9td6ldkzp43HFBOSEWgZBFZYeSu7XSVG2
-	 KQIJ2uqNJs1NpBlHSOKulRGj/3IaZlOAlPfNKQuApEvGGydI3GFo9spJr5Npspg7EMUFw
-	 SuJtShvDyisgVKS9OYcotpsXMG17Cm0a2RdF2QHnpjYViujTPc/eNxmVdzC1jTpvCAw==
+	b=o4lN5Sqg6uT0Vd2b84kS/FNv+2F9jlGrNjWjjosjLBjf83uCNcAJdO/0+ntT938qK7Y1
+	 BbQFAiuf0gDZMPN+FuIZDFiKcB1zSSHQBaD5nfNQYQ70klaLlaDc+xxRfGuGVnGIVClXC
+	 m/WRRjT52XLeniOgT32gCuWcYbLGAPNEI7GG3GaqO/sXToWD5te279PETNQxOQCS3xMVu
+	 yBuTfVky4j3Lu6EQX8c4YPtBwt6TR+Sv5ek8FZmJjIVeA5Jf3h6w7quh9gDoPc8biBoKx
+	 LEAIMnFHag8VLWJZeOzuWc1/A14B0tyEQpwS2I5z99Lx2CP61mhUUV/rUH/iTwY+g8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796896918;
 	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy:X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
-	bh=sd8j4hiHydV6GIKI7w1hvoPPnTSKE15rAJbTTiWI93M=;
-	b=y/F/nBj7G4MTpAGYHwNgA2aoEMU+nyoA4uLWfB2cJqawXgAyPvg7d/C4LuDnndjZzdUn
-	 x0j6oPM1HpYPfoWSr6mZCzDANpzr4FVAjjt+ETGep0/p3jT3E4EIrFDOlPTJyS/fxe1q1
-	 ypq5oc0Qocu9KZBSjr4j8hEga4i/mbG/yfPo92wEeAGN5UmmfgVtWlbFQvxqOUpsbzYhR
-	 D+V4/fEk4wOa0cC2E/2TcsZdUXNQeEzdsZE3ecic++dGe4aLLK1A7toi0YeEnBb3t4azD
-	 BLPZ3oMSFONZHDvlOFqw6iIMswUtjDci3/5SKpckIHhaKjbiEuVzd3bkjbgx1pQ9sTQ==
+	bh=4fMZt7Mxn+VSNzKI0yMUjGifdzwMQNqZd3KLI/3y5MI=;
+	b=WRd2+ebfsT9urtdG8hNiimRXwviOOGLniBHJEMZ3LJmiTIEW8QmwXg3Dk3Hx3ZdLEvla
+	 cg/+LZ0htF15JmAJBeiFxs5siBMXZ5aDUp9H0xyaXXyG15Ia0J/Z+RD4AUhDD/eFbbpMz
+	 DqFZFA9yGjWaSLRuTJzZfrlUaeOsIuheVAuUwpycY5UtdLOgC7Jmh4ebVZIiiIOJj0s/i
+	 kM4c9BymNz3fbzBQWosRTtS0ACLDqXvrSkdSJZH6koExRuJGsNkppXSwgZ1ad1myhCJL6
+	 AbhYlCcZjyKGSM1zYtcwrlab3m9junnBCeGWJduEYqp2mEuODLGFgaYgX+8BOhP8EYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=andestech.com;
 	spf=pass smtp.mailfrom=andestech.com;
@@ -26,18 +26,18 @@ Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A84606A6AA
-	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 10:01:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A84606A6AA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA1C606A6B7
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 10:01:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCA1C606A6B7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
-Received: from mail.andestech.com (atcpcs54.andestech.com [10.0.1.154])
-	by Atcsqr.andestech.com with ESMTPS id 6BAA0flt065771
+Received: from mail.andestech.com (atcpcs55.andestech.com [10.0.1.155])
+	by Atcsqr.andestech.com with ESMTPS id 6BAA0fFM065797
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
 	Thu, 10 Dec 2026 18:00:41 +0800 (+08)
 	(envelope-from randolph@andestech.com)
-Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs54.andestech.com
- (10.0.1.154) with Microsoft SMTP Server (version=TLS1_2,
+Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs55.andestech.com
+ (10.0.1.155) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Thu, 10 Dec
  2026 18:00:41 +0800
 Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
@@ -61,9 +61,9 @@ CC: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
         <linux-renesas-soc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
         Mina Hui-Min Chou <minachou@andestech.com>,
         Randolph Lin <randolph@andestech.com>
-Subject: [PATCH v3 13/16] riscv: errata: andes: allow ERRATA_ANDES_CMO on all Andes SoCs
-Date: Thu, 10 Dec 2026 18:00:05 +0800
-Message-ID: <20261210100008.3628967-14-randolph@andestech.com>
+Subject: [PATCH v3 16/16] riscv: errata: andes: limit the IOCP workaround to RZ/Five
+Date: Thu, 10 Dec 2026 18:00:08 +0800
+Message-ID: <20261210100008.3628967-17-randolph@andestech.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210100008.3628967-1-randolph@andestech.com>
 References: <20261210100008.3628967-1-randolph@andestech.com>
@@ -80,60 +80,82 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
  ATCPCS34.andestech.com (10.0.1.134)
-X-DKIM-Results: atcpcs54.andestech.com; dkim=none;
+X-DKIM-Results: atcpcs55.andestech.com; dkim=none;
 X-DNSRBL: 
 X-SPAM-SOURCE-CHECK: pass
-X-MAIL:Atcsqr.andestech.com 6BAA0flt065771
+X-MAIL:Atcsqr.andestech.com 6BAA0fFM065797
 
 From: Mina Hui-Min Chou <minachou@andestech.com>
 
-ERRATA_ANDES_CMO depends on ARCH_R9A07G043, so it can only be enabled
-for RZ/Five, although other Andes SoCs, such as those using the A27L2,
-need it too.
+The SBI-based IOCP check was added for RZ/Five, whose AX45MP has IOCP
+disabled, but it matches the AX45MP marchid and mimpid, so it also runs
+on other SoCs with the same core.
 
-Drop the dependency, and select ANDES_LLCACHE and CACHEMAINT_FOR_DMA
-from ERRATA_ANDES_CMO instead of ARCH_R9A07G043, so that the errata
-always comes with its cache driver.
+Check for RZ/Five instead, with the renesas,r9a07g043 root compatible,
+which on RISC-V is only used by RZ/Five. Other SoCs then take the
+generic Andes cache errata path.
 
-As ERRATA_ANDES_CMO is default y, it is now also enabled in the riscv
-defconfig. It only acts on Andes cores, so other platforms are not
-affected.
+Drop the now unused marchid and mimpid definitions, and rename
+ax45mp_iocp_sw_workaround() to r9a07g043f_iocp_sw_workaround().
 
 Signed-off-by: Mina Hui-Min Chou <minachou@andestech.com>
+[randolph@andestech.com: drop the ARCH_R9A07G043 check]
+Co-developed-by: Randolph Lin <randolph@andestech.com>
 Signed-off-by: Randolph Lin <randolph@andestech.com>
 ---
- arch/riscv/Kconfig.errata   | 4 +++-
- drivers/soc/renesas/Kconfig | 2 --
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ arch/riscv/errata/andes/errata.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/arch/riscv/Kconfig.errata b/arch/riscv/Kconfig.errata
-index 4f77b3c6d7fd..3c43e065aa01 100644
---- a/arch/riscv/Kconfig.errata
-+++ b/arch/riscv/Kconfig.errata
-@@ -12,7 +12,9 @@ config ERRATA_ANDES
+diff --git a/arch/riscv/errata/andes/errata.c b/arch/riscv/errata/andes/errata.c
+index 777e8c111c6e..588d3ff1df84 100644
+--- a/arch/riscv/errata/andes/errata.c
++++ b/arch/riscv/errata/andes/errata.c
+@@ -9,6 +9,7 @@
  
- config ERRATA_ANDES_CMO
- 	bool "Apply Andes cache management errata"
--	depends on ERRATA_ANDES && ARCH_R9A07G043
-+	depends on ERRATA_ANDES
-+	select ANDES_LLCACHE
-+	select CACHEMAINT_FOR_DMA
- 	select RISCV_DMA_NONCOHERENT
- 	default y
- 	help
-diff --git a/drivers/soc/renesas/Kconfig b/drivers/soc/renesas/Kconfig
-index 0649bd03bbce..1cdc6347e879 100644
---- a/drivers/soc/renesas/Kconfig
-+++ b/drivers/soc/renesas/Kconfig
-@@ -464,8 +464,6 @@ config ARCH_R9A07G043
- 	depends on !RISCV_ISA_ZICBOM
- 	depends on RISCV_SBI
- 	select ARCH_RZG2L
--	select ANDES_LLCACHE
--	select CACHEMAINT_FOR_DMA
- 	select DMA_GLOBAL_POOL
- 	select ERRATA_ANDES
- 	select ERRATA_ANDES_CMO
+ #include <linux/memory.h>
+ #include <linux/module.h>
++#include <linux/of.h>
+ #include <linux/soc/andes/cache.h>
+ 
+ #include <asm/alternative.h>
+@@ -20,13 +21,11 @@
+ #include <asm/vendorid_list.h>
+ #include <asm/vendor_extensions.h>
+ 
+-#define ANDES_AX45MP_MARCHID		0x8000000000008a45UL
+-#define ANDES_AX45MP_MIMPID		0x500UL
+ #define ANDES_SBI_EXT_ANDES		0x0900031E
+ 
+ #define ANDES_SBI_EXT_IOCP_SW_WORKAROUND	1
+ 
+-static long ax45mp_iocp_sw_workaround(void)
++static long r9a07g043f_iocp_sw_workaround(void)
+ {
+ 	struct sbiret ret;
+ 
+@@ -40,6 +39,11 @@ static long ax45mp_iocp_sw_workaround(void)
+ 	return ret.error ? 0 : ret.value;
+ }
+ 
++static bool soc_is_r9a07g043f(void)
++{
++	return of_machine_is_compatible("renesas,r9a07g043");
++}
++
+ struct errata_info_t {
+ 	char name[32];
+ 	bool (*check_func)(unsigned long arch_id, unsigned long impid);
+@@ -57,8 +61,8 @@ static bool errata_cache_check_func(unsigned long arch_id, unsigned long impid)
+ 
+ 	done = true;
+ 
+-	if (arch_id == ANDES_AX45MP_MARCHID && impid == ANDES_AX45MP_MIMPID) {
+-		if (!ax45mp_iocp_sw_workaround())
++	if (soc_is_r9a07g043f()) {
++		if (!r9a07g043f_iocp_sw_workaround())
+ 			return false;
+ 	} else if (riscv_isa_extension_available(NULL, ZICBOM)) {
+ 		return false;
 -- 
 2.34.1
 
