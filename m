@@ -1,96 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894415;
-	b=eESdpwUiqu7Y3vuLn3lY+MvwXRSUu4to5I0yg4HX0BL4j7bkEk/KO/PFB1NZsSHyroQg
-	 dyTX9hvnrOwUtGaJOXSZNaGhsHWR6Hefv6LbOZjojKuujQbsnKGJnArWIcUmPl86a3OwM
-	 UTqZuaA+fNyCGrVlcJwUd2cs8zUquKwQQTv/L5/MkVWJovMH8CL3Ld21KMuPJO5jYnRDW
-	 BfB8StCVxfVCTR1JB9ne7GzSnKOZhRlgQR2XmcvQEilUxjLZkyU8h4r3ombB1LABX/9gw
-	 91jN4HswsYc9pqIqPVK9OAaiNkKOWZq7PGehmfuRxjBn2j0TdW4//FjNnCnMaH1B73g==
+	t=1796894553;
+	b=5PbHEC/aBaXfuYEHq7DwKxdVqjO2vwbDcmmoOuKwNNy4VRDDhu1ui+H/mBOTxTkV9++e
+	 lCcwJLA7CL7F7pP/ci1fCZ4beRCxr1+ZTZscZRCx6XS3HVi+l4I5qH1g/p9inbvJWDSC+
+	 zBHdJHsxNM9F3whTj0FOmG4bOuWqqHbBJUTd/vRua3pN06kcnLxBczMhaS5ats+tVIKsa
+	 ugPRxWVTE4bl3hlCh6etO1XdA/wberLmx4T7nLPyftYG6Y5EebKes0WVa1fq3Nsdy/25r
+	 6DjpvAZHiSP79Zw1jcq9hxljd0gddFP+3z1SMHVfqa4gmPzsYFHS3aX3fRrUgoLi3PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894415;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=f/62hoKqzP2jl01REr4dPwS0vqxMOfJW8yvMw0upUIA=;
-	b=mf+7bx1IQPzNY0RUv2BEueMqrqR6EfVC5t+g5Vt5RSr4xksaei0ocGLP3EhnHfqTTofi
-	 RPwPxgjLmRjNx3j2NDqEV07jzFyGvtpD0Jprjex7vee88P11ndLxQU0qznVVJ26iz/rgv
-	 L+Wa9L3hSPQovVkyMgaC3mvxF+u/USSF1ugbD+LQtbFzdwDGI6ogSIzn56wq9CuMRC0NZ
-	 tBFQL/3U28mVI+nG8kmUhL0F29JRcHCFtx8/YTf9ug1UXbWJ6DIY9lm3fWM/H2hZD9v/X
-	 AxCeMqbvtCGr6cpgVGVctWDq+TtPk/Qygiy7HqZNTTtqF9doVFkDlIGoqSUK6HRq1ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894553;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=+7dm0uJlPCjYpGGvsnFU8SdPUE5MaewLR5pEtDy+dro=;
+	b=HV5W/v9XuU9cZozT4ZqCSd/z4/+4VpYPwJhzf9tO4Z6QOInFmz8cN2mf6+WPEm1Krm/g
+	 rYLOpO6pE+85xoCriuzCNh7aSYfSGXjx03iUy7L5e2SVdC13axoEn+5wIxZdN0CD6wBRx
+	 eYNFYUf/iFKNJotR1gO53QUp9MePh+1IEkoHQpjDFN/GQ4KbpqorBekOWMxBGz1v9EN/3
+	 mlETPdfZ+qvDH5jTVYUlgsmCBimC827pNs16Xb14ob74b2efwmgj7Eim5aVFZIUYUFog7
+	 bU8GVK906IziSxOeipI5dOBixMm2ClIGIhPR4bk89Ndta6LmSV293LucnJzsqcOd9uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGnhq2Nw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81B01606A323;
-	Thu, 10 Dec 2026 09:20:15 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=KyBx39Io;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9BE6F606A323;
+	Thu, 10 Dec 2026 09:22:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BE6F606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGnhq2Nw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99A0D1F0092B;
-	Thu, 10 Dec 2026 09:20:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796894415;
-	bh=f/62hoKqzP2jl01REr4dPwS0vqxMOfJW8yvMw0upUIA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FGnhq2NwDOJayd0twTf8dIsjR4T8uVVd2Qu7KAhsXWuAJKxDhQDu4fqrnT0lp84Rf
-	 00inP6m7bYFyY+2V0D1Uedhg4EaleNya9x1pbySVkqWopqk/0ZGyLUHJJ73FtaOYrJ
-	 cHW3kk3bl32Nw8DrUCicl4XVYJaU76UaUY4b11Wn5/xwXoB+IrDgmuydv6/fQOkLeZ
-	 nZ7tixn71leUzCaJwBuainoHJVLWtCBpDEtYZv+mhG62brNPoJffmj6rXf7Lpw5Sxx
-	 Yh2NChTvLfh3Nbzo9sB4VGzUpXflhirwstK4My6CIyTl2NddXttYeFJD2FebwnTfFm
-	 z3aSvU2xdNGgg==
-Date: Thu, 10 Dec 2026 09:20:01 +0000
-From: Lee Jones <lee@kernel.org>
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: Sumit Semwal <sumit.semwal@linaro.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>, linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org,
-	linux-kernel@vger.kernel.org,
-	=?iso-8859-1?Q?Cl=E9ment?= Le Goffic <clement.legoffic@foss.st.com>,
-	Niklas =?iso-8859-1?Q?S=F6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
-	Akash Asthana <akashast@codeaurora.org>,
-	Alain Volmat <alain.volmat@foss.st.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Antti Laakso <antti.laakso@linux.intel.com>,
-	Asmaa Mnebhi <asmaa@nvidia.com>,
-	Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>,
-	Carlos Munoz <carlos@kenati.com>, Carlos Song <carlos.song@nxp.com>,
-	Cedric Madianga <cedric.madianga@gmail.com>,
-	Dong Aisheng <aisheng.dong@nxp.com>,
-	Elie Morisse <syniurge@gmail.com>,
-	Enrico Zanda <e.zanda1@gmail.com>,
-	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>,
-	Gao Pan <pandy.gao@nxp.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Hans de Goede <hansg@kernel.org>, imx@lists.linux.dev,
-	Israel Cepeda <israel.a.cepeda.lopez@intel.com>,
-	Johan Hovold <johan@kernel.org>,
-	Khalil Blaiech <kblaiech@nvidia.com>,
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-	linux-i2c@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
-	Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
-	Piyush Malgujar <pmalgujar@marvell.com>,
-	Robert Richter <rric@kernel.org>,
-	Roja Rani Yarubandi <rojay@codeaurora.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Shyam Sundar S K <shyam-sundar.s-k@amd.com>,
-	Siemens Networks <michael.lawnick.ext@nsn.com>,
-	Suneel Garapati <sgarapati@marvell.com>,
-	Vadim Pasternak <vadimp@mellanox.com>,
-	Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>
-Subject: Re: [PATCH v2 0/9] i2c: Fix 9 critical and high bugs across I2C bus
- drivers
-Message-ID: <20261210092001.GY12361@kernel.org>
-References: <20261208163248.1658285-1-lee@kernel.org>
- <axniCDnkOnPp2RCj@zenone.zhora.eu>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=KyBx39Io
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1214816F8;
+	Thu, 10 Dec 2026 01:22:29 -0800 (PST)
+Received: from [10.57.18.105] (unknown [10.57.18.105])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E5D9D3F86F;
+	Thu, 10 Dec 2026 01:22:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796894551; bh=4L7XFu4h8UWNhpNTsnOGWIIStSEQTIPVSTD6NlFULJ4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=KyBx39IoUHGbyBJ41FxtZb3ifPf73LFuNURujM8GCPl2v3roTvC21pJHnPz96ZWMu
+	 quWLtLqf9lNpslKZtNXR1Qy3AC6j0PA3fZYxVNOdN48L+druwD6RWUvaVUMrpR6CL5
+	 C4Nj+BKupthomcp9/o5ku3Y56WTHSYxLBe7IcdQM=
+Message-ID: <73b992f0-dac4-4d43-a939-d9ffa4b1372b@arm.com>
+Date: Thu, 10 Dec 2026 09:23:03 +0000
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -100,25 +53,80 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axniCDnkOnPp2RCj@zenone.zhora.eu>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] thermal/drivers/rcar_thermal: fail probe when no
+ sensors are probed
+To: Wang Haoran <haoranwangsec@gmail.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ =?UTF-8?Q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+ Magnus Damm <magnus.damm@gmail.com>, linux-renesas-soc@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <179663162752.24100.13035726939700918674@gmail.com>
+Content-Language: en-US
+From: Lukasz Luba <lukasz.luba@arm.com>
+In-Reply-To: <179663162752.24100.13035726939700918674@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026, Andi Shyti wrote:
+Hi Wang,
 
-> Hi Lee,
+On 12/7/26 08:20, Wang Haoran wrote:
+> rcar_thermal_probe() returns success even when no sensor was probed,
+> leaving common->head empty. suspend and resume then call
+> list_first_entry() on the empty list, which returns a wild pointer into
+> struct rcar_thermal_common rather than NULL and crashes on every
+> suspend/resume cycle for a malformed DT node with no MEM resource.
 > 
-> meanwhile...
+> Fail probe with -ENODEV when common->head is empty, and count the
+> sensors with list_count_nodes() instead of the loop variable.
 > 
-> > Lee Jones (9):
-> >   i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in
-> >     lpi2c_imx_dma_xfer()
-> >   i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
+> This was found by static analysis and is compile-tested only.
 > 
-> ... I pushed these first two patches to i2c/i2c-fixes while we
-> sort out the reviews elsewhere.
+> Fixes: 1969d9dc2079e ("thermal: rcar_thermal: add r8a77995 support")
+> Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
+> ---
+> v1: https://lore.kernel.org/r/20261026115018.3227372-1-lixicaicai@gmail.com
+> v2: completely rework the fix per Niklas Söderlund's review: fail probe
+> with -ENODEV when no sensors are probed instead of guarding
+> suspend/resume.
+> v3: check common->head with list_empty() and count the sensors with
+> list_count_nodes() instead of the loop variable.
+> 
+>   drivers/thermal/renesas/rcar_thermal.c | 8 +++++++-
+>   1 file changed, 7 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
+> index af6d09a75bb6..d0695325703f 100644
+> --- a/drivers/thermal/renesas/rcar_thermal.c
+> +++ b/drivers/thermal/renesas/rcar_thermal.c
+> @@ -517,7 +517,13 @@ static int rcar_thermal_probe(struct platform_device *pdev)
 
-Thank you Andi.
+I would put this list_empty() check before this
+write function. There is no point to poke
+those registers in such case and should also be avoided
+when there are no sensors.
 
--- 
-Lee Jones
+For chip->irq_per_ch, enr_bits is set in the IRQ loop, so
+would enter that if condition.
+In the goto error_unregister calling rcar_thermal_remove()
+we won't clean that register bits, since the list is empty.
+
+
+>   	if (common->base && enr_bits)
+>   		rcar_thermal_common_write(common, ENR, enr_bits);
+> 
+> -	dev_info(dev, "%d sensor probed\n", i);
+> +	if (list_empty(&common->head)) {
+> +		dev_err(dev, "no thermal sensor probed\n");
+> +		ret = -ENODEV;
+> +		goto error_unregister;
+> +	}
+> +
+> +	dev_info(dev, "%zu sensor probed\n", list_count_nodes(&common->head));
+
+The rest is fine in this code. Just call it earlier.
+
+Regards,
+Lukasz
