@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909799;
-	b=MiYwnk88ocOwSzq39H/V48mpoaAaKctgt9dRv5aRC1GbfEBMkHgTLVj3Eab0AuqKVWtl
-	 +mcw6D32dKnjQj5YdVMW3AGZC0wyE/kn3HOoHNQTFIJmMMll70kq+pSCZa4sbuaT9B/6q
-	 peK8aMlLH0znadsaK7TQQsEtz1lryDblmuUMBMhYDKxwqiEezHq9S7Th6eZYHh/qBxEgc
-	 8qxIJlPnz4FNa+agePwejGoUgtkjMgS7aZ+3sm/RupijmdpzORYZ90AVuXCu6R3t2PTTx
-	 TZHUPwH9LQQgEhZZxoHhX674rGKGsHIgE0MX/8DBdFAe3IXnNTkMTv8M3pqWMDXxw+A==
+	t=1796911359;
+	b=nowx2FC58bXoigsd6z19LXqn4FDl+DoErcCBKqIkFNEzQC1GQ9FmiuolG1rJyu7lFd2o
+	 0Kp62oE6DKTxTUCp5kAnWPkH2y8lUrypJaBd7g7cjln4kXdy09YnWiBEU3EJWjN0IQ0NX
+	 dzqweDwNGIvpfej8r/drMp1j54bDDs9FAVddZlBpwcZLax99s9cOM30zRVT3nT4KwxKbd
+	 yiOT5ei9Oi55EVJxTQDWZZEN/Pudekycta1CfGcPmviveiU3Fz23+zptpqzkoUp3aPVnq
+	 6kP4R3yQnQeFFED3R/Duk3KtFbpruH0OO8d4RGw3NWuyaQY5jTTIIzqeAsvBevePZhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909799;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=sNwqYHBnYC6rdBmgUJGgdDNGJXeTtJZ6C9116LmjSyM=;
-	b=NRsyp+8gRdbx1dSucELhakxs5yUNgV2tneK4vWiVzY4XrI1SUXFErsQGJtqCL+AeJuIR
-	 GbE11CkyZEZqcCZshAgTq1Elo5uEvmVXj51Ln16Xu0WEFwLB9sG/cyWjWgQygakevdBiS
-	 DM1oOqTZnOvE7kfEJNaC/frwTqvy83GZGm3Ai4aqpV0HCldkVkY97ScYxDmSTLgawTEY6
-	 PKYYAluMXh8FNI01yt+qzU7SN3gUhMn+B2xJtIuCuqC6tWj2Q3ZCEskL0jtHaq1bfqIwN
-	 N07Tmos6XVZIFpXSJ4IBrFHyWzoMA0J3TS+HvSsDD+NOskSnpqQvphO6FeKoTTufwEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911359;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=cn2AKSHNIb2VECaTDnxfWp+KVoM4XmokVvQ56GeIbj8=;
+	b=DCb+yT97Mms9WwnYSPF5xXqiC//7X0h+pMWkvC3RZBpedgvtW7nHy02gXSYAel93jjdo
+	 B0sySItsqEwDB0tfvbAUgT706jwqBNLMSaYLRYNIh0v7gXBaohJIswCMyFAALMV1k4wfw
+	 zCSBt8Hapk9EoldXnxVA0c5c1AL0Pps/UajCNdLJRMESHJLjyK949DKUkXy6Obpjkvhw1
+	 gYTZASvw8ZHQkh2cYQrAGfv2xM0xZQGTy6/RWcuj4qnpLbRqpISR05brCCBEOnsVgIu1g
+	 IsP1maV3SgVUw/nXmLn49BPn3brs5Os3oZOt1BVZx9fgFEH4+OuJH8ZbQ37Bu94NU6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=meRLD3h7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CStF3OYD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FACC606A31D;
-	Thu, 10 Dec 2026 13:36:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 216FB606A32E
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 14:02:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=meRLD3h7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF2FF1F0092B;
-	Thu, 10 Dec 2026 13:36:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CStF3OYD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46691F00A1E
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 14:02:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796909799;
-	bh=sNwqYHBnYC6rdBmgUJGgdDNGJXeTtJZ6C9116LmjSyM=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=meRLD3h7vfAl+7ooBqGQcGf0t8UQCrT4/SGTjT0b42HnE3Gl9KcIlSBxbP4Isg/2+
-	 lSP7KiwX8EEvPMPuN3strZVAPFDfpIKZGShNBcjWG9UUe9Io9+sEd5d70GEU1cexF4
-	 AssPnjd9TidewuUJeqUWIVQFVrnIBiOx+NxNXTmIuyZsVuPx7KMbBg0+lQdagZJNU/
-	 zc1zZuxb6a2CPkSNUIwYENfbYMeT8I2HZ9xXQkBYnX73KIFqgpXq1V5kOGnCTsNqaL
-	 NWLF+lmt8rWXYX3ofJb+4koZGuy6iX0xGWDd1XcMtNfB50tJrODRrjyY4RHsGCWSvf
-	 8mMKJA3nNEWLA==
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: lpieralisi@kernel.org, kwilczynski@kernel.org, robh@kernel.org, 
- bhelgaas@google.com, p.zabel@pengutronix.de, 
- Claudiu Beznea <claudiu.beznea@kernel.org>
-Cc: claudiu.beznea@tuxon.dev, linux-pci@vger.kernel.org, 
- linux-renesas-soc@vger.kernel.org, 
- Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-In-Reply-To: <20261208201605.4099948-1-claudiu.beznea@kernel.org>
-References: <20261208201605.4099948-1-claudiu.beznea@kernel.org>
-Subject: Re: (subset) [PATCH v2 0/7] PCI: rzg3s-host: Fixes
-Message-Id: <179690979530.798630.1173037558076317883.b4-ty@b4>
-Date: Thu, 10 Dec 2026 19:06:35 +0530
+	s=k20260515; t=1796911358;
+	bh=cn2AKSHNIb2VECaTDnxfWp+KVoM4XmokVvQ56GeIbj8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=CStF3OYDAitKqoE9TsspWLsFkFCNcGnXWyZyRgCgPB5Mblo3+lc8E9bdF21XST2Xo
+	 +HCzDJuL+fuWGlbm1XXCoCiAUpgrkSu5g6BA4a8ojd/YzjK6vfSLrc2BydWM8a6UD9
+	 D4nCWFV9SUTD/xG/6P2p8zFcJTcDTH8Uf16Ca+4gt9BaZ2N0RRCcKn1tGbEYw5uEQG
+	 ouMA83seG8FbvyNWMaGgyjg1vgyA2xzWzibvIgh++1J8g6zYEKdSdZbBrWIltiGgtc
+	 MDLFfOYdRM02B0bHzMlWoHZCeytWXk6J7Y7HOKDc5VOTdSnytVOwKDwn8LnVFGQx/k
+	 EcAUZDmg6tmrA==
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c39d7480d3so1796968e87.2
+        for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 06:02:38 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH71S1uGw4j+Sje7PlaUDI3OKHbob+gdWm2W4uSntMgxmOuQ3mOqhMGioLkv08pdzmS8rAdY+V+1bDFTfHE3WLWUA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0RZSl0IG6kvoTY1YvBNLarl38EKsih8kKgU1784Et//C6vpIu
+	wRkUC4oEB1vPMye3H6zjOEk6WWuFn8h2di47r2DfFtRcyTn2xumQznRaCUsTgU+H6EKugcFg7tP
+	f4TrnQE++84IHPWbOyFZNW3eSmt5dPio=
+X-Received: by 2002:a05:6512:3a8b:b0:5c3:a2dc:172f with SMTP id
+ 2adb3069b0e04-5c3b4b2c94bmr1521458e87.14.1796911357681; Thu, 10 Dec 2026
+ 06:02:37 -0800 (PST)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -61,40 +59,43 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.16.0
+References: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-0-2e76b87209bb@renesas.com> <20261026-divo-ssgrlpcsrc-2966-i3c-v2-6-2e76b87209bb@renesas.com>
+In-Reply-To: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-6-2e76b87209bb@renesas.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 15:02:24 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkKUitToh5x2aiWL=JHZVfdHDJ10XzDDw0bVKd=acER+w@mail.gmail.com>
+X-Gm-Features: Aa3M54rd61j3slgSDC6dTSS9j9rlG3x1ZREnrrt0YlR02dYGz9Az0XaepC6fni0
+Message-ID: <CAD++jLkKUitToh5x2aiWL=JHZVfdHDJ10XzDDw0bVKd=acER+w@mail.gmail.com>
+Subject: Re: [PATCH v2 6/7] pinctrl: renesas: rzg2l: Add RZ/G3L support for
+ selecting I3C power source
+To: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
+	Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li <Frank.Li@nxp.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-i3c@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Mon, Oct 26, 2026 at 12:36=E2=80=AFPM Diogo Ivo <diogo.ivo.sx@renesas.co=
+m> wrote:
 
-On Tue, 08 Dec 2026 22:15:58 +0200, Claudiu Beznea wrote:
-> This series adds fixes for the Renesas rzg3s-host PCIe controller driver,
-> identified while working on support for handling link up/down events [1].
-> 
-> The patches were previously part of [1]. Following the discussion there,
-> they were split out into this series.
-> 
-> This series also includes Ovidiu's patch, as suggested by him, since it
-> is needed for our testing.
-> 
-> [...]
+> The Renesas RZ/G3L I3C pins can be powered at either 1.8V or 1.2V.  The
+> pin controller provides a register to select between these two options.
+> On RZ/G3L the I3C signals are multiplexed on the P2 port pins.  Update
+> the Renesas RZ/G2L pin controller driver to allow selecting the I3C
+> power source on RZ/G3L SoC.
+>
+> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
 
-Applied, thanks!
+I suppose Geert will merge this?
 
-[1/7] PCI: rzg3s-host: Track the controller suspend state
-      commit: f1222ec3acffd92697887dd363064dc78ff6ecbd
-[2/7] PCI: rzg3s-host: Follow hardware manual clock/reset initialization order
-      commit: ae9e14def5e08329720ffe7cda997d4ac9483dfc
-[3/7] PCI: rzg3s-host: Fix runtime PM handling in the NOIRQ suspend/resume phase
-      commit: 34bc98e4e93e2620d26b019009ffcb3ae745c9ce
-[4/7] PCI: rzg3s-host: Create the INTx IRQ domain before setting the chained handlers
-      commit: 96bf17efc5402ce4b41305ead406102b19ed81be
-[5/7] PCI: rzg3s-host: Initialize the IRQ domains after the IRQs are masked
-      commit: 22aa841729a95bd7b44e27e8dcad9daa27d459d1
-[6/7] PCI: rzg3s-host: Drop read-modify-write approach for the R/W1C registers
-      commit: 77c9418e785ca61ffe49907b3daed72196194cb8
+Or does it need to absolutely go in with the rest of the series?
 
-Best regards,
--- 
-மணிவண்ணன் சதாசிவம்
-
-
+Yours,
+Linus Walleij
