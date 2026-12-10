@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896902;
-	b=v9YYgxRbCnBATq/vpfI1SHwq9dWA4rrJBrZA6n5SZl/JXdGcYJGbbjsSJPnwfbBT0WWB
-	 8bvAKLtWD4KAFqLbewlzcjlDkE0zRXMmn5ulN6r3jkk/ZmPfonrLv6nrmCBuYNPmvQFer
-	 yqxqKukr3DtMk+HqviKXirRg3WOLrusWZ8os7/iaAjlaBfBGA0HXC2D4M9MBp6iliQqid
-	 pMEK17miekYu6j9ybvNuoZIqWXsh6JC9Texhb2hJacGc7NJHQmdP+b3PcyCSHINzRHSfX
-	 +OrohJUlo1il4SoOUO0oTzV+aKrT8fU+5w+RyEUzJPGxWQOyiRziRSkCBhGDb3tHV2g==
+	t=1796896907;
+	b=eBc7wzn8kx4ObGOTnKBgBGg0QvnU70fm5Cjo6TbbKM5CkoH0WWRE/N+T88L/fqfkkFfI
+	 OXURCl0aF4G9Utt6nMs5WKH+pgliawtPW16l24T87Jd0GnAoE30Tf3f5MdSMXTQZ6Kmt9
+	 b/9MqAcaXwl7XUDzRV1UCed/EuEy7t/+gEX6kificMrddkqxgbisbUtyiIMqKEmam3q+Q
+	 yAKJ4xEw3dM6KrzuYPUmhBPDzF26GpVcQFXJfqoyTKDi+4KRjXJcD4oNj6mT7MPzoyoLh
+	 XT26/xrYPu+Zg3YsjE2C7bFanVLEYT5SbhXjEhcGA2Dpta1pdI4czAEdXGyxP8pchvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896902;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896907;
 	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
-	bh=4th7bOFn0G112FeRQz2gu2i2vCKzB3c721iGqJkxkHs=;
-	b=alblGj8xzkIHVMy5n+ZUUNPig+lvjD6XlM9wHJ5x+Dz24+JjdnT9/xrBJa1ihXRkRBEa
-	 +fNao3XwOPs4qQBXXyl1fa4BfpR4i+eYFcNmQMINQm6Xn4OEh/zWEGlhRK5PSknv53Ntu
-	 285wAd+CF9OJOosfBNH12mI6+hvliZLgweAeozSL/GDqe2+4mKjOerB1K1W1mrV3bIVH3
-	 Tv8GxJgUcV+oZO9PWMMFj+09FV9vxXFkdfyKkefTDI4zXVCoIkOTi5/lu0LyxgNfSn3lW
-	 194TK0/kd/0VNAfsOc+oEGvltikfch5Ux/jBo9OoS7gmbTMfZKFYwc/hxQHgpscjlqQ==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
+	bh=9HIYR/um/E1S6qqIMU96CI1xCHDwsvZX/qUV8v9U+Vs=;
+	b=rdWPgVQhwOlRD/Mlv64gbLac33iFX9onANZETywt7ffdqBYgVXmtH27Mv3IvwZjbMIzm
+	 Y+A0fS87qXHxS9xBIoThlTYGVcCcjzFz5F+uldOY5J20MCIRlSf5CXSKLXjQFPuOF9Ue+
+	 YDeuaJWxOFJBFoeeI1nQUuSADTzcDQoys6552u0TCAEPwolkhSRgtBgPczxB/j482UwV2
+	 BDonR0FyZBb9yfpkca7ADS41L0mv8SKNHWs9i5lOwhhQHlEu7fLKNeaa3/b8MqjWYkLVH
+	 YR+eLwqKH4+z1UfEILYr2ag+aZmr9Cl2x9Jq5rjlQyMPttksBoau8sXXL3rwnDxjmjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=andestech.com;
 	spf=pass smtp.mailfrom=andestech.com;
@@ -26,20 +26,20 @@ Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DAC0606A329
-	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 10:01:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DAC0606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E0F9606A31D
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 10:01:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E0F9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
 Received: from mail.andestech.com (atcpcs55.andestech.com [10.0.1.155])
-	by Atcsqr.andestech.com with ESMTPS id 6BAA0ep3065764
+	by Atcsqr.andestech.com with ESMTPS id 6BAA0fZC065770
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 10 Dec 2026 18:00:40 +0800 (+08)
+	Thu, 10 Dec 2026 18:00:41 +0800 (+08)
 	(envelope-from randolph@andestech.com)
 Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs55.andestech.com
  (10.0.1.155) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Thu, 10 Dec
- 2026 18:00:40 +0800
+ 2026 18:00:41 +0800
 Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
  (10.0.1.134) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Thu, 10 Dec
@@ -61,9 +61,9 @@ CC: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
         <linux-renesas-soc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
         Mina Hui-Min Chou <minachou@andestech.com>,
         Randolph Lin <randolph@andestech.com>
-Subject: [PATCH v3 06/16] cache: ax45mp_cache: rename ax45mp_cache.c to andes_llcache.c
-Date: Thu, 10 Dec 2026 17:59:58 +0800
-Message-ID: <20261210100008.3628967-7-randolph@andestech.com>
+Subject: [PATCH v3 12/16] MAINTAINERS: Add maintainer for Andes cache driver
+Date: Thu, 10 Dec 2026 18:00:04 +0800
+Message-ID: <20261210100008.3628967-13-randolph@andestech.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210100008.3628967-1-randolph@andestech.com>
 References: <20261210100008.3628967-1-randolph@andestech.com>
@@ -76,49 +76,47 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
  ATCPCS34.andestech.com (10.0.1.134)
 X-DKIM-Results: atcpcs55.andestech.com; dkim=none;
 X-DNSRBL: 
 X-SPAM-SOURCE-CHECK: pass
-X-MAIL:Atcsqr.andestech.com 6BAA0ep3065764
+X-MAIL:Atcsqr.andestech.com 6BAA0fZC065770
 
 From: Mina Hui-Min Chou <minachou@andestech.com>
 
-The driver also handles the L2 cache controller of other Andes cores,
-such as the A27L2, which has the same programming interface and can use
-andestech,ax45mp-cache as its fallback compatible. Rename the file to
-match the generic Andes naming of the driver. The compatible stays as it
-is, as it is part of the devicetree ABI.
-
-No functional change.
+Add an entry for the Andes cache driver and its binding.
 
 Signed-off-by: Mina Hui-Min Chou <minachou@andestech.com>
+[randolph@andestech.com: add the linux-riscv list and cache.h]
+Co-developed-by: Randolph Lin <randolph@andestech.com>
 Signed-off-by: Randolph Lin <randolph@andestech.com>
 ---
- drivers/cache/Makefile                            | 2 +-
- drivers/cache/{ax45mp_cache.c => andes_llcache.c} | 0
- 2 files changed, 1 insertion(+), 1 deletion(-)
- rename drivers/cache/{ax45mp_cache.c => andes_llcache.c} (100%)
+ MAINTAINERS | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/cache/Makefile b/drivers/cache/Makefile
-index 290aa238b2e2..7c342111ea51 100644
---- a/drivers/cache/Makefile
-+++ b/drivers/cache/Makefile
-@@ -1,6 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb82fa2..3a189d883a01 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -2053,6 +2053,15 @@ S:	Supported
+ F:	Documentation/devicetree/bindings/watchdog/andestech,ae350-wdt.yaml
+ F:	drivers/watchdog/atcwdt200_wdt.c
  
--obj-$(CONFIG_ANDES_LLCACHE)		+= ax45mp_cache.o
-+obj-$(CONFIG_ANDES_LLCACHE)		+= andes_llcache.o
- obj-$(CONFIG_SIFIVE_CCACHE)		+= sifive_ccache.o
- obj-$(CONFIG_STARFIVE_STARLINK_CACHE)	+= starfive_starlink_cache.o
- 
-diff --git a/drivers/cache/ax45mp_cache.c b/drivers/cache/andes_llcache.c
-similarity index 100%
-rename from drivers/cache/ax45mp_cache.c
-rename to drivers/cache/andes_llcache.c
++ANDES CACHE DRIVER
++M:	Mina Hui-Min Chou <minachou@andestech.com>
++L:	linux-riscv@lists.infradead.org
++S:	Supported
++F:	Documentation/devicetree/bindings/cache/andestech,ax45mp-cache.yaml
++F:	drivers/cache/andes_llcache.c
++F:	include/linux/soc/andes/cache.h
++F:	include/linux/soc/andes/csr.h
++
+ ANDROID DRIVERS
+ M:	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+ M:	Arve Hjønnevåg <arve@android.com>
 -- 
 2.34.1
 
