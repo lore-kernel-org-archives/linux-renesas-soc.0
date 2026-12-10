@@ -1,102 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796897155;
-	b=EGD83PlNY+8HZj6BVpybe49ZPCyEE2S2tqkpxs1PIlt8VK0DjvHHXfF+wCVOsMVmGcij
-	 WZKmzpQ8hhYk1P1keRnKBX4rzhFda5rDkFt/dCYv7X6poMBj0WmVpQuvBsykIdRxHqEcB
-	 LOsZBOhf5fTSx9sm1Edg5U2HPTuztEJFesjB1xO99iIRizEVP1c8gpqKnVHV7LsM/1teZ
-	 gkwBZA62AZJeVCgMXtXFzNNy47vU47+X+NUHtoJW54N20EoQ17MF0ItVL6vPGms/hw5cX
-	 xJFCzKqfv368r3rLq8wd9VOVUO3YefK96nPyzoizLRKLXWTvb2mxVq/IVzyAL/LK8bQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897155;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SeYN0SDVSRojonJZCH/1HQJTB28T8DlGpzoewiS4A0c=;
-	b=a93PUy8dVucg2uTIfHbAt35cz/YaxvCIaO5lj8gYHLax3kTKkDYDqbCMJOfxSox34PdG
-	 cZ++PKjgqiEe4EiAHDnUR2iazu2JfSD15F2Cbvp4kYJjXfgWMG466G+dZB065hHYvWwED
-	 E3IxWJ2mp12N87F+idZcE+IritZQGyaIK86H+E0QFnengoHujtsynXn7lzqd7H2Pt9V7N
-	 X75uJBlzgPYy+iOe7DIZE5nGp5xdSblHZBgnz03und+qmOPyadJzE+U52+bj+2nrilfxu
-	 1ebxXt8wKgn5yxBRqDDAcwQVLjd4KOPqqxYsVfPfhRdyCZxnd5re81bxnigSAO4VUUw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G7QIOw9t;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0349606A6A9
-	for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 10:05:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0349606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796898546;
+	b=27eXBFDFQwaAxo3hM4++e7OtS1Iof0+Tv/zCnXt+a/+/SeRJ29j3x2xotaH1RZ6yA+dB
+	 a2pIMtQB+9zpsJBB6MSHOqvNVMWXyH2nH8gThR2+YP5q3bG5PDXhIW/ZWC8gOt+4315kn
+	 sFjdZq52e9QUki0vU8H4n8LR8K5mwsUr24IEUtNnXhL/WwKUOzWYR4e8AlohZCrsOiFof
+	 p8afrUTOtAgALkgjtdYh00Z+zMgIz3tzds4Na/C+lD+x02+5Cw9C7YWUkojrRnzR84eDi
+	 hZXfk4NnNYTIWOPI37H32m0fochPwY8qDX9nqxz/o+gosyePm/13aCaFdI/jNIB0KmA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898546;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=UcUhbVqWH9K49qyogE7Ti0h3Ng90HcVkm48PpRFhdXA=;
+	b=w/X++Sj8lfA8uOVCbPbquvhycGjkID7ah5kljfZrx2RXWDeXGXwfolAImxW9Jz/DPZ3H
+	 5sT5YNPz39z17ChyqX3aFTLRUwsXemdWKj+liX29UX+WiAXTdtn7+88PliDva3PmiW+7O
+	 DammCVnRjR4fR0KiLK5qrPnY/uPkDb8herQD0PcCBlW013sAbqRAXjIwNMTnh3Y8Yeb86
+	 tPa++K1bVMM9JIMcj5RKzoZ3qxwI3sljD5LxVUp3q/b7Z2aPIknw6PKQdE3Zj65Dihoqw
+	 gPivIiZGFZjE4iM37gNdxsHb9hhLKlTYNA9Vq/XAeFt6z55Gd3cbmg08VVubeA3LmCw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=d+BI9nhu;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4270C606A325;
+	Thu, 10 Dec 2026 10:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4270C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G7QIOw9t
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a357b1c649so1203044f8f.3
-        for <linux-renesas-soc@vger.kernel.org>; Thu, 10 Dec 2026 02:05:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796897153; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gPwCF0j8ZsIyOe+9h0LY7bkEukoLoqeLpfWQnczJoI7EaHexZvdp7EsG6N9/iDS6yy
-         Cx4XxSYRJQqOKFC4vkAk8ZZ2+PHEN5WgsWzlCZ+5H+W8CZ+uflVTXNxFO0nQSiLqGjE6
-         HLuiY6u3q39Yh6l3kEJgPfVQoqlwZvnieJ4zu1QfAGz6AwMZq8w5YfNpg+H/IejOUqxY
-         CwUt920O7PRJI60yMFB41bNAbSKkS/Qagkn2qUVQmt7mZQCx3fFm8PxLVOwYUQT3frmM
-         +8kV2pG8bqZohbzK86nieBEL4xBFk0Wno7doD/HWSIKv+etWhdoodCgmESbn3lQeiVJS
-         Xctw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SeYN0SDVSRojonJZCH/1HQJTB28T8DlGpzoewiS4A0c=;
-        fh=lMRwREKh9M7IPRWPogpyTEJm6fd5W4Oy53c4Lzoj35U=;
-        b=eihDKDIrp/U0jZKdcpsUxAB4l1eyuyMjsyZKSLNmxcm+6WRP00NRlAvhKfp1Rdz6Sr
-         qyOPE2bHpbAf9B+CGBfytqHQLbjOJsz9ADBBCpJkGXfVkosufEfukUnO7eXv2v1eQjoi
-         zYWYHSoB2MaJ2O/FZWXQ6V65cz7NKv5oryH6uzlmXh1LIRIEmGjHp90Mry09nDxclfye
-         Fzi6q/D+34dAoLcYzdK067UlEyMCkLcDrSILIfJyNCSjdfYiop9zFNZvN9DsDR0pQICM
-         yw4d9ORZBj96gOlCrcx4Zzz5g08h44pZbhzFwYLBMqzN9mpQhf13cim/gl7U8Z3p5hCp
-         W87A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796897153; x=1797501953; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SeYN0SDVSRojonJZCH/1HQJTB28T8DlGpzoewiS4A0c=;
-        b=G7QIOw9tALmKNMuKJHxt9OQ3b+GOdkH52ASHHF0m9iEmq+hXzfWkj1gdY68ImukpqU
-         da7TA9/h5TARa5tAv/gzVhDxbhN0cS4icn8kq1KIPZ6CUxy9OKHshNl33LIsov7ERNr7
-         aJwm+2uu0BU3dtaXvMTGzV7JDU/Afdkc6VigNRtKpksqyVqUm8i7o3nfKCj1BvZjL41w
-         sB+zh6MdlUb8lhnxAQ4rCO6b/RnlSrpGHJBVKCwd/9SGK3ZZkiJEWQ7zWDap1q5NpXRr
-         B4j1DGkL8cMI7b68fNab6oCO+wHTOtvfyekHxC4x9X1sxtvNGSSVhFM05TzrgForAZ5z
-         4d4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796897153; x=1797501953;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SeYN0SDVSRojonJZCH/1HQJTB28T8DlGpzoewiS4A0c=;
-        b=ZNKaLE9wk0wxxy7dYncy618UUCKGbuJ34DMuQWuN8k2/xqY0XmAjmO5vgko2feyco8
-         8AknfEetUD0Y/e41bBeOIvsOWaoY6oKai2t5ZZIenbN4bKGzO2IG6yDX6X3EL2eAZdQ7
-         6lEpvWpb9KfokgB7+L3LYrzUdBssp11TNGm4tqdVUJfAouRIGydCfOjoCw+ohJh5TUyo
-         aUkU5YQSbS6dkA8xYIcbgQc1a4ES/ULRXoNMYufyPPP3a3MILdQrL82OQo9Onx6aX6Pq
-         HHS8vHq6nljnkeTZfIN5ubD6A5P73UJrqHy03FnCwyrKnGwXwbXRAerR9gbbx/FCTT1r
-         VFNA==
-X-Forwarded-Encrypted: i=1; AL+hErF59gCd0ynQeG/smEfW3JJeiV5Rf0LnBSndWWMarlMBgZV19BDJ1Py2DAt+fuxBfWOVaKw7+ZcLVOsD+3ED8T7D5g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFr3yxIirFVmem0smZomsg9DoRYJDC4lbJ1isIaojl0SWbWIlhF
-	Y7qr+DpGPenxgPhwazMU22vpC9zlX8B4aW39J2r/DDPd5j5mdi61kzRKU+7vXbxvpS18/bg7EgX
-	CfGG14THR3LwNN+8TUioePzaD+jyv6w0=
-X-Gm-Gg: AZFdTZcjU23owr04jsnyRv40VXJL+WAQTOtVErruiaDe7JLRba903m6utfu1NWIEJRU
-	yLuy6QVm5be3v5+t1HOpRl8/c0ivnSjP+i50gGK+aly2Uv1RWOyqWPNzX/6rE+AWfxlok+E3vsZ
-	KA2gaDjWRmFTz7TrthVCoOrF9k3jIBJWbJfW3BTOcpC+ARKsgQq9IPniQH4GtnIFRl/GGgH1hW7
-	Th0VVapG6BjF8BDf/5/5zzqZAilNxLEbNRy0IPVjsSdJjypRZ96kQlXkqTdfh5raTZr3O+3uZKc
-	r5yCoVP57KbgR62f9sCrjxNCnk/GLy/yWznzO0biZPGYlhlvJMvgjdBbR9A9nB8ClISQZD5k0Vm
-	tYDHuqVNhpGyPaPIXuMyRh2hD8FYJvPHCmf09M2+QsVc/VxQ3ynXELcGy9YOCCbFaGIbN/32zFk
-	mc1oBq2hZTm91OpYTAMDW8jt35E+JOvk6kWHilxVyULQLO5VPb5fUAsoa2HspfRVWO864cTDEr8
-	k50y6NqPD0X0/By0ynw
-X-Received: by 2002:a05:6000:1789:b0:4a4:39bb:970d with SMTP id
- ffacd0b85a97d-4e040bf6df5mr9322200f8f.2.1796897152824; Thu, 10 Dec 2026
- 02:05:52 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=d+BI9nhu
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 555AE1476;
+	Thu, 10 Dec 2026 02:29:02 -0800 (PST)
+Received: from [10.57.18.105] (unknown [10.57.18.105])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 88CA83F632;
+	Thu, 10 Dec 2026 02:29:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796898545; bh=Pf5l/EeGTgJrYdWPs3WbClGIhCspMFAekvRPDVOdFyI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=d+BI9nhueMEZwfn3eQ221BSZUvFaUbEG+mTPBt1Wfq0twFlPoaAj8UzKXoMJKmmy+
+	 ojdVUZElPlUgm7x8hNBIlXcWCRTvdgCVVOzcIt2dHbFeYHwT3DuwdgnZhsfMzktFLC
+	 Skv8Iy3najM+N12yMS6e1V3fvGRlTOQZKhUJ0Dxc=
+Message-ID: <6c6757a6-535c-4ce8-ada9-e013dce23dbb@arm.com>
+Date: Thu, 10 Dec 2026 10:29:36 +0000
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -106,145 +53,171 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com> <willemb.17b39b0157e48@google.com>
-In-Reply-To: <willemb.17b39b0157e48@google.com>
-From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
-Date: Thu, 10 Dec 2026 10:05:26 +0000
-X-Gm-Features: Aa3M54pQRQtxKX1dm7F85TYiyZU8RAFtkHuFBAB8sNJUzK-Hq6OyuEhvEeQAOKg
-Message-ID: <CA+V-a8sNjJoROvDEaoQDuWZEiig6uJFYJ25ppz1KrGMFhJTH8w@mail.gmail.com>
-Subject: Re: [PATCH net-next v6 00/15] Add ETHSW support for Renesas RZ/T2H
- and RZ/N2H SoCs
-To: Willem de Bruijn <willemb@google.com>
-Cc: =?UTF-8?B?Q2zDqW1lbnQgTMOpZ2Vy?= <clement.leger@linux.dev>, 
-	Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
-	Simon Horman <horms@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
-	linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org, 
-	devicetree@vger.kernel.org, Prabhakar <prabhakar.csengg+renesas@gmail.com>, 
-	Biju Das <biju.das.jz@bp.renesas.com>, 
-	Fabrizio Castro <fabrizio.castro.jz@renesas.com>, 
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] thermal: rcar_thermal: release the IRQs before the
+ sensors in ->remove()
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, Daniel Lezcano <daniel.lezcano@kernel.com>,
+ Zhang Rui <rui.zhang@intel.com>,
+ =?UTF-8?Q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+ Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Magnus Damm
+ <magnus.damm@gmail.com>, Geert Uytterhoeven <geert+renesas@glider.be>,
+ linux-pm@vger.kernel.org, linux-renesas-soc@vger.kernel.org
+References: <96ACCE72-CF79-4C6F-91CB-60C57EB0B3C4@stu.pku.edu.cn>
+Content-Language: en-US
+From: Lukasz Luba <lukasz.luba@arm.com>
+In-Reply-To: <96ACCE72-CF79-4C6F-91CB-60C57EB0B3C4@stu.pku.edu.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Willem,
+Hi Yuanfu,
 
-On Thu, Dec 10, 2026 at 2:09=E2=80=AFAM Willem de Bruijn <willemb@google.co=
-m> wrote:
->
-> Prabhakar wrote:
-> > From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-> >
-> > Hi all,
-> >
-> > The RZ/T2H and RZ/N2H SoCs integrate an Ethernet switch derived from th=
-e
-> > RZ/N1 A5PSW, but with a different port topology, additional clock and
-> > reset resources, and different tag control-data semantics.
-> >
-> > This series extends the existing A5PSW DSA driver to support the ETHSW
-> > variant while preserving RZ/N1 behavior. It adds a distinct DSA tag
-> > protocol for ETHSW, selects switch topology and tag protocol through
-> > SoC match data, handles the ETHSW clock and reset resources, and applie=
-s
-> > a management-port frame-length workaround for an ETHSW hardware issue.
-> > The binding and Kconfig entries are updated to describe and enable the
-> > new variants.
-> >
-> > v5->v6:
-> > - Dropped the fixes patches which were part of v5 as they were posted
-> >   separately (and now are merged)
-> > - Patch #2 is newely added to fix module alias.
-> > - In patch #3
-> >   - Squashed the kconfig changes into this patch
-> >   - Updated commit message to reflect the Kconfig changes
-> > - In patch #4
-> >   - Updated the comment to clarify the SWCTRL port speed selection
-> >     mechanism
-> > -In patch #6
-> >   - Added reviewed-by tag
-> > - In patch #11
-> >   - Squashed patch #15 and #16 from v5 to limit the number of patches
-> >   - Updated the commit message
-> >   - Added reviewed-by tag
-> > - In patch #13
-> >   - Squashed patches #18, #19 and #20 from v5 to limit the number
-> >     of patches
-> >   - Updated the commit message
-> >   - Dropped reviewed-by tag as patches were squashed and patch #20 wasn=
-'t
-> >     reviewed
-> > - In patch #14
-> >   - Added comment about TX_ENA being kept set on RZ/T2H
-> >     of patches
-> >   - In a5psw_setup, explicitly set TX_ENA while disabling RX_ENA
-> > - In patch #15
-> >   - Squashed patches #21 and #24 to limit the number of patches in
-> >     the series
-> >   - Updated commit message
-> >
-> > v4->v5: https://lore.kernel.org/all/20261120002549.1908299-1-prabhakar.=
-mahadev-lad.rj@bp.renesas.com/
-> > - Rebased on next so DSA_TAG_PROTO_RZT2H_ETHSW_VALUE is updated
-> > - patch #4. #8, #9, #10, #11, #18, #19, #20, #21 and #22 are new
-> > - Added RB tag from Rob for patch #5
-> > - Updated patch #6
-> >   - Replaced the patternProperties expression
-> >   - Added maximum constraint for reg values
-> >   - Updated commit subject and description
-> > - Updated patch #7
-> >   - Rebased the patch due to previous changes in the binding
-> >   - Replaced the patternProperties expression for ethernet-ports
-> >   - Set the maximum constraint for reg values on ethernet-ports
-> >   - Restored the RB tag from Rob
-> > - Updated rzt2h_of_data to match the RZ/T2H hardware configuration
-> >
-> > v3->v4: https://lore.kernel.org/all/20261104182105.1102555-1-prabhakar.=
-mahadev-lad.rj@bp.renesas.com/
-> > - Added new patch to DT binding to restrict to use only ethernet ports
-> > - Added restriction to validate the reg property in ethernet ports
-> > - Restricted the reg property for ethernet-ports to maximum 3 for RZ/T2=
-H
-> > - Added RB tag from Rob for the DT binding changes
-> > - Added return value check for of_device_get_match_data()
-> >
-> > v2->v3: https://lore.kernel.org/all/20261014131906.990077-1-prabhakar.m=
-ahadev-lad.rj@bp.renesas.com/
-> > - Added new patch to restrict ports beyond port@4
-> > - Added a restriction to disallow port@4 on T2H SoC
-> > - Updated commit message for patch #5
-> > - Fixed typo in commit message: swicth -> switch
-> > - Marked of_data as const pointer to avoid build warning
-> >
-> > v1->v2: https://lore.kernel.org/all/20261001154326.754314-1-prabhakar.m=
-ahadev-lad.rj@bp.renesas.com/
-> > - Added RB tag
-> > - Fixed review comments from Vladimir.
-> > - Added info about the IP issue and the workaround
-> >
-> > v1: https://lore.kernel.org/all/20251121113553.2955854-1-prabhakar.maha=
-dev-lad.rj@bp.renesas.com/
-> >
-> > Cheers,
-> > Prabhakar
->
-> This fails to apply cleanly against current net-next in
-> include/net/dsa.h:63.
->
-> Please rebase onto latest net-next
-> and repost as v7 (preserving the existing Reviewed-by tags and including
-> testing details per the netdev-bot+sinfo query).
->
-I checked against the current public net-next tip (9bdf19a2c247,
-"Merge branch 'seg6-add-end-x-psp-flavor-support-and-selftests'"), and
-the v6 series currently applies cleanly there without conflicts in
-include/net/dsa.h.
+On 12/9/26 09:07, Yuanfu Xie wrote:
+> rcar_thermal_remove() only masks the interrupts and cancels the work;
+> the IRQs stay requested until the devres list is released after ->remove()
+> returns.  That list is torn down in reverse order, so the per-sensor
+> structs (allocated after the IRQs) are freed before devm_irq_release()
+> drops the handler.  rcar_thermal_irq() walks common->head without any
+> guard, so an interrupt arriving in that window - and, with
+> CONFIG_DEBUG_SHIRQ, the synchronous call made by free_irq() itself -
+> reads the freed sensor structs.
+> 
+> KASAN reports a slab-use-after-free in rcar_thermal_irq+0xbb/0x120 (read
+> of size 4, priv->id in rcar_thermal_had_changed), reached from free_irq()
+> via release_nodes(), devres_release_all() and device_unbind_cleanup().
+> An excerpt of the report is included below the --- line.  It was
+> reproduced by unbinding the driver in a QEMU VM running 7.4-rc6 with
+> CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y.
+> 
+> Remember the IRQ numbers that were requested successfully and release
+> them with devm_free_irq() at the start of ->remove(), while the sensors
+> are still alive.  Disable the channels (ENR = 0) before that, guarding
+> the MMIO against the error pointer that common->base holds when the
+> probe fails early, because ->remove() is reused for the probe rollback.
+> 
+> Fixes: e0a5172e9eec ("thermal: rcar: add interrupt support")
 
-Please let me know if I'm missing something.
+I would say it's this commit, where it was already an issue:
+Fixes: 1969d9dc2079 ("thermal: rcar_thermal: add r8a77995 support")
 
-Cheers,
-Prabhakar
+
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> Tested in QEMU on 7.4-rc6 (KASAN, CONFIG_DEBUG_SHIRQ=y) with the in-tree
+> rcar_thermal module and a stub device-tree node.  Unbinding the driver
+> gives the report below in 3 of 3 boots of the unmodified driver; with
+> this patch applied, the same unbind produces no warning or KASAN report
+> (1 boot).  With a device node that makes the probe fail, so that the
+> probe error path calls ->remove(), the probe returns -EINVAL before and
+> with the patch (1 boot each).
+> 
+> A reproducer is available privately on request.
+> 
+> [    5.089536] BUG: KASAN: slab-use-after-free in rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
+> [    5.089541] Read of size 4 at addr ffff88800b765198 by task init.sh/76
+> [    5.089543]
+> [    5.089546] CPU: 1 UID: 0 PID: 76 Comm: init.sh Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+> [    5.089550] Tainted: [O]=OOT_MODULE
+> [    5.089551] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+> [    5.089553] Call Trace:
+> [    5.089554]  <TASK>
+> [    5.089555]  dump_stack_lvl+0x68/0xa0
+> [    5.089564]  print_report+0xcb/0x5f0
+> [    5.089569]  ? __virt_addr_valid+0x19b/0x300
+> [    5.089574]  ? rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
+> [    5.089577]  kasan_report+0x96/0xd0
+> [    5.089580]  ? rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
+> [    5.089585]  rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
+> [    5.089589]  free_irq+0x350/0x4c0
+> [    5.089595]  release_nodes+0x5a/0x90
+> [    5.089600]  devres_release_all+0xec/0x140
+> [    5.089604]  ? __pfx_devres_release_all+0x10/0x10
+> [    5.089609]  device_unbind_cleanup+0x4d/0x120
+> [    5.089613]  device_release_driver_internal+0x25a/0x2f0
+> [    5.089617]  unbind_store+0xb1/0xc0
+>   ...
+> [    5.089745] Freed by task 76:
+> [    5.089746]  kasan_save_stack+0x24/0x50
+> [    5.089748]  kasan_save_track+0x14/0x40
+> [    5.089750]  kasan_save_free_info+0x3b/0x60
+> [    5.089753]  __kasan_slab_free+0x57/0x80
+> [    5.089755]  kfree+0x324/0x510
+> [    5.089757]  release_nodes+0x72/0x90
+> [    5.089759]  devres_release_all+0xec/0x140
+> [    5.089762]  device_unbind_cleanup+0x4d/0x120
+> [    5.089764]  device_release_driver_internal+0x25a/0x2f0
+> [    5.089767]  unbind_store+0xb1/0xc0
+> [    5.089769]  kernfs_fop_write_iter+0x1f3/0x2b0
+> [    5.089773]  vfs_write+0x5fd/0x7d0
+> [    5.089776]  ksys_write+0xc9/0x160
+> [    5.089777]  do_syscall_64+0x11a/0x610
+> [    5.089780]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> ---
+>   drivers/thermal/renesas/rcar_thermal.c | 19 ++++++++++++++++++-
+>   1 file changed, 18 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
+> index af6d09a75bb6..afe967e4c61d 100644
+> --- a/drivers/thermal/renesas/rcar_thermal.c
+> +++ b/drivers/thermal/renesas/rcar_thermal.c
+> @@ -39,11 +39,14 @@
+>   /* THSSR */
+>   #define CTEMP	0x3f
+>   
+> +#define RCAR_THERMAL_MAX_IRQS	2
+> +
+>   struct rcar_thermal_common {
+>   	void __iomem *base;
+>   	struct device *dev;
+>   	struct list_head head;
+>   	spinlock_t lock;
+> +	int irqs[RCAR_THERMAL_MAX_IRQS];
+>   };
+>   
+>   struct rcar_thermal_chip {
+> @@ -376,9 +379,22 @@ static void rcar_thermal_remove(struct platform_device *pdev)
+>   	struct rcar_thermal_common *common = platform_get_drvdata(pdev);
+>   	struct device *dev = &pdev->dev;
+>   	struct rcar_thermal_priv *priv;
+> +	int i;
+>   
+> -	rcar_thermal_for_each_priv(priv, common) {
+> +	if (!IS_ERR_OR_NULL(common->base))
+> +		rcar_thermal_common_write(common, ENR, 0);
+> +
+> +	rcar_thermal_for_each_priv(priv, common)
+>   		rcar_thermal_irq_disable(priv);
+> +
+> +	for (i = 0; i < RCAR_THERMAL_MAX_IRQS; i++) {
+> +		if (common->irqs[i] > 0) {
+> +			devm_free_irq(dev, common->irqs[i], common);
+> +			common->irqs[i] = 0;
+> +		}
+> +	}
+> +
+> +	rcar_thermal_for_each_priv(priv, common) {
+>   		cancel_delayed_work_sync(&priv->work);
+>   		if (priv->chip->use_of_thermal)
+>   			thermal_remove_hwmon_sysfs(priv->zone);
+> @@ -448,6 +464,7 @@ static int rcar_thermal_probe(struct platform_device *pdev)
+>   				       IRQF_SHARED, dev_name(dev), common);
+>   		if (ret)
+>   			goto error_unregister;
+> +		common->irqs[i] = irq;
+>   
+>   		/* update ENR bits */
+>   		if (chip->irq_per_ch)
+
+That looks good. There was some other fix [1] but for the empty
+sensors list. handled in the ->probe function. Although, those
+two should not affect each other and the other [1] still
+needs v4.
+
+Reviewed-by: Lukasz Luba <lukasz.luba@arm.com>
+
+Regards,
+Lukasz
+
+[1] 
+https://lore.kernel.org/all/179663162752.24100.13035726939700918674@gmail.com/
