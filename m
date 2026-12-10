@@ -1,105 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.67
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796873578;
-	b=OR7WNj5yfL/g7JN0zWebAHf5/l7qk+2BgB5KkK85zRG/fmmAjEr6vj5lhFnxfu2nHs3i
-	 ebE/K9Is9gFjLa9PFQaA/uo9wCkp/TAnGSb1BbCLyRGHVNsfnosmT3mwh/p0cPqE/FBiU
-	 5z9XeIG6+TA3VVcJIh8iM208nS5qgDMW38DtWSclmApC8pgt0WpJLse7rYHVVorJ5lrq4
-	 n/mBBwg9Y9D3Ecq+EsQgYOVrhMakBMCDMyOI972gyia2l+BlnhZgDZlSWZvy1hawtTPd0
-	 wwcgAz4Yd7HSR1yzC+hIEavHEDnAcQYfTap8npqfSVlEsH7tyXoAXNe1YYp4f8BaJkw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796873578;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Xgs9Adj9J0m4iHW2SSY6MF0oyN9SITuwUBtg4fRn+4U=;
-	b=03dipDqw+iuNNABVOB/Ba6pSDWMAcI5BbH4pbUT7bgqWtsRQwiS07Ad4nchLDe+gOdPz
-	 OSQftCet6SOryerfEl8dnjC4eEv/fk6NgZ6k51R9t+E7EOoW0kwdRuJxUmMu1COBSLZhr
-	 nPOBWnERT39QMhmI8KDvkE7h/gE64c9uRYzV87KXX4cDs5oyOv++FpYVc+XWdKSGgyAq2
-	 ARgto12m6Vqq6Y3GTYSpTgHQ/7UEjGUJgRlUO7gR1/hWBeItDhO2DxlEtwqF5hM8N/eIS
-	 mEmaEYslkN6dSht4pdAWkx9W7crpprYjj5BqrkJc/FL7hSRBqdqVt3u0xEZRf0a/GSQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=SqcL4e9f;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.67
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011067.outbound.protection.outlook.com [52.101.65.67])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796884177;
+	b=RpS22XRP7tVGSkwK0jnCK+sq5ZBUfNTmJDZovRlre8UPCTwuSVxj6tWIKnP+7HIixlvw
+	 NnDJ/fXiOVWFNWXyzihnUF+FKsc3q+ULSgfUs5X6kiHzZMIH0pI4S3OL50CGrAdvZ7J0F
+	 GWPypHdn3trB41r9IRno8+ceeHHA1xpoiAwarqxjdvCE2oihN9HdaMm5jV/qluT53rU/I
+	 a8hjEgooXQUVRS6CwvTOAcAgl4e5Ee50/Ai8t67X0xexhce+4eNGuTMzjLkV0eu1SiHJS
+	 7nFL3hTp9BCPfLndifCbNY/ViNR2eTtNfppka0It/9Tjufx3vyvN2hwKqrXQPs9K6Aw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884177;
+	h=DMARC-Filter:Received:DKIM-Signature:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:In-Reply-To:References:Subject:From:Cc:To:
+	 Date:Message-ID:User-Agent;
+	bh=vpfW4p1CGGPMHEilItOdV252TurmPiEXGzqAf5ObnOM=;
+	b=RsTcm4G/tqSA+gheLTtcUhXvPzjfZJom55y0sJhKMdjD/8cS/pd0E3sAw7CxP+6vNnKP
+	 ve+/Icr4ek3nTgvOoLCRjgfxQIvaFbH65xm6B+Y9Ghsi9V8K8cdjP7OO2cphlg/c9NK0y
+	 ubLupE6kcKzSwjW278voqWeh57K7eN/hfP4qWvQzluYU5ifEIRWPVmC0GxhFyMwuA+aA4
+	 wfl3P2RAklMokSILRdxPM2YIG9u77pyIQBObenK8Tc7dApXEn4kxQUmKqk/gEtGEkmVFU
+	 iFqL687inqBYf2LZf7MeeZ9cCl3FKfjmPwTtUea/tm6qYZ23wrE/45e372ykH2X355g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=dl8y6v3B;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FE1C606A31A;
-	Thu, 10 Dec 2026 03:32:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FE1C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 115EB606A31D;
+	Thu, 10 Dec 2026 06:29:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 115EB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=SqcL4e9f
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MjRWhNAu913flQqaAvCUNuX+hGea6RG+DFCOsjQcLjDvgKbYWs6KNkdBaeAY+lSuYdW9/FFDaXuwfjm/ovvTjEAcqHYazYLV1oAiQAuIRUQwLcD4W6YvKeInEybBEwILpMwYJhJKT2sMaszNFta9QYkoRaS5QKgY1Hk5tJXcC/7Sm+xWRBoZeLETguoii4SyfSQMkc8fqgyaal8gXuLoNfmhG0gyI3CC0iLLPkKwDXvotx3fQWuMCxIXFAltX/kdFGLDiCKvcZiDF/3B5rAbzJQzBr7v+XYFFOdMynPQNAf8olrHuSpMVTXNbcIjbhTOcGMQcnfeTTRvffRs/ybIuw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Xgs9Adj9J0m4iHW2SSY6MF0oyN9SITuwUBtg4fRn+4U=;
- b=bsZ3cu7vNMpMLSqurnmawO5pmZXq7OzKm40nIsm1D+G5ka8zcW9zj6lHE5f25szi12XZ5WAjRK4vfDB5RpbNcYMMYYQeIh/PBhaba7lE4MszRzoNuZFyi3CLnGeLUHFJj0LMoj8TVqh4++iYtAH4nbclaCZ8CfNxYes7/XqwRNmG7vPMjceTEjoQIsn7SgeZ1rkolJmOkt84Y2/ceJHGYjxPna/eph/docT0ezdowbwWyHQayWr5CJHsHDkJPkGz6svW28Y6dom8E5A+1jG0bTG7flRKqv7Fi9ww5EzYmvRfFNWI+MK5SvzdR7rAcrQZZpljSbYjI8YHkcBywPyCRA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Xgs9Adj9J0m4iHW2SSY6MF0oyN9SITuwUBtg4fRn+4U=;
- b=SqcL4e9fGQSOx0d/3+FeMKjIKa9ALPy/cl+20B5OGBMLAMXrbZh3fJdDADBUbQ9QL2xxURP/BqYLWL9zPm8lgnSXxFf2NJj25wMXF0+foxBtxmDNjVrnqQLcL9QR271UmeCFnJ7GZPfBWjrxzMFOxdjK2TSbfBPLD2egHRDM3gAH8PqC1nVeGmwOYYGFR0Ou4GsZHngPdVwQSNFemOw7aJCSS65lQyEq6QbYLm1RkTLoIu/CUGzuYafI3x6GP9GCfzOmLqbMSts9/ZfSxDlMJHK8NnWDzakSXeEXA2S1UXco9JgAaDLPPInnmJAQ+ehxZsp2+Xff9z82FinicImQIA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DU4PR04MB10981.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
- 2026 03:32:54 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 03:32:54 +0000
-From: Frank.Li@oss.nxp.com
-To: Oleksij Rempel <o.rempel@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	linux-i2c@vger.kernel.org (open list:FREESCALE IMX I2C DRIVER),
-	imx@lists.linux.dev (open list:ARM/FREESCALE IMX / MXC / LAYERSCAPE ARM ARCHIT...),
-	linux-arm-kernel@lists.infradead.org (moderated list:ARM/FREESCALE IMX / MXC / LAYERSCAPE ARM ARCHIT...),
-	linux-renesas-soc@vger.kernel.org (open list:RENESAS R-CAR I2C DRIVERS),
-	linux-media@vger.kernel.org (open list:DMA BUFFER SHARING FRAMEWORK:Keyword:\bdma_(?:buf|fence|resv)\b),
-	dri-devel@lists.freedesktop.org (open list:DMA BUFFER SHARING FRAMEWORK:Keyword:\bdma_(?:buf|fence|resv)\b),
-	linaro-mm-sig@lists.linaro.org (moderated list:DMA BUFFER SHARING FRAMEWORK:Keyword:\bdma_(?:buf|fence|resv)\b)
-Cc: imx@lists.linux.dev
-Subject: [PATCH v2 1/1] i2c: use dmaengine_get_dma_device() instead of chan->device->dev
-Date: Wed,  9 Dec 2026 22:32:34 -0500
-Message-ID: <20261210033236.569603-1-Frank.Li@oss.nxp.com>
-X-Mailer: git-send-email 2.43.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: PH7P220CA0148.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:327::16) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=dl8y6v3B
+Received: from neptunite.rasen.tech (unknown [IPv6:2400:2411:160:2f00:902a:eba7:d72b:ff8c])
+	by perceval.ideasonboard.com (Postfix) with UTF8SMTPSA id 5B448270;
+	Thu, 10 Dec 2026 07:26:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796884009;
+	bh=kT5/ne1Oa0QTFQujWFIpfy5vHUNewu0nZMoQopfkK2k=;
+	h=In-Reply-To:References:Subject:From:Cc:To:Date:From;
+	b=dl8y6v3Bu1EdKjaycyIEcogpa8am+QDuG0te9+6LET/F8PG7g736n++LIJ56EQaOW
+	 0sfuveYdX/e35Ln65BQhZs9cAOEbPIkqsEWdsknDfJ7WUR/FM8K1ogG0wDKrYBJNdh
+	 cqwWyKhMEa6CKUpeVK/N8LH2pMckYdGvOfaih/9o=
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -109,177 +53,58 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DU4PR04MB10981:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 73e4265f-bff6-46d4-8dac-6f34ba4f94b3
-request-id: 26cb74f6-8064-468a-c073-08df566e4693
-X-MS-Office365-Filtering-Correlation-Id: 26cb74f6-8064-468a-c073-08df566e4693
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|7416014|18002099003|921020|10067099003|261022105027099003|261021123027099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261009223027099003|261009221227099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	JnDFp/rHCopmQ+mLZR8v6KNzDjHq8rpmnh531M0fAoDKn9Q85H5E2/plwvKMSWW0OEvGzakooJhmMZer0+trgzsq7KCAKyuD9/88tDu4uEy80NGS3wgA+R00+yUHBDh69Mhr8E9wWl3Ice6b/u2Z1/qdJDpmFsk+t2Q7zzxDCHY6pl5ebgNDY8i8ouF7ohDTFe6GIxPJntxRipgh0uRmSuNs3pLoLQ8ESJio6ivjUy1C+AJ6JPaWp68uFuhTPfwLdLijB4Xl5vjRU+azLPP/KmLv8eoI8Juc6n8AVFneGIHT3q2Be4FUvKcxsq329owZ9p0ozgdqcY87Z3pvu+CKefG6g/2Iq2oscfMs3/79MxEmVbF7K3r/kaMYAtZpyijp63r/bE1u68vV7nS386pDF3dHxpDf6vancYYaOuOybKnxdKV5AlvypV+aCrqtZByzjpLLuOVucCNZkBanxNED2EVtHXSk06P8BZFIlvvyHrwIdbhABWtmPKYY5dIT+V4QfFSnKZ3KL+mqFNibhDGQU9q898LNUFP4xGMCqIMi7FzR5l1TT67XeU4C6ta4JXbiM7on1Hxdrk05JGcKFG9gns2Laa8EScP6a0PzGzcDIE/I8gSDRvCZ2pxDKK5hqZtdNdSgJiCvotm16kDD3O6vJPMNqbwGA3uQSeR3AEcyDZCb2wadVapnAuyLnC91Yl/7UVS2ggHLf20ipnXP2QJQCw==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(7416014)(18002099003)(921020)(10067099003)(261022105027099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261009223027099003)(261009221227099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?lByVQOmcBeEgh0PLBFlN1UYdpeICiMgmaoC/vVYxawu6x6ICjNF3ML3O87ay?=
- =?us-ascii?Q?TB9QzmRFX47JviC2TT9UGOyYWgaR0MDtLlmkY7gfwXZYDxklrOXA/hZ8PTdt?=
- =?us-ascii?Q?ALr0yWCIDkCOl9AOTa324XhkFcI3+wFm20eCVORBwWMKq8hdjVgyETTRDdqy?=
- =?us-ascii?Q?uMkEFVZR9XQdexAST6/u++6Qdpcsi0jD/qJA0+YiSJNE74uCASAyWRwHS1m0?=
- =?us-ascii?Q?Ta56CAjI3ysdcYSty7YlPUuAEGu3Z8rdkMOFxe03KYAbpIRoX47A6+j9L0qU?=
- =?us-ascii?Q?BgkRs3wcP/DCJTXqhxZUljxa61jn4xGJ2hZ5BPry5Bszy7qyKJn3GTP+F/Z2?=
- =?us-ascii?Q?FotWevpnSsNq4k2d4jue2EawBLZCDntkr6Wwg4m+UPgOrRiN05CfjDsPxmIb?=
- =?us-ascii?Q?XiynEiVMWXMe8LSVK96XJUjlH7D3St856FR7wmFwKlEQh8C8G3UK2UYz3VKf?=
- =?us-ascii?Q?7gMI+aGaWAhFusErX0j3GR7CT8aivCuA4J7Y3hVBhBk8aa7HNqqDCYnpOLwJ?=
- =?us-ascii?Q?gJisDIsLgVCYnvT3KDyHwjdk7mlEpVQNA6CKvOpoJNPvqNtVvmrF07szBUGn?=
- =?us-ascii?Q?q6Pu7GPpeuN66con1mLm92DH4MeG0yvLDc7LCEzQvt9Jrna9RSleB3O8qD/j?=
- =?us-ascii?Q?WXaaFxH/IrZvAhXxh4b0heB36p0wAW0Gdk5X4h3Gp/4FHrs+2D88lS3MfA2B?=
- =?us-ascii?Q?XgJGI1Iw9N39sM6cW17EVLYKUxpPzYUXMgekgbdq9Tur0HlK0G683gMRcXKj?=
- =?us-ascii?Q?PinAMYnZPaSW7WQBDnQK2+lAku5sFx99arpiQX1B48o7EZNFza4iiNj3lONd?=
- =?us-ascii?Q?mFg1VJS1SZDAGLUvgVVftO3Dc/ynO/DrlVVNm9pKwxYjAok7cGQUxLCncMUO?=
- =?us-ascii?Q?X2/UKEwnjN9RrodVpNXcT9v4fpv1xVVGNsvTM4+9WkQ2zwsFoMIoerMdIBxN?=
- =?us-ascii?Q?TOPpFv15wU8cUs3Xpe4AMuSw1eMPL0bjB9UFgi5L1dwYpoYNdH4/Qw+PpEzG?=
- =?us-ascii?Q?xfTmpgNmWRCtcNm5sgUIoP7hNTYsBUT8GD5zmJ7+krTBmC0KYYKJQIQwauZp?=
- =?us-ascii?Q?RF0vYoLYAoLpcAM3vl7mkN3xuMVyqskwceV7YiqPwXLP9nLMNnzfmx+gjDCr?=
- =?us-ascii?Q?+TtQ5/KdXKguXbFENDxu+B3cpwcYq2lEc/rx9zaFDSa8LcWK/Kzk2fvSOuUZ?=
- =?us-ascii?Q?iuGPaXChrznlP8tV6bbW3Io0GGLjHueYm5wbUqownIP3D1ARcxdIWRhsBAqM?=
- =?us-ascii?Q?YGZnlJlbiUV3Fw6SGUeCJayhF+GDAD+yqHOzFgrLrYJv0sBFxv9Wo+jAH5s8?=
- =?us-ascii?Q?EBM+owzoP7PADIduPcjHhoqeLZhG7X8t9j2hF514A+LsSsr4tpf6UEGOLktg?=
- =?us-ascii?Q?yqw8jb42PTbrH9NW+xnvUoIw9nYwfpvOX3JLFpaFQd0qVKJbKfBecOjFPkK3?=
- =?us-ascii?Q?JWrv6C2JwW2NkecQiBu9fuiCY25E5a5yV3WbiML8F1oqeE4iXcXjKCX4+C5I?=
- =?us-ascii?Q?fb4GQyHERmyL0w19wWMm6HD8pYzzD3EsdfLIohrouxtQGmH5+tOvqMglOtk6?=
- =?us-ascii?Q?/AvyLb+3RRu6gUSsOHamUKTm3+iqBv1ZbowuylDjl02uJQ5uZk4OHnffSupF?=
- =?us-ascii?Q?yo+L9JxihDyVWsvpYqdoDxDF8pxWivU3/kcBjPhF6PIEydz0Lp8W8ZRTagwW?=
- =?us-ascii?Q?dhAu2H1cVUDPgmuNksTJPpJXnxYJzN47l6hBGQpz+ii2tk+1LE5fwOLNyT84?=
- =?us-ascii?Q?aahDSXlnQ96yrGXkZIwiKDQ6PeXn73NyVqxwPkFBiRaUfnnsdevQ?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 26cb74f6-8064-468a-c073-08df566e4693
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 03:32:54.1557
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: r2L+Z0/F5bAXFfZKMkUk53ryJg0Vyon+oT7tm+PA1sgkjohTZUNfzmf4l+08bJfLhDoj/8Yrx8qu1NdZkwyKp9aSfvQCqxDp+N9tmZDI/W9DfrQ6PtMrl876R6jbAY/N
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR04MB10981
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261206151210.64756-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+References: <20261206151210.64756-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: Re: [PATCH] media: rcar-fcp: Request the shared reset control
+From: Paul Elder <paul.elder@ideasonboard.com>
+Cc: linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org, Prabhakar <prabhakar.csengg+renesas@gmail.com>, Biju Das <biju.das.jz@bp.renesas.com>, Fabrizio Castro <fabrizio.castro.jz@renesas.com>, Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+To: Geert Uytterhoeven <geert+renesas@glider.be>, Hans Verkuil <hverkuil+cisco@kernel.org>, Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Magnus Damm <magnus.damm@gmail.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Paul Elder <paul.elder+renesas@ideasonboard.com>, Philipp Zabel <p.zabel@pengutronix.de>, Prabhakar <prabhakar.csengg@gmail.com>
+Date: Thu, 10 Dec 2026 15:29:28 +0900
+Message-ID: <179688416806.1095791.1633651439794323971@neptunite.rasen.tech>
+User-Agent: alot/0.0.0
 
-From: Frank Li <Frank.Li@nxp.com>
+Quoting Prabhakar (2026-12-07 00:12:10)
+> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+>=20
+> Several RZ SoCs have an FCP and VSP that share a reset line. FCP
+> requests it exclusively, while VSP requests it shared. On RZ/V2N,
+> this causes VSP probe to fail with -EBUSY:
+>=20
+>   vsp1 16480000.vsp: error -EBUSY: failed to get reset control
 
-Replace direct dma_chan::device::dev access with the proper
-dmaengine_get_dma_device() for consumer API.
+Oops, my bad.
 
-chan->device->dev is not always the device used for DMA mapping.  Some DMA
-engines support per-channel IOMMU mappings, so different channels may use
-different DMA devices.  dmaengine_get_dma_device() returns the correct
-device for each channel.
+>=20
+> Request the FCP reset as shared so both drivers can acquire it and
+> the reset remains deasserted while either consumer needs it.
+>=20
+> Fixes: b6b2f3d5779f ("media: rcar-fcp: Handle resets")
+> Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-This also prepares for making the DMA engine provider data structures
-private.  DMA consumers should not access DMA engine internals directly.
+Reviewed-by: Paul Elder <paul.elder@ideasonboard.com>
 
-Signed-off-by: Frank Li <Frank.Li@nxp.com>
----
-change in v2
-- update i2c-imx
-- use dma_dev var for i2c-rcar.c (Wolfram) and i2c-sh_mobile.c
----
- drivers/i2c/busses/i2c-imx.c       | 6 +++---
- drivers/i2c/busses/i2c-rcar.c      | 8 +++++---
- drivers/i2c/busses/i2c-sh_mobile.c | 8 +++++---
- 3 files changed, 13 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
-index ade233720275e..d1affaba046d6 100644
---- a/drivers/i2c/busses/i2c-imx.c
-+++ b/drivers/i2c/busses/i2c-imx.c
-@@ -469,8 +469,8 @@ static void i2c_imx_dma_callback(void *arg)
- 	struct imx_i2c_struct *i2c_imx = (struct imx_i2c_struct *)arg;
- 	struct imx_i2c_dma *dma = i2c_imx->dma;
- 
--	dma_unmap_single(dma->chan_using->device->dev, dma->dma_buf,
--			dma->dma_len, dma->dma_data_dir);
-+	dma_unmap_single(dmaengine_get_dma_device(dma->chan_using), dma->dma_buf,
-+			 dma->dma_len, dma->dma_data_dir);
- 	complete(&dma->cmd_complete);
- }
- 
-@@ -480,7 +480,7 @@ static int i2c_imx_dma_xfer(struct imx_i2c_struct *i2c_imx,
- 	struct imx_i2c_dma *dma = i2c_imx->dma;
- 	struct dma_async_tx_descriptor *txdesc;
- 	struct device *dev = &i2c_imx->adapter.dev;
--	struct device *chan_dev = dma->chan_using->device->dev;
-+	struct device *chan_dev = dmaengine_get_dma_device(dma->chan_using);
- 
- 	dma->dma_buf = dma_map_single(chan_dev, msgs->buf,
- 					dma->dma_len, dma->dma_data_dir);
-diff --git a/drivers/i2c/busses/i2c-rcar.c b/drivers/i2c/busses/i2c-rcar.c
-index 0f76d318329ff..4a655982885eb 100644
---- a/drivers/i2c/busses/i2c-rcar.c
-+++ b/drivers/i2c/busses/i2c-rcar.c
-@@ -455,7 +455,7 @@ static void rcar_i2c_cleanup_dma(struct rcar_i2c_priv *priv, bool terminate)
- 	if (terminate)
- 		dmaengine_terminate_sync(chan);
- 
--	dma_unmap_single(chan->device->dev, sg_dma_address(&priv->sg),
-+	dma_unmap_single(dmaengine_get_dma_device(chan), sg_dma_address(&priv->sg),
- 			 sg_dma_len(&priv->sg), priv->dma_direction);
- 
- 	/* Gen3+ can only do one RXDMA per transfer and we just completed it */
-@@ -486,6 +486,7 @@ static bool rcar_i2c_dma(struct rcar_i2c_priv *priv)
- 	enum dma_data_direction dir = read ? DMA_FROM_DEVICE : DMA_TO_DEVICE;
- 	struct dma_chan *chan = read ? priv->dma_rx : priv->dma_tx;
- 	struct dma_async_tx_descriptor *txdesc;
-+	struct device *dma_dev;
- 	dma_addr_t dma_addr;
- 	dma_cookie_t cookie;
- 	unsigned char *buf;
-@@ -511,8 +512,9 @@ static bool rcar_i2c_dma(struct rcar_i2c_priv *priv)
- 		len = priv->msg->len - 1;
- 	}
- 
--	dma_addr = dma_map_single(chan->device->dev, buf, len, dir);
--	if (dma_mapping_error(chan->device->dev, dma_addr)) {
-+	dma_dev = dmaengine_get_dma_device(chan);
-+	dma_addr = dma_map_single(dma_dev, buf, len, dir);
-+	if (dma_mapping_error(dma_dev, dma_addr)) {
- 		dev_dbg(dev, "dma map failed, using PIO\n");
- 		return false;
- 	}
-diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
-index 0d10742a8ec0c..5fa8b2525eb5b 100644
---- a/drivers/i2c/busses/i2c-sh_mobile.c
-+++ b/drivers/i2c/busses/i2c-sh_mobile.c
-@@ -452,7 +452,7 @@ static void sh_mobile_i2c_cleanup_dma(struct sh_mobile_i2c_data *pd, bool termin
- 	if (terminate)
- 		dmaengine_terminate_sync(chan);
- 
--	dma_unmap_single(chan->device->dev, sg_dma_address(&pd->sg),
-+	dma_unmap_single(dmaengine_get_dma_device(chan), sg_dma_address(&pd->sg),
- 			 pd->msg->len, pd->dma_direction);
- 
- 	pd->dma_direction = DMA_NONE;
-@@ -511,6 +511,7 @@ static void sh_mobile_i2c_xfer_dma(struct sh_mobile_i2c_data *pd)
- 	enum dma_data_direction dir = read ? DMA_FROM_DEVICE : DMA_TO_DEVICE;
- 	struct dma_chan *chan = read ? pd->dma_rx : pd->dma_tx;
- 	struct dma_async_tx_descriptor *txdesc;
-+	struct device *dma_dev;
- 	dma_addr_t dma_addr;
- 	dma_cookie_t cookie;
- 
-@@ -526,8 +527,9 @@ static void sh_mobile_i2c_xfer_dma(struct sh_mobile_i2c_data *pd)
- 	if (IS_ERR(chan))
- 		return;
- 
--	dma_addr = dma_map_single(chan->device->dev, pd->dma_buf, pd->msg->len, dir);
--	if (dma_mapping_error(chan->device->dev, dma_addr)) {
-+	dma_dev = dmaengine_get_dma_device(chan);
-+	dma_addr = dma_map_single(dma_dev, pd->dma_buf, pd->msg->len, dir);
-+	if (dma_mapping_error(dma_dev, dma_addr)) {
- 		dev_dbg(pd->dev, "dma map failed, using PIO\n");
- 		return;
- 	}
--- 
-2.43.0
-
+> ---
+>  drivers/media/platform/renesas/rcar-fcp.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/media/platform/renesas/rcar-fcp.c b/drivers/media/pl=
+atform/renesas/rcar-fcp.c
+> index 157d4d697571..ab5d792372ad 100644
+> --- a/drivers/media/platform/renesas/rcar-fcp.c
+> +++ b/drivers/media/platform/renesas/rcar-fcp.c
+> @@ -172,7 +172,7 @@ static int rcar_fcp_probe(struct platform_device *pde=
+v)
+> =20
+>         dma_set_max_seg_size(fcp->dev, UINT_MAX);
+> =20
+> -       fcp->rstc =3D devm_reset_control_get_optional_exclusive(&pdev->de=
+v, NULL);
+> +       fcp->rstc =3D devm_reset_control_get_optional_shared(&pdev->dev, =
+NULL);
+>         if (IS_ERR(fcp->rstc))
+>                 return dev_err_probe(&pdev->dev, PTR_ERR(fcp->rstc),
+>                                      "failed to get reset control\n");
+> --=20
+> 2.56.1
+>
