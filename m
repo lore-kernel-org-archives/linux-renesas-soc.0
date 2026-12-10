@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796912870;
-	b=4TDsqFwGD/AEX2ob/jbVjebIBUpZ/HJrrXli3+54vuwEtOMKKB4OdQqSKQ03zD47TVGP
-	 vmXWnt3EvzpmP3KY6f39BgZYuvJILUKDon42bi5FsPka5FLKDdRvsg8GdILP9KZ0V2TyS
-	 fybsPHJL7OFw1xjUf89DslDdc4Ltpiai5+pvrtvMxOh2RZ2tN+8uZFM6gqW9qb36BlbKe
-	 MXBd4MrSatNrCpeoibS852r9zZOAjX+m+D+0abwm9FRChLgsZ7fuImblRY2vYkervn6YQ
-	 s1C47fFtp/Jc1sBV2VlrrFU/hihPQbbCwT/W0R643DuGHGOOCShnnUF/5RwSMrrzvWw==
+	b=G9qpiggPTdD8ukOl0uaSvvQ/5KRcVmnULyWTlIB6Y/QPXiDIRZ4naodr4y+gjr1x7tGD
+	 l7T2HczpBcVrLaaUTwvH0M9pptgGalQI+Yoll8tO1QHhSmXmU/HHM8kZYFMCyQ9+79MQX
+	 px5FCh25vNzUWgGBsuxcYZ1WJ6JHu0pztvvUCd9PTwHeZB+crX1BKG14nnXNMPX4YEdqJ
+	 Oljag7xaMsZXTR72iBY1gdTfRGcPSAQJpyYmPxEFsupk3X7K5K+e1vTRPtEnQwI7zsnPW
+	 rFmVX7/hgvbgfLB1ld7PVFdkC6WTFW7xmw4C0W4r35zK/RrO4ogdMwxyjOU3mcEsyhg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796912870;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=xo8DOi9mY+KlVStFTfmF1zHppYIRJiKftvgQDbnsAtM=;
-	b=iLZhAZZkOiKh53sm7UxkoWEgeRLovSl5/zjpCUM4e3yL1yoRfSAQktdsefBfXdjAdjUN
-	 cGq+/4FVUPGIMov4aYEP+OTBkN5UamLAITkX0Rx4A/xBLr218iw7LRZ7kFG1n4nBDaRqc
-	 Q1hr2+6PDLtY+2AmXf1MTkRSBKgmZcPq2Kw5jE5JB7Nfddh2eYsxYHDKmwHlE0wWv/Osd
-	 9Svto1bnwEVFKYS6uLRod5fUqWR8Op77qPTyV8yF4PKxlPEj6j3Kj3FrI9AXaJND5jeVp
-	 wXZ1UVgjGX9098ZlFjMsdYryqqTU052D6N7vZsnti13lIafqDl9gb8hV2OKFln7ynZw==
+	bh=yY/En+sENWzMTlpGvVNvn+jGKdzCcK/SmT3rIQThR34=;
+	b=NLVxBdk8X0eIyeheB9BE2+acIOpRY/fL+1usTmoLkYBXFpHRGHZwrIJxsFO0xvkhaX2S
+	 +qpn+Lh2iC/Ml33QUntKlFUiahRG65fSmALzwZvlyaJYL32X3bWN5rpKVDNWMY8Qlpel1
+	 JRO7dpX7NsYYERsfzPX3lB1OLDyCHxZ70beMaNKnbtng+A6K6Q2u2Y8NhCXkpzC/Gxkx0
+	 q9C32EBk4ecKJLkQd73gYlkZVsXbpRM0WWnw960pIWEUW4JlpgUvWKWH34eeQ9jYDjr1E
+	 RwYQzC5KHKSF3c4V2r7dGPqGmtJgJDG+r+vbD9LnqdlhhYGaAEeehSb2AC2SNxJTvhw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBMn2mEp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G/l6aTfl";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD7C5606A33E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D19F606A325;
 	Thu, 10 Dec 2026 14:27:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBMn2mEp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/l6aTfl
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796912870;
-	b=e/3VHMbIh2X74wKt0KZowm9gcrwoVu3HnS5cB5qrYN+jH0BIMJ3cIqLBC7ZBnTax3TZY
-	 rL0JyKGaR9090mRCHWYeTv2wDkKaY7k1Oln7BRPBIvlstCH3pdlW6Uzsdo/0t0BnU4HG+
-	 1wepEEizG3gMdr9A+rC4+W3U/6n/vONKRDM/1WzYQfXBg4CmMIy3CVQ0SS3IVFuI3PndB
-	 UV2+Y5tGMQrJtGRR0u3u2i3bgoSLzmU9r5NKxTl/XZNBK/VDyCAhg+jSRjj8y8KF/rDzk
-	 jiCzREhkTHzEmOOaZ5j3NSyRAqwwBhhOFjAB7W5Iid+CpIPtoaM6DDWBtk4Vrx0gSHA==
+	t=1796912869;
+	b=TzKMyUZRq6kXnCLMSVXDtPS6V8Ubgm23lvf0C53CRadntvTMW3acF31pRSAJ6K3zkETX
+	 7P8q5ncACZdHQSVY/RBxjhbSaF1lU/onlWWNZRlQR5k5PlnlqbI/YqZYlU8aEPPTVFo8e
+	 iftC1NRzJu5APGawW0j4Ay+DNONjsMsKg/sAy5B3MvdxhDqJX48R0qzX1T7Tg5i10x5AS
+	 eSxzqgqyrbBhbrFUlOsbb0EV4K3vitfWWX9qRwkEPRCKnr17KMvLCTlh5JspC9vXSyrOZ
+	 b8zVJapmqorrSZaO/GRUgcLTzzGF+6pHmic6W26Dd43kdz5al8/61BsAbrOVtJph7Mg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796912870;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	c=relaxed/relaxed; t=1796912869;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=xo8DOi9mY+KlVStFTfmF1zHppYIRJiKftvgQDbnsAtM=;
-	b=qCLAXja4QsWf+AL4ZSyuy3xXax5gveGjeAy8bTjWLP5EkGfjBAu2wqCywZ+rC4fBksnR
-	 yT99KR5O22+eKtw/EHR1ttridSi1I5EIkaJDXCQ7FvP8IFe6l/qxcwt28ZNLHXyjDQ/df
-	 HrtKs/Unj1ii8rcIQpW9SvG8WpPqnqoM8P36h36OaCliUzpgb4xy67rOA/WCJfOAj/W89
-	 p00mQqF/NPBmXkRXp6akObsJszJH0rwX2JWPyCapdIWiF4lkKQLVTRCagSWyFr8UqtuB4
-	 pjntNccIIrVDQlB1IMmwG802quJalUM/jDWT72OeNUSK3fHkHiLqACzj6z55KfNzx3A==
+	bh=yY/En+sENWzMTlpGvVNvn+jGKdzCcK/SmT3rIQThR34=;
+	b=DQQtsCTvlMqfueEDmFr4s+2zE/DmcRgngXY6/m1pl8ytYTAKy895V88FwL3fBMtSQGGI
+	 mbhxOEPyaiAsI1CvJTNy8DHsmwShtt7hXslwlaqf8PfXMeAF49rhquotUtSGIjt551BGK
+	 +FBMGm/4luos0TYoRPSHY8DQs0xCqevdBlwgAmmEyIfLdqxGG6s+ZXEN8pDzUzRIcipme
+	 bXRWBV0peOlt0LXDhJWLD3Lrn+UVJ/6kptrj4qDFG3cg9lZWnNJjjxsxynMO5GVVXa9RD
+	 nc7L4OFaK+ZkJwXsPeOxrKPqOa4gDCFe73y9hW3WrwhSgJbQO3NblZlDtBgwAG1G4gg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DF6CB1F0092B;
-	Thu, 10 Dec 2026 14:27:48 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 239ED1F00A04;
+	Thu, 10 Dec 2026 14:27:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912870;
-	bh=xo8DOi9mY+KlVStFTfmF1zHppYIRJiKftvgQDbnsAtM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=PBMn2mEp6IFlv1tZ2oTO4dhYbfERxxcdQZ/VY91Bl5hC9cMKtL3xGWlpdjaXjNLMN
-	 x5zIGIpOXVxehUPpcXIr+m4xVwbrf6KLFeE5ooe8vHhaXmHDvBILI7F7N6yomqFgJe
-	 sJQQHlvRLf6VAXOmKDiOmZyJYtl0+MVXO2M6uC/ZOlTo9tiMbQ70EKgLhVYwpXDmT2
-	 1cPPw/RG+Q8eJ6obFDtdJdhISeVo1FO8mxWFksLSgd6EnQnXBlyqna45FiuefHtZoC
-	 ps6xttz/gZPUgWquPX2Qzzg+h4875YegeHcStdkEGo4/pCUvBXlKBQif3vwn2RX0OW
-	 8oBSC/WeZ2rCQ==
+	s=k20260515; t=1796912869;
+	bh=yY/En+sENWzMTlpGvVNvn+jGKdzCcK/SmT3rIQThR34=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=G/l6aTflBlobeEx19WOkS8FWMec/hao1d3UbSoJCl8SzcCapr+dG9MK9O7btbsw8c
+	 wg7QTr6dqM3xyznrq+z8J4M140fVUK4xvQtRWbW8NzLMrWS1YmP1RF5ebmJaAUi9pg
+	 ieEb3rAsaNXz8PYZTCJISN0Tj0qSwm8GleVZkw3NJDi3vFtNDeT4pZlwgm3bfXdjqd
+	 iUBb9LPIuyGq1PQxZSCPVWO5AxhH8QXqCAcau8X3YlEk19kuFRSDi0N2sSpmbFcqG0
+	 uHd5mGNeA8CuAMCs3oABV8qx6JiO8jo6VG8ux4wRZqstvGwTuhRaJ62sDT80Wm6mkv
+	 DVmEeZUjxbGow==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3ECAF520D7;
+	by lkml.kernel.org (Postfix) with ESMTP id A2EFB520E6;
 	Thu, 10 Dec 2026 14:27:48 +0000 (UTC)
 From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Subject: [PATCH 0/4] clocksource/drivers: sh: Clean up after failed probes
-Date: Thu, 10 Dec 2026 14:27:46 +0000
-Message-Id: <20261210-sh-timers-v1-0-b3725a0b28cd@gmail.com>
+Date: Thu, 10 Dec 2026 14:27:48 +0000
+Subject: [PATCH 2/4] clocksource/drivers/sh_mtu2: Disable runtime PM on
+ probe failure
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -85,19 +85,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOK2GmsC/yXMSQqAMAxA0atI1hbaCnW4irhwSG0EBxoVQXp3q
- y4ffP4NjJ6QoUpu8HgS07pEqDSB3rXLiIKGaNBSG6WVFOzETjN6FmU7ZNZKUxiTQ+w3j5au71U
- 3v/noJuz3dwAhPESADGBtAAAA
-X-Change-ID: 20261210-sh-timers-9ad3ff068667
+Message-Id: <20261210-sh-timers-v1-2-b3725a0b28cd@gmail.com>
+References: <20261210-sh-timers-v1-0-b3725a0b28cd@gmail.com>
+In-Reply-To: <20261210-sh-timers-v1-0-b3725a0b28cd@gmail.com>
 To: daniel.lezcano@kernel.org, tglx@kernel.org
 Cc: niklas.soderlund+renesas@ragnatech.se, linux-kernel@vger.kernel.org, 
  damm@opensource.se, linux-renesas-soc@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912867; l=1053;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912867; l=1905;
  i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=mcTnNVu178EO2jN8CYUdu5gZZfSLEGZtSbyUye1LLjo=;
- b=BIGtEBtcVwtBTly2FTg/jYCqicgCX0mSTeM4s3r2IyGtpFAamKxwHu+AvxCHqLzEs26eEuhCV
- 6KAaAfTK+T6BMBpmcHDCVbpzcLed6D9ejlDPzoItEUy6eRGX7u+Jg8V
+ bh=oY0W099CFkq19n5GtZwBopccPoMnqCAfht1tudr9m34=;
+ b=GZJiIetdSA1lBHINNY359Jj2TUCs33NOzdHOIINyBLQ8w+wDVm32ySi2Y8D+PgzqJ8adr3ebv
+ r/q1ElLk+wpDXA6XcFE8OOswVmBAQx1Kq4rhmKNXEZ34Tb9luRLrEeL
 X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
  pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
 X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
@@ -105,27 +104,70 @@ X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
 X-Original-From: Suyuan Wang <shyckless@gmail.com>
 Reply-To: shyckless@gmail.com
 
-sh_cmt_probe(), sh_mtu2_probe() and sh_tmu_probe() enable runtime PM
-for non-early devices at the start, but don't disable it again when a
-later step fails. The next probe then hits an unbalanced
-pm_runtime_enable(). Patches 1-3 fix that, the same way in each driver.
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-Patch 4 fixes sh_tmu_setup(): since the clock is kept enabled after
-probe, its error paths unprepare a clock that is still enabled.
+sh_mtu2_probe() enables runtime PM for non-early devices at the start:
 
-Found with a static analysis tool and checked by hand. Compile tested
-on arm (W=1); I don't have the hardware.
+	pm_runtime_set_active(&pdev->dev);
+	pm_runtime_enable(&pdev->dev);
 
+If the kzalloc() or sh_mtu2_setup() fails, probe returns without calling
+pm_runtime_disable(). When probe runs again, for example after
+-EPROBE_DEFER from clk_get(), pm_runtime_set_active() fails with -EAGAIN
+because runtime PM is still enabled, and pm_runtime_enable() warns about
+an unbalanced enable.
+
+Disable runtime PM on these error paths. Early platform devices never
+enabled it, so skip them like the enable path does.
+
+Found with a static analysis tool and checked by hand.
+
+Fixes: 3cb6f10a4d92 ("sh: MTU2: Basic runtime PM support")
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 ---
-Suyuan Wang (4):
-      clocksource/drivers/sh_cmt: Disable runtime PM on probe failure
-      clocksource/drivers/sh_mtu2: Disable runtime PM on probe failure
-      clocksource/drivers/sh_tmu: Disable runtime PM on probe failure
-      clocksource/drivers/sh_tmu: Disable clock on sh_tmu_setup() error paths
-
- drivers/clocksource/sh_cmt.c  | 13 ++++++++++---
  drivers/clocksource/sh_mtu2.c | 13 ++++++++++---
- drivers/clocksource/sh_tmu.c  | 17 +++++++++++++----
- 3 files changed, 33 insertions(+), 10 deletions(-)
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/clocksource/sh_mtu2.c b/drivers/clocksource/sh_mtu2.c
+index 3aca86d6a2d4..7081bb27061b 100644
+--- a/drivers/clocksource/sh_mtu2.c
++++ b/drivers/clocksource/sh_mtu2.c
+@@ -462,14 +462,16 @@ static int sh_mtu2_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	mtu = kzalloc_obj(*mtu);
+-	if (mtu == NULL)
+-		return -ENOMEM;
++	if (!mtu) {
++		ret = -ENOMEM;
++		goto err_pm_disable;
++	}
+ 
+ 	ret = sh_mtu2_setup(mtu, pdev);
+ 	if (ret) {
+ 		kfree(mtu);
+ 		pm_runtime_idle(&pdev->dev);
+-		return ret;
++		goto err_pm_disable;
+ 	}
+ 	if (is_sh_early_platform_device(pdev))
+ 		return 0;
+@@ -481,6 +483,11 @@ static int sh_mtu2_probe(struct platform_device *pdev)
+ 		pm_runtime_idle(&pdev->dev);
+ 
+ 	return 0;
++
++err_pm_disable:
++	if (!is_sh_early_platform_device(pdev))
++		pm_runtime_disable(&pdev->dev);
++	return ret;
+ }
+ 
+ static const struct platform_device_id sh_mtu2_id_table[] = {
+
+-- 
+2.34.1
 
 
