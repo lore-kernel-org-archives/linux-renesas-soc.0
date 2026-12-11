@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962812;
-	b=jgGfwag78DWumkwm+v+77gylaFOWPuiAhwEj/uTSzpHXpd7TBXb/VRqsGCbcBhZE2IDc
-	 GE3sDmgadEgtCgwpSnf3VH0ipVpEUoOdwkbx5hmaTGIeZ80n4YQirI/rFh5O+7U7hrg2d
-	 mGzpwtHOOI6pLCAjQ9TQ9/5JiUgjmets5u5br7FaNFHDtlH9LUZHLBaVLLNHskaTl/cXV
-	 HeR+8IVtJRlGsTTXAWaarNp2eUr+DOhYQGt8PpgsU8BvM6jLhHL8op+4q2UTFGhVF66Ud
-	 C1j43jssY/ZvmLmqomB6nER/x+W707SkljqN/JjvqMeatK4ift+DhzwQMyYgSe6CfFg==
+	t=1796978951;
+	b=e0x/JNIHp72gbZsu+vL2Wqhsu8tB4drTouJ6y0A5s/MP1N/Y+9TYlsVuWuU2WslUJkKI
+	 DBpGYQnkNnW4qBdE/ElVOOWSov1PbJcy7vM6hxl3YnpJGJrjntiWIvuFIww+XNnFlSbTT
+	 Kb1LTWLAa/PtYGbWxvuX2+luC+CygTgebMgbShNMZxQQ+Wc9/PJ1wr4uB3kBvFSqhYd/+
+	 fP2Nmp128z5i9lyRR2ps8Ma5vp7EK6Wrou8qhWXbee+lbrjtpsNxHDoqWv50NPFreK3rM
+	 Ad57DUPC5zS+bWsjiLkEmPdrlXI80mbwFjVeNx9fSLNK6o5Wa9/RSTQqDMyD+SFaLmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962812;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=vLeCoR0R1Ys8tSVfTHbu0aZxRhrRJSP9yROHoq+tKLM=;
-	b=ixOfVNth/DOg6GE1CR+W95KqXEuh3DQZMDLyvG5q8Bp2CgS9wdqt+ShcnIFEzXRrkpiY
-	 8mC1RwjRqvpN4IxXk9ml1iP+1zLZxg0o7PFSAfDdHmDuuN3660Q27IME80Ix39M8wCuRY
-	 MdhamQHt5Myd675tAcU9lwfKuzbsS9QIFaku8bbU+gKrYrdVOOmeLA+dQ0grTGnxeFXzF
-	 BxcQpJxK/FgjmLDWnjSaBityMt1FwHZK9FSqOgtGHuMLFqJVvNLygmYq/J9g7LW1szBPH
-	 vlD+6Z5tAcu5uNIoxVmMr84jkXFSfgY4teCLLdO1n2VmpPgYRfcNT0g2JKSThCfHQoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796978951;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=Gj1bJd+b4siXFBWpSDg+iYYgPnqGIWZB61Hu7XfL7xk=;
+	b=v537rZLU9/Qnw7n4gA2wlkaV5+fKMul7kKtBxqUiLW3Vtb7K/3G5b/FKI9z+jNKlEf6T
+	 14QI5aZ+5BZJul+hmVMbT4dDkfsrnpe9E8W745hzMFnGNsAx+dU1Mt5kIhkPU4aXsJ3RY
+	 +4z/4a3DT5UfMAd64K9ULxePyhfTh6UDBEAhsHmMbwMaGRt5LMLykMlS118Gjq7ZEOzXv
+	 hu+5CllDhE7M3B9B38wkO3cmVfRSYIjE4P+0Wjd/1ACCgbtdiGNpp+ESBXLH7SyMwPgtl
+	 HNB/qKisAxxywxzNPN+o4WWQXV4q6MCNHC2goXxrT8/vli633LJzdhG3EOOQKWx9FUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbkrSzYl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bGeZJrf1;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52528606A325;
-	Fri, 11 Dec 2026 04:20:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23E3F606A6A0;
+	Fri, 11 Dec 2026 08:49:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23E3F606A6A0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbkrSzYl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2780C1F0092B;
-	Fri, 11 Dec 2026 04:20:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796962812;
-	bh=vLeCoR0R1Ys8tSVfTHbu0aZxRhrRJSP9yROHoq+tKLM=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=hbkrSzYlviRTJn6viMmtIyCR0J6Qpygc8BvHVSKElsaBKLk3dX7jCXJZhffPraTff
-	 glSry/3vwZr+tttPaYHC3MdNMdQhXu4Tcx9KnixZ4t1nnyrJr6y/v69CgJEGH3OIL0
-	 WpiGx1k2m9zJrrFHt8APUDYEl5QkA2cHgh7YO/Yx6mkQrkPI9v17OvRnJfIkbejuU7
-	 XcoWHSLUAnVMlZS3fuFnayLAAGQb9gG1CoNwywJgt2AyWBS/tGX4jSU5QDZtdzTCwP
-	 olH1MEgIaRUoAx3gNZVZTEbGOQvProkUUstYFUEBsx81JjG24Cg9y4Hn51e9CeB3AD
-	 BVOfTUI2lHO1g==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CBB03803221;
-	Fri, 11 Dec 2026 04:20:12 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bGeZJrf1
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 97C524E41968;
+	Fri, 11 Dec 2026 08:49:01 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 490FE60495;
+	Fri, 11 Dec 2026 08:49:01 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5C83E11ED126D;
+	Fri, 11 Dec 2026 09:48:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796978937; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=Gj1bJd+b4siXFBWpSDg+iYYgPnqGIWZB61Hu7XfL7xk=;
+	b=bGeZJrf1r1xOlrpQxsfmcOX6nTX8f+ieih6pY+g2A5fqyUt8xJoN6uCEoy8CVLQe4kj8sQ
+	uj4zGVtBrPRgsl4MckDOWturVFdfelcNZaZ2nzu3DI3a3+8TF+UYvGjy5YVj3GXkn8KV9+
+	TrINXgSnMV3CK3Bo8g6vuEmMx7zklRgh2St/m7ysUdrAw8bZ4Uqv4sVZW1mdWLkbo8uOq8
+	vUSvG5ebEQpXTvmzmzhI2aR7gef9xwMKeIJmZFOkFKFGWFGKWGnqNmqYkBF2u7oTJWuWv0
+	GKdWsbysCiqbauFenK1rxBe4z64R7Coegw3o0Q0txhii9b6ybRXi9eNpK4OtIw==
+Message-ID: <3261c7ae-9fd0-47ad-98f7-0acfd77f17ff@bootlin.com>
+Date: Fri, 11 Dec 2026 09:48:23 +0100
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -53,79 +62,101 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v6 00/15] Add ETHSW support for Renesas RZ/T2H
- and
- RZ/N2H SoCs
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179696281090.4064330.10664830213933835581.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 04:20:10 +0000
-References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-In-Reply-To: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-To: Lad@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org,
-	Prabhakar <prabhakar.csengg@gmail.com>
-Cc: clement.leger@linux.dev, andrew@lunn.ch, olteanv@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- hkallweit1@gmail.com, linux@armlinux.org.uk, willemb@google.com,
- horms@kernel.org, p.zabel@pengutronix.de, geert+renesas@glider.be,
- magnus.damm@gmail.com, linux-renesas-soc@vger.kernel.org,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- prabhakar.csengg+renesas@gmail.com, biju.das.jz@bp.renesas.com,
- fabrizio.castro.jz@renesas.com, prabhakar.mahadev-lad.rj@bp.renesas.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] net: stmmac: Stop the DMA on shutdown of platform
+ devices
+To: Alexey Charkov <alchark@flipper.net>, Heiko Stuebner <heiko@sntech.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Roger Chen <roger.chen@rock-chips.com>, Frank Li <Frank.Li@nxp.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+ Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+ Romain Gantois <romain.gantois@bootlin.com>,
+ Jan Petrous <jan.petrous@oss.nxp.com>, s32@nxp.com,
+ Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>,
+ Yixun Lan <dlan@kernel.org>, Troy Mitchell
+ <troy.mitchell@linux.spacemit.com>, Emil Renner Berthing <kernel@esmil.dk>,
+ Minda Chen <minda.chen@starfivetech.com>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Drew Fustini <fustini@kernel.org>,
+ Guo Ren <guoren@kernel.org>, Fu Wei <wefu@redhat.com>,
+ Jia Wang <wangjia@ultrarisc.com>,
+ Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Giuseppe Cavallaro <peppe.cavallaro@st.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ imx@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-amlogic@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, sophgo@lists.linux.dev,
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
+ linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org,
+ stable@vger.kernel.org
+References: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hello:
+Hi Alexey,
 
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Wed,  2 Dec 2026 09:33:41 +0000 you wrote:
-> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+On 12/10/26 09:42, Alexey Charkov wrote:
+> Close a running interface on shutdown, so that the DMA stops before
+> kexec hands its memory to the next kernel. Do it in a helper shared by
+> the platform glue drivers, as none of them but dwmac-sun8i has a
+> .shutdown callback and nothing else on the platform bus stops the
+> controller: received frames otherwise keep landing in buffers the old
+> kernel had posted, until the next kernel probes the device and resets
+> it. Leave the PCI glue drivers alone, as the PCI core clears bus
+> mastering ahead of kexec.
 > 
-> Hi all,
+> Don't rely on userspace taking the interface down first, as kexec-tools
+> does by default but not with --no-ifdown, nor an initramfs loader that
+> issues the kexec syscalls itself: on an RK3576 board with the link up
+> and LAN traffic flowing, the next kernel then fails to unpack its
+> initramfs ("ZSTD-compressed data is corrupt") or oopses later, with
+> frames sent after the handover found in its memory.
 > 
-> The RZ/T2H and RZ/N2H SoCs integrate an Ethernet switch derived from the
-> RZ/N1 A5PSW, but with a different port topology, additional clock and
-> reset resources, and different tag control-data semantics.
+> Leave an interface armed for Wake-on-LAN alone on power-off, as closing
+> it detaches the PHY and asserts its reset, while a running DMA is
+> harmless once the power is cut.
 > 
-> [...]
+> Hook the helper up in every platform glue driver, and call it from the
+> dwmac-sun8i shutdown callback ahead of the PHY power-down there, which
+> leaves the DMA running.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet controllers.")
+> Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> Signed-off-by: Alexey Charkov <alchark@flipper.net>
 
-Here is the summary with links:
-  - [net-next,v6,01/15] net: dsa: tag_rzn1_a5psw: Drop redundant ETH_P_DSA_A5PSW definition
-    https://git.kernel.org/netdev/net-next/c/90fa9380a06e
-  - [net-next,v6,02/15] net: dsa: tag_rzn1_a5psw: Fix RZ/N1 tagger module alias
-    https://git.kernel.org/netdev/net-next/c/c866d0cf1c78
-  - [net-next,v6,03/15] net: dsa: tag_rzn1_a5psw: Add RZ/T2H ETHSW tag protocol support
-    https://git.kernel.org/netdev/net-next/c/96a7c38bfe06
-  - [net-next,v6,04/15] net: pcs: rzn1-miic: Select ETHSW port speed through SWCTRL
-    https://git.kernel.org/netdev/net-next/c/42b71934c909
-  - [net-next,v6,05/15] dt-bindings: net: dsa: renesas,rzn1-a5psw: Reject the "ports" node
-    https://git.kernel.org/netdev/net-next/c/65071e4420db
-  - [net-next,v6,06/15] dt-bindings: net: dsa: renesas,rzn1-a5psw: Limit port reg values
-    https://git.kernel.org/netdev/net-next/c/640a3d92de31
-  - [net-next,v6,07/15] dt-bindings: net: dsa: renesas,rzn1-a5psw: Add RZ/T2H and RZ/N2H ETHSW support
-    https://git.kernel.org/netdev/net-next/c/6ea725111e91
-  - [net-next,v6,08/15] net: dsa: rzn1-a5psw: Add support for optional reset control
-    https://git.kernel.org/netdev/net-next/c/d8d984a61d89
-  - [net-next,v6,09/15] net: dsa: rzn1-a5psw: Add support for optional timestamp clock
-    https://git.kernel.org/netdev/net-next/c/6ce02f366d8a
-  - [net-next,v6,10/15] net: dsa: rzn1-a5psw: Make use dev_err_probe()
-    https://git.kernel.org/netdev/net-next/c/b78b2fb66c9a
-  - [net-next,v6,11/15] net: dsa: rzn1-a5psw: Get switch configuration from OF data
-    https://git.kernel.org/netdev/net-next/c/53cc5b8c46ef
-  - [net-next,v6,12/15] net: dsa: rzn1-a5psw: Add fixed frame length workaround for management port
-    https://git.kernel.org/netdev/net-next/c/1fddf8549b5b
-  - [net-next,v6,13/15] net: dsa: rzn1-a5psw: Get register layout from OF data
-    https://git.kernel.org/netdev/net-next/c/b8b669f77160
-  - [net-next,v6,14/15] net: dsa: rzn1-a5psw: Keep MAC TX enabled on RZ/T2H
-    https://git.kernel.org/netdev/net-next/c/537da44e8c18
-  - [net-next,v6,15/15] net: dsa: rzn1-a5psw: Add support for RZ/T2H Ethernet switch
-    https://git.kernel.org/netdev/net-next/c/a2ea4332063e
+That's better, thanks.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+However I think we should split that :
 
+ - Send to -net the new helper + rockchip using it, as it's the one
+   you've tested on.
+
+ - All the other glue conversions should go to net-next in a separate
+   patch (once this one is merged in net, then net merged into net-next).
+
+   We can't test on all these and having all of that in one
+   patch will make a potential revert break RK again.
+
+Maxime
 
