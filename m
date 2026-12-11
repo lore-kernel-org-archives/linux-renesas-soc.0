@@ -1,89 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002601;
-	b=cmsEHosEGh/QI/uQND71i//CE97mbm2BvNkY7d889WRJ+0hOeHpA5XlHvqSZNMZGd1Tt
-	 140CLTazGOdXqUzDy4LunxQPMn5INuas2mbWMOsebBOm6G7J04/OVJPX0hAapqdF3+rfg
-	 33tqltciGhFTTkSw2fF+wPvLdKQ7p9GKPjI1jwiWSZfchx4zJfEJFxLnstgVi9U5V04+3
-	 aeMWlXh2Twt5AYervlw299j0b8OQBOS0q1suZ8IaIo2eEI1n1ndWaIFV+p7UufWzuRJ+9
-	 qPr2hZkrxbovG1b+yCbwXO8G8aJHkYMsWRl4as2LY3IOyhVe0XMw/+fvuJ3y5XqnAmQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002601;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=m4JmyBCs98mG71e8rqKY0x/eVRXZW6FZHWm1YMeeTIE=;
-	b=fdVNF8xplW5tRAahzyyE8JGk5rjZXXVbogCqeXW4nasITACfm3D5YsxORtqtySG+8EvQ
-	 PojK/6/wt62yWZ8EGK9KzYD6OqXq/IQeYgsIO3M0RO8hcJuHk8ad32iZqOwUozLle9j3c
-	 0yEJ3MtRP6tTUT6TSJjcl39s5TV9G0zPO3Y/W9Z0pL+CxjapEnNFZPrBo3VVYKwf5c7vc
-	 ZX1t5LxSo4DZ8Tq2CXtlvqUT5Rya16HZ83G8R/yfn01sOKbKeaOeRwPqzGKMG6y4QNYSP
-	 yDkiODhvQe21Qizr4hwMeGOwrXBDT6/F3Qh3S3Gbqqz1aNMIeyp3oSN2n/EIVKaHJ9Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0xtTvh0h;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797002876;
+	b=C+33CHGLMShgS1pXdP+fcNTKFpx0XHJqIvBYymPXEdYw0hgbJ3cNALH3EdjZfihrZjV6
+	 k50ZsT/XlsUVvPmu1TLwgP7VhbrWvLlR1naojq5ew4p6yplhze+idhBRxona9xJX0k5xt
+	 1chtT2HrzACQOvCzZU7cGt9KdR7mOrUZqZclSI8P5/gfHVUjU1VD5u1zqYZ8IVM+G1xF5
+	 hZeISh+0DOl2hyzmFlG/80YUkYs7wNayrlrZG0Y2Hxn9sn6T6NPmNodRIHMRCeVsapb5R
+	 ff85utAJocfbVOI5XikR13VuzQssU/1H3Wq2UImB1O1KeXzsN+W4vh3PUfYNzPIBPoA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002876;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=yedxNRrEIXM3eLC8VV5xRwgTa2z0ySrly1g1rBsDRzE=;
+	b=GWZKyDhafYctA8RC1Zw6KZsVE85nqegPGR30bGdVIXu7LOj2feLICku1XSxy2iHV/++1
+	 7RgPNiD0KDHCX7ESaQTumi9dj5zIBWMn8DIgEtQg2aULTf3wmJIPt0MVZe344pJHtdlRr
+	 gcrBodjISk4MoW1gCiNZtPljiNubgbeqq1K1KrFUdvFH1vYxCqEWLSCjXvc8DrH41TYqn
+	 WT0KhVF0v7kLAF6ih8yFGvgKI1G3AivjYjPeTGQULXxh6Jp4hXDvkYjVBm5OTu2RyT62x
+	 0FiY2f4mPeSvnmmMaynfcus3F/UIObU9FPUt7FJLux21k/XIvuzgyoOWxYDABphE7Gg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pRqPBwn4;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KRtJ3xVo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DE5F606A68C
-	for <linux-renesas-soc@vger.kernel.org>; Fri, 11 Dec 2026 15:23:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DE5F606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBCFB606A329
+	for <linux-renesas-soc@vger.kernel.org>; Fri, 11 Dec 2026 15:27:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBCFB606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0xtTvh0h
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so8569335e9.1
-        for <linux-renesas-soc@vger.kernel.org>; Fri, 11 Dec 2026 07:23:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pRqPBwn4;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KRtJ3xVo
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBEvHtY946330
+	for <linux-renesas-soc@vger.kernel.org>; Fri, 11 Dec 2026 15:27:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	yedxNRrEIXM3eLC8VV5xRwgTa2z0ySrly1g1rBsDRzE=; b=pRqPBwn41FzROLwc
+	Dm39VuZ6cjd2ev5V7ChsVjrXZYFueUMG2saG1WStC10lz1o1kbWgEbJCSoM8ZE7F
+	nYx7TpAIIrQTbh4SzhH+0IYqgaGzG4FdV6p4YfLFoH2IbDmN7paErDugpS9iQYXn
+	hBJOgtvnVdywoJNFQA0V+ZaXHMrtLg7XfMfkHqMfjZdUBbdmMyMgQXQUkJGCbd95
+	77hCwTWco0t/sWCokOjdNTYAPovnOzTOqRSj6ReO/KRWNwHN0fbF++BuDUp7VLsR
+	MKLBc2Sae/dmPsYuYLXEsL6yHwnzNaNt/ZenFP9W/gaqyUElxILMTDaDLEley4i8
+	x5U/UQ==
+Received: from mail-ua1-f70.google.com (mail-ua1-f70.google.com [209.85.222.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbt8huu0-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-renesas-soc@vger.kernel.org>; Fri, 11 Dec 2026 15:27:54 +0000 (GMT)
+Received: by mail-ua1-f70.google.com with SMTP id a1e0cc1a2514c-9907539aff7so761408241.2
+        for <linux-renesas-soc@vger.kernel.org>; Fri, 11 Dec 2026 07:27:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797002874; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YoxsvA2v+nMMHlfQ59BsIXOjYDIdnKKHx5BxlS3jqBe88DK75A+MAj13YRKx2EeQHp
+         629MXIdjRVGttZYm48x/G4p1G64c9QGgC6Jkv0w0p3qLyKlWDN69luceoqQwiIjOi4DR
+         KpBW8VCZFLVEswGz+ZNBDlcmzs/6mHrQUi300sIuYWPzwxpYtAcvvT0S4hGTF9TF0ReS
+         0dtbWP0+Yrpp85O6rHdOva8NG8hNpFYKQKQA2+KTsKl5kxwY4bCf9Y+YGGnhkjzO7Ltl
+         c1lHuAIVMDLoCe7K1hEtsoM5WWaAF5CpAmnGwc+1Fb/u2DrCsew2PI8/ffjSXcT/jLbY
+         DE+w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=yedxNRrEIXM3eLC8VV5xRwgTa2z0ySrly1g1rBsDRzE=;
+        fh=LePsdmvkM4xd4GQMOve1HGDtT9qACtjYPIJ/2adcRIg=;
+        b=KTF5X5Nse0+XGcHx8LQ9CiBudmquTfQEiARybnO/MWWZgVrOtTKaFaYxGuq80YYfy0
+         XKBpL/P368ew8f9r5YTFgfeezwlvds0DPZfRlBZCLfFZvDiMPV3aPtgHZa66tHpwdjHO
+         Af6p4W7c3rrF5wKEI6MTQykwgF5Ac6Q7iU3jiaBiivQWbCpGEpvu4/q4uKlbKqyhBmIo
+         5Rhr4stU/EiP5nm6Pv4+JIDeMv8/qWJ8fXm2073OzOnN2UmAsdF2PmEAJHNL8NdVymx8
+         XuA5Of+5AO76Q3/jcsNd6wXd+1QiHAZ+J8QpPMS4vcxpx+9swcrNvoa42viATuucSBao
+         2M5w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797002599; x=1797607399; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m4JmyBCs98mG71e8rqKY0x/eVRXZW6FZHWm1YMeeTIE=;
-        b=0xtTvh0h2Jd6xCELKG1RnSyS62aHmjceIbKVThP3M7V74Cg1b5bxhEC0I4yADmxq5Q
-         WXBkZAMOuF2xp/6ZjX+N7w39XJRoeGTgga/6RgOccOq4r1WyTLGS+M1G1MZ17WLX8UHj
-         LG9O9kjCayt/xjuqeXvEZPP81jcNvzhBlxAhiSkRuYT0JUqFlF7qkk/5iE+fVjbe0sbs
-         Xgm32e6kmIEwRASsM378+KH9cbHH6dkKM4+F+j+6OtMxucUxkZwHpAfHEliLKf+26QQl
-         pzAAXxvy00aBPetXvtyEmF9iVobqh/PRYtlDsDeIOJMYXH1yE0j3bfkXVPmPuj8/dbir
-         an/Q==
+        d=oss.qualcomm.com; s=google; t=1797002874; x=1797607674; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yedxNRrEIXM3eLC8VV5xRwgTa2z0ySrly1g1rBsDRzE=;
+        b=KRtJ3xVoDVwnZZY2DMV+JZar/ozeKiMPwkpOdtq1uof8Zfl5W06EeoZdaTOkMb3boY
+         mJtHwSFpYgshPfR/oG9LeOveUusQyiDapYHbhyE2XMGsKaKIwBpn/5LEqoXxKpmnSlJC
+         64O1UIjrtW2K4RYqmQcCdHQijne3k51xqJPxXnJnVPgNZtco3XZVEEhUQ8OEH4VqLurU
+         0gwdf2km36HqobDumhoxnol5vv/3gyw7j9XdkSx14BrfhXQygzdkg+PKj2SP+Sp1H0DX
+         f0csdqRU2m/MMpVcWLiYZeYp3WYwF6FVh/LMz31FHXFAAYxlhAe0S6phdXpyaHweUZQC
+         eKRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797002599; x=1797607399;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797002874; x=1797607674;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=m4JmyBCs98mG71e8rqKY0x/eVRXZW6FZHWm1YMeeTIE=;
-        b=hSa3PDYvORFMeSN/rwzqvIdnsXnTFyOFhxdRnN/NvtSTggPMgpS13SBnNASJ+93GtV
-         MR1X1ihq8L9UG7kgUSe7P8AYtBIEKspP2IgGuhTh5tnkUsDI03pqqRjVHo2YTSD7KCOl
-         V0lhpjCDHrgufcmmDrJdPKsxV6JL+YzCj7IVl3B4RonZvyRfGwpxAvZ/cZnk9Zp8ZTqL
-         8bI7RUKlrx78KzZHYSf9kasJdi0bIDxwARbXzDih6Z+ilLtJGwERLHIU81J7/zkAwQAX
-         miWzS3ggpsLEIy1NEuYElTI0XZnE1h7m9K5uHmwNHvKICtK7xvxgu+gg4wrGzpBMp4kH
-         m9+w==
-X-Forwarded-Encrypted: i=1; AL+hErFQG5/0ChlJMQNpRrY73374EE9EklhSBx4X8fPg/E7IuQkBKNUo6PQSyo6QbZVKFoWJYO0LbSbnxXWnMge5Qb20cw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/tIY0AAJbGtXisqTCbQAOdVFCV1e1G6djdQ/joiKmTY8+NyCSW
-	Xp+seYuYHA4Ar1KtvcT3WP8troahQB7vbXePQoX/ea0dL3OrItnmpkG9
-X-Gm-Gg: AZFdTZeqmQAAEAgJo2MFDQBEPIMO2ckzo1Ux+jHFg4Pn4w9BI0JRr0SuUba5BDrC1NL
-	Tw8eePhdt1resZrmfA97joqCm29Vy1Ih22o+ri/EhI2HiNyJLFPCrPa+aTIYLtlVPeZ7IVYo1eR
-	FbJiVxA0VNiGK5JGzySVreWcAK09BcVnmvAhU3WR1XThB7N/wiDX0DuWIZ6cCKxJlsPMclfM4A3
-	wTLIow+fjH/ALQpHs38vNPrUMws9hYC642gY/muQrlKQ6AFg5nyqbKP2dHZEocNRsIsqPeyYqsa
-	izG+p0Dy6ckv1qDFFL36tl35o06Mjg9RQAK/BfiiVQjDVT8EzUPO8i4ySs9+2sNUXjQ/Ln14jGW
-	itNRl049qV9g2qnTUmskmSL1SxEQOL/FXBhDnf8DX9rIi+ML/uE1/Ax+tjFnvjVq5C+cGk53V/V
-	QiOzdztgjnq8HGcNJ+OFDinxyNA1uH+PdNr99gxTSUue5VtkU/+n3UTlfeXn7Pf36azixbsm6ND
-	HgPI2GBEWc+Y36H7UifS4TCO9TpHe5P+4Z6ubDctFPU5WSkVgiwnUm8wDhi8Rg0fg9eyOxyrZJq
-	rJXb0TKkCbl4i/erkV9agN+dnB+QtrPTm9uMn1B3wY1p+cxY8umniI/kk7nfl/lBVuVCkqQFm4G
-	VlTKBdaFVmIg=
-X-Received: by 2002:a05:600c:4e16:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bc279f7f38mr55051075e9.7.1797002598998;
-        Fri, 11 Dec 2026 07:23:18 -0800 (PST)
-Received: from [127.0.1.1] ([2a00:23c4:a702:d301:6b2c:c0ec:6fdd:b788])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27bc1a66sm41615075e9.1.2026.12.11.07.23.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 07:23:18 -0800 (PST)
-From: Biju Das <biju.das.au@gmail.com>
-Date: Fri, 11 Dec 2026 15:23:15 +0000
-Subject: [PATCH v5 3/3] mmc: renesas_sdhi: Add RZ/G3L HS400 support
+        bh=yedxNRrEIXM3eLC8VV5xRwgTa2z0ySrly1g1rBsDRzE=;
+        b=l7ZIguNo8cWjUEAE4d+eLJ7RyQOU5OFyG/Nk4rKTIrWbVP3OLb9i7ZIa4g8J0ErtJg
+         GZmyo8i/9Av+yRroEfKP2tYrs+mX8k2CO6/68iaWBe0E5I4uZSaUrtXxqUPbtcSN9wdA
+         f91Nx6UZHKULwJnrG2Z8BomKiJzlbjQ/UlW2E+FdIH9b/xiaqu6Z50mxsE/PuS+jfTIP
+         LALE09Fj7f9GzdYM4ESPpbdrQgNLu2NQpqC1lJ3feCSZDh8ZFG3RkDdi3k48l6OnQg4t
+         6Ybq69koKv3KG994/jYAipYNCL1gqYJPs6krj/65lV3emv3VtlIocTl12i9HQWMZKwWM
+         PdOw==
+X-Forwarded-Encrypted: i=1; AL+hErH86snUvn8neoP1xOY2oFYA8G2UjKqFHXWnsmvGoMn0bIufh6YtxtM98CpX85c13g76K8qUgRZyqxpeHC5i/59A8Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uED5YBZid1FYhd5tFjLlelMrPIGnOYzxkVdchh/kA9PhS/gndeB
+	XBTDaDp/RSB6eZpHFqCFhCOpDphpAjvRguSQ1DjMCpDpeBoySCKxok3Ne1WPEFNZB//BSDM4DGz
+	gdSv2bxZDoo7UveYCrGNsBUG9ramWMCT1N7YLyktDGjoxzRo3IpexiiapimdRSfL24oxfBR258g
+	H69QXUPziDe0Mrg/JsjJNmaxhNP2zg8rNldGAfxPsxAmrczhwZ
+X-Gm-Gg: AZFdTZdgxFhUcljmd31HLQ6suxqAthLOdAnAc9mQfjWucwo1ki73qEg09Ys/zm/uTZN
+	0ncCRSXNX5vXM6umeMYm9Em3VOIlJch1P9mfrY8J+l04h8p+gmLfRWvJQwc7jzU19Co/ui+l89h
+	4rVprb/VAEBGH3DEi9zO/rGRHdVMj+/ySljfyUqmGFGouOuwAP9WsKJXJmFjxrs4lycSrY
+X-Received: by 2002:a05:6102:50a3:b0:7d9:19e4:3878 with SMTP id ada2fe7eead31-7db732f461amr2462165137.20.1797002873922;
+        Fri, 11 Dec 2026 07:27:53 -0800 (PST)
+X-Received: by 2002:a05:6102:50a3:b0:7d9:19e4:3878 with SMTP id
+ ada2fe7eead31-7db732f461amr2462128137.20.1797002873420; Fri, 11 Dec 2026
+ 07:27:53 -0800 (PST)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -93,341 +127,89 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-sdhi_hs400-v5-3-d885ad14bdf6@bp.renesas.com>
-References: <20261211-sdhi_hs400-v5-0-d885ad14bdf6@bp.renesas.com>
-In-Reply-To: <20261211-sdhi_hs400-v5-0-d885ad14bdf6@bp.renesas.com>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
- Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797002596; l=12975;
- i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
- bh=wFeKLYSxljejpBsUlOoyOsGYuLR8U2lqzVhgRMfcUfs=;
- b=H8VqwIKISnhSH81CtYQc2hN0cuFntp2IbTtjJh3Z6ACFNI4hjkac7IeeIUcjHkeMjwmy9DHdi
- GmfVPcgTaRpC7ZqTzIsh3BC4a/VraCYQtMUykm3rC1mZSyeO1TeMWcf
-X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
- pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
+References: <cover.1796043912.git.geert+renesas@glider.be> <c4947487-7e17-4ef5-a782-8772b2d090ec@app.fastmail.com>
+ <aw_55_fD-XbwhzjA@ninjato> <49bf6352-311b-47ac-bdbe-18785a5e7c8e@app.fastmail.com>
+In-Reply-To: <49bf6352-311b-47ac-bdbe-18785a5e7c8e@app.fastmail.com>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 16:27:41 +0100
+X-Gm-Features: Aa3M54owLe59LY_V6JwaEudtqdmzTd_R9QaJ0vhTPTfQXhNrkOBg5wmFAhA0nfE
+Message-ID: <CAPx+jO_0PDx1muiCncr_t=kQsLmGWmpkbfNR=x37A1HasKqm+g@mail.gmail.com>
+Subject: Re: [PATCH v7 00/14] R-Car X5H Ironhide CPG/MDLC SCMI remapping support
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+        Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org,
+        linux-clk@vger.kernel.org, linux-pm@vger.kernel.org,
+        linux-renesas-soc@vger.kernel.org, arm-scmi@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org,
+        Sudeep Holla <sudeep.holla@kernel.org>,
+        Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
+        Vinod Koul <vkoul@kernel.org>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        "Rafael J . Wysocki" <rafael@kernel.org>,
+        Marek Vasut <marek.vasut+renesas@mailbox.org>,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Kevin Hilman <khilman@baylibre.com>,
+        Philipp Zabel <p.zabel@pengutronix.de>,
+        Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+        =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?= <clegoffic@baylibre.com>,
+        Paul Elder <paul.elder+renesas@ideasonboard.com>,
+        Cristian Marussi <cristian.marussi@arm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2MSBTYWx0ZWRfX4e5TDIFTQh+L
+ v9fbaPp7CGpnUx7S29gbomzlnpZQrnqLXwnquT4YxRUHKzGX6NSutqAVuvv/dgeSUwuoejKAT+x
+ SJwpLWG9xnw5wAFjMOBJdsobgaFLYNlFflQQJjHXR1JaAEeFV4bwjGZhiXZEhbciJTamL/aY3nS
+ FuALpSgXuWRRuZ1BapPmWxtJVyZKQVGAX+ODFnpqE64CIQ2YCttr96OFEgf9kmAQEoynPVLTHtX
+ NCXP3vm8iqyRlPEEeM3xrt7JUeuf7ZHcoZk5Kfe/7BnQVFUFRZRmqaUrNUEAnkB4RTH6lhJYh6P
+ Ho/yG2ltx72PkmGKPCLPBDFW0Pstnc3YPs2ESDCeclWvKOLsrORuVHxIEpaXVBVwSInJb6dlSDL
+ na1hMzK5vLNoYX9xFrnuv2CCAPtGZjyy2ug9TIn1pt8iSPEEY+XxIy25c2WY5bF1Ji/2SiP0T62
+ doeK99PeoMvTMlS/7jA==
+X-Proofpoint-ORIG-GUID: zjZgIpZYDql_xsihUTqpVeAKpzGtOUV9
+X-Proofpoint-GUID: zjZgIpZYDql_xsihUTqpVeAKpzGtOUV9
+X-Authority-Analysis: v=2.4 cv=LfOpeTfi c=1 sm=1 tr=0 ts=6b1c167a cx=c_pps
+ a=R6oCqFB+Yf/t2GF8e0/dFg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=eoimf2acIAo5FJnRuUoq:22 a=3tNNdRPdIHCmiYMDWxEA:9 a=QEXdDO2ut3YA:10
+ a=TD8TdBvy0hsOASGTdmB-:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2MSBTYWx0ZWRfX7zXmDTdpr7ia
+ mPsZdnJVSxZk761o9NqcNaR/uvBJACThsZYp7h6PTkonC28Dn5uisTFwWY3atCKCIP2ATaocQ3M
+ Qwc6kNrNoUnpcrFNWp2sJMAgSJ5tXUs=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_03,2026-12-11_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
+ priorityscore=1501 malwarescore=0 bulkscore=0 spamscore=0 impostorscore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612110061
 
-From: Biju Das <biju.das.jz@bp.renesas.com>
+On Thu, Dec 3, 2026 at 5:52=E2=80=AFPM Geert Uytterhoeven
+<geert+renesas@glider.be> wrote:
+>
+> On Wed, Dec 2, 2026, at 11:58, Wolfram Sang wrote:
+> >> > Dependencies and merge strategy:
+> >> >   - A targets the renesas-clk tree,
+> >> >   - C depends on B, so both target the pmdomain tree,
+> >> >   - D depends on A, B, C, and out-of-tree SCMI quirks, so needs to b=
+e
+> >> >     postponed.
+> >>
+> >> Are you happy to take patches 6-13 through the pmdomain tree?
+> >> Thanks a lot!
+> >
+> > Agreed, these patches are good-to-go from my side as well!
+>
+> FTR, I have queued patches 1-5 in renesas-clk for v7.5 (with a few
+> more r8a78000_cpg_-prefixes added where it made sense).
+>
 
-Add HS400 support for the RZ/G3L SoC.
+Patch 6 -> 13 applied for next, thanks!
 
-RZ/G3L needs a second HS400 enable register, SDm_SCC_HS400MODE2
-(offset 0x020), alongside the existing TMPPORT2 path. Add a
-TMIO_MMC_HS400MODE2 flag (bit 16) for controllers that need it.
-
-RZ/G3L HS400 mode does not use internal divider and supports
-only one divider value "0" in the SD_CLK_CTRL register.
-
-Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
----
-v4->v5:
-- Added renesas_sdhi_set_tmpport2() to preserve the upper TMPPORT2
-  bits (HS400EN) when writing the TMPOUT value on RZ/G3L.
-- Using the per-SoC tmpport2 value from of_data for RZ/G3L (HS400EN only).
-v3->v4:
-- Fixed ios.timing check in renesas_sdhi_set_clock() halves clock
-- Fixed premature SCLKEN enable in renesas_sdhi_hs400_complete()
-- Fixed overclock in renesas_sdhi_clk_update() for HS400MODE2
-v2->v3:
-- Clear hs400_active/hs400_clk in renesas_sdhi_reset() after a HW reset.
-- Disable SCLKEN before leaving HS400 in renesas_sdhi_set_clock() to
-  avoid transiently enabling the clock with stale divider settings.
-- Drop the ios.timing check, which bypassed the divider before HS400
-  was enabled in hardware and halved the clock; hs400_clk now follows
-  hs400_active and the clock is reprogrammed in hs400_complete().
-v1->v2:
-- Using ios.timing to decide whether the HS400 divider restriction applies
-  is wrong: mmc_hs400_to_hs200() lowers the clock while ios.timing is still
-  HS400 and then walks through DDR52/HS/HS200 before prepare_hs400_tuning()
-  clears the HS400 bits, so the divider could stay at 200 MHz or prohibited
-  non-zero dividers could be programmed while HS400 is still enabled. So
-  tracking HS400 hardware state for RZ/G3L clock programming using 2
-  variables hs400_active and hs400_clk in struct renesas_sdhi.
----
- drivers/mmc/host/renesas_sdhi.h               |  2 +
- drivers/mmc/host/renesas_sdhi_core.c          | 99 +++++++++++++++++++++++----
- drivers/mmc/host/renesas_sdhi_internal_dmac.c |  4 +-
- include/linux/platform_data/tmio.h            |  3 +
- 4 files changed, 94 insertions(+), 14 deletions(-)
-
-diff --git a/drivers/mmc/host/renesas_sdhi.h b/drivers/mmc/host/renesas_sdhi.h
-index a1e79cc847a3..7b63a5d9e725 100644
---- a/drivers/mmc/host/renesas_sdhi.h
-+++ b/drivers/mmc/host/renesas_sdhi.h
-@@ -96,6 +96,8 @@ struct renesas_sdhi {
- 	const u8 *adjust_hs400_calib_table;
- 	bool needs_adjust_hs400;
- 	bool card_is_sdio;
-+	bool hs400_active;	/* HS400 enabled in hardware */
-+	bool hs400_clk;		/* divider bypassed for HS400 clock */
- 
- 	/* Tuning values: 1 for success, 0 for failure */
- 	DECLARE_BITMAP(taps, BITS_PER_LONG);
-diff --git a/drivers/mmc/host/renesas_sdhi_core.c b/drivers/mmc/host/renesas_sdhi_core.c
-index 05ea1bb0dc6d..c11be11baf29 100644
---- a/drivers/mmc/host/renesas_sdhi_core.c
-+++ b/drivers/mmc/host/renesas_sdhi_core.c
-@@ -133,9 +133,10 @@ static int renesas_sdhi_clk_enable(struct tmio_mmc_host *host)
- static unsigned int renesas_sdhi_clk_get_rate(struct tmio_mmc_host *host,
- 					      struct clk *clk)
- {
-+	struct renesas_sdhi *priv = host_to_priv(host);
- 	unsigned int freq = clk_get_rate(clk);
- 
--	if (host->pdata->flags & TMIO_MMC_INTERNAL_DIVIDER)
-+	if ((host->pdata->flags & TMIO_MMC_INTERNAL_DIVIDER) && !priv->hs400_clk)
- 		freq /= 2;
- 
- 	return freq;
-@@ -149,7 +150,7 @@ static unsigned int renesas_sdhi_clk_update(struct tmio_mmc_host *host,
- 	unsigned int freq, diff, best_freq = 0, diff_min = ~0;
- 	unsigned int new_clock, clkh_shift = 0;
- 	unsigned int new_upper_limit;
--	int i;
-+	int i, max_shift;
- 
- 	/*
- 	 * We simply return the current rate if a) we are not on a R-Car Gen2+
-@@ -181,7 +182,13 @@ static unsigned int renesas_sdhi_clk_update(struct tmio_mmc_host *host,
- 	 * for 533.333333 MHz will selects a slower 400 MHz due to rounding
- 	 * error (533333333 Hz / 4 * 4 = 533333332 Hz < 533333333 Hz)).
- 	 */
--	for (i = min(ilog2(host->pdata->max_divider), ilog2(UINT_MAX / new_clock)); i >= 0; i--) {
-+	/* RZ/G3L HS400 bypasses the SD_CLK divider, so only shift 0 is valid */
-+	if ((host->pdata->flags & TMIO_MMC_HS400MODE2) && priv->hs400_clk)
-+		max_shift = 0;
-+	else
-+		max_shift = ilog2(host->pdata->max_divider);
-+
-+	for (i = min(max_shift, ilog2(UINT_MAX / new_clock)); i >= 0; i--) {
- 		freq = clk_round_rate(ref_clk, new_clock << i);
- 		new_upper_limit = (new_clock << i) + ((new_clock << i) >> 10);
- 		if (freq > new_upper_limit) {
-@@ -226,14 +233,33 @@ static void renesas_sdhi_sclken(struct tmio_mmc_host *host, bool enable)
- 	}
- }
- 
-+static void __renesas_sdhi_reset_hs400_mode(struct tmio_mmc_host *host,
-+					    struct renesas_sdhi *priv);
-+
- static void renesas_sdhi_set_clock(struct tmio_mmc_host *host,
- 				   unsigned int new_clock)
- {
-+	struct renesas_sdhi *priv = host_to_priv(host);
- 	unsigned int clk_margin;
- 	u64 clk = 0, clock;
- 
- 	renesas_sdhi_sclken(host, false);
- 
-+	if (host->pdata->flags & TMIO_MMC_HS400MODE2) {
-+		/*
-+		 * While HS400 is enabled in hardware only divider 0 is allowed.
-+		 * Leaving HS400 (e.g. mmc_hs400_to_hs200()) lowers the clock
-+		 * before the core calls prepare_hs400_tuning(), so disable
-+		 * HS400 here once a non-HS400 clock is requested.
-+		 */
-+		if (priv->hs400_active && new_clock &&
-+		    new_clock <= MMC_HIGH_52_MAX_DTR)
-+			__renesas_sdhi_reset_hs400_mode(host, priv);
-+
-+		if (new_clock)
-+			priv->hs400_clk = priv->hs400_active;
-+	}
-+
- 	if (new_clock == 0) {
- 		host->mmc->actual_clock = 0;
- 		goto out;
-@@ -253,12 +279,23 @@ static void renesas_sdhi_set_clock(struct tmio_mmc_host *host,
- 
- 	/* 1/1 clock is option */
- 	if ((host->pdata->flags & TMIO_MMC_CLK_ACTUAL) && ((clk >> 22) & 0x1)) {
--		if (!(host->mmc->ios.timing == MMC_TIMING_MMC_HS400))
-+		bool hs400 = (host->pdata->flags & TMIO_MMC_HS400MODE2) ?
-+			     priv->hs400_clk :
-+			     host->mmc->ios.timing == MMC_TIMING_MMC_HS400;
-+
-+		if (!hs400)
- 			clk |= SDHI_SD_CLK_CTL_DIV1;
- 		else
- 			clk &= ~SDHI_SD_CLK_CTL_DIV1;
- 	}
- 
-+	/*
-+	 * RZ/G3L SoC HS400 mode has only 1 divider value.
-+	 * Other divider values are prohibited
-+	 */
-+	if ((host->pdata->flags & TMIO_MMC_HS400MODE2) && priv->hs400_clk)
-+		clk = 0;
-+
- 	clock = clk & host->pdata->clk_div_mask;
- 	if (clock != SDHI_SD_CLK_CTL_DIV1)
- 		host->mmc->actual_clock /= (1 << (ffs(clock) + 1));
-@@ -315,6 +352,7 @@ static int renesas_sdhi_card_busy(struct mmc_host *mmc)
- #define SH_MOBILE_SDHI_SCC_TMPPORT5	0x018
- #define SH_MOBILE_SDHI_SCC_TMPPORT6	0x01A
- #define SH_MOBILE_SDHI_SCC_TMPPORT7	0x01C
-+#define RZG3L_SDHI_SCC_HS400MODE2	0x020
- #define RZG3L_SDHI_SCC_HWADJ4		0x022
- 
- #define SH_MOBILE_SDHI_SCC_DTCNTL_TAPEN		BIT(0)
-@@ -354,6 +392,9 @@ static int renesas_sdhi_card_busy(struct mmc_host *mmc)
- #define SH_MOBILE_SDHI_SCC_TMPPORT_DISABLE_WP_CODE	0xa5000000
- #define SH_MOBILE_SDHI_SCC_TMPPORT_CALIB_CODE_MASK	0x1f
- #define SH_MOBILE_SDHI_SCC_TMPPORT_MANUAL_MODE		BIT(7)
-+#define RZG3L_SDHI_SCC_HS400MODE2_HS400EN2		BIT(0)
-+
-+#define RZG2L_SDHI_SCC_TMPPORT2_TMPOUT		GENMASK(15, 0)
- 
- static inline u32 sd_scc_read32(struct tmio_mmc_host *host,
- 				struct renesas_sdhi *priv, int addr)
-@@ -368,6 +409,18 @@ static inline void sd_scc_write32(struct tmio_mmc_host *host,
- 	writel(val, priv->scc_ctl + (addr << host->bus_shift));
- }
- 
-+static void renesas_sdhi_set_tmpport2(struct tmio_mmc_host *host, u32 tmpport2)
-+{
-+	struct renesas_sdhi *priv = host_to_priv(host);
-+	u32 val = tmpport2;
-+
-+	if (host->pdata->flags & TMIO_MMC_HS400MODE2)
-+		val |= sd_scc_read32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2) &
-+		       ~RZG2L_SDHI_SCC_TMPPORT2_TMPOUT;
-+
-+	sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2, val);
-+}
-+
- static void renesas_sdhi_set_hw_adjustment_delay(struct tmio_mmc_host *host,
- 						 bool force_clear)
- {
-@@ -378,14 +431,12 @@ static void renesas_sdhi_set_hw_adjustment_delay(struct tmio_mmc_host *host,
- 		return;
- 
- 	if (host->mmc->ios.signal_voltage == MMC_SIGNAL_VOLTAGE_330 || force_clear) {
--		sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2,
--			       RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_3_3V);
-+		renesas_sdhi_set_tmpport2(host, RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_3_3V);
- 		if (hwadj2)
- 			sd_scc_write32(host, priv, RZG3L_SDHI_SCC_HWADJ2,
- 				       RZG3L_SDHI_SCC_HWADJ2_3_3V);
- 	} else {
--		sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2,
--			       RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_1_8V);
-+		renesas_sdhi_set_tmpport2(host, RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_1_8V);
- 		if (hwadj2)
- 			sd_scc_write32(host, priv, RZG3L_SDHI_SCC_HWADJ2,
- 				       RZG3L_SDHI_SCC_HWADJ2_1_8V);
-@@ -491,6 +542,12 @@ static void renesas_sdhi_hs400_complete(struct mmc_host *mmc)
- 		       host->pdata->tmpport2 |
- 		       sd_scc_read32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2));
- 
-+	if (host->pdata->flags & TMIO_MMC_HS400MODE2)
-+		sd_scc_write32(host, priv, RZG3L_SDHI_SCC_HS400MODE2,
-+			       RZG3L_SDHI_SCC_HS400MODE2_HS400EN2);
-+
-+	priv->hs400_active = true;
-+
- 	sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_DTCNTL,
- 		       SH_MOBILE_SDHI_SCC_DTCNTL_TAPEN |
- 		       sd_scc_read32(host, priv,
-@@ -518,7 +575,11 @@ static void renesas_sdhi_hs400_complete(struct mmc_host *mmc)
- 		       SH_MOBILE_SDHI_SCC_CKSEL_DTSEL |
- 		       sd_scc_read32(host, priv, SH_MOBILE_SDHI_SCC_CKSEL));
- 
--	renesas_sdhi_sclken(host, true);
-+	/* Reprogram the clock now that the HS400 divider bypass is active */
-+	if (host->pdata->flags & TMIO_MMC_HS400MODE2)
-+		renesas_sdhi_set_clock(host, host->mmc->ios.clock);
-+	else
-+		renesas_sdhi_sclken(host, true);
- 
- 	if (priv->adjust_hs400_calib_table)
- 		priv->needs_adjust_hs400 = true;
-@@ -612,11 +673,9 @@ static void renesas_sdhi_adjust_hs400_mode_disable(struct tmio_mmc_host *host)
- 	sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT3, 0);
- }
- 
--static void renesas_sdhi_reset_hs400_mode(struct tmio_mmc_host *host,
--					  struct renesas_sdhi *priv)
-+static void __renesas_sdhi_reset_hs400_mode(struct tmio_mmc_host *host,
-+					    struct renesas_sdhi *priv)
- {
--	renesas_sdhi_sclken(host, false);
--
- 	/* Reset HS400 mode */
- 	sd_ctrl_write16(host, CTL_SDIF_MODE, ~SDIF_MODE_HS400 &
- 			sd_ctrl_read16(host, CTL_SDIF_MODE));
-@@ -627,9 +686,21 @@ static void renesas_sdhi_reset_hs400_mode(struct tmio_mmc_host *host,
- 		       ~host->pdata->tmpport2 &
- 		       sd_scc_read32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2));
- 
-+	if (host->pdata->flags & TMIO_MMC_HS400MODE2)
-+		sd_scc_write32(host, priv, RZG3L_SDHI_SCC_HS400MODE2, 0x0);
-+
-+	priv->hs400_active = false;
-+	priv->hs400_clk = false;
-+
- 	if (sdhi_has_quirk(priv, hs400_calib_table) || sdhi_has_quirk(priv, hs400_bad_taps))
- 		renesas_sdhi_adjust_hs400_mode_disable(host);
-+}
- 
-+static void renesas_sdhi_reset_hs400_mode(struct tmio_mmc_host *host,
-+					  struct renesas_sdhi *priv)
-+{
-+	renesas_sdhi_sclken(host, false);
-+	__renesas_sdhi_reset_hs400_mode(host, priv);
- 	renesas_sdhi_sclken(host, true);
- }
- 
-@@ -682,6 +753,8 @@ static void renesas_sdhi_reset(struct tmio_mmc_host *host, bool preserve)
- 				sd_ctrl_write32(host, CTL_SD_STATUS, sd_status);
- 
- 			priv->needs_adjust_hs400 = false;
-+			priv->hs400_active = false;
-+			priv->hs400_clk = false;
- 			renesas_sdhi_set_clock(host, host->clk_cache);
- 
- 			/* Ensure default value for this driver. */
-diff --git a/drivers/mmc/host/renesas_sdhi_internal_dmac.c b/drivers/mmc/host/renesas_sdhi_internal_dmac.c
-index 8d50b652de9d..6aab5b9c522b 100644
---- a/drivers/mmc/host/renesas_sdhi_internal_dmac.c
-+++ b/drivers/mmc/host/renesas_sdhi_internal_dmac.c
-@@ -167,7 +167,8 @@ static const struct renesas_sdhi_of_data of_data_rzg3l = {
- 	.tmio_flags	= TMIO_MMC_HAS_IDLE_WAIT | TMIO_MMC_CLK_ACTUAL |
- 			  TMIO_MMC_HAVE_CBSY | TMIO_MMC_MIN_RCAR2 |
- 			  TMIO_MMC_64BIT_DATA_PORT | TMIO_MMC_TUNING_DELAY |
--			  TMIO_MMC_INTERNAL_DIVIDER | TMIO_MMC_HWADJ,
-+			  TMIO_MMC_INTERNAL_DIVIDER | TMIO_MMC_HWADJ |
-+			  TMIO_MMC_HS400MODE2,
- 	.capabilities	= MMC_CAP_SD_HIGHSPEED | MMC_CAP_SDIO_IRQ |
- 			  MMC_CAP_CMD23 | MMC_CAP_WAIT_WHILE_BUSY,
- 	.capabilities2	= MMC_CAP2_NO_WRITE_PROTECT | MMC_CAP2_MERGE_CAPABLE,
-@@ -182,6 +183,7 @@ static const struct renesas_sdhi_of_data of_data_rzg3l = {
- 	.clk_mask	= 0x200000200,
- 	.max_divider	= 2048,
- 	.clk_div_mask	= GENMASK(9, 0),
-+	.tmpport2	= SH_MOBILE_SDHI_SCC_TMPPORT2_HS400EN,
- };
- 
- static const u8 r8a7796_es13_calib_table[2][SDHI_CALIB_TABLE_MAX] = {
-diff --git a/include/linux/platform_data/tmio.h b/include/linux/platform_data/tmio.h
-index 274288a327aa..ce675324c975 100644
---- a/include/linux/platform_data/tmio.h
-+++ b/include/linux/platform_data/tmio.h
-@@ -59,6 +59,9 @@
- /* Some controllers have hw adjustment delay */
- #define TMIO_MMC_HWADJ			BIT(15)
- 
-+/* Some controllers have HS400MODE2 */
-+#define TMIO_MMC_HS400MODE2		BIT(16)
-+
- struct tmio_mmc_data {
- 	void				*chan_priv_tx;
- 	void				*chan_priv_rx;
-
--- 
-2.43.0
-
+Kind regards
+Uffe
