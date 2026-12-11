@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981939;
-	b=oBJRq4cxB7JboC8alQ7yz+ieLThaLCoVmySCX9mRp/ddXTsb+VVxkhhKhz/xfnqqKKHu
-	 ofmM21Fug1zje11UOUklJI6xr1urtSOah7v3ISth8/JKfO6v2eBhBzAAIQZuUs4mf7O+H
-	 AlKTgJm3rm1lOMT2MIEbRrowty1M12c4A2fvKuf+i97+I5q0BTBcs7226Ai/6IcKM4zor
-	 ynfOyiUR/aBxWVmVA2DKexZcq0noftDypiBS6EEetwvml9lxJQ4Cnd56gBW9PkrcHr6u2
-	 dLBrtWV84/oZezvi0bnqOJh3/4HFtlyc38DYDD6RBXOegu91SaksxrFxDyCADn3SnbA==
+	t=1796981944;
+	b=dSBGqmIbWGfu+ArzS7A/WYVlJHtACcExrEN+BqfVkY7+nwCaOZfZuIEhQIE1F9dEBJmH
+	 dckuwtzZM4BU5MMSEHQ8Tvmn4o8iXOiUgKutv5oYTPefDl1Zfo3VHmXRfarOkm0Ij++St
+	 6ec+7F6n5N6KDnRvlaVo4XahI221jkcKYJL5d+we8wZoUj1ZLtlMKnyXjD6R02EAg+fHQ
+	 pQclj83XIiZC75UCOw6o6kOa268DJoczKJo7h+h92MGq2H6dX/PeplUT8xw3zOVR7DPxK
+	 VRE8eYno0Hl4xESx3jpTE1CPBmQ6gwH+Lha74oXSWu1dgSiHi0xLeTJxwOwv9Zzq3Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981939;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
-	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=rm7qJBHVR9TTjcqTDetxrINnjE1dcZ/n9O70nxrryb8=;
-	b=MH51Lqwt1I+e+7kL1YOa8QrtJfxUD+OTjo08UkdAXbmz+ANNcJeUY2SItEfhbfMhKAlH
-	 eG8dKesgfgQ/cTqqVO8uVgDCXu79+1VHRF9AHHdlbYk8VH4+fZoBQDsmTW/lvu7urlRq7
-	 bKi9htUbJYuTMQAIjzKWl+QKbLUe5UVkgLgk//flR9bVDwDnNNfggc0Vm6OPI27KJM0TV
-	 qon3hJh6o1Rt/T97KHnj5oBDdj/szqLLwjDKETqUX7Q9sL0j4bLZko3N7WNBZLeSQewbP
-	 RQy7PPrJEfZKU5QGYpKdyC31T05WCBS5wAh1e/mRY8aAP9DA2D9R3VHPISj+ZLigC2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981944;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
+	bh=BgBJ6CUVuDyOS0dzt4aPssnaMG79dBUTTr29b/K++3g=;
+	b=YjEZAqcwnekEtmSZkrOMtF2Q9P0QA9MmDkuSPOD/utay/VvI1pEzfk3rT8Y0S8tkdQE6
+	 zGyAPNfWhN9tHzb0+SJqTDHQr91kyOzE20efD+o4NWO/gLtQoHXd/INmaQEsbSwarPJw4
+	 A/6bwKBxwaiLUUSH5D1PLNat/Xdvc1kpfWGAK+YvynPu37Kz+HKO1eoeRtwWn2/B+uOll
+	 L6dGK7JjBQwMnMK7oYjwPDA3BiffDaVQrS78yQOjTYjliyT2g6dtFQS0f9Mg4i6bDkQf2
+	 lutj3XrSnHYQtnFfod47XttzSHGjfY4egspa8RPMDmDWpMugIC1cXlPvY0qeZAs1Opw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nRPW7EY1;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=iYAfqc2M;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89EE7606A31D;
-	Fri, 11 Dec 2026 09:38:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89EE7606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A6C606A6A0;
+	Fri, 11 Dec 2026 09:39:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9A6C606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=nRPW7EY1
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=iYAfqc2M
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id D070C4E41968;
-	Fri, 11 Dec 2026 09:38:56 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 75915C0A242;
+	Fri, 11 Dec 2026 09:39:17 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 9715E60495;
-	Fri, 11 Dec 2026 09:38:56 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2B76B11ED0761;
-	Fri, 11 Dec 2026 10:38:51 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 8EDDA60223;
+	Fri, 11 Dec 2026 09:39:02 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 76FC511ED0761;
+	Fri, 11 Dec 2026 10:38:59 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796981935; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=rm7qJBHVR9TTjcqTDetxrINnjE1dcZ/n9O70nxrryb8=;
-	b=nRPW7EY1yQmZAqHfzLPJ39QwCHpJl8LZWsaJu2gMBAbMTXDUun9gYgVhZF/2hX813Y8PtQ
-	iFce1MSoQ/GO7Y0HY5gV9NKxZMpb0Q/D+5OhBFbRQG/E4r6d+hbgzOcqBafHMYbohICmdh
-	QrVYMkEdu7Z73MhFhBc7XgBWRwLuO1PSSIYbNrRlXEDVlKKj6LGwHJCMnVktbAg0B4R1EF
-	NO27AbtLNczaWp5URXAusln6RHVqjMbF3rw7MpK1fDC/aQZzgIB4Om1bHWN4BhTozkS4ho
-	41YyiOrLpuRhvGU0usyoRwQ2GsIDD+sy7UMIb6GR2s80DvBLld+i69dOunw7Cg==
+	t=1796981941; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=BgBJ6CUVuDyOS0dzt4aPssnaMG79dBUTTr29b/K++3g=;
+	b=iYAfqc2MJ1uYUBVMmh1ZyFuX825sSL35FcEi81ZdhkbhToeFQGKx3y5siJ4A01MzpHDP3k
+	e0QYG5bKDwx8d2GB1TunFTraKu/vx1x0MnPzp86iqjkIZQLrMO+2qqq+Bxreynev6X8wR8
+	q1lgww/5KpuKfWH71cJbAKpjjeMDIuw9aUeq+sua0a+V2tXbGtzS+4BFrTQr6H3qKSCW9V
+	P1QEw2RskHtTWSwOeZEoGSbvTNPGtuthWyniv0ZNL7kkYylnEohv4yjVLSDFqJVybCWZLY
+	rNwVi2t9gVirzGHA3hl9X2ua/a3TCdvohmGyboLfuUFog1ewtEwIY8t+4hWf0Q==
 From: Paul Louvel <paul.louvel@bootlin.com>
-Subject: [PATCH v10 0/3] Add Renesas RZ/N1x EDAC driver
-Date: Fri, 11 Dec 2026 10:38:37 +0100
-Message-Id: <20261211-paul-v7-3-rc1-edac-v10-0-675d2252772a@bootlin.com>
+Date: Fri, 11 Dec 2026 10:38:40 +0100
+Subject: [PATCH v10 3/3] ARM: dts: renesas: r9a06g032: add EDAC node
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -65,14 +65,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XQzUoDMRQF4FcpszZyb/7jyvcQF8lNYkdqR2bqo
- JS+u0kLOmWi0GVCzpfDOXZTGvs0dQ+bYzemuZ/6YV8OCHebjrZ+/5JYH8tFx4FrcKjZu//Ysdk
- wwUZClqInhlkal53OpExXgu9jyv3nWX16vpynj/Ca6FCl+mLbT4dh/Dp/O2N99+8HMzJgEYS2l
- lvBg38Mw3DY9ft7Gt6qdwlz+WfYQEjCkESP9ipc+8182cA0EV6QrJRFEBghp5sa1HAglKBRYyJ
- aNxCLBlw0EVEQZQVa8kIGL25qUMMhWlDSq4AW1g3ksoFtIrIgUktdCEOe3BpRPwgCqCaiClKW8
- JCRy0CNJnqBYHsLXRCeMerMs5ExrBGzRFwTMQWxkowmHY1yao3YXwSxvYktSIrGIRSKsLGJWyA
- cmoirwxrIPOmyPcVr5HQ6fQNgCcsyqAMAAA==
-X-Change-ID: 20260916-paul-v7-3-rc1-edac-1f479f96fc57
+Message-Id: <20261211-paul-v7-3-rc1-edac-v10-3-675d2252772a@bootlin.com>
+References: <20261211-paul-v7-3-rc1-edac-v10-0-675d2252772a@bootlin.com>
+In-Reply-To: <20261211-paul-v7-3-rc1-edac-v10-0-675d2252772a@bootlin.com>
 To: Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
@@ -86,188 +81,43 @@ Cc: linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
  "Paul Louvel (Schneider Electric)" <paul.louvel@bootlin.com>, 
  Wolfram Sang <wsa+renesas@sang-engineering.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796981931; l=6493;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796981931; l=1024;
  i=paul.louvel@bootlin.com; s=20260313; h=from:subject:message-id;
- bh=EHmUHmnP/qJ66jZUnUnbJRDziw3dGecCIlK/172yx8A=;
- b=p+ht/qMfA60UPsQykIg5ionATOnLOm0dpoyXllRZG3BRrgqy64cZBj7oGgP9JE2J+TZ80RkX8
- oAbZr28BYohB0jAMlJ11ZL1wzgIfNKvSNQw8h/8mqRLLjCrPKCAKvN7
+ bh=9SVHV+o8ynYqyNOtWMCOYJym55VEgN4GsfowviWy0uU=;
+ b=kiDy+aaBcm+otFieI8dAaLdB5KzBwuKzhnlYI7/EjAY+KoxtNqsYqWtgqDznwzpNsLvJSQCk1
+ 9uuZ+8NR/NpBa0TmXYFCpxKz3KsTkNPXu5HkSWbIHOmU5rPi7SZIo3f
 X-Developer-Key: i=paul.louvel@bootlin.com; a=ed25519;
  pk=eLW50NT18UAvUT5cAcYf88zNbBCZDLFXuptpyLVhVIU=
 X-Last-TLS-Session-Version: TLSv1.3
 
-The Cadence memory controller found on Renesas RZ/N1x SoCs supports ECC
-with SECDED.
+Add EDAC node to the SoC base device tree file.
 
-The memory controller found on the r9a06g032 supports at most a single
-DIMM of DDR2/3, up to 2GB.
-
-Add the EDAC driver for this memory controller, and the relevant
-device-tree binding. Also add the EDAC node to the existing r9a06g032
-SoC base device-tree.
-
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 Signed-off-by: Paul Louvel (Schneider Electric) <paul.louvel@bootlin.com>
 ---
-Changes in v10:
-- Patch 2:
-    - Use str_enabled_disabled() for the ECC status message, as suggested
-      by Geert Uytterhoeven. Add linux/string_choices.h include.
-    - Use field_prep() for the register read-modify-write instead of
-      using __bf_shf().
-    - Rename the Kconfig entry to "Cadence Memory Controller".
-    - Drop the unnecessary linux/mm.h and linux/string.h includes.
-    - Drop unused macros.
-    - Drop the remaining cdns_ prefix from static functions and the CDNS_
-      prefix from register macros.
-- Link to v9: https://patch.msgid.link/20261120-paul-v7-3-rc1-edac-v9-0-470f2e6928cd@bootlin.com
+ arch/arm/boot/dts/renesas/r9a06g032.dtsi | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Changes in v9:
-- Software scrubbing was failing because the pfn returned by the driver
-  was wrong. Instead, use the pfn of the start memory address where DRAM
-  is mapped as a base, and add the pfn of the address that the DDR
-  controller is reporting.
-- Do not report EDAC_SECDEC capability on the DIMM if ECC is disabled,
-  also do not expose debugfs attributes.
-- Remove 'edac' label on RZN1D DTSI.
-- Link to v8: https://patch.msgid.link/20261118-paul-v7-3-rc1-edac-v8-0-ed791084cc19@bootlin.com
+diff --git a/arch/arm/boot/dts/renesas/r9a06g032.dtsi b/arch/arm/boot/dts/renesas/r9a06g032.dtsi
+index 5455dccfbdd0..225549f068dd 100644
+--- a/arch/arm/boot/dts/renesas/r9a06g032.dtsi
++++ b/arch/arm/boot/dts/renesas/r9a06g032.dtsi
+@@ -163,6 +163,14 @@ dmamux: dma-router@a0 {
+ 			};
+ 		};
+ 
++		memory-controller@4000d000 {
++			compatible = "renesas,r9a06g032-ddr-edac", "cdns,ddr-edac";
++			reg = <0x4000d000 0x1000>;
++			interrupts = <GIC_SPI 76 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&sysctrl R9A06G032_CLK_DDRC>, <&sysctrl R9A06G032_HCLK_DDRC>;
++			clock-names = "ddrc", "pclk";
++		};
++
+ 		udc: usb@4001e000 {
+ 			compatible = "renesas,r9a06g032-usbf", "renesas,rzn1-usbf";
+ 			reg = <0x4001e000 0x2000>;
 
-Changes in v8:
-- After discussion with Wolfram and Geert, the driver have no reason to
-  be disabled by default. Remove the status property in patch #3.
-- Added Reviewed-By trailer.
-- Reparent on next-20261116.
-- Link to v7: https://patch.msgid.link/20261019-paul-v7-3-rc1-edac-v7-0-84c76c6d7595@bootlin.com
-
-Changes in v7:
-- Patch 2: fixed weird formatting of cdns_ddr_ctrl_of_match.
-- Patch 3: did not sync trailers added in v5. Added Reviewed-By of Rob Herring.
-- Link to v6: https://patch.msgid.link/20261013-paul-v7-3-rc1-edac-v6-0-2f1d6f2f74db@bootlin.com
-
-Changes in v6:
-
-- Patch 2:
-
-  - Sorted the includes alphabetically. I have also ran a check with
-    IWYU and, after careful checking, there is no superfluous header.
-
-  - cdns_get_mem_sz() helper inlined into cnds_setup_mc().
-
-  - Debugfs helpers built unconditionally with no-op stubs if debugfs is
-    not selected.
-
-  - Port command channel error reporting removed since it does not
-    belong to an EDAC driver.
-
-  - Removed useless comments.
-
-  - Renamed macro prefix to CDNS_* instead of CDNS_DDR_*. Also indented
-    all the macros definition at the same level.
-
-  - Dropped cnds_ prefix to the private structure.
-
-  - Shortened interrupt unmasking into a single macro to shorten line
-    column length.
-
-  - OR'ing flags to detect type of errors in irq handler.
-
-- Link to v5: https://patch.msgid.link/20261005-paul-v7-3-rc1-edac-v5-0-140a0f124bc0@bootlin.com
-
-Changes in v5:
-
-- Patch 1:
-
-    - Reworded commit title.
-
-    - Dropped unused label.
-
-    - Switch to plain flow scalar for description.
-
-    Note: keeping cdns,ddr-edac compatible after Krzysztof's comment.
-
-- Patch 2:
-
-    - Setup IRQ after allocating and registering the device to EDAC
-      core.
-
-    - Explicitly free the interrupt line with devm_free_irq() to avoid
-      any UAF before releasing MC.
-
-- Link to v4: https://patch.msgid.link/20260928-paul-v7-3-rc1-edac-v4-0-4646a5b7cac9@bootlin.com
-
-Changes in v4:
-- Patch 1 and 3: drop the RZN1 family compatible, as requested by Geert.
-- Patch 2:
-
-    - Instead of using FIELD_MODIFY macro that expect a compile-time
-      constant mask, use binary operators instead. Note that the new
-      code is doing exactly what FIELD_MODIFY do, minus the error if
-      cdns_rmw() is not inlined.
-
-    - Use a spinlock instead of mutex since the locked region will be
-      really fast to execute. Only lock it once for two register rmw.
-
-    - Use edac_debugfs_* facility instead of sysfs attributes. Use a
-      separate "bits" and "inject" file instead of just a single file.
-      This is better since clients can read the previously set syndrome.
-
-    - Cleaned up the probe function in separate functions. Use a remove
-      function instead of registering custom devm action. Use a goto for
-      resources cleaning.
-
-    - Mask all interrupts before un-registering the memory controller.
-
-- Link to v3: https://patch.msgid.link/20260924-paul-v7-3-rc1-edac-v3-0-bd8054a5b180@bootlin.com
-
-Changes in v3:
-- Patch 2:
-
-    - Added trailing newline to end message.
-
-    - Forgot mutex_init() in probe...
-
-    - Registering the MC at the end of the probe.
-
-- Link to v2: https://patch.msgid.link/20260924-paul-v7-3-rc1-edac-v2-0-bc1406161ecc@bootlin.com
-
-Changes in v2:
-- Patch 2:
-
-    - FIELD_MODIFY() is always called with a compile-time constant mask
-      in this driver. I see no problem here.
-
-    - Use devm_clk_get_enabled() so the driver does not need to store
-      struct clk_bulk_data outside the stack space.
-      Clocks are not manipulated outside of probe.
-
-    - Introduced a mutex for rmw operations in inject_ctrl_store() sysfs
-      callback. Rename drv to priv in cdns_rmw().
-
-    - Return IRQ_NONE if the stat int register is empty.
-
-    - I see no reason to follow Sashiko last remark on this patch.
-      Is an unhandled interrupt a big deal in this case ?
-
-- Link to v1: https://patch.msgid.link/20260924-paul-v7-3-rc1-edac-v1-0-70be37c41a18@bootlin.com
-
----
-Paul Louvel (3):
-      dt-bindings: edac: cdns,ddr-edac: add Cadence DDR EDAC
-      EDAC/cadence: Add Cadence DDR EDAC driver
-      ARM: dts: renesas: r9a06g032: add EDAC node
-
- .../devicetree/bindings/edac/cdns,ddr-edac.yaml    |  61 ++++
- MAINTAINERS                                        |   7 +
- arch/arm/boot/dts/renesas/r9a06g032.dtsi           |   8 +
- drivers/edac/Kconfig                               |  10 +
- drivers/edac/Makefile                              |   1 +
- drivers/edac/cadence_edac.c                        | 380 +++++++++++++++++++++
- 6 files changed, 467 insertions(+)
----
-base-commit: 749a4de370409464cf8501ec5b2451df45c84eb4
-change-id: 20260916-paul-v7-3-rc1-edac-1f479f96fc57
-
-Best regards,
---  
-Paul Louvel, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+-- 
+2.56.1
 
