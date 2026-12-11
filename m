@@ -1,54 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995317;
-	b=H8raaV+rxq/sOdNw17YY8iHoXaX7jTqxgGq3tMZnUu4yZjUhswrYPNV7EpE1p5NP8T9F
-	 gHHGq+8wBXu5IWlvnN+1zKMjKzwFZBQ+eVBTbA0R5GS9gR1WFBWaRpFNPdrwHUaT4phKR
-	 oqEKE/IpC/kVkZqXoOi1b5QyFN6n9lgu3/p/7a3NomIPrJJLvxQUHXUOnppqMDwdx5T4e
-	 AbLaUGQ9DxeWKt6Yphv7TghAsLhoYkkvNMjrVpbXvyzvoklfbx2BjurE1SqsIOnunwId+
-	 Q1vXc0mJJ5/m71JPAspqLSjoNfnD8WX6vwBKCCK5b+LR9nVR1vdfUcvlgcqHooJ+egg==
+	t=1796995730;
+	b=5d/vBA5cQQAkSMHUMrzZ6Eiwq2PWmvtw5qr9N/bP4jgEEvswjzNZKgq72srw5kH7PVsm
+	 52mRdvSoo/BgZRAVmboVFCaWwHBPDBufDA9iKr0beztzMLL26HWHr50kgr9fkvJ1RGVn2
+	 r2NP9/Sqc7+veZJynEkRgx19lZh03Qe4Z9baVHglQZ7sX/sJka5jEBJDcYYeNqMG1Z2yB
+	 QQ3i3sUdi34axqxM82AmTBYBluA0wZDSN8Aq8Tcdpui3jNSeRbLIhcDTJlGXtj65zfe5f
+	 Kfn72/ufBfH3siy/+PWR9iqFDEebs+oEb3d5WiotMkyCLEIf+WtLvWWHZVX8boNi+1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995317;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=dmYJkQlMwKHj2roQIiaT/8hLy4i1Tw+bouE/cK2Av08=;
-	b=5NZohQTeZ0n5lBV7Th+89ir0/JZwrtRzi8sUJ/YOJ8Ss1JeGgyC3AWB/K/qzvAhtJkWb
-	 1m7yWJ0J3uwmnnSazStv4KcsoU8xKPEF6639tmaonHvtA1TAMdbCIocvureqLSUoeSA6c
-	 2l8zzYsTgZZMAnfqV45hrHuN8lS6hHEQZq+U9TFO/Z/YPV75KzSHjRz1mbemUkXovCt4q
-	 dTM3mcDrGZzYL5vvV70UbgiEVflzqTwVSz/8SKWSrmKUYSo75wqE2hfHu4F2uugcZW7kR
-	 AuBjXl9rNM917z+pdy+fKzInzWDkuzwkUETYXEzAq3ITzbrv4VbaqMr+YxsHz3pRkdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995730;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=gHh8vJuSIiBuCRN1aR90OzSy+RiA0XAzlMX2gY+89nc=;
+	b=dUtdJzom8hy5K6SZos6rtj4oh2h+FZ6lh2Ffn/KVC0a7k/tI/MwJ2JVCmCBEu+6B9MNK
+	 USKTr6ARBzT3z4BSRro+8oomw8DIRtNurd1+ZN22JuES/Pf/bq71hTknlay5e8lEefh/p
+	 tn12kq6/Xn0NtU+Me+Dy2qfKkIaF16q7KSgeQcqolnITyuzPVh1T4gAxlFhDrEEnYSqRk
+	 vQjnn02yONeyRtOrfc9JtC+/LGVnbvdche0aGIvy2CxR8ponUQ8moJEUuNVU06z/ey+x7
+	 kfOa7w8wmBnAttbwI5o8vAgUwCOXmiAxdnsePUt83nrypc711qs4zK1VP5RWbjhJUvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hl6vH/79";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=GUDVDx78;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B7A606A31D
-	for <linux-renesas-soc@vger.kernel.org>; Fri, 11 Dec 2026 13:21:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4BF0606A31A;
+	Fri, 11 Dec 2026 13:28:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4BF0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hl6vH/79
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF5ED1F00A04
-	for <linux-renesas-soc@vger.kernel.org>; Fri, 11 Dec 2026 13:21:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796995316;
-	bh=dmYJkQlMwKHj2roQIiaT/8hLy4i1Tw+bouE/cK2Av08=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=hl6vH/79McxKzOwb4zuoqhWAIOc7I7WJ9VEAakrmUA93F+04Pr/sc7Ud7RpWJbhIo
-	 JciPZfRbM7LUVVleXquyE7oFKCKU1GE8Uh0O8avVzzy3tHVycLkrTCLRDk8ZrJvA3F
-	 CX6grblJ1hT5uopkdMQ3T22ARzNYpHLkkHxwNe6gBsOIveXVuojgJ5cHAYXDk2tN1I
-	 R5OADZnlQ7DKDwNFfl55B14WOuDawdDq8jtryiWMKtn8A4TYU5ki+jyOIkY4VIvfiL
-	 4MZcExnrdyeQM2UAkTn7Hd0ousJe3OFAj/BEx6wE0h7ZZSCqiEp+0DOvW7he4ezy/l
-	 qG3woUuMt3sZg==
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3ace304021eso6738841fa.2
-        for <linux-renesas-soc@vger.kernel.org>; Fri, 11 Dec 2026 05:21:56 -0800 (PST)
-X-Gm-Message-State: AB4q+uGlqnFNK/hEKvOFLfpjw0RqvPiyLsQs/+umaLW4gzIAu42EB4/G
-	db+tW9ATHPgdEOvY1N8khV35WtCTVe6xFF+Ij2YOQyLv5DzwMp+C+LKAc9J/W5AStGyOfbc2U0Z
-	tOw2AL+azJ0XeXdC9TDmcEzX/HgxjW1A=
-X-Received: by 2002:a05:6512:110f:b0:5c0:465:3fb2 with SMTP id
- 2adb3069b0e04-5c505462dadmr633998e87.3.1796995315737; Fri, 11 Dec 2026
- 05:21:55 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=GUDVDx78
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709d0651d;
+	Fri, 11 Dec 2026 21:28:43 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-renesas-soc@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] i2c: sh_mobile: initialize the controller state before requesting IRQs
+Date: Fri, 11 Dec 2026 21:28:40 +0800
+Message-ID: <20261211132841.1383274-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -58,43 +55,102 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209-b4-mali-c55-renesas-cru-v1-0-af710f42ded2@kernel.org>
- <20261209-b4-mali-c55-renesas-cru-v1-1-af710f42ded2@kernel.org> <CA+V-a8tu-YJ8qSvzQ5p0ScS6KnZcLVzNAAoY-YXd5CW_UG0XwQ@mail.gmail.com>
-In-Reply-To: <CA+V-a8tu-YJ8qSvzQ5p0ScS6KnZcLVzNAAoY-YXd5CW_UG0XwQ@mail.gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 11 Dec 2026 14:21:43 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=hkSainFRFNKXgkMPr5QssaR2wNaFRDexHyUTjpZz+hA@mail.gmail.com>
-X-Gm-Features: Aa3M54qRB-nxOFWH5qN3K5rW1T-0wQUQDGqsdsFO5jOUoxqt8dL_JVtxHemLOgI
-Message-ID: <CAD++jL=hkSainFRFNKXgkMPr5QssaR2wNaFRDexHyUTjpZz+hA@mail.gmail.com>
-Subject: Re: [PATCH 1/2] media: dt-bindings: renesas,rzg2l-cru: Document RZ/V2H
-To: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
-Cc: linux-renesas-soc@vger.kernel.org, linux-media@vger.kernel.org, 
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
-	Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
-	devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2654ab11603a1kunm92aa8fdbdefda
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTkxMVkIdThgaGUNOTB1LSVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=GUDVDx78QGYjv2WVmlj4ZW4b3dzfTvvDxwG0qX1lW8nkHEVPMTMtRE2Ni1QSJidRXmz+A9zlsYoawnNGLH3qXXjpOFdYphU6np1Cc5kZhWAVpQy+qEfGaxJw9fic7TlEZKdU8gwlX5laoGqUSWS4IvvSk/ff44iUSIMNI+P56ZQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=gHh8vJuSIiBuCRN1aR90OzSy+RiA0XAzlMX2gY+89nc=;
+	h=date:mime-version:subject:message-id:from;
 
-On Wed, Dec 9, 2026 at 9:57=E2=80=AFAM Lad, Prabhakar
-<prabhakar.csengg@gmail.com> wrote:
-> On Wed, Dec 9, 2026 at 12:07=E2=80=AFAM Linus Walleij <linusw@kernel.org>=
- wrote:
-> >
-> > The RZ/V2H(P) CRU uses the RZ/G3E register layout and resource
-> > interface. Describe it with a SoC-specific compatible followed by the
-> > RZ/G3E fallback.
-> >
-> On the V2H(P) SoC the CRU IP is not identical to the IP found on
-> RZ/G3E. There are  fourCRU channels on V2H(P) SoC where CRU0 can be an
-> input to CRU1 (and CRU2 can be an input to CRU3); this configuration
-> is not possible on the RZ/G3E SoC. The driver for this needs to be
-> redesigned. This work is in the queue and should be posted soon. If
-> you have bandwidth for this work please let me know.
+sh_mobile_i2c_probe() requests the managed IRQ handlers before it
+initializes the transfer wait queue and the spinlock, and before it masks
+the controller's interrupt sources. The interrupt line is enabled as soon
+as devm_request_irq() returns, so an interrupt that is already asserted
+(a level left enabled by the bootloader or by a previous bind;
+sh_mobile_xfer() never clears ICIC) runs sh_mobile_i2c_isr() with
+pd->msg == NULL and pd->wait/pd->lock still zero. The handler has no
+state guard and dereferences pd->msg->flags, which oopses.
 
-This sounds like I should rewrite the patch such that RZ/G3E
-is not a fallback, simply?
+A short trace from the instrumented run:
 
-Yours,
-Linus Walleij
+ BUG: KASAN: null-ptr-deref in sh_mobile_i2c_isr+0xa2/0x8c0 [i2c_sh_mobile]
+ Read of size 2 at addr 0000000000000002 by task repro/83
+ Call Trace:
+  <IRQ>
+  sh_mobile_i2c_isr+0xa2/0x8c0 [i2c_sh_mobile]
+  __handle_irq_event_percpu
+  handle_irq_event
+  handle_simple_irq
+  irq_sim_handle_irq
+  irq_work_single
+  irq_work_run
+  sysvec_irq_work
+  </IRQ>
+
+Initialize the lock and the wait queue, clear the interrupt enables in
+ICIC while the clocks are on, and only then request the IRQs.
+
+Fixes: 7fe8a9993337 ("i2c: sh_mobile: devm conversion, irq setup")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/i2c/busses/i2c-sh_mobile.c | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+Tested on v7.3 (x86_64, KASAN + lockdep + DEBUG_SPINLOCK): the unmodified
+module oopses in sh_mobile_i2c_isr() when an interrupt is injected while the
+probe is held between sh_mobile_i2c_init() and i2c_add_numbered_adapter();
+with this change the interrupt sources are masked before the IRQs are
+requested and the same injection does not reach the handler (3/3 before,
+1/1 after). Builds with default options and with W=1: no new warnings;
+checkpatch --strict is clean. On master only git am and checkpatch were run.
+
+diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
+index 1aefa1bb54ce..a322222b10db 100644
+--- a/drivers/i2c/busses/i2c-sh_mobile.c
++++ b/drivers/i2c/busses/i2c-sh_mobile.c
+@@ -887,10 +887,6 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
+ 	if (IS_ERR(pd->reg))
+ 		return PTR_ERR(pd->reg);
+ 
+-	ret = sh_mobile_i2c_hook_irqs(dev, pd);
+-	if (ret)
+-		return ret;
+-
+ 	ret = of_property_read_u32(dev->dev.of_node, "clock-frequency", &bus_speed);
+ 	pd->bus_speed = (ret || !bus_speed) ? I2C_MAX_STANDARD_MODE_FREQ : bus_speed;
+ 	pd->clks_per_count = 1;
+@@ -910,6 +906,15 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
+ 		ret = sh_mobile_i2c_init(pd);
+ 	}
+ 
++	if (!ret) {
++		spin_lock_init(&pd->lock);
++		init_waitqueue_head(&pd->wait);
++
++		iic_wr(pd, ICIC, 0);
++
++		ret = sh_mobile_i2c_hook_irqs(dev, pd);
++	}
++
+ 	pm_runtime_put_sync(&dev->dev);
+ 	if (ret)
+ 		return ret;
+@@ -933,9 +938,6 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
+ 
+ 	strscpy(adap->name, dev->name, sizeof(adap->name));
+ 
+-	spin_lock_init(&pd->lock);
+-	init_waitqueue_head(&pd->wait);
+-
+ 	ret = i2c_add_numbered_adapter(adap);
+ 	if (ret < 0) {
+ 		sh_mobile_i2c_release_dma(pd);
+-- 
+2.43.0
+
