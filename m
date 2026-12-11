@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796956182;
-	b=kW5Jx9s2tav0IgGyuJS6EHMjlgXqi0ZyMlZBjZK6Hv0DGPV18lT3hJlQ1amyt/2uNcPn
-	 xpWBPlVijXxPBxS9eyKAp/YGGAgwq3yWHuLXXsUhvGuO8B8HexzqAPXboH3YfhNARTJG5
-	 6rl9EX3vwFYZpk3w9xLCRjcyi/HrPic1Zxj0t3W8R/O6lvxaFNho8VlyqofqzJge88WO8
-	 OkTLSaVVdGHH1TpYZ6q8dM2STn07aaNDOX6fEse+z/LTN6+FnYTHzmvIELIe4dMtSlck0
-	 gRE/vz/2jvi5+wTfBztEK1yD91g2d/YOsEbxdOHx2Vq+FMgslwpPe8WiaxyMMFlMrmQ==
+	t=1796962812;
+	b=jgGfwag78DWumkwm+v+77gylaFOWPuiAhwEj/uTSzpHXpd7TBXb/VRqsGCbcBhZE2IDc
+	 GE3sDmgadEgtCgwpSnf3VH0ipVpEUoOdwkbx5hmaTGIeZ80n4YQirI/rFh5O+7U7hrg2d
+	 mGzpwtHOOI6pLCAjQ9TQ9/5JiUgjmets5u5br7FaNFHDtlH9LUZHLBaVLLNHskaTl/cXV
+	 HeR+8IVtJRlGsTTXAWaarNp2eUr+DOhYQGt8PpgsU8BvM6jLhHL8op+4q2UTFGhVF66Ud
+	 C1j43jssY/ZvmLmqomB6nER/x+W707SkljqN/JjvqMeatK4ift+DhzwQMyYgSe6CfFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796956182;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=SdvKkqRwY0V06R8mnoZ1MhoQLMUQail8JyHl3cuFnVA=;
-	b=yZZgBBxs2lSTBfKrGVvILQyhj7DX4XOa6g/dJFp4vajI8KPST9xgbGL3s9VBULUL21CO
-	 BpJFkOK3GSKdr5Mq8uDR7jwvGO4IaRhFLkfvGMDmlIRYI8OPVTezyf/sFa80rD0l7lY7h
-	 tN6md/IRofq2MvOn68zzms5PC6nNCOc+uWz/e1yo+UH21nQzmho29ocj/tp4PvhhhcJU/
-	 x6Is4WMyigOQA8IU3WcsXP2vCT1ABou0ZdKKbXz8emVAXtReTF1b7I7MTO0zAhHKnjxGs
-	 GOlXwAuCnX8lIL6EejQVmp3g0sQ2X1h5wsT+TRlq2WQxoGS6GGQNLFjIpvjWlMI7WaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796962812;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=vLeCoR0R1Ys8tSVfTHbu0aZxRhrRJSP9yROHoq+tKLM=;
+	b=ixOfVNth/DOg6GE1CR+W95KqXEuh3DQZMDLyvG5q8Bp2CgS9wdqt+ShcnIFEzXRrkpiY
+	 8mC1RwjRqvpN4IxXk9ml1iP+1zLZxg0o7PFSAfDdHmDuuN3660Q27IME80Ix39M8wCuRY
+	 MdhamQHt5Myd675tAcU9lwfKuzbsS9QIFaku8bbU+gKrYrdVOOmeLA+dQ0grTGnxeFXzF
+	 BxcQpJxK/FgjmLDWnjSaBityMt1FwHZK9FSqOgtGHuMLFqJVvNLygmYq/J9g7LW1szBPH
+	 vlD+6Z5tAcu5uNIoxVmMr84jkXFSfgY4teCLLdO1n2VmpPgYRfcNT0g2JKSThCfHQoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=BhJvACWe;
-	arc=none smtp.remote-ip=117.135.210.6
-Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.6])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbkrSzYl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1437606A31D;
-	Fri, 11 Dec 2026 02:29:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1437606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52528606A325;
+	Fri, 11 Dec 2026 04:20:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=BhJvACWe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Sd
-	vKkqRwY0V06R8mnoZ1MhoQLMUQail8JyHl3cuFnVA=; b=BhJvACWehXQxMxxsYB
-	fsQX2XLQXNZ/cwofDNHjrGoy2Wpa9/heuisaA6TpanqPdejNCNyfGLqL74KpIwan
-	zys8B49nZa/OKDkrqT5XioI24DfQn7rdPguL6t6bY70BUinJNvXXr5nChtcJnAc5
-	lQT6iNvv8IZwMhXVUtmiY8uXs=
-Received: from jrlc.. (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD33+3vXxtrU5_8EA--.1072S2;
-	Fri, 11 Dec 2026 10:29:04 +0800 (CST)
-From: XueBing Chen <chenxb_99091@126.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Stephen Boyd <sboyd@kernel.org>
-Cc: Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	linux-renesas-soc@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	XueBing Chen <chenxb_99091@126.com>
-Subject: [PATCH 0/2] Fix R9A06G032 PM clock reference leaks
-Date: Thu, 10 Dec 2026 21:29:01 -0500
-Message-Id: <20261211022903.188410-1-chenxb_99091@126.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbkrSzYl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2780C1F0092B;
+	Fri, 11 Dec 2026 04:20:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796962812;
+	bh=vLeCoR0R1Ys8tSVfTHbu0aZxRhrRJSP9yROHoq+tKLM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=hbkrSzYlviRTJn6viMmtIyCR0J6Qpygc8BvHVSKElsaBKLk3dX7jCXJZhffPraTff
+	 glSry/3vwZr+tttPaYHC3MdNMdQhXu4Tcx9KnixZ4t1nnyrJr6y/v69CgJEGH3OIL0
+	 WpiGx1k2m9zJrrFHt8APUDYEl5QkA2cHgh7YO/Yx6mkQrkPI9v17OvRnJfIkbejuU7
+	 XcoWHSLUAnVMlZS3fuFnayLAAGQb9gG1CoNwywJgt2AyWBS/tGX4jSU5QDZtdzTCwP
+	 olH1MEgIaRUoAx3gNZVZTEbGOQvProkUUstYFUEBsx81JjG24Cg9y4Hn51e9CeB3AD
+	 BVOfTUI2lHO1g==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CBB03803221;
+	Fri, 11 Dec 2026 04:20:12 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -65,23 +54,78 @@ List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD33+3vXxtrU5_8EA--.1072S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvj4RsXocUUUUU
-X-CM-SenderInfo: hfkh05lebzmiizr6ij2wof0z/xtbBqBC1e2sbX-BPPAAA3a
+Subject: Re: [PATCH net-next v6 00/15] Add ETHSW support for Renesas RZ/T2H
+ and
+ RZ/N2H SoCs
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179696281090.4064330.10664830213933835581.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 04:20:10 +0000
+References: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+In-Reply-To: <20261202093357.15693-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+To: Lad@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org,
+	Prabhakar <prabhakar.csengg@gmail.com>
+Cc: clement.leger@linux.dev, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ hkallweit1@gmail.com, linux@armlinux.org.uk, willemb@google.com,
+ horms@kernel.org, p.zabel@pengutronix.de, geert+renesas@glider.be,
+ magnus.damm@gmail.com, linux-renesas-soc@vger.kernel.org,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ prabhakar.csengg+renesas@gmail.com, biju.das.jz@bp.renesas.com,
+ fabrizio.castro.jz@renesas.com, prabhakar.mahadev-lad.rj@bp.renesas.com
 
-This series fixes two reference leaks in the R9A06G032 PM domain
-attach path. Patch 1 releases OF clock provider node references on
-all paths through the clock loop. Patch 2 balances references to
-the PM subsystem data and releases clocks already added if attach
-fails.
+Hello:
 
-Both patches pass checkpatch.pl.
+This series was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-XueBing Chen (2):
-  clk: renesas: r9a06g032: Fix OF node reference leaks in attach_dev
-  clk: renesas: r9a06g032: Balance PM clock list references
+On Wed,  2 Dec 2026 09:33:41 +0000 you wrote:
+> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+> 
+> Hi all,
+> 
+> The RZ/T2H and RZ/N2H SoCs integrate an Ethernet switch derived from the
+> RZ/N1 A5PSW, but with a different port topology, additional clock and
+> reset resources, and different tag control-data semantics.
+> 
+> [...]
 
- drivers/clk/renesas/r9a06g032-clocks.c | 37 +++++++++++++++-----------
- 1 file changed, 22 insertions(+), 15 deletions(-)
+Here is the summary with links:
+  - [net-next,v6,01/15] net: dsa: tag_rzn1_a5psw: Drop redundant ETH_P_DSA_A5PSW definition
+    https://git.kernel.org/netdev/net-next/c/90fa9380a06e
+  - [net-next,v6,02/15] net: dsa: tag_rzn1_a5psw: Fix RZ/N1 tagger module alias
+    https://git.kernel.org/netdev/net-next/c/c866d0cf1c78
+  - [net-next,v6,03/15] net: dsa: tag_rzn1_a5psw: Add RZ/T2H ETHSW tag protocol support
+    https://git.kernel.org/netdev/net-next/c/96a7c38bfe06
+  - [net-next,v6,04/15] net: pcs: rzn1-miic: Select ETHSW port speed through SWCTRL
+    https://git.kernel.org/netdev/net-next/c/42b71934c909
+  - [net-next,v6,05/15] dt-bindings: net: dsa: renesas,rzn1-a5psw: Reject the "ports" node
+    https://git.kernel.org/netdev/net-next/c/65071e4420db
+  - [net-next,v6,06/15] dt-bindings: net: dsa: renesas,rzn1-a5psw: Limit port reg values
+    https://git.kernel.org/netdev/net-next/c/640a3d92de31
+  - [net-next,v6,07/15] dt-bindings: net: dsa: renesas,rzn1-a5psw: Add RZ/T2H and RZ/N2H ETHSW support
+    https://git.kernel.org/netdev/net-next/c/6ea725111e91
+  - [net-next,v6,08/15] net: dsa: rzn1-a5psw: Add support for optional reset control
+    https://git.kernel.org/netdev/net-next/c/d8d984a61d89
+  - [net-next,v6,09/15] net: dsa: rzn1-a5psw: Add support for optional timestamp clock
+    https://git.kernel.org/netdev/net-next/c/6ce02f366d8a
+  - [net-next,v6,10/15] net: dsa: rzn1-a5psw: Make use dev_err_probe()
+    https://git.kernel.org/netdev/net-next/c/b78b2fb66c9a
+  - [net-next,v6,11/15] net: dsa: rzn1-a5psw: Get switch configuration from OF data
+    https://git.kernel.org/netdev/net-next/c/53cc5b8c46ef
+  - [net-next,v6,12/15] net: dsa: rzn1-a5psw: Add fixed frame length workaround for management port
+    https://git.kernel.org/netdev/net-next/c/1fddf8549b5b
+  - [net-next,v6,13/15] net: dsa: rzn1-a5psw: Get register layout from OF data
+    https://git.kernel.org/netdev/net-next/c/b8b669f77160
+  - [net-next,v6,14/15] net: dsa: rzn1-a5psw: Keep MAC TX enabled on RZ/T2H
+    https://git.kernel.org/netdev/net-next/c/537da44e8c18
+  - [net-next,v6,15/15] net: dsa: rzn1-a5psw: Add support for RZ/T2H Ethernet switch
+    https://git.kernel.org/netdev/net-next/c/a2ea4332063e
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
