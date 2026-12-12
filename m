@@ -1,70 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.105.129.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797081146;
-	b=jM/WEgcdFYXUmC6Frtt0xkyIF8mdEuR6KBGk2mflI4UPbtUlyHASj0aHUXafwr9N9ZG9
-	 UEZ79UQ99W+CHlrrN6DpTY+4R1e6onQsUmeUqUcDfyjZgKju4f0z1xrrQ50tKBYAFL7+0
-	 jiOwuX1lzeLX3SSPJk1QoeAGftSaqDkjhp+ju4RgTW/OBE0u61O29Fc8KCbM41mbRffD0
-	 oKWU7g+QiKaJp2KnlaxLRCTHUXpETXD2C7UDYaJ5ormJ/4K8bwKCfDikzEoJ8b8ktwuMw
-	 vC8KfUFuhsJnF/L3SAXqE/ex0AXh3ExL5csqasVvVWmy5gPo+RhSIqi/0LI1nm42dtg==
+	t=1797097381;
+	b=ZOvzFpjr1ZvqF6MvVZd8lEj71vP3bx1RoHSR4ilmHDoAu6Xn2lC3j5h8Ab+GdhO/VwLe
+	 1019RgkjrIDSSYLAgAP1o/qcHYvH5+7z3T8QdEn1jWqnrRUv4j2h5bDNmjYWypXi3IxXM
+	 G8Q2SRxwoizKrK9pEd3SY43l2Da+agN1HIwgn3hQgnNu6/X6HcTFXQdYIZqNp8/NcieST
+	 lFxJXlEbPOoNGrPxwqDtv+F2S+RbjZj3AAtt9x2cBCs9450+E6zt/nfAezygybM8SK31f
+	 3lhW3V9rkAyxtXJLvAFdIMPQJYUt0NE7kD+ptov3US5uASMsoTq8iRfslJGIi5IU1Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797081146;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Originating-IP:Date:
-	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:
-	 X-CM-CTRLMSGS:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-CM-DELIVERINFO:X-Coremail-Antispam;
-	bh=K+m2xSQUbJkzs4jjsOCupSfsSYypng2uQm77MNsS+R0=;
-	b=Iaf6tloTr9YFND6liFxgQKJFJqqt0d3XzmYEsmg0ac9ZEZ4WeH8LBns6vuGWt6Yis0Dw
-	 l/Q4xgdu8MlEmyPh0HWUJEN1SMwqL+/SJL1yHIXCXaIkwbU5oQ2z2Sita1LLIqDIU++C4
-	 O27bbNZ/hjeJo4SBVygDlCXPCiwFIZvB0w05k0I+xJ+wLE6HB8hEfOktrUQa405qnnmgd
-	 cwZnY0bLowehXIQU95CVmAT4h8kxfrqaBNL5CAc0cJC7zbnooAyl9HLIFTYpHof2yvbTO
-	 BgaMZ2COLktmO+e5SxBVqFhCPJmHPXfYtzYIGkuWhHn69lJZt/RVcAfLpr/mU8FtKmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797097381;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-MBO-RS-ID:X-MBO-RS-META;
+	bh=LSdZM4FDv9fJYyU8GT9rhwb8FjlYn9I9C7ZYXq0jAF8=;
+	b=Y44nOKch12NhPs8lVAadltKY/aqqABOz6ON7cMBZwFleGLmxtqllFLr1dGMexRnqpnua
+	 qOg52vCR4jNXtl+mrbKtldf2azakvYXWeltNH6/5Vm9qL77mpXpPch1R/Fw6RITp3+Wh6
+	 U5pA3BjAPNhep3Gavjiwn47Hhm+2W06pOvUqoa5muzkXYSiv5twzeoZHlOCxg/0D7MI7b
+	 11m6rLe9KBcHErhj9whvgn7E6q5gDa2BeY7BctrVcXbiRUAyrWM5z1JT25quQNr38yoYU
+	 ptNafcyQrN6TlAmaLFK/amK8qFqUKiI3RrLAeOAyFD22bp9Z1A8UlFS9f3Jtn7EGrUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pku.edu.cn;
-	spf=pass smtp.mailfrom=pku.edu.cn;
-	dkim=pass header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=tLgEwuZu;
-	arc=none smtp.remote-ip=162.105.129.180
-Received: from pku.edu.cn (mx17.pku.edu.cn [162.105.129.180])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=mwDhVh4p;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 820D2606A31A;
-	Sat, 12 Dec 2026 13:12:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 820D2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFB7606A31A;
+	Sat, 12 Dec 2026 17:43:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FFB7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=pku.edu.cn header.i=@pku.edu.cn header.a=rsa-sha256 header.s=dkim header.b=tLgEwuZu
-Received: from pku.edu.cn (unknown [120.244.216.120])
-	by mtasvr (Coremail) with SMTP id _____7Dw_YowSB1rNnUDAA--.7996S3;
-	Sat, 12 Dec 2026 21:12:17 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=pku.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID;
-	bh=K+m2xSQUbJkzs4jjsOCupSfsSYypng2uQm77MNsS+R0=; b=tLgEwuZuIcxk1
-	lj3X6QReFk7LlEJVe80PtiAF4hi0bPlgtm7dBs4UuJrcpqCyOFa5y6onxJNxIKew
-	A6AK7r2dw7pti+9Gkw6IiayjKbbALgnf7FdA0eNwFXOakeTpqzl7hIO2YnrPN7ql
-	ScmXa7ZzGYoYPPQF1fnH2sygyNXsRs=
-Received: from xywang2018$pku.edu.cn ( [120.244.216.120] ) by
- ajax-webmail-front01 (Coremail) ; Sat, 12 Dec 2026 21:11:13 +0800
- (GMT+08:00)
-Date: Sat, 12 Dec 2026 21:11:13 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: "Xinyu Wang" <xywang2018@pku.edu.cn>
-To: "Jacopo Mondi" <jacopo@jmondi.org>,
-	"Mauro Carvalho Chehab" <mchehab@kernel.org>,
-	linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	yuanfuxie@stu.pku.edu.cn
-Subject: [PATCH] media: renesas-ceu: free the IRQ before the video device
- release
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2026.1-cmXT5 build
- 20260918(16c4a0c3) Copyright (c) 2002-2026 www.mailtech.cn
- mispb-1ea67e80-64e4-49d5-bd9f-3beeae24b9f2-pku.edu.cn
-X-CM-CTRLMSGS: =?B?cIv5fDiH6nJ5xwDR7hwMki1N8jM=
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=mwDhVh4p
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jmv0n4YVCzKp4c;
+	Sat, 12 Dec 2026 18:42:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797097369;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=LSdZM4FDv9fJYyU8GT9rhwb8FjlYn9I9C7ZYXq0jAF8=;
+	b=mwDhVh4pkS8a/PS9XIR1Os2Uq9NIFLzUPYBrZVGPfD9Y+mXk910YsXxhBjAIfsnjtLEQf9
+	zmM4FEi55dPq8mph9dMhLDi+fFiR98H9tx0ycyOdB3lYGNDQaXxbCvGkWc7M/uKcbwa/YW
+	IBjw/ICNVE0GLlC0HbDZj+LqLINecEomMXKQh9fVeR2pxsOY7z2lb9SZU+x0SKXkLSD0/z
+	LLfosjhu/RSUrTo2nkUIchCELsjX2SEEBAIdI0U+gdYzPZa3CZvB85294ScmLR5M5OGAjt
+	vvBw7Srkc8z22DLrELZ15hsdnHqPSrsewVJTuIMD7/KS6ADMdk4YMZ9BQnQ8YA==
+From: Marek Vasut <marek.vasut+renesas@mailbox.org>
+To: linux-usb@vger.kernel.org
+Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	"Rob Herring (Arm)" <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: [PATCH v9 1/2] dt-bindings: usb: dwc3: Document Renesas R-Car Gen5 DWC3 xHCI USB controller
+Date: Sat, 12 Dec 2026 18:42:27 +0100
+Message-ID: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -74,86 +75,125 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <18f9bbe.412b6.1a26a61070d.Coremail.xywang2018@pku.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:5oFpogBHii_xRx1r4XhwAQ--.18874W
-X-CM-SenderInfo: ystqiiirqxkio6sn3hxhgxhubq/1tbiAgETEmsdBioBZwAGs4
-X-CM-DELIVERINFO: =?B?iGVaqaaAH6dYjNjDbLdWX9VB7tuq1FdBLAfzgqlswLboOekkiQzWkXxQs/ykEse+A/
-	76NGDB1V+/qPNYJIXrEi074swlbZuUZYcCD0xVk61Z6bDRDLAxNePD/XZIsf38Pk0YIw7j
-	56cVdxe5NXLvw3NPp79bSPWV4KqN3x2lEo2h008Jy1ZUT2WLMTpxIE68O/gj3A==
-X-Coremail-Antispam: 1Uk129KBj93XoWxGrWrWw13Gw13Zw4UAw4kZrc_yoW5uryrpr
-	W8Ga9rArW8Ga1jgw47Aw409FyrZa1rKw4fCr1vq34xC398GryUtrySvFy5Zay5GrZ5ZFWY
-	yFWFq3yrAayUZFcCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3gc02F40EFcxC0VAKzVAqx4xG6I80ewCY02Avz4vE14v_Xr7v73VFW2AG
-	mfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUO-7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0x2
-	IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC6xCI17AI4xWl
-	84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7
-	IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2
-	z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082
-	IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv
-	7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r
-	1j6r4UM4x0Y48IcxkI7VAKI48JM4xvF2IEb7IF0Fy267kGj4kl4wACY4xI67k04243AVAK
-	zVAKj4xxM4xvF2IEb7IF0Fy26I8I3I1lc2xSY4AK67AK6ry8MxAIw28IcxkI7VAKI48JMx
-	C20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAF
-	wI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCI42IY6xIIjxv20xvE14v26r1j6r1xMI
-	IF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4l
-	IxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8Jr1l6VACY4
-	xI67k04243AbIYCTnIWIevJa73UjIFyTuYvjxU2E_MDUUUU
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: f0213b94c3fdf3803e2
+X-MBO-RS-META: 17wz937i5ifcszkthuj5t6w93rnxi7ap
 
-Y2V1X3JlbW92ZSgpIGNhbGxzIHZpZGVvX3VucmVnaXN0ZXJfZGV2aWNlKCkgd2hpbGUgdGhlIGlu
-dGVycnVwdCByZXF1ZXN0ZWQKYnkgZGV2bV9yZXF1ZXN0X2lycSgpIGluIGNldV9wcm9iZSgpIGlz
-IHN0aWxsIGluc3RhbGxlZC4gIFdoZW4gdGhlIHZpZGVvCmRldmljZSBpcyBub3QgaGVsZCBvcGVu
-LCB2aWRlb191bnJlZ2lzdGVyX2RldmljZSgpIGRyb3BzIHRoZSBsYXN0CnJlZmVyZW5jZSBhbmQg
-Y2FsbHMgY2V1X3ZkZXZfcmVsZWFzZSgpLCB3aGljaCBmcmVlcyB0aGUgY2V1X2RldmljZS4gIFRo
-ZQpkZXZyZXMgYWN0aW9uIHRoYXQgZnJlZXMgdGhlIGludGVycnVwdCBydW5zIG9ubHkgYWZ0ZXIg
-cmVtb3ZlKCkgcmV0dXJucywKc28gYW4gaW50ZXJydXB0IGFycml2aW5nIGluIHRoYXQgd2luZG93
-IGVudGVycyBjZXVfaXJxKCkgd2l0aCBhIGZyZWVkCmNldV9kZXZpY2U7IHRoZSBoYW5kbGVyIHJl
-YWRzIGNldWRldi0+YmFzZSBhbmQgdGFrZXMgY2V1ZGV2LT5sb2NrLgoKS0FTQU4gcmVwb3J0cyBh
-IHNsYWItdXNlLWFmdGVyLWZyZWUgaW4gY2V1X2lycSgpIHdoZW4gdGhlIENFVSBpbnRlcnJ1cHQK
-aXMgcmFpc2VkIGFmdGVyIHRoZSB2aWRlbyBkZXZpY2UgaGFzIGJlZW4gcmVsZWFzZWQuICBUaGUg
-b2JqZWN0IGlzCmFsbG9jYXRlZCBpbiBjZXVfcHJvYmUoKSwgYW5kIHRoZSBmcmVlIHN0YWNrIGdv
-ZXMgdGhyb3VnaCB0aGUgdmlkZW8KZGV2aWNlIHJlbGVhc2UgcGF0aCB0aGF0IGNhbGxzIGNldV92
-ZGV2X3JlbGVhc2UoKToKCiAgQlVHOiBLQVNBTjogc2xhYi11c2UtYWZ0ZXItZnJlZSBpbiBjZXVf
-aXJxKzB4NDQwLzB4NGYwIFtyZW5lc2FzX2NldV0KICBSZWFkIG9mIHNpemUgOCBhdCBhZGRyIGZm
-ZmY4ODgwMDkwZjRiYjAgYnkgdGFzayBwci90dHlTMC8zNAogIENhbGwgVHJhY2U6CiAgIDxJUlE+
-CiAgIGNldV9pcnErMHg0NDAvMHg0ZjAgW3JlbmVzYXNfY2V1XQogICBfX2hhbmRsZV9pcnFfZXZl
-bnRfcGVyY3B1KzB4MTMzLzB4NTcwCiAgIGhhbmRsZV9pcnFfZXZlbnQrMHhhNC8weDFiMAogICBo
-YW5kbGVfc2ltcGxlX2lycSsweDFjNi8weDI0MAogICBoYW5kbGVfaXJxX2Rlc2MrMHg5ZC8weGQw
-CiAgIHZpcnFfZm4rMHgxZS8weDUwIFtjZXVfc3R1Yl0KICAgX19ocnRpbWVyX3J1bl9xdWV1ZXMr
-MHgyYzQvMHg2YTAKICAgaHJ0aW1lcl9pbnRlcnJ1cHQrMHgzNzkvMHg5ODAKICBBbGxvY2F0ZWQg
-YnkgdGFzayA4NDoKICAgY2V1X3Byb2JlKzB4NGUvMHg5OTAgW3JlbmVzYXNfY2V1XQogIEZyZWVk
-IGJ5IHRhc2sgNzE6CiAgIGtmcmVlKzB4MmQ5LzB4NTAwCiAgIGRldmljZV9yZWxlYXNlKzB4Yzgv
-MHgyNDAKICAga29iamVjdF9wdXQrMHgxNGQvMHgyODAKICAgZGV2aWNlX3JlbGVhc2VfZHJpdmVy
-X2ludGVybmFsKzB4MzM0LzB4NTMwCiAgIHVuYmluZF9zdG9yZSsweGQxLzB4ZjAKCkZyZWUgdGhl
-IGludGVycnVwdCBleHBsaWNpdGx5IGJlZm9yZSB0aGUgdmlkZW8gZGV2aWNlIGlzIHVucmVnaXN0
-ZXJlZCwgc28KdGhlIGhhbmRsZXIgY2FuIG5vIGxvbmdlciBydW4gb25jZSB0aGUgY2V1X2Rldmlj
-ZSBpcyBmcmVlZC4gIFRoZSBkZXZyZXMKZW50cnkgaXMgcmVtb3ZlZCBieSBkZXZtX2ZyZWVfaXJx
-KCksIGFuZCB0aGUgbGF0ZXIgZGV2cmVzX3JlbGVhc2VfYWxsKCkKZG9lcyBub3QgZnJlZSBpdCBh
-IHNlY29uZCB0aW1lLgoKRml4ZXM6IDMyZTVhNzBkYzhmNCAoIm1lZGlhOiBwbGF0Zm9ybTogQWRk
-IFJlbmVzYXMgQ0VVIGRyaXZlciIpCkNjOiBzdGFibGVAdmdlci5rZXJuZWwub3JnClJlcG9ydGVk
-LWJ5OiBZdWFuZnUgWGllIDx5dWFuZnV4aWVAc3R1LnBrdS5lZHUuY24+ClNpZ25lZC1vZmYtYnk6
-IFhpbnl1IFdhbmcgPHh5d2FuZzIwMThAc3R1LnBrdS5lZHUuY24+Ci0tLQogZHJpdmVycy9tZWRp
-YS9wbGF0Zm9ybS9yZW5lc2FzL3JlbmVzYXMtY2V1LmMgfCAgICA1ICsrKysrCiAxIGZpbGUgY2hh
-bmdlZCwgNSBpbnNlcnRpb25zKCspCgpUZXN0ZWQgb24gdjcuNC1yYzYgd2l0aCBDT05GSUdfS0FT
-QU49eSwgQ09ORklHX0RFQlVHX09CSkVDVFM9eSBhbmQKQ09ORklHX0RFQlVHX1NISVJRPXkgaW4g
-UUVNVS4gIEEgdGVzdCBtb2R1bGUgcmVnaXN0ZXJzIGEgcGxhdGZvcm0gZGV2aWNlCmZvciByZW5l
-c2FzLWNldSB3aXRoIGEgNCBLaUIgTU1JTyB3aW5kb3cgYW5kIGEgdmlydHVhbCBpbnRlcnJ1cHQs
-IHBsdXMgYW4KaTJjIHNlbnNvciBzbyB0aGF0IHRoZSBhc3luYyBub3RpZmllciBjb21wbGV0ZXMg
-YW5kIC9kZXYvdmlkZW8wIGFwcGVhcnMuCkEga3JldHByb2JlIHdpZGVucyB0aGUgd2luZG93IGFm
-dGVyIHZpZGVvX3VucmVnaXN0ZXJfZGV2aWNlKCkuICBXaXRob3V0CnRoaXMgcGF0Y2ggdGhlIEtB
-U0FOIHJlcG9ydCBhYm92ZSBhcHBlYXJzIGluIDMgb2YgMyBydW5zOyB3aXRoIGl0IGFwcGxpZWQK
-dGhlIHNhbWUgdHJpZ2dlciBwcm9kdWNlcyBubyByZXBvcnQgKDEgcnVuKS4gIFRoZSBkcml2ZXIg
-aXRzZWxmIGlzCnVubW9kaWZpZWQuICBUaGUgdGVzdCBtb2R1bGUgYW5kIHRoZSByZXByb2R1Y2Vy
-IGNhbiBiZSBwcm92aWRlZCBwcml2YXRlbHkuCkJ1aWxkIGFuZCBjaGVja3BhdGNoLnBsIC0tc3Ry
-aWN0IGFyZSBjbGVhbi4KCmRpZmYgLS1naXQgYS9kcml2ZXJzL21lZGlhL3BsYXRmb3JtL3JlbmVz
-YXMvcmVuZXNhcy1jZXUuYyBiL2RyaXZlcnMvbWVkaWEvcGxhdGZvcm0vcmVuZXNhcy9yZW5lc2Fz
-LWNldS5jCi0tLSBhL2RyaXZlcnMvbWVkaWEvcGxhdGZvcm0vcmVuZXNhcy9yZW5lc2FzLWNldS5j
-CisrKyBiL2RyaXZlcnMvbWVkaWEvcGxhdGZvcm0vcmVuZXNhcy9yZW5lc2FzLWNldS5jCkBAIC0x
-Njk2LDggKzE2OTYsMTIgQEAgc3RhdGljIHZvaWQgY2V1X3JlbW92ZShzdHJ1Y3QgcGxhdGZvcm1f
-ZGV2aWNlICpwZGV2KQogewogCXN0cnVjdCBjZXVfZGV2aWNlICpjZXVkZXYgPSBwbGF0Zm9ybV9n
-ZXRfZHJ2ZGF0YShwZGV2KTsKKwlpbnQgaXJxID0gcGxhdGZvcm1fZ2V0X2lycShwZGV2LCAwKTsK
-IAogCXBtX3J1bnRpbWVfZGlzYWJsZShjZXVkZXYtPmRldik7CiAKKwlpZiAoaXJxID4gMCkKKwkJ
-ZGV2bV9mcmVlX2lycShjZXVkZXYtPmRldiwgaXJxLCBjZXVkZXYpOworCiAJdjRsMl9hc3luY19u
-Zl91bnJlZ2lzdGVyKCZjZXVkZXYtPm5vdGlmaWVyKTsKIAogCXY0bDJfYXN5bmNfbmZfY2xlYW51
-cCgmY2V1ZGV2LT5ub3RpZmllcik7Cgo=
+The Renesas R-Car Gen5 SoC contains multiple instances of DWC3 USB
+controller with glue logic wrapper around them. Document the glue
+logic and DWC3 controller.
+
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+---
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: linux-usb@vger.kernel.org
+---
+V2: Rework to use flat bindings for generic plat driver
+V3: - Support one or two PHYs to correctly describe the hardware
+    - Make maximum-speed optional
+V4: - Use ref: snps,dwc3-common.yaml and drop generic dr_mode/maximum-speed/phys/phy-names
+    - Switch to unevaluatedProperties: false
+V5: - Limit maximum PHY count to 2
+V6: No change
+V7: No change
+V8: Add RB from Rob
+V9: Rebase on next-20261211
+---
+ .../bindings/usb/renesas,rcar-gen5-dwc3.yaml  | 76 +++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/usb/renesas,rcar-gen5-dwc3.yaml
+
+diff --git a/Documentation/devicetree/bindings/usb/renesas,rcar-gen5-dwc3.yaml b/Documentation/devicetree/bindings/usb/renesas,rcar-gen5-dwc3.yaml
+new file mode 100644
+index 0000000000000..c8a770d7e0241
+--- /dev/null
++++ b/Documentation/devicetree/bindings/usb/renesas,rcar-gen5-dwc3.yaml
+@@ -0,0 +1,76 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/usb/renesas,rcar-gen5-dwc3.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Renesas R-Car Gen5 DWC3 xHCI USB controller
++
++maintainers:
++  - Marek Vasut <marek.vasut+renesas@mailbox.org>
++
++allOf:
++  - $ref: snps,dwc3-common.yaml#
++
++properties:
++  compatible:
++    items:
++      - const: renesas,r8a78000-dwc3
++      - const: renesas,rcar-gen5-dwc3
++
++  reg:
++    maxItems: 2
++
++  reg-names:
++    items:
++      - const: dwc3
++      - const: glue
++
++  clocks:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  phys:
++    minItems: 1
++    maxItems: 2
++
++  phy-names:
++    minItems: 1
++    maxItems: 2
++
++  power-domains:
++    maxItems: 1
++
++  resets:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - clocks
++  - interrupts
++  - phys
++  - phy-names
++  - power-domains
++  - resets
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    usb@c8800000 {
++        compatible = "renesas,r8a78000-dwc3", "renesas,rcar-gen5-dwc3";
++        reg = <0xc8800000 0x100000>, <0xc9c54000 0x2000>;
++        reg-names = "dwc3", "glue";
++        clocks = <&scmi_clk 336>;
++        interrupts = <GIC_SPI 795 IRQ_TYPE_LEVEL_HIGH>;
++        phys = <&usb30_phy>, <&mp_phy 2>;
++        phy-names = "usb2-phy", "usb3-phy";
++        power-domains = <&scmi_devpd 16>;
++        resets = <&scmi_reset 336>;
++    };
+-- 
+2.53.0
 
