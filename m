@@ -1,99 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797036279;
-	b=YMYmQa3EDKV4M51eo7WFalDax0SQXYd0U2h5WIXiduCd+RlaT1Wf7VD77R8WW9RQsXR8
-	 D6VvPjLjDlciN4p9nQL33eGQS7UXNP7gXm4TyeIoDKiTVHOvMr9YeqZTzNiU52zOL7s23
-	 Ioq0fGd/grubf93bnyp+NlKxv1DR6GlupFqX2vDHPdMoG8+iEOyR4gUKZSQbjIsWrhF0B
-	 N3vMQ1Ud9jym2rOh4Cv5fDPMeCOPo+5BeVlpZ6PTXm2JRCqkynZvMq7zMvKqabHKfF0rG
-	 qZeLTcfEUG0hH6DclDLLkBeoqZ7PaPZfqwvSQBJs7slFcBsOlUiLB+OyUryR+FK9gNQ==
+	t=1797050322;
+	b=VFAdziIKR9zGMWM1C6A4a7LoA1dyy3A1v5mal0wG0D5OLooaRi63Y/ByXGMTpTUt1bsE
+	 L9v1S+aNa916IgpgOwXaBsSSeUiKhfeaNgRiwW5uDQB5JsC45VZXxU4IPqtWZdfiRqho7
+	 0rvJGqvoE8lX1m0d7P+u6MpgNH2zcbq4t4BEjf36Ld2saeGne4eE4lGR1Ftxrby89I6GP
+	 Xf+46C2t908baGFpSEsyQc4aCqVqDFU68t3jP8KMqfzkKVvwfEI1GLcoS3J+lCmom8Eby
+	 JPpYVL9HK7zs8dt9Z/1oLZwBBt77H0NGQHMeaN72Z0hEWCOePtYHE9dRWww7hHvvvHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797036279;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=NmL3AwnmhKbMr87ropxPatdz4Q0Q6izpgx3Ws0UsbGk=;
-	b=t5zJnpVefmFiTBm91ymdTxW3QHW6YHJs++fXFEVR5/TTbFHAxWq1gm8mgVGEpNpUnVDV
-	 U46fOlhEAvt7tCPHn8AiQG0Y8IP93/u7zWlNgHSrj5Ddk3R/K++L5X5uG+yei0avtCHaL
-	 7Zx/EyKzSjHijeGvgGanSECFLVYQUl+IEKnkdy06kIiXxP6nY8uzLDfiW5KAcxO6abhdi
-	 uCIl7kyM+SosJciD0HoQvYJSIWiY8hEn2UrdpiYAT8LTdvnvzbYXMri23sduOPsJ1ICF2
-	 GbzXvJ+WKuTjIU/qBt4FTVXMuPDUyu7BArY+z0V+B+dLJCIOYfnt/LxYUS7UJJGYHfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050322;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=yTXg50sgfH17FvnbvJVD2O9nSbHsawnUPsgGPDesAec=;
+	b=khzxlgyjBFZazsnmbNiAHgbcqDAeAxpuRzgnumSOycR1C+B6a8GQhhhe9gVDjpWBzjGp
+	 OcW+PQ81YPzfu3TniA6qdAD1nohEeC6WTsPtPqzg6q8xJj4HiR8ejyfzuBdVK6AMOpO8M
+	 I1Qhv5Jr1i2atfdD4DDv/zruOm6kXTGug94IwiEdRgpwtkHUrWqUatmafaj0ZuyV+YfeT
+	 3+SDds1YiPjRGp4eiYQDi6XGLzbaO5i4KFnAoOMv7LzYhjBF6REYhEkTgZ73citqv1k6o
+	 dJovpqO6rEt95mlu/80IMIKPkaRZrCVs6Ji+hsfM6Bv//vJILjiz695sjTjuHhAqQFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SX1IZ1Wu;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="di8H/UHN";
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C2F606A330
-	for <linux-renesas-soc@vger.kernel.org>; Sat, 12 Dec 2026 00:44:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18C2F606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA94606A31A;
+	Sat, 12 Dec 2026 04:38:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EA94606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SX1IZ1Wu
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a32576da88so852068f8f.3
-        for <linux-renesas-soc@vger.kernel.org>; Fri, 11 Dec 2026 16:44:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797036277; x=1797641077; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NmL3AwnmhKbMr87ropxPatdz4Q0Q6izpgx3Ws0UsbGk=;
-        b=SX1IZ1WuGeKdJpI+7spgyw0oCmPBXlUDgtqhWgM522RlvvqIPpHrryVUN/TZYoPoh4
-         7hVRMb/k2FKV6XL0zPtGdGhNVOsgGnHKqHG2CElpPl7XMfKdmCF2Et407PiDSy3BGRcz
-         GDCwmVjCu3s9V86YA099SPmcn7ohFraO0ZVKjIneP8ZEt8tYR+9mChN9hkcdCtKHsPs7
-         1ozhIZxsh4NwNawXYsGWjY4bzeEeG6z6tAqzcTc43nfFqDoVr3xQuzjnTcPhM+NtcZFY
-         jkce7178Ciqm64nRb0YoKGzaGL8y9c+fK/ehN+ya9r9H182FZXwQfhrixh4v/kScBNIE
-         +w7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797036277; x=1797641077;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NmL3AwnmhKbMr87ropxPatdz4Q0Q6izpgx3Ws0UsbGk=;
-        b=RdbyiXWoDVSECFiQ2Xpp+J0lhILrmj7jHTEbEIUN+LOMTP3BKYi6rvatbQXE/GxVNB
-         o/hSZvoVOrhSUXlLF7xRJ8aRfPQjBadsSCptJ+osBdQNO1lowgtdzBIKIKSm9P40eHvX
-         XoT2zbLbaRN70rm0GPFA9R+fzBxdl7+adVdxl2vsN3N/2k389WAXgo0JEwJFN9Os0xRE
-         4ZQwauZkO+7vpRE7AKr4EB9pT++YiGuAZXLkKIiddSXJJ60+yYjo3DK41Qu0pxVnqFg3
-         zZnSkYiAnXxyfdDH9ZNfFSfJzeVOs+uTdhqCJVqq0bUqGIF81dlc+pkaJXPFIBnJ/yBa
-         yxKA==
-X-Forwarded-Encrypted: i=1; AL+hErEmkxMNLXP3Uj9vaSlftzbXocsA7S+mkYOjQjQQzRKrBzCn6tDHz1CcQKbfUgy8lY/E9x3XuxzW00D8ximOmkbzkw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxm8NO8+Z2a1Hd7o2l62bbQ2wEoiYvFpkMD2o7eYz2sdRfEjNm
-	5wxUjwr5BrpXafQB/pS2/0YYCiEScYwbSMisWAd/27+85DAji8HRvGM=
-X-Gm-Gg: AZFdTZcO7uVPRK4PdLEa0ww1SRS9tPuguAhD005auZuBEdKtn0pDMrtLDBmaWwi9555
-	jyE7LeDnpAiot0psXq07DyYUAYO84XARuj4i/RgLrO3f8jPwaDfI7ou35RszocpEWDCc/C08Iq0
-	EKQ6Qk+/D5EID7Lb43gIjRcwNoBH1I4vSiu+JOe6knkOKIjVIvbQeCsvvesD+mRqPdTxqXgxxyJ
-	kPZX8PhkTQoLQAaGWOWzD/giqK6GGim2pWSm/7x5r0vCe/vX5/FH8NTRTZZI+jy7Fd/KaBMYkbp
-	Pl0pLfkg2WW2lSn+q2vXdW1U6gXMr/FSJvR8FYU3KrgwlcWYBv+FalNq6Djlg0+SzXEC5EFQOlO
-	3r7K4aQRqmlIdhrhX9ntzM2gSjHUDYJK/BtKOEKCt6SWuA0RM38ljFanNEQxoi191qE9viC7WN1
-	kxMNd0nXk6hYSr7HRntxfHd3cPyU33bFTnD3v4Ul2dNauJDCVduZcP0KAZX0Xiy/H+bXmx5IoBn
-	WwsTiaIDqnuRdg7Q9yOh8iPmGletGixROeFWHqxv34VbSuT6BOLZzVvTg8Puvltqu3YrkUOIgOc
-	Lo9LFqXoNLiOL+fD+tBbfCyTqgg35WhCXbT/ORNV/bKAPVPPlReI1C+ThTkAZ6HJQptwy60=
-X-Received: by 2002:a05:6000:1ac9:b0:4e3:4950:313 with SMTP id ffacd0b85a97d-4e349500579mr8722939f8f.31.1797036277450;
-        Fri, 11 Dec 2026 16:44:37 -0800 (PST)
-Received: from gm-5411 ([193.207.133.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7ab52sm9159988f8f.28.2026.12.11.16.44.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 16:44:36 -0800 (PST)
-From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Qii Wang <qii.wang@mediatek.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
-	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
-	linux-renesas-soc@vger.kernel.org
-Subject: [PATCH 1/4] i2c: sh_mobile: clean up DMA before releasing bounce buffer
-Date: Sat, 12 Dec 2026 01:44:13 +0100
-Message-ID: <20261212004418.25588-2-gianfranco.mariotti94@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261212004418.25588-1-gianfranco.mariotti94@gmail.com>
-References: <20261212004418.25588-1-gianfranco.mariotti94@gmail.com>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=di8H/UHN
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa16a98;
+	Sat, 12 Dec 2026 12:38:37 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: rcar-isp: set driver data before video device registration
+Date: Sat, 12 Dec 2026 12:38:32 +0800
+Message-ID: <20261212043833.2932630-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -104,53 +60,95 @@ List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2688bba1503a1kunm6b714139103279
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTBhIVklKSB4fGBpJSBhOTFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=di8H/UHNEecl6fLl8ugVE1hAVIg2gLIeWXndHqq5jK7V0SPeilvyZqCgj0WrL99cL2DcnoEFGJ4l8m9+d2y34DOuSUb8jpqTiV9hRwkiomWrAnfnk0EA10z8BE0NkPYfjE+tLV7+hAa+axE7UGluRL+d+Z8QzsnyzTTggUHo1O4=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=yTXg50sgfH17FvnbvJVD2O9nSbHsawnUPsgGPDesAec=;
+	h=date:mime-version:subject:message-id:from;
 
-When wait_event_timeout() returns in sh_mobile_xfer() before DMA has
-completed (either on timeout or an early ICSR_TACK wakeup),
-i2c_put_dma_safe_msg_buf() frees the bounce buffer while it is still
-mapped and submitted to the DMA engine. Subsequent DMA activity or
-SWIOTLB unmap bounce-back in sh_mobile_i2c_cleanup_dma() then writes
-into the already-freed slab object, corrupting the SLUB freelist; if
-wait_event_timeout() returned with time_left > 0 on ICSR_TACK, DMA
-cleanup was skipped altogether.
+risp_core_io_create() calls video_set_drvdata() only after
+video_register_device() has returned. The device node becomes usable
+for open() inside __video_register_device(), as soon as the
+V4L2_FL_REGISTERED flag is set and videodev_lock is dropped, which
+happens before control returns to the caller. An open() arriving in
+that window makes risp_io_open() obtain a NULL driver data from
+video_drvdata() and pass it to mutex_lock_interruptible(&io->lock),
+causing a NULL pointer dereference.
 
-Move the pd->dma_direction != DMA_NONE check and
-sh_mobile_i2c_cleanup_dma(pd, true) call before
-i2c_put_dma_safe_msg_buf() so DMA is terminated and unmapped before the
-bounce buffer is released.
+Trace from a v7.3 KASAN kernel with the unmodified module; the
+registration-to-drvdata window was held open by a test module so an
+open() could land in it:
 
-Fixes: cebc07d84ad7 ("i2c: sh_mobile: fix leak when using DMA bounce buffer")
+ BUG: KASAN: null-ptr-deref in __mutex_lock+0x109/0x1500
+ Read of size 8 at addr 0000000000000060 by task cat/87
+ CPU: 1 UID: 0 PID: 87 Comm: cat Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  __mutex_lock+0x109/0x1500
+  risp_io_open+0x3c/0xb0 [rcar_isp]
+  v4l2_open+0x11a/0x250
+  chrdev_open+0x159/0x370
+  do_dentry_open+0x253/0x850
+  vfs_open+0x5a/0x1b0
+  do_file_open+0x17c/0x2a0
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000060
+ Oops: 0000 [#1] SMP KASAN NOPTI
+
+0x60 is the mutex magic word of &NULL->lock: io is NULL and lock sits at
+offset 8 of struct rcar_isp_core_io.  On a kernel without KASAN the same
+read faults and the opening task is killed by the Oops.
+
+Move video_set_drvdata() before video_register_device(). The value only
+depends on the io argument and fields initialised earlier in the
+function, so it is ready at that point. If video_register_device()
+fails, the stale driver data is not consumed: risp_core_io_destroy()
+returns early for devices that were never registered.
+
+Fixes: 2151350f60d1 ("media: rcar-isp: Add support for ISPCORE")
 Cc: stable@vger.kernel.org
-Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/i2c/busses/i2c-sh_mobile.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Tested on a v7.3 QEMU guest with KASAN and lockdep, running the module
+built from the unmodified driver source: an open() landing in the
+registration-to-drvdata window (held open by a test module, as described
+above) reported the trace above in 4/4 runs; with this patch applied the
+same trigger produced no report in the negative-control run.  Builds
+with W=1 and with default options before and after the patch with no new
+warnings.  The patch applies to torvalds/master b83b037f934ea2bc
+(git am) and checkpatch.pl reports no issues there beyond the missing
+Signed-off-by, which the sender adds before sending.
 
-diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
-index 1aefa1bb54ce0..c294a7d1dfec3 100644
---- a/drivers/i2c/busses/i2c-sh_mobile.c
-+++ b/drivers/i2c/busses/i2c-sh_mobile.c
-@@ -683,15 +683,15 @@ static int sh_mobile_xfer(struct sh_mobile_i2c_data *pd,
- 					pd->sr & (ICSR_TACK | SW_DONE),
- 					pd->adap.timeout);
+A reproducer is available privately on request.
+ drivers/media/platform/renesas/rcar-isp/core-io.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
+index b60b91f43d42..310861ddcd58 100644
+--- a/drivers/media/platform/renesas/rcar-isp/core-io.c
++++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
+@@ -967,14 +967,14 @@ int risp_core_io_create(struct device *dev, struct rcar_isp_core *core,
  
-+			if (pd->dma_direction != DMA_NONE)
-+				sh_mobile_i2c_cleanup_dma(pd, true);
+ 	vdev->device_caps |= V4L2_CAP_STREAMING | V4L2_CAP_IO_MC;
+ 
++	video_set_drvdata(&io->vdev, io);
 +
- 			/* 'stop_after_dma' tells if DMA xfer was complete */
- 			i2c_put_dma_safe_msg_buf(pd->dma_buf, pd->msg,
- 						 pd->stop_after_dma);
- 		}
+ 	ret = video_register_device(vdev, VFL_TYPE_VIDEO, -1);
+ 	if (ret) {
+ 		risp_io_err(io, "Failed to register video device\n");
+ 		return ret;
+ 	}
  
- 		if (!time_left) {
--			if (pd->dma_direction != DMA_NONE)
--				sh_mobile_i2c_cleanup_dma(pd, true);
+-	video_set_drvdata(&io->vdev, io);
 -
- 			err = -ETIMEDOUT;
- 			break;
- 		}
-
-base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
+ 	v4l2_info(&core->v4l2_dev, "Device registered as %s\n",
+ 		  video_device_node_name(vdev));
+ 
 -- 
-2.25.1
+2.43.0
 
