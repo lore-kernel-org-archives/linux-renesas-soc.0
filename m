@@ -1,89 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797152268;
-	b=bZcfIPIJ8cCBDg1tqgvpgcokOswru/Vue9txv9VVM7UZgUzRjxDMExlyxSRr3EJby8DE
-	 eNnXmLPbgn9DJ30YKm/TOJeBHOYhzWvdiNp7qV/RchBx6dN62s2PwPCNu0QIo3vwZ97yQ
-	 bPxX4qABK73V9kEVfnoy0bjvyjjL4t3WdbhuXxt89DANNQ2Alr2ULRuMKAzqWyyVRDEIG
-	 xYoC5qtSZ5glmz5tOvj2TDthBUqOE1wrPo+gEtsgQV70m4TaEqtZtrIlGFHvuqYeozbIS
-	 WmFQNjWQyKkg8Q1FpTf+IzmbPHZAPX2HVIRRc5KW8Iw8h5OmpwIydtEhQnTYe5JksVg==
+	t=1797160521;
+	b=nhZpGZXVhkawTQJTLLyFJ54p7FLjNnY70QxvzSs74ONKC3s/bSdhgHw4h3Ry0/Tf38+9
+	 KCxDnQ65/uXMWe+G91RSvhNcarsGCG8CHfPfWUgxWZaxblBHcmoE0OlpeOvr5coStwvjN
+	 W/O2vxtP6+tWc8GLTrA406KA8QvA5Wwk6g5JIbG4YoBZl4zD2uBUH6QNHBnw3Pm2U386c
+	 BMcCT7OfxZNLe4NxLdRBOkfizP4m2euCue3Wst41FI+sXgDAXDA8b0Fvb0Df29J0DaXfA
+	 2OUHTlXGmSh/6Jemtk1wAhKKP0qqNeUPRC9xDEm2DZPZzaP5pcz2jRsPzRwJJOybOvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797152268;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=o0aB4IO84+/nxvP03gBByuZTpAPqKY0E72ADGrO9ssU=;
-	b=FD8NhCzZ+HVItB6aCqe/q2i9OxeYerZUg+owdpVFx7DWvHdU4sQOIDWypq0zFFyBsv50
-	 AGd8I4cmOuvHl9VLC+LSVxtzyNuYx/s6wSbZWtkfDGXFGfsqaGSZ8x2KxLh+R9IVSxxfb
-	 qGlWa8vJI1Ao7WL/59c3r3h5qZiTysboukPFC3tYXgF/TtiA4fsTx7JF5yXQQh2qPTkKS
-	 CgMz45NhdhKi9GCLg8NukySG7MNWENQVCxCrAvs6smcwPcFsWJIUV9N5wP70kui10Lhtj
-	 H3hV4yD11J44CshW15hpD7ywKVX1dDYR8am8hMqwueQLKo0pWeazDqJIV0uQfSsu5kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797160521;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=AaNKCGnDjPalEAXPirdk0QzZOXzY3D3OdQbE0SRnaLo=;
+	b=rKOyX0qJUm81Y3nrIIrz8KEY93ZrdWv2P5uF7PHbO6OXaHHKIUGjpC66MLNjXL1+Juwd
+	 iwplgS2vT/Gr3ZLlDIp89VBEdw11SO69XgrFMTc48YIFQYyR885OyRhT2PnpgZyZfYRSk
+	 HuSz+VPSGpHG4NJzKBglvdIyRpzkZwRCSonJ7OQ5/Gh1wYW/ecz+1P5JPiGXGDM8mujI5
+	 3KukxZUd5SacvH5Plp+AFPyZdjhZqHmg933eaEONhFR/fxL2MYKJ1pXTGGFtIXgB3Wv43
+	 i+3l7gF2Nksm/oERx6t5F9Bco/hkpAYcK0e9TowmuxjomRAcCxlTi4uzKCza9fDRddQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I0F6xklz;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=O+SKfVws;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O7KgYDcN;
+	arc=none smtp.remote-ip=202.12.124.142
+Received: from flow-b7-smtp.messagingengine.com (flow-b7-smtp.messagingengine.com [202.12.124.142])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9A0F606A329
-	for <linux-renesas-soc@vger.kernel.org>; Sun, 13 Dec 2026 08:57:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9A0F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AC38606A331
+	for <linux-renesas-soc@vger.kernel.org>; Sun, 13 Dec 2026 11:15:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AC38606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I0F6xklz
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f05b465cd1so13554775ad.3
-        for <linux-renesas-soc@vger.kernel.org>; Sun, 13 Dec 2026 00:57:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797152267; x=1797757067; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=o0aB4IO84+/nxvP03gBByuZTpAPqKY0E72ADGrO9ssU=;
-        b=I0F6xklz4QtrrHQQSQrVPM8+ptg7dIYBwYTfiRTM2BnlNBkojfpQV6CPwPKr1E5u/a
-         1FaGhv2qiOiBW/kFwv1wMPgAXFEc5K9XsXTJCB8hYzPSs7AB6kAsCeSzqL28o7j+T+9p
-         QeuOPQjUpSxI41UwXk0tkqxbi2WVDVf1URY57U3Bcvud4E02jukZamib+ht98gkPkc8L
-         7byCTDmGmrq0nT6kYMMmOc4jWk029S8DVMdh34tD6CDU6wePyX8Ua4pwpD8G/3rE8269
-         5Pn2GHMJ81q3axnerPwva1cg4i+KvrD8sI5n2wESn3MbmbUxloCAWECH/MhepC3tGS27
-         tF9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797152267; x=1797757067;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=o0aB4IO84+/nxvP03gBByuZTpAPqKY0E72ADGrO9ssU=;
-        b=H9aHg8OsyyPr4ZhNMhlDfG2DikIpkh8s8Y9pOqAZgFiT1xG6waP0bRx4QtlElpDolB
-         4p0qYx3cPrdNwPht71ZbrMfb+qRk3lQTa2ts6AlF7JWBujwnfrp+T9S7l5PyWIcQjBYv
-         mfm1n7CD3JX3Ve00P2uXcCoUp45GOyyplYStfVYtkNRh00CjS3N9VMN8ucuGZ2QAVnmJ
-         ooiUmCn624OPIkcCCNqFytJbK+coQku+kepi6i20y8k4FWsbJ+ekD+NLWk1dtxqX7FiF
-         DAZw8FkLuXmlEPmL7VjXiaE7yQTYh3j8XcCLCrivmnVWWXuSPFnl3CpYqTE+d2fLKXgI
-         +h1A==
-X-Forwarded-Encrypted: i=1; AL+hErHVjRBN+iu9omxADj43lavvS+5kANScM/UrtAJrbGoSc/9V4VxHmemrLZP9LIbAWyJ8n3EgBGu5dkJa9fHMtytsRg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFNMoHq+N+MTMpGXKJae7+T1uIX2N7DuD2Mmoj1Jgae/yruSQE2
-	Wwp4f4X7qGcMdWflorMbIyj/U8U8W8wqwfmzzF/ZOSSHAdMLywexlH1I
-X-Gm-Gg: AZFdTZe6Htzo2CnNkzgSx3SIBD879Skks+dLMcmA2TJz9yAHURqHDe41Av3Z0X3vMWQ
-	Fv/DkmeC+EzEbPkDO8zYP63GTtF+Czv6vBFwLVxhQRiwRj5UrTYjhRyo3mEZjM9PXlc2CGQnoDd
-	eH8NssSPsI0TlvOgjm+rWlmv/elK7/l+sRpeWUCiInq7ls1ht61cnKrB0YAc5u8mp2nAsage3du
-	qkLaT1wGV0ll2ApUrT9e5CoFK1WSKIcvuwx5cd8f9vWoJtjFHEJxvNW1ebieWRtVQT0DpRCBFG0
-	jJolsSqBd2IY6WApKsVkO1ua1LVU5Fx8TNZMJpqWgTw4sxHodohIbpwCJx0T7HVX0QfnPUV5lb7
-	itRQbDP+t1SvC/tAPEypg7y9iZ1RDFroyFU+Rk0x1QYpDiiZyaLnBU8FQdo//3jVyYaRmEe2cBd
-	l+amB67p2EXePahN9CAle/QAtwv2qkNwEq0uHyvPSkw/kg+PPhmUe2REHNbvd0NE5kAvJYu8iwD
-	nODfO4nsuRR61lEqKVqRweilGfz6GgroNmSwnTyDkRCSPVSRxuCy0F41JCbc6MSHCMiDwa76WQi
-	Yp4yrWMgyH5NWiVVorfn604NMZflCwjZfQgJ3as=
-X-Received: by 2002:a17:90b:33ca:b0:3b8:a67d:914f with SMTP id 98e67ed59e1d1-3b8e06e5662mr2751828a91.43.1797152267063;
-        Sun, 13 Dec 2026 00:57:47 -0800 (PST)
-Received: from [58.206.202.11] ([104.28.215.69])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf4897a2sm10932676a91.7.2026.12.13.00.57.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 00:57:46 -0800 (PST)
-From: Haoran Wang <haoranwangsec@gmail.com>
-To: =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>
-Cc: Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>, linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, haoranwangsec@gmail.com
-Subject: [PATCH v4] thermal/drivers/rcar_thermal: fail probe when no sensors are probed
-Date: Sun, 13 Dec 2026 16:57:43 +0800
-Message-ID: <179715226392.23336.3706446720418829392@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=O+SKfVws;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O7KgYDcN
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id A32911306714
+	for <linux-renesas-soc@vger.kernel.org>; Sun, 13 Dec 2026 06:15:20 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Sun, 13 Dec 2026 06:15:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797160514;
+	 x=1797164114; bh=AaNKCGnDjPalEAXPirdk0QzZOXzY3D3OdQbE0SRnaLo=; b=
+	O+SKfVwsJAZhrQV+xINnYeuHaD9rgUZ5qZjPntpXm7BehxtSEKED2SdEV10us6Mt
+	DtPVMnuzE/I2LrHaUmy02ctHna0Ayfugs2urHWXhKBmw8nna+nEj88auEgixXNuU
+	YXG968MjHBXJ9/LqOMo9HPJ10Let4Bf1g8nw2KIBRxmppyxgIAfE6ftmUzVycDrA
+	zQV6ZW5TNSGXdI94zBsbKHKcf8WiFTJBESxzV0p8WIUFL3itWf3p59+FU4xcEoke
+	r7PzOOODRq9aVIbadZK2VvSHTMdLDnp8ViSAqNT9YswYvhel+Mk8gnRFh21LZDQI
+	0Z7iSsTrxCPBHHg+7bArSQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797160514; x=
+	1797164114; bh=AaNKCGnDjPalEAXPirdk0QzZOXzY3D3OdQbE0SRnaLo=; b=O
+	7KgYDcNQQ6Q8htKPaUuuwEHiqltnnA1DwvhELX4aIpH5+1bRrofLGXYyC0CYvwoa
+	Y9Um8sJWCjJFj4cAsaKJtBSF2DnBK4U4zQmVQ9SynyZFj55GGAZQuPGBbByp9XJ6
+	StITPp9wIAVdHGvfJV3cUGBKeIydDo5s2RCJVQFiGaQcyNne5MeHKXAxPY7XTfZU
+	+TflSfveiA06tGeEyVz+SOqpwAgPsVfG8+Yniy3mm/u3Ob1jn/lscGjsiTNAkVR8
+	fQt84FToKc841IpvaLXMVC3UOQwxg6jg8soatEWeekn3WwCY5zLw8FXWBzeUX1WA
+	tiBvnlQbGHNLPg2J+RWyw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797160514; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:odkExsZb55FxKLFEnkiVkmVl8iNqwPWAc57JLCDk3dXv4ry
+	6S0e/flMm150T/DYSVrgjpfT0Q0tCm4MhCGBquA7q6QRCU0y5RO+cqk1zP5XBi4K
+	yehc8e8vtA8+OWBY4hHaX7gR2DYWbx4twf8Zp5pAi0BzYFNrUJM57GExdk3YTqoe
+	71bZD7LVcDWFsJ6RtcLkMCPH4AABO+zhrfDTU8AYTjyHb8vCHEtsSc/LHmmdFMdG
+	DwmHyu22vOo3CcoK29AdmtVKUTMsgnMrpJkIHFkcgpKYeyr0zAciBJpYhAROwDgS
+	XSMgFXjmKRWwTM9QcO4N7lZO0/au8WypOHbaFjw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Mfdn2d+6Kf3MKLDDDupgisPzy0E31Fn/CAYHfE+yF60=:9wV2LeDvO4bET0eunS2Rw/46PDQc6VxQ8N/+ZiF+NmA=;
+X-ME-Sender: <xms:Pn4eawyxEYXE-wNOlGcYwL7CK7asBhag9LXd875oK_x_9XafGFBldA>
+    <xme:Pn4ea_H9Nwi6RGagAQ78ZseRHMKOWxwq8f2Ps1XzEbjlJnR-6DyQcJ6fcYFynIiRO
+    Q1w1Y_wsVOsnnxNpeClMtg-dLXJVhCF0BF1pO8GYzEyH6csnz60m9GT>
+X-ME-Proxy-Cause: dmFkZTGTQNR6GHFngLihbOcRYM0A5ILlT12vKCl0o8WVv50wuLtT9y7WIdCdbQAxzfdTk0
+    fM7GKC40ykWV/QobltfSiEJZ8e1/6TB5s1msVQOtEHtwEI7tbblIxzIy0rKqYokp2pj/vl
+    vtOyJwzVp5rsNWpKoDdWAkJt/ACw6V5plqs6pMUeoI+V1mv3rSmnMGCrRypmOmZSWt/BC1
+    alZig4WidS8mF+Pgb2sEmAKCth4UJZ41mbYUcUKnMj5RnsP+Ypa9e2/f6tIBPLizjsPhsz
+    gKZgyDEDcQn1MMQorf549MousS7/jsiupop7aj1ZZYdXM1domCYADTVlTCJAnwLuU0j+X4
+    r/ebbu7IIWbixfbZFokZ7GJ6dmVmtk8vqFdfmM1nz1LwNXWJPWi8wbELoiCPQasbeBQd2e
+    bNgVhLSb4DpmD2Nt3TjQitI8tCAwttjERuPx+N1Uo6NhKjyPIfzyySpOQ+a8LVe5QGNWEf
+    WRe8ocAztNRo7l68CjVvSxz3fzAeXPV0HOTmIQvtvrgjA42pNZFKnGKMv3IjWkxcgffkMC
+    SSWUCGQHC5pPJ7HO3OhKUPAUZuvloajsTK6yySjDnE7SVYYnF6lzdU85HGeMcLj3nbAq3H
+    Kp8J7Eb/qgz4vi2U0v1YqLOTBNOIugHykwyukGT/WoKxed/ktzX84VZQiKmw
+X-ME-Proxy: <xmx:QH4ea_8iNcf4M2cqoXCLAcXqGbprZzucpYW8kIf9H5z4sSMx1a_rhg>
+    <xmx:QH4ea5-GnVZHD8mnh-UxBsan9IJqye9YGnNDo-lHctFoorCL5dypFw>
+    <xmx:QH4ea2Vv51sK6OTyEKss6UZwjFSM0_vsQ1Wn2rcCsMd_RWikqNbwcg>
+    <xmx:QH4ea-f-n03Dw7I6YCFuSahb7wy77FrBTatjGN-HqzgMK9njSzXMvA>
+    <xmx:Qn4ea3Ld0Wgmx-OhzIcKLXw8_3xq1qBNitCXH6cdwCHGj5uGY0TsJfCq>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 6FCC2F800A1; Sun, 13 Dec 2026 06:15:10 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -93,58 +115,118 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+X-ThreadId: A-EUj5bwVk_-
+Date: Sun, 13 Dec 2026 12:14:50 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Marek Vasut" <marek.vasut+renesas@mailbox.org>
+Cc: "Rob Herring" <robh@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Thinh Nguyen" <Thinh.Nguyen@synopsys.com>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-usb@vger.kernel.org
+Message-Id: <6bea35a4-280d-4bd9-942c-ef87fb578590@app.fastmail.com>
+In-Reply-To: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
+References: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
+Subject: Re: [PATCH v9 1/2] dt-bindings: usb: dwc3: Document Renesas R-Car Gen5 DWC3
+ xHCI USB controller
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-From: Wang Haoran <haoranwangsec@gmail.com>
-Date: Sun, 13 Dec 2026 16:50:31 +0800
-Subject: [PATCH v4] thermal/drivers/rcar_thermal: fail probe when no sensors are probed
+Hi Marek,
 
-rcar_thermal_probe() returns success even when no sensor was probed,
-leaving common->head empty. suspend and resume then call
-list_first_entry() on the empty list, which returns a wild pointer into
-struct rcar_thermal_common rather than NULL and crashes on every
-suspend/resume cycle for a malformed DT node with no MEM resource.
+On Sat, Dec 12, 2026, at 18:42, Marek Vasut wrote:
+> The Renesas R-Car Gen5 SoC contains multiple instances of DWC3 USB
+> controller with glue logic wrapper around them. Document the glue
+> logic and DWC3 controller.
+>
+> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 
-Fail probe with -ENODEV when common->head is empty, and count the
-sensors with list_count_nodes() instead of the loop variable.
+Thanks for your patch!
 
-This was found by static analysis and is compile-tested only.
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/usb/renesas,rcar-gen5-dwc3.yaml
+> @@ -0,0 +1,76 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/usb/renesas,rcar-gen5-dwc3.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Renesas R-Car Gen5 DWC3 xHCI USB controller
+> +
+> +maintainers:
+> +  - Marek Vasut <marek.vasut+renesas@mailbox.org>
+> +
+> +allOf:
+> +  - $ref: snps,dwc3-common.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    items:
+> +      - const: renesas,r8a78000-dwc3
+> +      - const: renesas,rcar-gen5-dwc3
+> +
+> +  reg:
+> +    maxItems: 2
+> +
+> +  reg-names:
+> +    items:
+> +      - const: dwc3
+> +      - const: glue
+> +
+> +  clocks:
+> +    maxItems: 1
 
-Fixes: 1969d9dc2079e ("thermal: rcar_thermal: add r8a77995 support")
-Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
----
-v1: https://lore.kernel.org/r/20261026115018.3227372-1-lixicaicai@gmail.com
-v2: completely rework the fix per Niklas Söderlund's review: fail probe
-with -ENODEV when no sensors are probed instead of guarding
-suspend/resume.
-v3: check common->head with list_empty() and count the sensors with
-list_count_nodes() instead of the loop variable.
-v4: move the list_empty() check before the ENR register write, so the
-registers are not poked when there are no sensors (Lukasz Luba).
+According to the documentation, there are four clock inputs: two bus
+clocks (which are always-on, so can be ignored?), the programmable
+USB suspend clock, and the external reference clock input.
 
- drivers/thermal/renesas/rcar_thermal.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Missing clock-names: "usbssp" and "usbrefclk"?
 
-diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
-index af6d09a75bb6..23d3d96c87eb 100644
---- a/drivers/thermal/renesas/rcar_thermal.c
-+++ b/drivers/thermal/renesas/rcar_thermal.c
-@@ -514,10 +514,16 @@ static int rcar_thermal_probe(struct platform_device *pdev)
- 			enr_bits |= 3 << (i * 8);
- 	}
- 
-+	if (list_empty(&common->head)) {
-+		dev_err(dev, "no thermal sensor probed\n");
-+		ret = -ENODEV;
-+		goto error_unregister;
-+	}
-+
- 	if (common->base && enr_bits)
- 		rcar_thermal_common_write(common, ENR, enr_bits);
- 
--	dev_info(dev, "%d sensor probed\n", i);
-+	dev_info(dev, "%zu sensor probed\n", list_count_nodes(&common->head));
- 
- 	return 0;
- 
+> +  power-domains:
+> +    maxItems: 1
+
+There are actually 4 power domains (one for each interface?).
+
+Missing power-domain-names.
+
+> +  resets:
+> +    maxItems: 1
+
+There are actually 4 resets (one for each interface?).
+
+Missing reset-names.
+
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    usb@c8800000 {
+> +        compatible = "renesas,r8a78000-dwc3", "renesas,rcar-gen5-dwc3";
+> +        reg = <0xc8800000 0x100000>, <0xc9c54000 0x2000>;
+> +        reg-names = "dwc3", "glue";
+> +        clocks = <&scmi_clk 336>;
+> +        interrupts = <GIC_SPI 795 IRQ_TYPE_LEVEL_HIGH>;
+> +        phys = <&usb30_phy>, <&mp_phy 2>;
+> +        phy-names = "usb2-phy", "usb3-phy";
+> +        power-domains = <&scmi_devpd 16>;
+> +        resets = <&scmi_reset 336>;
+
+The SCMI clocks, power-domains, and resets do not match the hardware.
+FTR, current SCMI implementations do not provide the USBSSPCLK_HSCN_USB
+clock :-(
+
+> +    };
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
