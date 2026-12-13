@@ -1,63 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797191643;
-	b=BxyfSuLpu8XoenynU/Kt0rcaFfWbJdsvuS5qQ067Qa7pWhS1zPYciQoVjDnMltY1IvCR
-	 0qIbhaZQOSeOyqD8cVwqG5X/d61B8wW1rtbM0eQ4S8SQ9E+VAzxbp6j3TeAR0VInMHUCI
-	 nEG0ryW8yf8KnrF6Mnzj9UPPTaE1+TRlRUSrfX1FPYNy9cN9GiJPM2K7PIzHu4rRLR4b9
-	 eaOQdjGomHz5Nm717nqVVmsQNGtBF0oEpaw7GU9UQ7V7h0i7bXidYy6WFRK2XWE/oTP7g
-	 8U2gQJJq4FoSFtsIwq6GC+f0e/hRXEUkJwfAJKUKHVYUUys30T1d8LnQW9m1V5474mw==
+	t=1797203077;
+	b=ijzl+mi4klIs9rJrRKdNPJDdCzX7GFgdu9WZRaBdkAb2HROwKq+KYvS00JDEiruJohio
+	 rRHgRxlqYxXqrL+5BofSUmSWsGuFbZM77NAb3t+APFt3Ikw0PxuF+63HEcssDrK7X4Ufs
+	 ZC4MzSLwYEbMswkzErbnczXMjuKVhRpCX+Mf+MWvCqp3rhDFW7+cwXWGLcPuUYy2Rm6Vm
+	 xQIchC/tMJWHAyx2ne4A2zs+JR5yt+0PaSnmaIcEslanL/L80uMbiYevmlLGp4dx06g6u
+	 uBdj8dVfkWHHdyPhNTwpGJOZomxywIZh2wiqjPV5NkqnU8ra/c2hb0OFC9F4OU+ApLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797191643;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Mc7HT0pV/Sd6Blp1BHmmekgiz72wPyAnRI4AdZ+meoQ=;
-	b=PLyt29c9gfvoW26y+I1FAbUhwdlk+QUHBZBuDav3/uNEPx+4yXYaNLl+fgpYk2OC2LIk
-	 eWH4kkSe7WCVc2sFkXkg0eVr0nxYKWSDQefwZd92TyLwmAlB84Fe1eYYBF2sVzJJtI+k3
-	 jajM/qDcuNwZDsOavcAmAIBYlVjxmzqmDdZSQNgQ8PJbZlnsgRfRQbtjUqsbUY0kEenEs
-	 zWnwQVJ0pofE5ZBST1Jmv6vrBs/026QFcOpGJ89XWn4sCf6Dp3B90xWwPVqUZuwbHsP/3
-	 ENf3JSCHDee8NVIf/CqLPRYWRwJYEkgbLnAVTJKlr2oJkoEbGie3gf5lSlPRUczR4cQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797203077;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=e21SmqOQ39yGvko4pc1wzPfjR1qlqptmoKhVRuHCfeo=;
+	b=Y0iELdPuCbW26yTIvdTWGEpiARitOvmv36iE0qHj4FES03jDF+O8zjCk4uVCE2VDG4K5
+	 cg5Cv16e0BC3JHc7YIZOIJC8ffvPHAAtX124F8XMLCgRahClyOQMFBkUW3cfNvOSR50ca
+	 2+pJCw4yA0op+Jv+AoWY09EOoTJp1KgjH8t3/0Qk8s+SIi1v0qDNK0stBl/Z+myUg936l
+	 yUpAn/75G5OVdrXFhNdaLdb2lpIRBmDwog8Cw02uKDoKF9k79fZGwNB66S0EF48H2cgXD
+	 wDG/TZIHH6RTLqRR1rcYxf+SiUZ6U6rbcDgmIVR3WX+5+BXkkAroIKCRo0lGvggxYtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9GXLdYq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cem9NVCG;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4301A606A33A;
-	Sun, 13 Dec 2026 19:54:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F3A2606A31D
+	for <linux-renesas-soc@vger.kernel.org>; Sun, 13 Dec 2026 23:04:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F3A2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D9GXLdYq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3FC41F01562;
-	Sun, 13 Dec 2026 19:54:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797191642;
-	bh=Mc7HT0pV/Sd6Blp1BHmmekgiz72wPyAnRI4AdZ+meoQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=D9GXLdYqa/zQ4cJXqH1aJY6TX78huFqKr4ICU3V7DCDD5CvpiAbTOzTCh59PzCUxI
-	 deVWbiF1WxxX1kkt/bAQCagFSUk7Ks9xNk4Ee4fpkGsssm/oPkh4KRu/R20b4PwaDR
-	 a/s1Gi2TC1zFca0ckFmunEgCxHCI1CkXd+uEfKbYSxlFS63Rif8KfHGeRnMWYQlDLC
-	 RhrFyjpSqkhT+jXARRN4nn+gT99ZLlNReMOZkeEdMSxNWSeMfBcWvNOrmjgyBZXaZW
-	 ZWhCxMsai5xEKBhPoZkdNlwrK53jGmVBEGLOc0JskQO5qykE1rAp+D6DEHX6VRuArL
-	 p2JpqgPd4Dmhg==
-Subject: Re: [PATCH net-next v2 3/3] ARM: dts: renesas: r9a06g032: Add resets
- to mii converter
-From: netdev-bot+sashiko@kernel.org
-To: khendry@reliablecontrols.com
-Cc: clement.leger@linux.dev, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, geert+renesas@glider.be,
- magnus.damm@gmail.com, prabhakar.mahadev-lad.rj@bp.renesas.com,
- andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org,
- devicetree@vger.kernel.org
-Date: Sun, 13 Dec 2026 19:54:01 +0000
-Message-ID: <179719164142.3136.10427998994828174875@kernel.org>
-In-Reply-To: <20261209-miic-reset-consumer-v2-3-6fb77b895200@reliablecontrols.com>
-References: <20261209-miic-reset-consumer-v2-3-6fb77b895200@reliablecontrols.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cem9NVCG
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so4051115e9.3
+        for <linux-renesas-soc@vger.kernel.org>; Sun, 13 Dec 2026 15:04:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797203075; x=1797807875; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=e21SmqOQ39yGvko4pc1wzPfjR1qlqptmoKhVRuHCfeo=;
+        b=Cem9NVCGLWX03L+JlmMI7yTxuYmMjW1IkQmxaBb0ay4cElGZ86f2g6FBVDEEZaF6TV
+         cFtiec+EVnUAIL2KwXtKhaJoNQp0QxakqXtT4FVcGOnOLespljijMnBmoj4Cbj5sjH/L
+         OP8Xl3NIDx5Bc90sD+ke6wyv6UXqyROODlnI/mrtHLaPGc11vt19gXJBZ+0zybBQbcDR
+         7f8du1rV27hfN1/rZgzWXG5l/hq2UaXcRhYGtEcsRerviuH70bXnA1+k9SkChIBauKoQ
+         1KyzxWCgBHsZOhFslo4oZSJ876DSmsyOXLje5Sb4EVFfbg9fJrFtKT3bWIBAVXUWACkw
+         D+1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797203075; x=1797807875;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e21SmqOQ39yGvko4pc1wzPfjR1qlqptmoKhVRuHCfeo=;
+        b=yzxv4i+TPgTyZi2zhB2YfuMIKMsXsJ+y1AlIaasbR3sPaLZnGC6E/bALxql3puskK/
+         jXiDEDu+YuVe0asHN3lrb9mIpid6PfRqcms6ziyWXNJpDft14cD7KsPC7+mmmiz1nA/f
+         /0S0SVHFr5BHeMvkj356u72TNAnVNuUi5lMIdXdYASVWXua+2y4482dH7N5bbSybGW1I
+         kgWmkoOD2lJLEOdf/0gqE4vv7laiu+iH0O4jSHFtq++TUT/YbIgjwuPP/6dQvewQU1py
+         I/xR8HnonShCOy5Jp2XAScPpJCEjtQKYm+S+rwLUe5vP24Arg9f5C5rxBgH98zag3UxP
+         KBmw==
+X-Forwarded-Encrypted: i=1; AL+hErGguvvRNeSkUG8mQ2lJf9QmUxRc7WfwQGdMqgjBcPGQm7NzvwkhfSW+cKJmKz6Hs64xtXnuHcSrB+sX7A8nNT/R7w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+QWX3uEK4DyGjb1DoZ/CDZqf2W/orgyeE7KJu+kX0HQ73wN6GO
+	Rp3vSBtsvh5mCEbknShAA2y4ueJjdAEryN1cJNBaVZhatqa9m2YgveDs
+X-Gm-Gg: AZFdTZdEc8jfH+o42SQB6bW5jvxVqbFf1zPcLZTKdQno7cUi/nNILQ3BrZa4b+p8BKb
+	XQsRaPlrVr/ufySe3liMI7gPUpQzvMeWWui9NkjhQCUHQakVpWKsIgHR3oWVWSUGXWWVsBgSA/B
+	1qxKro4ckS4l6xCuw4OEH+v4JlMiVrxz1YJp4VeBsf/hPK5S/fxUDAclXXJ56yYm5Z6pcjLIikK
+	ojQSKGUcBvDPlxBiZRv0BYskNrOHJ+2AUeyA9+mCKkKSHp8K9Zkj5eJQTfMQirMTfd/em94ihVj
+	KD2+1LhltwZDtxTZJJlSvKHPmpYK7bZzOAMzEE6mTtt3XS8V8R/nA5qa7qGP9GlrifY8MXfk9ty
+	ZISQSoAKzgeFNZr396BE7Wh1HKrEZbDjCg0WxpG3RwX7wyt7wqRo4Y6osF26regcuEbAF6TUsgp
+	/h/qAXeYBM7r/MGpfLjK1za/RJDFV6pZt9/U7d4H6JBbg7D1e/LrGmcKRATWqWcyOIxAs1V7rHJ
+	3XJzNO/sqx1Ygqy4kOmEgLTEe6EJFIdXqRbMjsOs0DZVtzXUX9lUiaW1p/WKu6vBH6c1PbM7fzk
+	JfJkl1fGTVO+dgEI/aiNb5XqEGYtyPKfCYDI7KB2JGdmZL+xd0tQ5YtYWwrPDeZ8V9havfw=
+X-Received: by 2002:a05:600c:4e91:b0:4bb:6b6b:fbaa with SMTP id 5b1f17b1804b1-4bc34d25218mr87882735e9.16.1797203075264;
+        Sun, 13 Dec 2026 15:04:35 -0800 (PST)
+Received: from ?IPv6:2001:8a0:c4c6:f00:de41:3df6:1bb3:e360? ([2001:8a0:c4c6:f00:de41:3df6:1bb3:e360])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27beed39sm264575385e9.1.2026.12.13.15.04.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 15:04:34 -0800 (PST)
+Message-ID: <72c5cb3c00c0970eb6c82f22dbaab540659bc1e8.camel@gmail.com>
+Subject: Re: [PATCH v6 0/4] i3c: add i3cdev module to expose i3c dev in /dev
+From: Vitor Soares <ivitro@gmail.com>
+To: Sam Agazaryan <samagazaryan@google.com>, Alexandre Belloni
+	 <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org
+Cc: Frank Li <Frank.Li@nxp.com>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>,  Andy Shevchenko
+ <andriy.shevchenko@intel.com>, Adrian Hunter <adrian.hunter@intel.com>,
+ Wolfram Sang	 <wsa+renesas@sang-engineering.com>, Meagan Lloyd	
+ <meaganlloyd@linux.microsoft.com>, Jonathan Cameron <jic23@kernel.org>, 
+ Asutosh Pathak <asutosh.pathak@linux.intel.com>, Vitor Soares
+ <vitor.soares@toradex.com>, Oleksandr Shulzhenko	
+ <oleksandr.shulzhenko.viktorovych@intel.com>, Bart Van Assche	
+ <bvanassche@acm.org>, Miquel Raynal <miquel.raynal@bootlin.com>, Jorge
+ Marques	 <jorge.marques@analog.com>, =?UTF-8?Q?Przemys=C5=82aw?= Gaj
+ <pgaj@cadence.com>,  Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+ Jeremy Kerr <jk@codeconstruct.com.au>, Matt Johnston	
+ <matt@codeconstruct.com.au>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>,  Paolo Abeni <pabeni@redhat.com>, Jonathan
+ Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,  Randy
+ Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org, 	netdev@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org
+Date: Sun, 13 Dec 2026 23:04:32 +0000
+In-Reply-To: <20261208002704.2542659-1-samagazaryan@google.com>
+References: <20261208002704.2542659-1-samagazaryan@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -68,171 +119,24 @@ List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Hi Sam,
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 1
+Thanks for picking this up and carrying it this far.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On Tue, 2026-12-08 at 00:27 +0000, Sam Agazaryan wrote:
+> Note to Vitor: the original i3ctransfer commit in i3c-tools has no
+> Signed-off-by. If you're OK with it, could you reply with your
+> Signed-off-by or Acked-by for patch 4?
+>=20
 
-- [High] The new `resets` property in the `eth_miic` node of
-  arch/arm/boot/dts/renesas/r9a06g032.dtsi (lines 465-467) uses…
-- [Medium] net: pcs: rzn1-miic: miic_reset_control_init() swallows reset
-  get errors
-- [Low] dt-bindings: net: pcs: unconstrained per-compatible reset-names
-  in rzn1-miic
+Sure, for patch 4:
 
---
+Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
 
-ARM: dts: renesas: r9a06g032: Add resets to mii converter
+On patch 2: v6 is a rework of what I posted in 2020 (new binding model,
+new UAPI, most of the code), and I have not reviewed this version. I
+think it should go out under your authorship (From:). Keeping my
+Co-developed-by and Signed-off-by is fine with me.
 
-This commit adds resets and reset-names properties to the eth_miic node
-in r9a06g032.dtsi. The two reset lines point at the sysctrl node.
-
-> diff --git a/arch/arm/boot/dts/renesas/r9a06g032.dtsi b/arch/arm/boot/dts/renesas/r9a06g032.dtsi
-> index 8645bab7ee239..ff8aa411d0df8 100644
-> --- a/arch/arm/boot/dts/renesas/r9a06g032.dtsi
-> +++ b/arch/arm/boot/dts/renesas/r9a06g032.dtsi
-> @@ -462,6 +462,9 @@ eth_miic: eth-miic@44030000 {
->  				 <&sysctrl R9A06G032_CLK_RMII_REF>,
->  				 <&sysctrl R9A06G032_HCLK_SWITCH_RG>;
->  			clock-names = "mii_ref", "rgmii_ref", "rmii_ref", "hclk";
-> +			resets = <&sysctrl R9A06G032_RST_TS>,
-> +				 <&sysctrl R9A06G032_RST_MIIC>;
-> +			reset-names = "tsrst", "crst";
-
-[Severity: Low]
-This dtsi uses reset-names = "tsrst", "crst", which matches
-rzn1_reset_ids in pcs-rzn1-miic.c. The binding change earlier in this
-series ("dt-bindings: net: pcs: renesas,rzn1-miic: Document rzn1
-resets") broadened the top level reset-names to:
-
-  reset-names:
-    items:
-      - enum: [rst, tsrst]
-      - const: crst
-
-but neither the then branch for renesas,rzn1-miic nor the else branch
-for renesas,r9a09g077-miic and renesas,r9a09g087-miic narrows it per
-compatible.
-
-As a result dtbs_check would accept reset-names = "rst", "crst" on
-RZ/N1, where the driver looks up "tsrst". With reset_required = false
-miic_reset_control_init() would then silently skip the deassert.
-It also loosens the existing RZ/T2H and RZ/N2H schema, which would
-now accept "tsrst", "crst" even though rzt2h_reset_ids expects "rst",
-so those boards would fail to probe with -ENOENT.
-
-Could the allOf branches pin down the first item, with const: tsrst
-for renesas,rzn1-miic and const: rst for the RZ/T2H and RZ/N2H
-compatibles?
-
-[Severity: Medium]
-With the resets now described in the dtsi, the error handling in
-miic_reset_control_init() becomes reachable on RZ/N1. Because
-rzn1_miic_of_data sets reset_required = false, every error from
-devm_reset_control_bulk_get_exclusive() is turned into a return 0.
-
-That covers more than the old-DTB-without-resets case it seems to be
-meant for. -EPROBE_DEFER, -ENOMEM from devres_alloc() in
-__devm_reset_control_bulk_get(), -EBUSY, -ENODEV and -EINVAL are all
-dropped as well. When that happens, reset_control_bulk_deassert() and
-devm_add_action_or_reset() are skipped, and miic_probe() goes on to
-call miic_init_hw() and publish the PCS with platform_set_drvdata()
-while R9A06G032_RST_TS and R9A06G032_RST_MIIC are still asserted,
-and nothing is logged.
-
-The -EPROBE_DEFER case is not only theoretical either:
-r9a06g032_clocks_probe() only does a dev_warn() when
-devm_reset_controller_register() fails, and still registers the PM
-domain through r9a06g032_add_clk_domain(). eth_miic then gets past
-dev_pm_domain_attach() and hits -EPROBE_DEFER in
-__fwnode_reset_control_get(), which is then ignored.
-
-The error swallowing was added earlier in the series by "net: pcs:
-rzn1-miic: Add resets to rzn1 info structure", but this dtsi change is
-what makes it reachable.
-
-Would it be better to use
-devm_reset_control_bulk_get_optional_exclusive() when reset_required
-is false, and to return dev_err_probe() on any non-zero error? Absent
-reset lines would then be NULL, which reset_control_bulk_deassert()
-and reset_control_bulk_assert() already ignore, so older DTBs
-without resets would keep probing.
-
-[Severity: High]
-Where are R9A06G032_RST_TS and R9A06G032_RST_MIIC defined?
-
-The dtsi only includes arm-gic.h and dt-bindings/clock/r9a06g032-sysctrl.h.
-That header only has clock IDs and ends like this:
-
-include/dt-bindings/clock/r9a06g032-sysctrl.h:
-    #define R9A06G032_CLK_UART7		153
-
-    #endif /* __DT_BINDINGS_R9A06G032_SYSCTRL_H__ */
-
-With no definitions, the bare identifiers stay inside the < > cells and
-dtc fails with a syntax error. The node being status = "disabled" does
-not prevent this.
-
-That would break the build of r9a06g032-rzn1d400-db.dtb, which includes
-this dtsi. The binding example added earlier in this series ("dt-bindings:
-net: pcs: renesas,rzn1-miic: Document rzn1 resets") uses the same macros,
-so it looks like dt_binding_check would also fail.
-
-Defining the macros wouldn't be enough on its own, because sysctrl is not
-a reset provider today. The node has no #reset-cells:
-
-    sysctrl: system-controller@4000c000 {
-        compatible = "renesas,r9a06g032-sysctrl";
-        reg = <0x4000c000 0x1000>;
-        #clock-cells = <1>;
-        #power-domain-cells = <0>;
-
-The renesas,r9a06g032-sysctrl.yaml binding has
-additionalProperties: false and does not describe #reset-cells. Also,
-drivers/clk/renesas/r9a06g032-clocks.c does not register a
-reset_controller_dev.
-
-Even if only #reset-cells were added, wouldn't the reset lookup return
--EPROBE_DEFER forever, since no reset provider ever registers?
-
-At runtime this would also fail silently. The RZ/N1 of_data in
-pcs-rzn1-miic.c sets reset_required = false, so miic_reset_control_init()
-drops every lookup error:
-
-drivers/net/pcs/pcs-rzn1-miic.c:miic_reset_control_init() {
-    ...
-	ret = devm_reset_control_bulk_get_exclusive(dev, of_data->reset_count,
-						    miic->rsts);
-	if (ret) {
-		if (of_data->reset_required)
-			return dev_err_probe(dev, ret, "failed to get bulk reset lines\n");
-		else
-			return 0;
-	}
-    ...
-}
-
-In that case the TS and MIIC resets would never be deasserted, and
-nothing would be logged.
-
-The commit message says:
-
-    Add references to the resets in the system driver that the miic uses
-
-Does this depend on a series that is not in the tree yet? That series
-would need reset IDs in a dt-bindings header, a reset controller in the
-sysctrl driver, #reset-cells on the sysctrl node and a sysctrl binding
-update. It would have to be applied before this patch so bisection keeps
-working.
-
->  			power-domains = <&sysctrl>;
->  			status = "disabled";
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-miic-reset-consumer-v2-0-6fb77b895200%40reliablecontrols.com
+Best regards,
+Vitor Soares
