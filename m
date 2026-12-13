@@ -1,75 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797125749;
-	b=oRxuARl2nxhBhyn+4UZcxCmAELsT+RCEPrpThfrJceZw9RnkwPHkI2e8YxIxzMQKX6Mc
-	 tC76rHg8e/NwY6K8q6Yjtjlh3x5k2LDxd+AGc1zrHgALWaMgxg9WsuR6YmO3UJzC+0sf2
-	 /lqNLJXVejjZxaMymqlSQVdRL6nJo8VGQeAKCuDjSg5HVVoiyeMeTSpCxZn4j0pvt8vtD
-	 C0rMVMAOsd7S6w+YjyhlP06TRsqYgs9eUh3t+0Fjg5f4SrGkFCyudjtDfqD7Vq1P2reQ2
-	 b4tuq1RNPXB25cx1AcbFF2cIQGwL/KWhyNOIdQjJaAeHWFe620/utbOHDear1KDV2Ew==
+	t=1797128662;
+	b=enmP9Cyay4sEa4uBsmPt4pWtvqAC2aKEqVZv1XSPBCjpjFS2yvkOtDtlesk0TwG5ci/P
+	 pavW64K7sMf8TnNTJRr/GiAAxk+OiHePLvwuh68EeAd/siUXs7ZknuaMMyWy3DwO9jLRO
+	 I9LMcE/It9fq7t/s9DSc6o5bCQnoUk1f+TFrFMCvcGgjJgEN+1J3sFwEIKu84G2OQWU+n
+	 HP24afbpddCrWKew6gow+/UncnapHLXNPUzJ7se8sPWelwBfnnequnsqsiEOSkpUgxmsB
+	 /oIe3tsvwKsAJXbCt4jcUt0qzGmOlWmHfkquolbFZ0KFpR+OD41hzl+nsbYnjXw56qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797125749;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=40Qh8LEJctfgxQL/1EeDRj+X8cDMnzRhO94LLzJnp58=;
-	b=UN1zEHQlRMaNql9CHOG7rH6prhrYZBXCp/TRip8dDW9+Ch25oXANEHHh/WPq4zVWx4yd
-	 ARc4GSObOa+QCvTjeRVTg7nbE1a8l9EY3iqZgZE+73TLUuE/ZA3N3gBUDuRx36xkhjoZl
-	 QFcCoLaLG9WnRD1rByN6i3q9NrJOuXbP/kvllKx5jzRubiNFiOVc+PiPy+DMIwyEwfS9j
-	 BFmh8xZNQVZAS1C0CFHBC9HDSuRZOP9FLbEfuNSdmPP8Se6PSQF6skVzBlD9iZy6QNP/s
-	 namdqamXjLVWoMseyJDH/aToZz68AEQZO5yyJ2s2JrWJ8BJRDIRBzirCpm5r23vb5tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797128662;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=B1UeQk52sqiBp2uTJ2o130gq8uzlktxO57RHS+3CnAo=;
+	b=FRVmtH5DJcZvWnRhViP93oRbACplIImCaXF+E2hc6FywgZ26KkLpJjU52pXEYnzv00KO
+	 Spr0Liu0OWOkIkGFyKnT5XCBpNsrdBvgtrSDjmatyBmrg2FOB/1heQbV9Y11Gj2mtW9L2
+	 QrsFkRJ160FoQ0ahQsaRfM+dnSJvtPqXhhjc7TSW5w8aYL7AuetTd1ri2mRuCeACZAFgy
+	 NzN1qhBJfFgi59J8r0V3EOv64x2l4bSi8VOzCOP09WWnmqFXDLUeqfdLqmWBJWMe3Z7tY
+	 5jI8HjL58zgolhg5TTbHLGTjwpctQ2IHpdEp8TQiDI1q83CAy4NZh2oXvWdKFMmgccQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ks5eScxU;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="CH72r/LM";
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91EFB606A325
-	for <linux-renesas-soc@vger.kernel.org>; Sun, 13 Dec 2026 01:35:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91EFB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAF9D606A31D;
+	Sun, 13 Dec 2026 02:24:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAF9D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ks5eScxU
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-8642772b78fso1610143a34.1
-        for <linux-renesas-soc@vger.kernel.org>; Sat, 12 Dec 2026 17:35:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797125748; x=1797730548; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=40Qh8LEJctfgxQL/1EeDRj+X8cDMnzRhO94LLzJnp58=;
-        b=ks5eScxUlpulZezsAMM3DolryENOuGk6DpmAbjKpp3cMiGNjSWP9XSa+S5CHisyqFS
-         L0zZZTbsCslyejTApXYgGR1IWPqczSPhhFqIVhCgkgSu9YIfmMkCyQvE0kec20PPqcNj
-         ny9L2/qzajf1kcArKgS6DbQrFwY7lVPwFrlYPPCkt35XqPAeY9gWBjY9sNylejRs3q/P
-         I0DtqNU0sUpuAHBCO9zCYesgRuJtO7AFAi/myXYmdgULVJn07gcoqi6vPHVDvx1n45Ec
-         HixclMl63QMTd8PcSn8S3b2WQalVTpm724f8Cp0hFz9t/Zpbu0w1SypeFc9gxelERv+8
-         2eOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797125748; x=1797730548;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=40Qh8LEJctfgxQL/1EeDRj+X8cDMnzRhO94LLzJnp58=;
-        b=Wp4Y/jhXaZ+unujid0ObLXtYf+Z4mn4PRAG9M3paaAqQp7JVjvQD9naP3sM+6v/UqL
-         rSjwRPqHf7DdLxuTlHfrbBS1qxuS3/mhLrZTesg43v3cXcn8l+t0SLTTjwdcFA6pahnM
-         2ZuQ8RHzGhsSofPY8PMRlDhinxBmefv8vCf66TSilMsPakLFNYZnA7ux/6uSuwVFw4Dd
-         pWN1H0uf9Zi7WXm+fpsWpStmHGTxZagHj5PhTNtUkkAgdEoWx8vhfFnpG5+6GXNHXKR6
-         y7iStt0ZOX+LlILPJpv89Sv+HoPdW3Lo6ZlXuh2WGLUN7bJMaOneWhFEGsc288KnTO53
-         SrTQ==
-X-Forwarded-Encrypted: i=1; AL+hErE9lEgzHN5jO8lC/eFDqBxTpLYL2OLGPxVZ9E6As4ckFWKf0iL3GYxCJhdvAO1n5REMnHRkS4EBEqaWijLHd+PNQg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Ifslv4Z9sPdqOgeKRhrmNDhmnfPmE/i+UISmDyGL15Tx5XD+I
-	NvpvsYbJZ0PxReiUdsKUwdP2+6GJfldgorX9y7XgEdkTt54MaycDHSx2mGYGDay1fF5IKbUV1pU
-	sd/bovo4yGvGXZVfWSqxANjysU7HlSA==
-X-Received: from jabms3-n1.prod.google.com ([2002:a05:6638:e043:10b0:624:3ec6:d2f2])
- (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:3203:b0:572:61c7:bee2 with SMTP id 5614622812f47-57fed871c87mr3043435b6e.1.1797125748156;
- Sat, 12 Dec 2026 17:35:48 -0800 (PST)
-Date: Sun, 13 Dec 2026 01:35:44 +0000
-In-Reply-To: <axmHJo52PkPPLXV8@lizhi-Precision-Tower-5810>
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=CH72r/LM
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jn6ZV28pfz8vVW;
+	Sun, 13 Dec 2026 03:24:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797128658;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=B1UeQk52sqiBp2uTJ2o130gq8uzlktxO57RHS+3CnAo=;
+	b=CH72r/LMCb7Mc1IlxC2Ww5ICsKiO2yp7W5K3uWe3Ef0VPoQKE3Sn27ffilLaWZxa2iEkTZ
+	fjYhTKQii7Cr8IOuqzdHmIplP6P9197e8q4vYs5a4dazLEIY6Ya1M5jmDAOaNFMdvMZEZ4
+	R1Cas3oUD36LasHbj4n2GwRt3mzQ6fWjAqxboomXH+WEvYRxcUnZeGo01P38l9NLAQV3Pq
+	QjyZcF4R8kzzbPdNpqPxasCgdV9+g+RTxprSqI80PCD9hZG7bl7DLSS8tSR0pJRxRYZtsN
+	V6pCwFBtX5rcc8EWeciUYUxSrQDKsHm3YgNSIzSY+bmuHBRwPYn5dio11f44EA==
+Message-ID: <0dac2200-2129-40ee-9079-f6aa19e45d58@mailbox.org>
+Date: Sun, 13 Dec 2026 02:10:55 +0100
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -78,57 +61,66 @@ List-Subscribe: <mailto:linux-renesas-soc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208002704.2542659-1-samagazaryan@google.com>
- <20261208002704.2542659-2-samagazaryan@google.com> <axmHJo52PkPPLXV8@lizhi-Precision-Tower-5810>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261213013545.3361716-1-samagazaryan@google.com>
-Subject: Re: [PATCH v6 1/4] i3c: use actual_len for read transfers
-From: Sam Agazaryan <samagazaryan@google.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Sam Agazaryan <samagazaryan@google.com>, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org, 
-	Frank Li <Frank.Li@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Andy Shevchenko <andriy.shevchenko@intel.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Meagan Lloyd <meaganlloyd@linux.microsoft.com>, Jonathan Cameron <jic23@kernel.org>, 
-	Asutosh Pathak <asutosh.pathak@linux.intel.com>, Vitor Soares <vitor.soares@toradex.com>, 
-	Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>, 
-	Bart Van Assche <bvanassche@acm.org>, Miquel Raynal <miquel.raynal@bootlin.com>, 
-	Jorge Marques <jorge.marques@analog.com>, 
-	"=?UTF-8?q?Przemys=C5=82aw=20Gaj?=" <pgaj@cadence.com>, Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
-	Jeremy Kerr <jk@codeconstruct.com.au>, Matt Johnston <matt@codeconstruct.com.au>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org, 
-	linux-doc@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-renesas-soc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH/RFC 3/3] arm64: dts: renesas: r8a779h0: Add GPU node
+To: Alessio Belle <Alessio.Belle@imgtec.com>,
+ "geert+renesas@glider.be" <geert+renesas@glider.be>
+Cc: Luigi Santivetti <Luigi.Santivetti@imgtec.com>,
+ "robh@kernel.org" <robh@kernel.org>,
+ "tzimmermann@suse.de" <tzimmermann@suse.de>,
+ "anh.nguyen.pv@renesas.com" <anh.nguyen.pv@renesas.com>,
+ "imagination@lists.freedesktop.org" <imagination@lists.freedesktop.org>,
+ "simona@ffwll.ch" <simona@ffwll.ch>,
+ "marek.vasut+renesas@mailbox.org" <marek.vasut+renesas@mailbox.org>,
+ "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "conor+dt@kernel.org" <conor+dt@kernel.org>,
+ "mripard@kernel.org" <mripard@kernel.org>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+ "krzk+dt@kernel.org" <krzk+dt@kernel.org>,
+ "maarten.lankhorst@linux.intel.com" <maarten.lankhorst@linux.intel.com>,
+ "kuninori.morimoto.gx@renesas.com" <kuninori.morimoto.gx@renesas.com>,
+ "airlied@gmail.com" <airlied@gmail.com>
+References: <cover.1789028076.git.geert+renesas@glider.be>
+ <2eb9d054023049e1aa282c141981a39de4d4abe6.1789028076.git.geert+renesas@glider.be>
+ <a8021430d156c9f64d2fa058dc3a8bdad878146c.camel@imgtec.com>
+Content-Language: en-US
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <a8021430d156c9f64d2fa058dc3a8bdad878146c.camel@imgtec.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-MBO-RS-ID: babd46956d27e6c5053
+X-MBO-RS-META: eiudxxagb3oe5xqrzz5hji97ktkxetfs
 
-On Wed, Dec 09, 2026 at 04:51:50PM +0000, Frank Li wrote:
-> On Tue, Dec 08, 2026 at 12:27:01AM +0000, Sam Agazaryan wrote:
-> > - * @actual_len: actual length in bytes are transferred by the controller
-> > + * @actual_len: number of bytes received on a read, valid only if the
-> > + *		transfer succeeded. Set by the controller driver and clamped
-> > + *		to @len by the core; 0 for a write
->
-> 0 for write is not what expected, suppose it should be the same as len for
-> SDR. after support HDR, some target may reject some data, which may less
-> than len.
+On 12/11/26 1:16 PM, Alessio Belle wrote:
 
-Makes sense. In v7 the core will set actual_len to len for a write
-before calling the controller driver, so a write that succeeds
-reports len unless the driver lowers it because the target accepted
-less. Reads still start at 0 and are set by the driver, and the core
-still clamps actual_len to len and zeroes it on error.
+Hello everyone,
 
-svc writes 0 back to actual_len for writes today, so v7 will make it
-copy actual_len back only for reads.
+> On Thu, 2026-09-10 at 10:19 +0200, Geert Uytterhoeven wrote:
+>> Add a device node for the Imagination Technologies IMG BXS-4-64 GPU.
+>>
+>> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+>> ---
+>> TI K3 J721s2 uses the same GPU, and firmware is available in upstream
+>> linux-firmware.  The firmware is loaded, but fails to boot:
+>>
+>>      powervr fd000000.gpu: [drm] loaded firmware powervr/rogue_36.53.104.796_v1.fw
+>>      powervr fd000000.gpu: [drm] FW version v1.1 (build 6976702 OS)
+>>      powervr fd000000.gpu: [drm] *ERROR* Firmware failed to boot
+> 
+> Sorry it took a while to come back to this one. The DDK port for this platform
+> used by Yocto ([1]) does the equivalent of adding this to
+> rogue_axi_ace_list_init() (typo in function name), that gets the GPU working:
+> 
+>      reg_val |=
+>          ROGUE_CR_AXI_ACE_LITE_CONFIGURATION_DISABLE_COHERENT_WRITE_EN |
+>          ROGUE_CR_AXI_ACE_LITE_CONFIGURATION_DISABLE_COHERENT_READ_EN;
 
-I'd also like I3C_IOC_XFER to return actual_len for writes, not just
-reads, so userspace sees a short HDR write once a controller can
-report one. Does that all match what you had in mind?
+I can confirm this does allow the firmware to be loaded.
 
-Thanks,
-Sam
+I'll try to find out why this is necessary on this hardware.
+
+-- 
+Best regards,
+Marek Vasut
