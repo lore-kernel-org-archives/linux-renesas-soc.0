@@ -1,77 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.154.21.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797173255;
-	b=RBDiznFT5Gd2957YR2jlGAzj4qh8NdBBT9nU+qF+r5s6ieLGWevqn8iaLwdYZzDLGJqi
-	 YBguC8RgggtMIzZRwXo4mQWZGmC+GvPGMQPIM30pdebfID9rJX1QCUnpsyuNKADCzwOIW
-	 mO5ludHFX+eJ8Thwmh7RdvrkzJQYODDPV0kaa/aLH9FkKsU/cmF6uGPvq4/zkwPDwjxy4
-	 2BmiNcOOYO41FwLRFnR2aYvrBoqm1Oj7Dlvzh7ayGO+icXJml/HYrhDX5yrwmj4bmDN9g
-	 CHg0QZ1O9Gr/0EiYvG92dIs2NkAKzjKR/sqX/i+9Q9uA9vdibqbGlNdlusRP380C7TQ==
+	t=1797184801;
+	b=1LVdSgiwizzD2Erm1Y2CP9QghoPyp8YR70g8ZS1WXq2CqHuKxFq9siUW62VhjIRNces4
+	 uZV6By+OWMKk6qbWNCgllDifsIwpah6Nh7Tlm7oph7mrsATeTn1SWWNZIm9i9QZDmgI4D
+	 DU3Jt1dvjN5LUhM3BF5lSPNzN9fRnrPM8DBs2Fi5wy7XOqWzE3WVW90kKLnp8zyjY3cRJ
+	 D3tHOmbSbJcMfnyhMk62CqQw8pAUvpSCYcV/+SGvsoYo8ruP/gniFN8XS6CmsEQ0A06xa
+	 4m1f/m50zd6uwd5EzXTa2ULx0tKfLmG2OyqFQ/19OttxmvRi5ugswnCTrgpihIyDzWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797173255;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=hD9pCM987/GP3fx7KrSklWT73+6HJBsT/hXAMdJH1v4=;
-	b=lI7nCNOMB6X07mKL8rchh44cCF9cwSFE2WPtJnLLwy6BekmDF5noRLwcpBmh+rkdcUG1
-	 76JdikZxIYHd6gh8tzZ4Ul0LAJWHG4O++JISsf9Q2is6iZxXy72D7WRgRlGOkAugYrcno
-	 rY4xCpW0k8brjAtnwRDCkEPMc3lXwbMqRli9m65TGq1P69BzG0WsCwplvuuFJ1eL6QVew
-	 rIjgHKtvF2u8DNyaTymaPIteQvUvAoLYJ4yYMQd3KY6DAYFolWjBBaDGyGp6ilWjU7L8c
-	 85+Fygf69r6paM/VaJJGyShh8q/abdwfGkFWFUV+nZ1GuyWDjA37tqyEEAd0j7odBCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797184801;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:CC:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy:X-KSE-ServerInfo:X-KSE-AntiSpam-Interceptor-Info:
+	 X-KSE-AntiSpam-Version:X-KSE-AntiSpam-Status:X-KSE-AntiSpam-Method:
+	 X-KSE-AntiSpam-Rate:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
+	 X-KSE-AntiSpam-Info:X-KSE-Antiphishing-Info:
+	 X-KSE-Antiphishing-ScanningType:X-KSE-Antiphishing-Method:
+	 X-KSE-Antiphishing-Bases:X-KSE-Antivirus-Interceptor-Info:
+	 X-KSE-Antivirus-Info:X-KSE-Attachment-Filter-Triggered-Rules:
+	 X-KSE-Attachment-Filter-Triggered-Filters:
+	 X-KSE-BulkMessagesFiltering-Scan-Result;
+	bh=ByK3IRKJIridCBw3XWHcC2Ejg39sPmWFB9v2xx77yrY=;
+	b=zqu2GzAKvc9UqU42vOUaauq+mzFho4/ekpEhu8hOOiZrvLk/CXWQs8PFxWKUz/xRgFrI
+	 ob7JIuQEwUq5vORJPUxR3FVzawhXftucsWhkA+RvcAO3Et2mAKuTveRl0v+4VI2QGbDbp
+	 WRXfQyK6UpvEo2tLtt2ti+BKgBhjr6GKBiqL5GDNqi67G/he38hPdht5WJX6SjQzj7oXH
+	 6RllgYyPayCiV2pof4nEqUNE9dljFr4d3itNNrS4RFm0XgYRkbb+p3Ib2CWt32BJSQ8A2
+	 j1CVT9UvSiywcye6looSeiQp4BvIUcwjchx2uxQDjUh7xwY8wvX7FT/0pasXocb2z+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fO3NBofZ;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=omp.ru;
+	spf=pass smtp.mailfrom=omp.ru;
+	arc=none smtp.remote-ip=90.154.21.10
+Received: from mx01.omp.ru (mx01.omp.ru [90.154.21.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0864606A31D;
-	Sun, 13 Dec 2026 14:47:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0864606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fO3NBofZ
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 7C26E4E4199F;
-	Sun, 13 Dec 2026 14:47:33 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 45C9660887;
-	Sun, 13 Dec 2026 14:47:33 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0507511ED0448;
-	Sun, 13 Dec 2026 15:47:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797173252; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=hD9pCM987/GP3fx7KrSklWT73+6HJBsT/hXAMdJH1v4=;
-	b=fO3NBofZTMKXzdcPx9jRdHJOVkeRrb6lgBaF3ToKKlBTxhY5lk8EpVSCgIXJNlQmTBnmhf
-	eQ9Fq7Eg9MnFZ7+CuT2gVjJKtl4TZCY5uGzgBsutIddOmA4xthrCv9ciHHMtmtNk5fNYqs
-	CkvRaHHoc7LkL4W8x67+8q6s7dqjKoevP+fIRVKRAssai9C/TY6uUvDYIfmq+PfE3oSGRN
-	s9rhhnJ9/vaO77jZlw58SnQFuDw5JP1xrkghqzXbd/uMxPFsSnAHOit0MZVQkx+w9b5dUQ
-	EmDtc//h3IkYNTNhVnEVZ/E296dD7Xp7YSlrPTUdGIxCUVdcxn03b+O/02JEZw==
-Date: Sun, 13 Dec 2026 15:47:25 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
-	Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Diogo Ivo <diogo.ivo.sx@renesas.com>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org,
-	stable@vger.kernel.org,
-	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v4 0/6] i3c: renesas: Add RZ/G3L support
-Message-ID: <179717319993.226480.13456053664651974909.b4-ty@b4>
-References: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C1F5606A32C;
+	Sun, 13 Dec 2026 17:59:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C1F5606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=omp.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=omp.ru
+Received: from [192.168.2.104] (91.78.22.199) by msexch01.omp.ru (10.188.4.12)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384) id 15.2.1258.12; Sun, 13 Dec
+ 2026 20:59:48 +0300
+Message-ID: <3c048c87-58cf-4338-8885-8f9d84502b9a@omp.ru>
+Date: Sun, 13 Dec 2026 20:59:47 +0300
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -81,36 +59,138 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] net: ravb: request the IRQ after driver state is
+ ready
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, =?UTF-8?Q?Niklas_S=C3=B6derlund?=
+	<niklas.soderlund@ragnatech.se>, <netdev@vger.kernel.org>,
+	<linux-renesas-soc@vger.kernel.org>
+CC: Paul Barker <paul@pbarker.dev>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Claudiu
+ Beznea <claudiu.beznea.uj@bp.renesas.com>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+References: <20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn>
+Content-Language: en-US
+From: Sergey Shtylyov <s.shtylyov@omp.ru>
+Organization: Open Mobile Platform
+In-Reply-To: <20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: msexch01.omp.ru (10.188.4.12) To msexch01.omp.ru
+ (10.188.4.12)
+X-KSE-ServerInfo: msexch01.omp.ru, 9
+X-KSE-AntiSpam-Interceptor-Info: scan successful
+X-KSE-AntiSpam-Version: 6.1.1, Database issued on: 12/13/2026 17:49:50
+X-KSE-AntiSpam-Status: KAS_STATUS_NOT_DETECTED
+X-KSE-AntiSpam-Method: none
+X-KSE-AntiSpam-Rate: 19
+X-KSE-AntiSpam-Info: Lua profiles 208376 [Dec 12 2026]
+X-KSE-AntiSpam-Info: Version: 6.1.1.29
+X-KSE-AntiSpam-Info: Envelope from: s.shtylyov@omp.ru
+X-KSE-AntiSpam-Info: LuaCore: 138 0.3.138
+ 1cb7477389d6c54661f6462440612b22bd165dc4
+X-KSE-AntiSpam-Info: {rep_avail}
+X-KSE-AntiSpam-Info: {Tracking_from_domain_doesnt_match_to}
+X-KSE-AntiSpam-Info: {SMTP from is not routable}
+X-KSE-AntiSpam-Info: {Found in DNSBL: 91.78.22.199 in (user)
+ b.barracudacentral.org}
+X-KSE-AntiSpam-Info: {Found in DNSBL: 91.78.22.199 in (user) dbl.spamhaus.org}
+X-KSE-AntiSpam-Info:
+	omp.ru:7.1.1;91.78.22.199:7.1.3,7.1.4;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1;127.0.0.199:7.1.2
+X-KSE-AntiSpam-Info: {Tracking_ip_hunter}
+X-KSE-AntiSpam-Info: {Tracking_test_not_seen_ips}
+X-KSE-AntiSpam-Info: {Tracking_test_seen_ips_negative}
+X-KSE-AntiSpam-Info: {Tracking_test_seen_urls_domains_negative}
+X-KSE-AntiSpam-Info: FromAlignment: s
+X-KSE-AntiSpam-Info: ApMailHostAddress: 91.78.22.199
+X-KSE-AntiSpam-Info: {DNS response errors}
+X-KSE-AntiSpam-Info: Rate: 19
+X-KSE-AntiSpam-Info: Status: not_detected
+X-KSE-AntiSpam-Info: Method: none
+X-KSE-AntiSpam-Info: Auth:dmarc=temperror header.from=omp.ru;spf=temperror
+ smtp.mailfrom=omp.ru;dkim=none
+X-KSE-Antiphishing-Info: Clean
+X-KSE-Antiphishing-ScanningType: Heuristic
+X-KSE-Antiphishing-Method: None
+X-KSE-Antiphishing-Bases: 12/13/2026 17:52:00
+X-KSE-Antivirus-Interceptor-Info: scan successful
+X-KSE-Antivirus-Info: Clean, bases: 12/13/2026 2:01:00 PM
+X-KSE-Attachment-Filter-Triggered-Rules: Clean
+X-KSE-Attachment-Filter-Triggered-Filters: Clean
+X-KSE-BulkMessagesFiltering-Scan-Result: InTheLimit
 
-On Wed, 09 Dec 2026 11:36:58 +0000, Diogo Ivo wrote:
-> this series adds I3C support for the Renesas RZ/G3L (R9A08G046) SoC and
-> enables the controller on the RZ/G3L SMARC EVK.
+On 12/13/26 11:21 AM, Yuanfu Xie wrote:
+
+> ravb_setup_irqs() starts the shared interrupt before priv->addr,
+> priv->lock and priv->ts_skb_list are initialized, so a spurious
+> interrupt can dereference NULL.  Request the IRQs after that state is
+> ready.
+
+   The new description seems too terse -- I think you should keep the BUG
+messages at least...
+
+> Fixes: 32f012b8c01c ("net: ravb: Move getting/requesting IRQs in the probe() method")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> Request the shared IRQs only after the driver state and NAPI are ready.
+
+  Why this passage after tearline?
+
+> ---
+>  drivers/net/ethernet/renesas/ravb_main.c | 12 +++++-------
+>  1 file changed, 5 insertions(+), 7 deletions(-)
 > 
-> It starts with a driver fix, which is independently applicable and
-> marked for stable: on a pure I3C bus, the I3C core leaves the I2C SCL
-> rate at zero, and the driver used to derive a zero-width open-drain SCL
-> from it. It now falls back to min(1 MHz FM+, scl_rate.i3c) limit instead.
-> There is also a small cosmetic patch removing a comma after the sentinel
-> in the compatible table, for consistency.
+> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
+> index 5a07cc0180d8..ddbf6004bdc7 100644
+> --- a/drivers/net/ethernet/renesas/ravb_main.c
+> +++ b/drivers/net/ethernet/renesas/ravb_main.c
+> @@ -3057,10 +3057,6 @@ static int ravb_probe(struct platform_device *pdev)
+>                 priv->num_rx_ring[RAVB_NC] = NC_RX_RING_SIZE;
+>         }
 > 
-> [...]
+> -       error = ravb_setup_irqs(priv);
+> -       if (error)
+> -               goto out_reset_assert;
+> -
+>         priv->clk = devm_clk_get(&pdev->dev, NULL);
+>         if (IS_ERR(priv->clk)) {
+>                 error = PTR_ERR(priv->clk);
+> @@ -3099,6 +3095,7 @@ static int ravb_probe(struct platform_device *pdev)
+> 
+>         spin_lock_init(&priv->lock);
+>         INIT_WORK(&priv->work, ravb_tx_timeout_work);
+> +       INIT_LIST_HEAD(&priv->ts_skb_list);
+> 
+>         error = of_get_phy_mode(np, &priv->phy_interface);
+>         if (error && error != -ENODEV)
+> @@ -3139,9 +3136,6 @@ static int ravb_probe(struct platform_device *pdev)
+>         for (q = RAVB_BE; q < info->dbat_entry_num; q++)
+>                 priv->desc_bat[q].die_dt = DT_EOS;
+> 
+> -       /* Initialise HW timestamp list */
+> -       INIT_LIST_HEAD(&priv->ts_skb_list);
+> -
+>         /* Debug message level */
+>         priv->msg_enable = RAVB_DEF_MSG_ENABLE;
+> 
 
-Applied, thanks!
+   I fail to understand why you kept the hunks I asked you to drop...
+   What does moving INIT_LIST_HEAD() invocation buy us? It gets executed
+before the (moved) ravb_setup_irqs() call anyway...
 
-[1/6] i3c: renesas: Fix zero I2C SCL rate on pure I3C buses
-      https://git.kernel.org/i3c/c/545e1e531bab
-[2/6] i3c: renesas: Drop comma after OF match table sentinel
-      https://git.kernel.org/i3c/c/a4e742e0dfd1
-[3/6] dt-bindings: i3c: renesas,i3c: Add RZ/G3L support
-      https://git.kernel.org/i3c/c/4fdd9e7d0050
+> @@ -3180,6 +3174,10 @@ static int ravb_probe(struct platform_device *pdev)
+>                         netif_threaded_enable(ndev);
+>         }
+> 
+> +       error = ravb_setup_irqs(priv);
+> +       if (error)
+> +               goto out_napi_del;
+> +
+>         /* Network device register */
+>         error = register_netdev(ndev);
+>         if (error)
+> 
+MBR, Sergey
 
-Best regards,
-
--- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
