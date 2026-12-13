@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797119188;
-	b=i3g0hVuYjRoBIuRoAZ89HaVsIihskaD0Ao6zJTTTLqioN6M7eYOKPwzgHBLxSUIInJUw
-	 IIoWe/QkhzFxKDJ1bSQkDLlAfY8ckW+pLYMDEtplfOP0aiRslzMteEFZpG4fTglx5KpF1
-	 RjaSKofZNCEAtkOr9ui/YNq8rCXxBn01069EegctR2y7RPI71bNtakMifFRTdaQ5QoVcq
-	 neY309UMlgBG/hjt6QlmBK4nZh+tp2lzWM2FtWiaRfKp5X5SYwmF90jMCZHQW7AvmVnB/
-	 qcj1EX0Oxxng+uWqt7mMuh+wyFnTR7UzyiE1OEcEVNoD2IO/EQcH7Hv2OrPHSdIxhIQ==
+	t=1797125749;
+	b=oRxuARl2nxhBhyn+4UZcxCmAELsT+RCEPrpThfrJceZw9RnkwPHkI2e8YxIxzMQKX6Mc
+	 tC76rHg8e/NwY6K8q6Yjtjlh3x5k2LDxd+AGc1zrHgALWaMgxg9WsuR6YmO3UJzC+0sf2
+	 /lqNLJXVejjZxaMymqlSQVdRL6nJo8VGQeAKCuDjSg5HVVoiyeMeTSpCxZn4j0pvt8vtD
+	 C0rMVMAOsd7S6w+YjyhlP06TRsqYgs9eUh3t+0Fjg5f4SrGkFCyudjtDfqD7Vq1P2reQ2
+	 b4tuq1RNPXB25cx1AcbFF2cIQGwL/KWhyNOIdQjJaAeHWFe620/utbOHDear1KDV2Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797119188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797125749;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=HwEnt7JRWrYb7ippZ17yp5AHrmNtPOiI1jjraowDBRo=;
-	b=w7aVWGIdCUdjLRyX8S5mgAUPy+/OBBrEJN0sUtrzceM2HMQNUhpV6UmKDX36j8lStK2K
-	 PnnyvPVPvf/2f60UaHCsj021uBo57UxTHMg0mfvIXZhIvaC3nFKmVkJhOqoygm2EDlP4L
-	 gbQJE1z92a7Zoirv7FVFURZXf01PrV6C6ZSO2/PyiMEDkDBtxKOVdIv7b/yHmC43T+sct
-	 gyUp9CmU+zzC7i3x4yNm/hmZ+uUkOAkXtiUWak21B6fayX+H/t+SlNBtAN9Cdlgwhrkcs
-	 ee5loeJTqRrv09ZTObvkOXOqQqKjc8Ew/gyVyPAqudv1Pf6OceKzKQY4o7g5lCcR0HQ==
+	bh=40Qh8LEJctfgxQL/1EeDRj+X8cDMnzRhO94LLzJnp58=;
+	b=UN1zEHQlRMaNql9CHOG7rH6prhrYZBXCp/TRip8dDW9+Ch25oXANEHHh/WPq4zVWx4yd
+	 ARc4GSObOa+QCvTjeRVTg7nbE1a8l9EY3iqZgZE+73TLUuE/ZA3N3gBUDuRx36xkhjoZl
+	 QFcCoLaLG9WnRD1rByN6i3q9NrJOuXbP/kvllKx5jzRubiNFiOVc+PiPy+DMIwyEwfS9j
+	 BFmh8xZNQVZAS1C0CFHBC9HDSuRZOP9FLbEfuNSdmPP8Se6PSQF6skVzBlD9iZy6QNP/s
+	 namdqamXjLVWoMseyJDH/aToZz68AEQZO5yyJ2s2JrWJ8BJRDIRBzirCpm5r23vb5tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kD9RAVAN;
-	arc=none smtp.remote-ip=74.125.82.69
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ks5eScxU;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8A20606A327
-	for <linux-renesas-soc@vger.kernel.org>; Sat, 12 Dec 2026 23:46:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8A20606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91EFB606A325
+	for <linux-renesas-soc@vger.kernel.org>; Sun, 13 Dec 2026 01:35:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91EFB606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kD9RAVAN
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d5f27b91so2323825c88.1
-        for <linux-renesas-soc@vger.kernel.org>; Sat, 12 Dec 2026 15:46:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ks5eScxU
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-8642772b78fso1610143a34.1
+        for <linux-renesas-soc@vger.kernel.org>; Sat, 12 Dec 2026 17:35:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797119187; x=1797723987; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797125748; x=1797730548; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HwEnt7JRWrYb7ippZ17yp5AHrmNtPOiI1jjraowDBRo=;
-        b=kD9RAVANL4xlnvN5r1umFif8v63Zpt+2PKDGwu+0BE7TlOI+TRCNgdd1x/0Ht9HNf2
-         xbexVtwP3kdJKmSnv8b3zcAV2ndI+s7B1TzCsSIuEMjoGcUqUQOZXPJeHV35Oa5Fwuzw
-         Pzt4Rg9Z1d6SdLu5iT9HheL2yKdOijUw/S161cunpEC52+fuBjiq1vfkJKs2tmAdOOJo
-         3EePV/fLCopyTQ3n6C3mtisGDWIr5hz7R4lEhZrfayH3tLw35AMcBO9cDhO0/Nxhizq8
-         8GGFNdQt1Nbt4Phn0OH5Azh0/1Z8MUba0dhTEXkdEqS1act7C/xRbdXjpxdwLT7EG/mf
-         vDCg==
+        bh=40Qh8LEJctfgxQL/1EeDRj+X8cDMnzRhO94LLzJnp58=;
+        b=ks5eScxUlpulZezsAMM3DolryENOuGk6DpmAbjKpp3cMiGNjSWP9XSa+S5CHisyqFS
+         L0zZZTbsCslyejTApXYgGR1IWPqczSPhhFqIVhCgkgSu9YIfmMkCyQvE0kec20PPqcNj
+         ny9L2/qzajf1kcArKgS6DbQrFwY7lVPwFrlYPPCkt35XqPAeY9gWBjY9sNylejRs3q/P
+         I0DtqNU0sUpuAHBCO9zCYesgRuJtO7AFAi/myXYmdgULVJn07gcoqi6vPHVDvx1n45Ec
+         HixclMl63QMTd8PcSn8S3b2WQalVTpm724f8Cp0hFz9t/Zpbu0w1SypeFc9gxelERv+8
+         2eOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797119187; x=1797723987;
+        d=1e100.net; s=20260707; t=1797125748; x=1797730548;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HwEnt7JRWrYb7ippZ17yp5AHrmNtPOiI1jjraowDBRo=;
-        b=1anmmlQ6PTrJ7nf7UTDHssDtacSJGlj94jsD+64cVmPmf/f18I6CrnUNn2Sl2p2oYh
-         sPCulWeuLiByN6m7veNLRTizG63tIMwYZUVAfxeOAATfilYmN8Zza17Bz4xBzzwlqGsv
-         IVVwPuMQijt+2blOJQpSDteNBTDJDhH1SHf2QWaiEze1DvN45Z6nBShMlUDM06QE3P0J
-         iWV3bnaEyQHYUTNYD8qH37s9Xi5QLaD3REf34ZvAtepsaMq8YMcjfwW/d1Ckhn0FcPq0
-         /delnMsSTMtMN+JLgXqYZuIS7G3K56USb+ufqdFivq8ge/Fm0BD41j0GiyTcsDEg7HfU
-         bGJw==
-X-Forwarded-Encrypted: i=1; AL+hErHF0707g0Xtl0YDpOFRIsrWyGc0AmGu7yy3BN+s+zSP/DwBBeG6mup5CwQKmxUMQ1RIxBE4XyLgWicw0/KI7R/a/w==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/E84Qaghq7fEqWUOPJteFuJ5pKaDj3PKOFexTOo2O67maHaLwD
-	jPAdeYSAkdDY/fzPIsOl4t8wUmbDmcvAAHpwkdmOC8LOOhG3ETY5r8rvHjX0DP0QRMW6FwtIQOO
-	MtM04Z5Vv1SZRsRtC1bpiOGEjXQV8iw==
-X-Received: from dlgt33-n1.prod.google.com ([2002:a05:701a:cbe1:10b0:1b5:df10:111c])
+        bh=40Qh8LEJctfgxQL/1EeDRj+X8cDMnzRhO94LLzJnp58=;
+        b=Wp4Y/jhXaZ+unujid0ObLXtYf+Z4mn4PRAG9M3paaAqQp7JVjvQD9naP3sM+6v/UqL
+         rSjwRPqHf7DdLxuTlHfrbBS1qxuS3/mhLrZTesg43v3cXcn8l+t0SLTTjwdcFA6pahnM
+         2ZuQ8RHzGhsSofPY8PMRlDhinxBmefv8vCf66TSilMsPakLFNYZnA7ux/6uSuwVFw4Dd
+         pWN1H0uf9Zi7WXm+fpsWpStmHGTxZagHj5PhTNtUkkAgdEoWx8vhfFnpG5+6GXNHXKR6
+         y7iStt0ZOX+LlILPJpv89Sv+HoPdW3Lo6ZlXuh2WGLUN7bJMaOneWhFEGsc288KnTO53
+         SrTQ==
+X-Forwarded-Encrypted: i=1; AL+hErE9lEgzHN5jO8lC/eFDqBxTpLYL2OLGPxVZ9E6As4ckFWKf0iL3GYxCJhdvAO1n5REMnHRkS4EBEqaWijLHd+PNQg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Ifslv4Z9sPdqOgeKRhrmNDhmnfPmE/i+UISmDyGL15Tx5XD+I
+	NvpvsYbJZ0PxReiUdsKUwdP2+6GJfldgorX9y7XgEdkTt54MaycDHSx2mGYGDay1fF5IKbUV1pU
+	sd/bovo4yGvGXZVfWSqxANjysU7HlSA==
+X-Received: from jabms3-n1.prod.google.com ([2002:a05:6638:e043:10b0:624:3ec6:d2f2])
  (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:701a:cc19:10b0:192:74cf:1db2 with SMTP id a92af1059eb24-1b62519072amr1321697c88.11.1797119186306;
- Sat, 12 Dec 2026 15:46:26 -0800 (PST)
-Date: Sat, 12 Dec 2026 23:45:16 +0000
-In-Reply-To: <axmLc_vtDOeFzthQ@lizhi-Precision-Tower-5810>
+ 2002:a05:6808:3203:b0:572:61c7:bee2 with SMTP id 5614622812f47-57fed871c87mr3043435b6e.1.1797125748156;
+ Sat, 12 Dec 2026 17:35:48 -0800 (PST)
+Date: Sun, 13 Dec 2026 01:35:44 +0000
+In-Reply-To: <axmHJo52PkPPLXV8@lizhi-Precision-Tower-5810>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -80,20 +80,19 @@ List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 References: <20261208002704.2542659-1-samagazaryan@google.com>
- <20261208002704.2542659-3-samagazaryan@google.com> <axmLc_vtDOeFzthQ@lizhi-Precision-Tower-5810>
+ <20261208002704.2542659-2-samagazaryan@google.com> <axmHJo52PkPPLXV8@lizhi-Precision-Tower-5810>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261212234516.3099924-1-samagazaryan@google.com>
-Subject: Re: [PATCH v6 2/4] i3c: add i3cdev module to expose i3c dev in /dev
+Message-ID: <20261213013545.3361716-1-samagazaryan@google.com>
+Subject: Re: [PATCH v6 1/4] i3c: use actual_len for read transfers
 From: Sam Agazaryan <samagazaryan@google.com>
 To: Frank Li <Frank.li@oss.nxp.com>
 Cc: Sam Agazaryan <samagazaryan@google.com>, 
 	Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org, 
-	Vitor Soares <vitor.soares@toradex.com>, Frank Li <Frank.Li@nxp.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Frank Li <Frank.Li@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
 	Andy Shevchenko <andriy.shevchenko@intel.com>, Adrian Hunter <adrian.hunter@intel.com>, 
 	Wolfram Sang <wsa+renesas@sang-engineering.com>, 
 	Meagan Lloyd <meaganlloyd@linux.microsoft.com>, Jonathan Cameron <jic23@kernel.org>, 
-	Asutosh Pathak <asutosh.pathak@linux.intel.com>, 
+	Asutosh Pathak <asutosh.pathak@linux.intel.com>, Vitor Soares <vitor.soares@toradex.com>, 
 	Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>, 
 	Bart Van Assche <bvanassche@acm.org>, Miquel Raynal <miquel.raynal@bootlin.com>, 
 	Jorge Marques <jorge.marques@analog.com>, 
@@ -107,27 +106,29 @@ Cc: Sam Agazaryan <samagazaryan@google.com>,
 	linux-renesas-soc@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 09, 2026 at 05:10:11PM +0000, Frank Li wrote:
-> On Tue, Dec 08, 2026 at 12:27:02AM +0000, Sam Agazaryan wrote:
-> > +	/* Allocate the kernel transfers and their buffer pointers together */
-> > +	struct i3c_xfer *k_xfers __free(kfree) =
-> > +		kcalloc(nxfers, sizeof(*k_xfers) + sizeof(*bufs), GFP_KERNEL);
+On Wed, Dec 09, 2026 at 04:51:50PM +0000, Frank Li wrote:
+> On Tue, Dec 08, 2026 at 12:27:01AM +0000, Sam Agazaryan wrote:
+> > - * @actual_len: actual length in bytes are transferred by the controller
+> > + * @actual_len: number of bytes received on a read, valid only if the
+> > + *		transfer succeeded. Set by the controller driver and clamped
+> > + *		to @len by the core; 0 for a write
 >
-> Can use new struct, which embeded i3c_xfer, if need a addition pointer.
-> And why need additional pointer, can you direct use k_xfers.data?
+> 0 for write is not what expected, suppose it should be the same as len for
+> SDR. after support HDR, some target may reject some data, which may less
+> than len.
 
-You're right, it isn't needed. v7 keeps each buffer only in
-k_xfers[i].data and frees it from there, so the extra array and the
-combined allocation go away.
+Makes sense. In v7 the core will set actual_len to len for a write
+before calling the controller driver, so a write that succeeds
+reports len unless the driver lowers it because the target accepted
+less. Reads still start at 0 and are set by the driver, and the core
+still clamps actual_len to len and zeroes it on error.
 
-> > -enum i3c_xfer_mode {
+svc writes 0 back to actual_len for writes today, so v7 will make it
+copy actual_len back only for reads.
 
-[...]
-
-> Use prepare patch to do such movement
-
-Will do. In v7, a separate patch before this one moves enum
-i3c_xfer_mode to the UAPI header.
+I'd also like I3C_IOC_XFER to return actual_len for writes, not just
+reads, so userspace sees a short HDR write once a controller can
+report one. Does that all match what you had in mind?
 
 Thanks,
 Sam
