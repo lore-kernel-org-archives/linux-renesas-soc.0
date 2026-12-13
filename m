@@ -1,58 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797128662;
-	b=enmP9Cyay4sEa4uBsmPt4pWtvqAC2aKEqVZv1XSPBCjpjFS2yvkOtDtlesk0TwG5ci/P
-	 pavW64K7sMf8TnNTJRr/GiAAxk+OiHePLvwuh68EeAd/siUXs7ZknuaMMyWy3DwO9jLRO
-	 I9LMcE/It9fq7t/s9DSc6o5bCQnoUk1f+TFrFMCvcGgjJgEN+1J3sFwEIKu84G2OQWU+n
-	 HP24afbpddCrWKew6gow+/UncnapHLXNPUzJ7se8sPWelwBfnnequnsqsiEOSkpUgxmsB
-	 /oIe3tsvwKsAJXbCt4jcUt0qzGmOlWmHfkquolbFZ0KFpR+OD41hzl+nsbYnjXw56qw==
+	t=1797131849;
+	b=5b/t3IRvbZfZYwEY/h65C9dgCHXtLAZANzcEcTLqFOffQ0toy82kdTFBEh2C3Xt+pE08
+	 BzSsMWfiyBfuhMxPwbtTpGVK+xJOoWhdV8pOFF+KVYDwcpwsyaTk7DvaVH4MmaH373nJ5
+	 6/JxRya1VnkfvhTWD/Wgbkl3MZvzisIn8Dj0gfc1LuGT5TIVG0kC4QDW8zM4vU5HyzC8E
+	 2JMMnF7gaZfFOEeC0LrvqNi38QlPfXR/LqYFs/f3IKMNDhjg4eDqGx/jSsnObsbcyw92o
+	 uzPPaJybC3O2+hKOgivNsRNNeWsFtD96YZQxn1qroQO11am6Ph7Y8dReMRPORCylFtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797128662;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=B1UeQk52sqiBp2uTJ2o130gq8uzlktxO57RHS+3CnAo=;
-	b=FRVmtH5DJcZvWnRhViP93oRbACplIImCaXF+E2hc6FywgZ26KkLpJjU52pXEYnzv00KO
-	 Spr0Liu0OWOkIkGFyKnT5XCBpNsrdBvgtrSDjmatyBmrg2FOB/1heQbV9Y11Gj2mtW9L2
-	 QrsFkRJ160FoQ0ahQsaRfM+dnSJvtPqXhhjc7TSW5w8aYL7AuetTd1ri2mRuCeACZAFgy
-	 NzN1qhBJfFgi59J8r0V3EOv64x2l4bSi8VOzCOP09WWnmqFXDLUeqfdLqmWBJWMe3Z7tY
-	 5jI8HjL58zgolhg5TTbHLGTjwpctQ2IHpdEp8TQiDI1q83CAy4NZh2oXvWdKFMmgccQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797131849;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=GCgjVeJTcu1SPp4HSsheEWWQV9n6kZqh6WXhT3BABFc=;
+	b=B8sGO7ITV8ln4ZZqm86IIJr68oQF5uk7xggO29NVLocCVjn9JEblQrZfaMq+q3ZKx4CV
+	 RRjnT1hkvFU2uWPQztb9pHuJeEK3vNScb9du3qhqImzc/MVJ+3cfK4jEltR/NkscFoKmN
+	 i1u7XvV500ttUflBVaLRI4xrwkyFWb/ntMQDg9fFw2OIz0t3EqgqNSFKwJ6nmwBcnCjRB
+	 n4WRwpgyY9VsHDBmhL98+fsL/sxxY3zk24R5WrVCtcvGE1C0v4/a2aT1ZNUc9kFR9jla+
+	 v2+Ah1JnVURp3gTj8wrFAFpe7husTrJqCPY00aE5M6XFuLcI6jDMPTgXirH/LafRneQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="CH72r/LM";
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=jVRiszsh;
+	arc=none smtp.remote-ip=203.205.221.221
+Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAF9D606A31D;
-	Sun, 13 Dec 2026 02:24:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAF9D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF63606A31D;
+	Sun, 13 Dec 2026 03:17:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEF63606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=CH72r/LM
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jn6ZV28pfz8vVW;
-	Sun, 13 Dec 2026 03:24:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797128658;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=B1UeQk52sqiBp2uTJ2o130gq8uzlktxO57RHS+3CnAo=;
-	b=CH72r/LMCb7Mc1IlxC2Ww5ICsKiO2yp7W5K3uWe3Ef0VPoQKE3Sn27ffilLaWZxa2iEkTZ
-	fjYhTKQii7Cr8IOuqzdHmIplP6P9197e8q4vYs5a4dazLEIY6Ya1M5jmDAOaNFMdvMZEZ4
-	R1Cas3oUD36LasHbj4n2GwRt3mzQ6fWjAqxboomXH+WEvYRxcUnZeGo01P38l9NLAQV3Pq
-	QjyZcF4R8kzzbPdNpqPxasCgdV9+g+RTxprSqI80PCD9hZG7bl7DLSS8tSR0pJRxRYZtsN
-	V6pCwFBtX5rcc8EWeciUYUxSrQDKsHm3YgNSIzSY+bmuHBRwPYn5dio11f44EA==
-Message-ID: <0dac2200-2129-40ee-9079-f6aa19e45d58@mailbox.org>
-Date: Sun, 13 Dec 2026 02:10:55 +0100
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=jVRiszsh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797131845;
+	bh=GCgjVeJTcu1SPp4HSsheEWWQV9n6kZqh6WXhT3BABFc=;
+	h=From:To:Cc:Subject:Date;
+	b=jVRiszsh7ULGR8TlZ9SWtMbQUPDL8CfAYRlTmczYXs/rczzAWUtTyeHzzTyXajc4j
+	 NxdINLiy8h+M461hD0CZgT6PoKJvHhk2plVFwmaLLyR2d4ZBT2QYOQVhkI+OZzwsZP
+	 msG5i3+NAjV1lfpZ9Xh+QrUqckQx7YMPc7lyF1J4=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 456A8C1C; Sun, 13 Dec 2026 11:17:22 +0800
+X-QQ-mid: xmsmtpt1797131842tsnsviurh
+Message-ID: <tencent_B387E830B62A8F6BDCDECF2E243358B7CE06@qq.com>
+X-QQ-XMAILINFO: OPDQNGCUQ3qL6TfbgP+a2GeiLhi3USQAMb2qZSlCv0DzfhsB/AH/sMvxosV+OQ
+	 V+/fKH0d3JNomNiShwx8JxVIUNQzDkj+s1BGNCHlXyObwetSSMH9H0gaEOI38UY+mybDxMX//ceC
+	 mIWYWS9yMf/RDr/5dxZv/VbOD6p+gl8azZPFPYiYtmwpV2n9NVq9K25FQXwhcJEh141sHZ4yAukh
+	 sJDLM/brSp8qLp7Gqn135gV6A8uUwJ7ySj9OMtLud0NyZNhHqr2Ql9vR2MKzKMpwK5edc1UHWWda
+	 UVBLjRUPzvZ2aYIQM5WECFbj5MyShXDh1yHunr4Zr3NBE8SDoaGT4V/klOqS+tEq7v62aKWQ9Z7D
+	 emjIJjNqn4epG+cjNF3QFxEp768yo4a8739G5i1Wv+DLvBqGNBRYzhrwIYlGGSxcBbjMD3Ws9+fS
+	 csgkjkrSuqvq+wE3040KjNsOWi4QjR2XywRvRsGKO6hlkEZ1PQB9lCNlq/ulQex0V8MfdeAWda7S
+	 imPxJWPJq0hJWTgJb3/XcFCDKAP1UjJUB9+JSmPhkQfM9WCD4oeImdbaCdiuZhc5yGuWlugnwtE3
+	 pp/GveAaF3pGEmkpYs4vGVSV6Y8aFoCGGxawtKo6H+A9ohrM+uylg2r0aWBDl3ba9oYwwxYHH6iB
+	 +drWqkLWN1de/ME8pnLOAQkTZrLjZ//ZBZs0uwW+rKoKqZL87yuubRKRhNYpBamDeElqXuhURVGB
+	 u//vQSXMnTyg5EiWIEfMIft+yKFCT0pz4+gaUB1vcBsIGiCmLhM0+vf2m1KPge4e+cOpK6xu5XUe
+	 0l5ptCRH3tLUHe70Ebwg8TgYK+IWsooUbS2wVNV9TcF4vSwYxgLE4gOYsO68dlqsJpfJTb/Yuv1u
+	 WGneASv9+SdD9VfLUieVou7hLyhSURJ3Ng26Wmj5/i2QisdpxClFT+9ih3vVcru4iwZVBkIZYJ1J
+	 uwDtb3LbliiQurpFe1uxoYhhWjBXQoE4QD9CUzi3/3k0dEYAwCyLIvhJOggWkxM3ufw5x+hm59oX
+	 XsyIeZXmcK5uKxczBTVFSJBGeJBqlvrVI1oCXP24NIuCk0Q2XEhuXfuKuJpwjmwGkeHNceDavXUZ
+	 jIJPZSfCr/XnMHGiQ4UBIFIgI5mg==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>
+Cc: linux-renesas-soc@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Lingfei Cheng <chenglingfei@foxmail.com>
+Subject: [PATCH] i2c: rcar: unregister IRQ before releasing DMA channels
+Date: Sun, 13 Dec 2026 03:16:59 +0000
+X-OQ-MSGID: <20261213031659.3757756-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -62,65 +84,65 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH/RFC 3/3] arm64: dts: renesas: r8a779h0: Add GPU node
-To: Alessio Belle <Alessio.Belle@imgtec.com>,
- "geert+renesas@glider.be" <geert+renesas@glider.be>
-Cc: Luigi Santivetti <Luigi.Santivetti@imgtec.com>,
- "robh@kernel.org" <robh@kernel.org>,
- "tzimmermann@suse.de" <tzimmermann@suse.de>,
- "anh.nguyen.pv@renesas.com" <anh.nguyen.pv@renesas.com>,
- "imagination@lists.freedesktop.org" <imagination@lists.freedesktop.org>,
- "simona@ffwll.ch" <simona@ffwll.ch>,
- "marek.vasut+renesas@mailbox.org" <marek.vasut+renesas@mailbox.org>,
- "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
- "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
- "conor+dt@kernel.org" <conor+dt@kernel.org>,
- "mripard@kernel.org" <mripard@kernel.org>,
- "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
- "krzk+dt@kernel.org" <krzk+dt@kernel.org>,
- "maarten.lankhorst@linux.intel.com" <maarten.lankhorst@linux.intel.com>,
- "kuninori.morimoto.gx@renesas.com" <kuninori.morimoto.gx@renesas.com>,
- "airlied@gmail.com" <airlied@gmail.com>
-References: <cover.1789028076.git.geert+renesas@glider.be>
- <2eb9d054023049e1aa282c141981a39de4d4abe6.1789028076.git.geert+renesas@glider.be>
- <a8021430d156c9f64d2fa058dc3a8bdad878146c.camel@imgtec.com>
-Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <a8021430d156c9f64d2fa058dc3a8bdad878146c.camel@imgtec.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-MBO-RS-ID: babd46956d27e6c5053
-X-MBO-RS-META: eiudxxagb3oe5xqrzz5hji97ktkxetfs
+Content-Transfer-Encoding: 8bit
 
-On 12/11/26 1:16 PM, Alessio Belle wrote:
+rcar_i2c_remove() unregisters the adapter and releases the DMA channels
+while the managed IRQ is still registered. If an interrupt handler has
+already fetched a channel pointer in rcar_i2c_dma(), it may use that
+pointer after the DMA provider has freed the channel's resources.
 
-Hello everyone,
+The following KASAN report was obtained with a synthetic R-Car Gen2
+device and DMA provider, with the in-flight transfer state
+reconstructed after rcar_i2c_remove() returned:
 
-> On Thu, 2026-09-10 at 10:19 +0200, Geert Uytterhoeven wrote:
->> Add a device node for the Imagination Technologies IMG BXS-4-64 GPU.
->>
->> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
->> ---
->> TI K3 J721s2 uses the same GPU, and firmware is available in upstream
->> linux-firmware.  The firmware is loaded, but fails to boot:
->>
->>      powervr fd000000.gpu: [drm] loaded firmware powervr/rogue_36.53.104.796_v1.fw
->>      powervr fd000000.gpu: [drm] FW version v1.1 (build 6976702 OS)
->>      powervr fd000000.gpu: [drm] *ERROR* Firmware failed to boot
-> 
-> Sorry it took a while to come back to this one. The DDK port for this platform
-> used by Yocto ([1]) does the equivalent of adding this to
-> rogue_axi_ace_list_init() (typo in function name), that gets the GPU working:
-> 
->      reg_val |=
->          ROGUE_CR_AXI_ACE_LITE_CONFIGURATION_DISABLE_COHERENT_WRITE_EN |
->          ROGUE_CR_AXI_ACE_LITE_CONFIGURATION_DISABLE_COHERENT_READ_EN;
+BUG: KASAN: slab-use-after-free in provider_prep_slave_sg
+Read of size 4
+Call Trace:
+ provider_prep_slave_sg
+ rcar_i2c_dma
+ rcar_i2c_irq.isra.0
+ rcar_i2c_gen2_irq
 
-I can confirm this does allow the firmware to be loaded.
+Allocated by:
+ provider_alloc_chan_resources
+ dma_chan_get
+ find_candidate
+ __dma_request_channel
 
-I'll try to find out why this is necessary on this hardware.
+Freed by:
+ provider_free_chan_resources
+ dma_chan_put
+ dma_release_channel
+ rcar_i2c_remove
 
--- 
-Best regards,
-Marek Vasut
+Call devm_free_irq() before rcar_i2c_release_dma() to ensure that
+any in-flight interrupt handler has completed before the DMA
+channels are released.
+
+Fixes: 73e8b0528346 ("i2c: rcar: add DMA support")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+---
+
+Built i2c-rcar.ko and tested it on Linux 7.4-rc6 with KASAN. All three runs
+with the unmodified driver produced the report above. In all three runs with
+the patched module, the KASAN report did not recur.
+
+A reproducer is available privately on request.
+
+ drivers/i2c/busses/i2c-rcar.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/i2c/busses/i2c-rcar.c b/drivers/i2c/busses/i2c-rcar.c
+--- a/drivers/i2c/busses/i2c-rcar.c
++++ b/drivers/i2c/busses/i2c-rcar.c
+@@ -1257,6 +1257,7 @@
+ 	if (priv->host_notify_client)
+ 		i2c_free_slave_host_notify_device(priv->host_notify_client);
+ 	i2c_del_adapter(&priv->adap);
++	devm_free_irq(dev, priv->irq, priv);
+ 	rcar_i2c_release_dma(priv);
+ 	if (priv->flags & ID_P_PM_BLOCKED)
+ 		pm_runtime_put(dev);
+
