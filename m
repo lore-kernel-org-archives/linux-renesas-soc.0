@@ -1,55 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.154.21.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797184801;
-	b=1LVdSgiwizzD2Erm1Y2CP9QghoPyp8YR70g8ZS1WXq2CqHuKxFq9siUW62VhjIRNces4
-	 uZV6By+OWMKk6qbWNCgllDifsIwpah6Nh7Tlm7oph7mrsATeTn1SWWNZIm9i9QZDmgI4D
-	 DU3Jt1dvjN5LUhM3BF5lSPNzN9fRnrPM8DBs2Fi5wy7XOqWzE3WVW90kKLnp8zyjY3cRJ
-	 D3tHOmbSbJcMfnyhMk62CqQw8pAUvpSCYcV/+SGvsoYo8ruP/gniFN8XS6CmsEQ0A06xa
-	 4m1f/m50zd6uwd5EzXTa2ULx0tKfLmG2OyqFQ/19OttxmvRi5ugswnCTrgpihIyDzWA==
+	t=1797191640;
+	b=R4MWVln2yzptYnmyK6q7DxPicYUOud8jhaK04gPp2O17OIr1dRNApVLK9hOjnnkdLmsB
+	 eD0I3E6xgW/R/lrShdumto4/k9GqhBg10QFFwB20wiLZlHZhY6HCiVjWjArridI6BuPh4
+	 bnyN8gVAFIVhqbimATKi1t1N1rOEMooGbAinXlysQ1bfy5Wz6IMkhJsgdy8Ds1yTnta9o
+	 Y7mCt2OblMNdlQZgdPhjf9VNdosQBE5+ObEPKf/fZ4aKHIg+Cc/wDRNr1B1MgSKy6hULr
+	 d38VtYpQU7c82NXYz7pDEyVPANE4qtJxy5xzVViPnp25Dd1rC1K8eoSSR207b79DnjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797184801;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:CC:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy:X-KSE-ServerInfo:X-KSE-AntiSpam-Interceptor-Info:
-	 X-KSE-AntiSpam-Version:X-KSE-AntiSpam-Status:X-KSE-AntiSpam-Method:
-	 X-KSE-AntiSpam-Rate:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-Antiphishing-Info:
-	 X-KSE-Antiphishing-ScanningType:X-KSE-Antiphishing-Method:
-	 X-KSE-Antiphishing-Bases:X-KSE-Antivirus-Interceptor-Info:
-	 X-KSE-Antivirus-Info:X-KSE-Attachment-Filter-Triggered-Rules:
-	 X-KSE-Attachment-Filter-Triggered-Filters:
-	 X-KSE-BulkMessagesFiltering-Scan-Result;
-	bh=ByK3IRKJIridCBw3XWHcC2Ejg39sPmWFB9v2xx77yrY=;
-	b=zqu2GzAKvc9UqU42vOUaauq+mzFho4/ekpEhu8hOOiZrvLk/CXWQs8PFxWKUz/xRgFrI
-	 ob7JIuQEwUq5vORJPUxR3FVzawhXftucsWhkA+RvcAO3Et2mAKuTveRl0v+4VI2QGbDbp
-	 WRXfQyK6UpvEo2tLtt2ti+BKgBhjr6GKBiqL5GDNqi67G/he38hPdht5WJX6SjQzj7oXH
-	 6RllgYyPayCiV2pof4nEqUNE9dljFr4d3itNNrS4RFm0XgYRkbb+p3Ib2CWt32BJSQ8A2
-	 j1CVT9UvSiywcye6looSeiQp4BvIUcwjchx2uxQDjUh7xwY8wvX7FT/0pasXocb2z+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797191640;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=KRMqu4kzq57Wsafm8o88GGJ9Rgj40XCotfEz1falnnU=;
+	b=IRbf18l51qHE1tOJ9rn3AZsA5hQTgi2fRhN1ih9KAYBgWXUO/S7KVLKwwYFWQb1mHg20
+	 Ho0Q14PySSLPHlG2UQBI/waIZY7fmdtrxt+GNvMLuKLcWSzocifZWowZLzIqhN+2o/uNc
+	 f0ktKOxc6xWhZ1ORUgQL9Sn7UGWTjgqsJ9rQ0+253JfvDulH2Bc6xiS/743sCk70u/AZf
+	 0fS+CXhTr5AxXf79rk1AeYynu80/FkcRu0LC8ywIkdDmEeTz52hGub5v8Y3S74sC7ojdH
+	 GHzaDkR/URyF4HnGtKN7w5e2ZYBByAraXg2wr/tSW5pC1xrKNoYVBaSTdQWCtcWYz4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=omp.ru;
-	spf=pass smtp.mailfrom=omp.ru;
-	arc=none smtp.remote-ip=90.154.21.10
-Received: from mx01.omp.ru (mx01.omp.ru [90.154.21.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Qj5mxB0/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C1F5606A32C;
-	Sun, 13 Dec 2026 17:59:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C1F5606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=omp.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=omp.ru
-Received: from [192.168.2.104] (91.78.22.199) by msexch01.omp.ru (10.188.4.12)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384) id 15.2.1258.12; Sun, 13 Dec
- 2026 20:59:48 +0300
-Message-ID: <3c048c87-58cf-4338-8885-8f9d84502b9a@omp.ru>
-Date: Sun, 13 Dec 2026 20:59:47 +0300
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F0A7606A31D;
+	Sun, 13 Dec 2026 19:53:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qj5mxB0/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78E371F00936;
+	Sun, 13 Dec 2026 19:53:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797191639;
+	bh=KRMqu4kzq57Wsafm8o88GGJ9Rgj40XCotfEz1falnnU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Qj5mxB0/PSoW/mUmA1+CKewnfNlwzklGcRsdKXtUYQoIEBj21dtWzPuzRa3tshyM9
+	 CmTop8kAdy3/y9sfIAlmiE7tJvk4uLFgT+f15vGF52edcsoOmAtFwsIlWdsdwMUe/C
+	 jhWapftBZrre6GMVNYo2+Z1J545lHEnSwukT5Giqwb7X7xurgeRoiDeOBiFhx3IQyw
+	 kE1g1Eurxz2xvArFgHjwL+Nr0m6rE/inYf361WNTuSl7JYJ7/dBO2B7J+HjJSAKU4P
+	 bxaQohy/XyviGnuvWbdBizM0wFE/VeP+3ZeHDpONRImG8IXl+Ch8H3haoMS9CVHvOq
+	 Yx0rMlTmvWIZg==
+Subject: Re: [PATCH net-next v2 1/3] dt-bindings: net: pcs: renesas,rzn1-miic:
+ Document rzn1 resets
+From: netdev-bot+sashiko@kernel.org
+To: khendry@reliablecontrols.com
+Cc: clement.leger@linux.dev, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, geert+renesas@glider.be,
+ magnus.damm@gmail.com, prabhakar.mahadev-lad.rj@bp.renesas.com,
+ andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ linux-renesas-soc@vger.kernel.org, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org
+Date: Sun, 13 Dec 2026 19:53:58 +0000
+Message-ID: <179719163800.3136.7743069790568878746@kernel.org>
+In-Reply-To: <20261209-miic-reset-consumer-v2-1-6fb77b895200@reliablecontrols.com>
+References: <20261209-miic-reset-consumer-v2-1-6fb77b895200@reliablecontrols.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -59,138 +67,144 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] net: ravb: request the IRQ after driver state is
- ready
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, =?UTF-8?Q?Niklas_S=C3=B6derlund?=
-	<niklas.soderlund@ragnatech.se>, <netdev@vger.kernel.org>,
-	<linux-renesas-soc@vger.kernel.org>
-CC: Paul Barker <paul@pbarker.dev>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Claudiu
- Beznea <claudiu.beznea.uj@bp.renesas.com>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>
-References: <20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn>
-Content-Language: en-US
-From: Sergey Shtylyov <s.shtylyov@omp.ru>
-Organization: Open Mobile Platform
-In-Reply-To: <20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: msexch01.omp.ru (10.188.4.12) To msexch01.omp.ru
- (10.188.4.12)
-X-KSE-ServerInfo: msexch01.omp.ru, 9
-X-KSE-AntiSpam-Interceptor-Info: scan successful
-X-KSE-AntiSpam-Version: 6.1.1, Database issued on: 12/13/2026 17:49:50
-X-KSE-AntiSpam-Status: KAS_STATUS_NOT_DETECTED
-X-KSE-AntiSpam-Method: none
-X-KSE-AntiSpam-Rate: 19
-X-KSE-AntiSpam-Info: Lua profiles 208376 [Dec 12 2026]
-X-KSE-AntiSpam-Info: Version: 6.1.1.29
-X-KSE-AntiSpam-Info: Envelope from: s.shtylyov@omp.ru
-X-KSE-AntiSpam-Info: LuaCore: 138 0.3.138
- 1cb7477389d6c54661f6462440612b22bd165dc4
-X-KSE-AntiSpam-Info: {rep_avail}
-X-KSE-AntiSpam-Info: {Tracking_from_domain_doesnt_match_to}
-X-KSE-AntiSpam-Info: {SMTP from is not routable}
-X-KSE-AntiSpam-Info: {Found in DNSBL: 91.78.22.199 in (user)
- b.barracudacentral.org}
-X-KSE-AntiSpam-Info: {Found in DNSBL: 91.78.22.199 in (user) dbl.spamhaus.org}
-X-KSE-AntiSpam-Info:
-	omp.ru:7.1.1;91.78.22.199:7.1.3,7.1.4;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1;127.0.0.199:7.1.2
-X-KSE-AntiSpam-Info: {Tracking_ip_hunter}
-X-KSE-AntiSpam-Info: {Tracking_test_not_seen_ips}
-X-KSE-AntiSpam-Info: {Tracking_test_seen_ips_negative}
-X-KSE-AntiSpam-Info: {Tracking_test_seen_urls_domains_negative}
-X-KSE-AntiSpam-Info: FromAlignment: s
-X-KSE-AntiSpam-Info: ApMailHostAddress: 91.78.22.199
-X-KSE-AntiSpam-Info: {DNS response errors}
-X-KSE-AntiSpam-Info: Rate: 19
-X-KSE-AntiSpam-Info: Status: not_detected
-X-KSE-AntiSpam-Info: Method: none
-X-KSE-AntiSpam-Info: Auth:dmarc=temperror header.from=omp.ru;spf=temperror
- smtp.mailfrom=omp.ru;dkim=none
-X-KSE-Antiphishing-Info: Clean
-X-KSE-Antiphishing-ScanningType: Heuristic
-X-KSE-Antiphishing-Method: None
-X-KSE-Antiphishing-Bases: 12/13/2026 17:52:00
-X-KSE-Antivirus-Interceptor-Info: scan successful
-X-KSE-Antivirus-Info: Clean, bases: 12/13/2026 2:01:00 PM
-X-KSE-Attachment-Filter-Triggered-Rules: Clean
-X-KSE-Attachment-Filter-Triggered-Filters: Clean
-X-KSE-BulkMessagesFiltering-Scan-Result: InTheLimit
 
-On 12/13/26 11:21 AM, Yuanfu Xie wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> ravb_setup_irqs() starts the shared interrupt before priv->addr,
-> priv->lock and priv->ts_skb_list are initialized, so a spurious
-> interrupt can dereference NULL.  Request the IRQs after that state is
-> ready.
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-   The new description seems too terse -- I think you should keep the BUG
-messages at least...
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> Fixes: 32f012b8c01c ("net: ravb: Move getting/requesting IRQs in the probe() method")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Request the shared IRQs only after the driver state and NAPI are ready.
+- [Medium] The new RZ/N1 example in
+  Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml uses…
+- [Medium] The patch changes reset-names item 0 from `const: rst` to
+  `enum: [rst, tsrst]` at the top level of renesas,rzn1-miic.yaml, and…
 
-  Why this passage after tearline?
+--
 
-> ---
->  drivers/net/ethernet/renesas/ravb_main.c | 12 +++++-------
->  1 file changed, 5 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
-> index 5a07cc0180d8..ddbf6004bdc7 100644
-> --- a/drivers/net/ethernet/renesas/ravb_main.c
-> +++ b/drivers/net/ethernet/renesas/ravb_main.c
-> @@ -3057,10 +3057,6 @@ static int ravb_probe(struct platform_device *pdev)
->                 priv->num_rx_ring[RAVB_NC] = NC_RX_RING_SIZE;
->         }
-> 
-> -       error = ravb_setup_irqs(priv);
-> -       if (error)
-> -               goto out_reset_assert;
-> -
->         priv->clk = devm_clk_get(&pdev->dev, NULL);
->         if (IS_ERR(priv->clk)) {
->                 error = PTR_ERR(priv->clk);
-> @@ -3099,6 +3095,7 @@ static int ravb_probe(struct platform_device *pdev)
-> 
->         spin_lock_init(&priv->lock);
->         INIT_WORK(&priv->work, ravb_tx_timeout_work);
-> +       INIT_LIST_HEAD(&priv->ts_skb_list);
-> 
->         error = of_get_phy_mode(np, &priv->phy_interface);
->         if (error && error != -ENODEV)
-> @@ -3139,9 +3136,6 @@ static int ravb_probe(struct platform_device *pdev)
->         for (q = RAVB_BE; q < info->dbat_entry_num; q++)
->                 priv->desc_bat[q].die_dt = DT_EOS;
-> 
-> -       /* Initialise HW timestamp list */
-> -       INIT_LIST_HEAD(&priv->ts_skb_list);
-> -
->         /* Debug message level */
->         priv->msg_enable = RAVB_DEF_MSG_ENABLE;
-> 
+dt-bindings: net: pcs: renesas,rzn1-miic: Document rzn1 resets
 
-   I fail to understand why you kept the hunks I asked you to drop...
-   What does moving INIT_LIST_HEAD() invocation buy us? It gets executed
-before the (moved) ravb_setup_irqs() call anyway...
+This patch documents two optional resets for the RZ/N1 MIIC. It widens the
+first reset-names entry to accept either rst or tsrst. It also removes the
+resets: false and reset-names: false restriction from the RZ/N1 branch and
+adds resets to the example node.
 
-> @@ -3180,6 +3174,10 @@ static int ravb_probe(struct platform_device *pdev)
->                         netif_threaded_enable(ndev);
->         }
-> 
-> +       error = ravb_setup_irqs(priv);
-> +       if (error)
-> +               goto out_napi_del;
-> +
->         /* Network device register */
->         error = register_netdev(ndev);
->         if (error)
-> 
-MBR, Sergey
+> diff --git a/Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml b/Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml
+> index f9d39114e6672..06cedcc372027 100644
+> --- a/Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml
+> +++ b/Documentation/devicetree/bindings/net/pcs/renesas,rzn1-miic.yaml
+> @@ -52,12 +52,12 @@ properties:
+>  
+>    resets:
+>      items:
+> -      - description: Converter register reset
+> +      - description: Converter register or timestamp selector reset
+>        - description: Converter reset
+>  
+>    reset-names:
+>      items:
+> -      - const: rst
+> +      - enum: [rst, tsrst]
+>        - const: crst
 
+[Severity: Medium]
+Should reset-names be constrained per compatible? This enum sits at the top
+level and nothing in allOf narrows it, so both names are accepted for every
+SoC.
+
+After this patch the rzn1 then branch no longer mentions resets. The else
+branch for renesas,r9a09g077-miic and renesas,r9a09g087-miic only lists
+resets and reset-names under required.
+
+That means an RZ/T2H or RZ/N2H DT with reset-names = "tsrst", "crst" passes
+dt_binding_check, but the driver only knows "rst":
+
+drivers/net/pcs/pcs-rzn1-miic.c:
+static const char * const rzt2h_reset_ids[] = {
+	"rst",
+	"crst",
+};
+
+The lookup then fails in miic_reset_control_init():
+
+	ret = devm_reset_control_bulk_get_exclusive(dev, of_data->reset_count,
+						    miic->rsts);
+	if (ret) {
+		if (of_data->reset_required)
+			return dev_err_probe(dev, ret, "failed to get bulk reset lines\n");
+		else
+			return 0;
+	}
+
+RZ/T2H has reset_required = true at the end of the series, so probe aborts.
+
+The reverse case also validates: an RZ/N1 DT that uses "rst". The later
+patch "net: pcs: rzn1-miic: Add resets to rzn1 info structure" sets
+rzn1_reset_ids = {"tsrst", "crst"} and reset_required = false. With that
+driver, the bulk get fails and miic_reset_control_init() returns 0.
+Wouldn't that leave crst asserted without any message?
+
+The combined description "Converter register or timestamp selector reset"
+also covers different hardware on each SoC. Could each branch get its own
+items list instead, tsrst/crst for rzn1 and rst/crst for the else branch,
+each with its own description?
+
+[ ... ]
+
+> @@ -229,6 +227,9 @@ examples:
+>                <&sysctrl R9A06G032_CLK_RMII_REF>,
+>                <&sysctrl R9A06G032_HCLK_SWITCH_RG>;
+>        clock-names = "mii_ref", "rgmii_ref", "rmii_ref", "hclk";
+> +      resets = <&sysctrl R9A06G032_RST_TS>,
+> +               <&sysctrl R9A06G032_RST_MIIC>;
+> +      reset-names = "tsrst", "crst";
+
+[Severity: Medium]
+Where are R9A06G032_RST_TS and R9A06G032_RST_MIIC defined? The example only
+includes dt-bindings/net/pcs-rzn1-miic.h and
+dt-bindings/clock/r9a06g032-sysctrl.h. The second header only has
+R9A06G032_CLK_* and R9A06G032_HCLK_* IDs.
+
+cpp leaves undefined names as bare identifiers. Won't dtc fail to parse the
+example, so that dt_binding_check fails for this schema?
+
+Is sysctrl a reset provider at all?
+
+renesas,r9a06g032-sysctrl.yaml only defines #clock-cells,
+#power-domain-cells, #address-cells and #size-cells, and it sets
+additionalProperties: false, so it can't have #reset-cells. The sysctrl node
+in r9a06g032.dtsi has no #reset-cells either. Also,
+drivers/clk/renesas/r9a06g032-clocks.c doesn't register a reset controller.
+
+On this SoC the clock gates handle the module resets. For example,
+HCLK_SWITCH_RG (the MIIC hclk) owns reset bit RB(0x188, 1):
+
+drivers/clk/renesas/r9a06g032-clocks.c:
+	D_MODULE(HCLK_SWITCH_RG, "hclk_switch_rg", CLK_REF_SYNC_D4, RB(0x188, 0),
+		 RB(0x188, 1), RB(0x188, 2), RB(0x00, 0),
+	...
+
+r9a06g032_clk_gate_set() then de-asserts that bit:
+
+	/* De-assert reset */
+	clk_rdesc_set(clocks, g->reset, 1);
+
+A new reset provider would have to sort out which driver owns these bits.
+
+The later patch "ARM: dts: renesas: r9a06g032: Add resets to mii converter"
+adds the same R9A06G032_RST_TS and R9A06G032_RST_MIIC references to
+r9a06g032.dtsi. No patch in the series adds any of the following:
+
+  - the reset ID header
+  - #reset-cells in the sysctrl binding or node
+  - reset controller support in the clock driver
+
+The commit message doesn't name a prerequisite series. Is a dependency
+missing here?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209-miic-reset-consumer-v2-0-6fb77b895200%40reliablecontrols.com
