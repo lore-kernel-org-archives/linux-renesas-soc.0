@@ -1,64 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797150503;
-	b=lNJ9l8lFcQOdhU8JEJw/yokqfJonSY3ldOb4SvFkv08uzSPI1Js8CBgnNObdtYcz4TM0
-	 C9EcPLBejiL3VhpvkK2+JplaQsknEZxOL2qWeDApi183Ml4NTXExu7pfT2WIoULom4pbl
-	 sfJ7xjjfinKwEoWrVgBCyW5E16+oD181sAsv+jP78vlisZQsA59YpC4PHc+KsZwvFJu1w
-	 wyyIgDdWXJCrSh5jy4HW7dGlEptslYzCLCWgg9askKNaoFehfOrRcPK6g1jyOe0A74SZQ
-	 sRMopwaWC4auAzshRujIHu3Xnaz0uLNimhbaGFBOklU2P5JWOfRyeRMh/uPYgJv5ydg==
+	t=1797151719;
+	b=IWyBVb46vZOX5maDq2ngdQuuOcurMI3l0kAl/4hgTNwxSDPcMmSPCAinfnef+gJoA/hX
+	 VeJgMzpkFoQlvZy8RTxcIacLVFsjPFQCtyCnfunDH/SrFIn12HoC6ShTOncapFD666zEA
+	 i/wOcCJWn1MGehZsvbghdyVf5U4zMtugMVR6LhMu6lGr5njQMkTMfHYeugYpC4urbfTH8
+	 vrMFdbJhDzbB4GCkagGqTkiB6pADXBcYrtMIbPQeLr5EuB/5qW0QED2ASGmhP+Wh+RDEX
+	 wPKQilr6are4PrM7F030IjemoKOjeOIYPC11VxTG8PUj3Rcx7ZOOjWKEfx8agCH/apw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150503;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=PtlM/W2v/DLbtOzAA14h0nhd2oKDi/3WTfmr2MJOI1tgbuJMmNML+ZyQsZvVxYOpvixM
-	 5QQk60qVVQ8Ft8iOZSeJgEQ4GsQtNISt8U6SSzOa505CjqphgNbQ6G6gsczAKGlmOF6WK
-	 Mm9LwTz4DsIxHr5HvqWASY792AsLZGCEl0PHj8HjTl3iyLN+ehB7jJPeKqd3sDAsZvZ+A
-	 bROKMYOMYeWPZPYe8MolEZaYJpGtX3BBZ0sZIt5L+gJgvz3DiGaQtHM4JLSIZU5N53BSt
-	 BWFLdjMBUmrnQGfVDOhicsDjNRTCoDnURtFWib4dboxf9obEsjvkGw1sDtd4htofUgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797151719;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=ydzqsFlB8Ch2gT8wL8apGDi34n2u2IiVGAgbdlYQ8TE=;
+	b=iqHLpYR+isKGsyhdjLiYMwNxKcbikhsPfUqt4tJFvW7FJGV11B6GPRix5jcmRB0PaEdm
+	 dU7/vNGKEbQAhrZXrhHmPfDsLrt/OlQAv8YAPwPprnN8iRUJ1hyd2tN4v0lLuUriGUXhq
+	 3MHJc/yoGCypVlVHxWplqo9QDl+hRf6PlkBo6jduE6X2dGHC2KRg0C6Y1be+XhkwXYPvR
+	 BcexR/BZEZyPJqmBfrIN7grTk0I9KBgj28+w4rlcNgsF9laBQa3kY8OS5om3GpF+4v9h8
+	 W+rodiyJCRH3NBJRpQNIl4/Ikw8JeDpSi+l7KVTv/7JvpB00U9s+vs71KD7XXloxIVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQTYI8Xf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b="t5wtA/pl";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bycr+snd;
+	arc=none smtp.remote-ip=202.12.124.157
+Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C90606A31D;
-	Sun, 13 Dec 2026 08:28:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22E6606A329
+	for <linux-renesas-soc@vger.kernel.org>; Sun, 13 Dec 2026 08:48:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B22E6606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQTYI8Xf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 371F91F01562;
-	Sun, 13 Dec 2026 08:28:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797150503;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UQTYI8XfO2fRd7Ofu8LR0fNNmJeB6GXf+sWlbxvicDb5mwWX5l4VJn9ImodOG2qcy
-	 6EauW9lW9VGOPCKx741GJJ+DsNtMlG2vz1ohVnXOC/qld9ZYA8sm2KCAy1GOl+tTsd
-	 vRe29WTPjrjtMOipx2EfRKjGKCvkiU1YDxwEE0xE0ia4GCReNxNcR9duzZUoZ7zaZf
-	 UrYlBWV8Emwz6cfEY0NiM40IfFSdmPcdoPgK9u9YeLA0ylL2trNG/RoETInGH+1wlO
-	 qMFrI1AL9OZKQukiNuqmqvn+Xt7snwA8fzYZxyEpFRJyYGTNm3SCkOmDayYrGBl3t2
-	 Z2y7YqETkhaHw==
-From: netdev-bot+sinfo@kernel.org
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Niklas =?utf-8?q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
- netdev@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- Paul Barker <paul@pbarker.dev>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
- Sergey Shtylyov <s.shtylyov@omp.ru>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: 
- Re: [PATCH net v2] net: ravb: request the IRQ after driver state is ready
-Date: Sun, 13 Dec 2026 08:28:21 +0000
-Message-ID: <179715050169.3294.14621469609609113411@kernel.org>
-In-Reply-To: <20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn>
-References: <20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=t5wtA/pl;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bycr+snd
+Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 355E27A01E2
+	for <linux-renesas-soc@vger.kernel.org>; Sun, 13 Dec 2026 03:48:38 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-09.internal (MEProxy); Sun, 13 Dec 2026 03:48:38 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797151717;
+	 x=1797238117; bh=ydzqsFlB8Ch2gT8wL8apGDi34n2u2IiVGAgbdlYQ8TE=; b=
+	t5wtA/plfaleZTZCqtD3okHuFRINl3HQqJ9grf0Y10N/d700r+s1CzT6OU3U8ZfL
+	09V+V02jcNr808yOD5VRoWJj8djlzV9a9Gdvuui0wfZfTZKVekVCYmcdXdBJN18e
+	QzCebXX2ocIarRH7t/HcSFo1I1gZQRSJgSrSBzuEyQIfD5J0XXur4SXBf7ly2ea7
+	Y2+a8egw7NapuJPbsLSgAze9dyLElcDD93XD0MUACJIL8fLwNJoL8IWh/XE8xjtj
+	rCrOOYaHawAlHLnjOFEYR01CiQjtH5xned3t4atlfN4q+aTVnvjTD2lkk7wN1aNB
+	3hi/SlfWFINKu1dICIIE0w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797151717; x=
+	1797238117; bh=ydzqsFlB8Ch2gT8wL8apGDi34n2u2IiVGAgbdlYQ8TE=; b=b
+	ycr+sndbr22XsAfYi9atsprluDX/Zkh0iWtxdikmKOEQfsxutBoe/DCa6AVutu8/
+	AYe6kwvDzEgwCZuzR7L1O0yT4LHsNNvNyk00/TEaeBs7niIGX7JQxJ/aN6m/vTXk
+	HRSLhVtE0X/hkwPosdfLQdwQMAdceIq8WNtWOu/qMtWy+lKG+Gf3A+O04jyKqfYE
+	9xZ211BS+mx8KmSu+0HHDWXt9OsSqo5ra75npQ0xRsEH6gpm0Ma9VC7qZw+HPDTe
+	dRYZvoKmCDV6h9/PqSwY6aXzf3U05Rn3+AlJarKQmpBZCsf4IOcJOoQKP+Mge4zd
+	W7hFhkjidBkaxbCIN9/5Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797151717; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:PGJfQtiB+6i2qGNS0crcd789pHszOPmahu/lxpTvyt77++6
+	fCbjP6iXTZowUBWA8gVjAWOPUlAs3R6KwIPXfjV3LZ7br5Jdh8Qp1mBSlniZOUsQ
+	hgGuLxu+cgR8PFQ1sROlLPjMGkeQyn+C8v/Dv6J7grw/ciOYnTAiLtJqzSfLvO2C
+	cXSAgjHLj2eDu1vnlyWd88PwclDJz89oCHBrgdvjqY6hrTlyp51j2oMjJTy+nWph
+	XBB0lgHQB06JKloGPauVckyUrtHA2tTzraa7/3XuD1VEL3H4K1Ej3TxL8Hx5Vudh
+	sQN4fANeVe1SvQ0op+kL578xPVbG8YzFitD7H5A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:7U3CVXgej5HkotJd5lRTu63WtTi3rxsqlJA6zdy0jnk=:gVCBwQqq6Gt8l1H/3gy2HWl9+RMg67sgc8ABRT+A9ro=;
+X-ME-Sender: <xms:41sea9Ar2viDFGM13_woMQRZVtDdZVIugoYqFZfQfZ5k9CibwQoWXQ>
+    <xme:41sea4FuzTMOG5uN3JAJ7EggdvYjn_OZeX2MRgig6FhPiO9QZSL17WMHanvps9WXQ
+    tFuD71m_0T7MlZbdTbmPWdhV1U144HpkfKjlATSx3VhKUk-SUnDAfNP>
+X-ME-Received: <xmr:41sea9ArUtBEelcKCYuqltKczwsyPS72kTar2YI8cFKey4B_XnF1p74F6APSU0pc2ZVhMLNBxlyFSSG4k3lYury-EcBpP8U>
+X-ME-Proxy-Cause: dmFkZTFCG1pQK1W2Nhc9sgYShB24Cy+z1Gk1Ipswcw37cNDxQlg9Izh7aNWNJhFb+cU3kq
+    rR9YG0+RPJ7IcqQGcehYG07T2RYI1SG6w54dpoYgpYbTGKQu+y5IHuUPzy8+SZ05TKmmj7
+    EprEZZd/D7Imo+oJxyJTza7XH/v6HPVkXDwdfU9zGzxe2Y5gm4sx1DIfGrjejn7rNiduj/
+    6H3uGhzMute66wlecETlm5LdXdnnjLJNx1W+tf52wNqDQKYDtCUYoanqf8inASkyX4uRIv
+    Z7VHAj+9BA8OfMv7/RJMuIPE3aNWeRbd8BY3g5xsrCoQQfzI5gmTa0Z598q9glj7ZKAvbN
+    Y2KjvDDTdOznwWFBaW2GA2uvs+yobTRh5rIwlZZVcXWuVp6KqVAUc+Y3ur5yqZsY8KqBG5
+    dijOFfjB8iR8F6yzGJv5Okw813Po+uYphlWtUguRO23EA/RyWHPaK4KcsPbm0K+rvzNULJ
+    CC3127JAfEy0m94my5cqahoDO933IYF8HlDXq+zVGr6EYDtZZLbE7yMQI2u/on8eXm6To+
+    rfJbKGgdEPD5kLX3r7vhUdzGDQ1uJvKlpg1Fp9IlXH6jQrx3vX64xwWZgeUBLwv9M6SV3Q
+    ZchhPzoRM7utvCeh5mff7SOcSat6DDm4zj+gmgumG2halJJ0qrV0T09RxH9Q
+X-ME-Proxy: <xmx:41sea-mIjnpSk7z8q_w_mXs7AOGDt-pHNFFWQDnJEG7jFlsT4kRdxA>
+    <xmx:41seazN5m96HxJzhHiHDFfRCcpG4ePbDJij9r9N2hXjlwem4v60Rdg>
+    <xmx:41seaz_kHEWzRwYgh6Q0gMMtKn19lCa_ICt8PbQaFWBG0JJZPB6yLw>
+    <xmx:41sea9ExMgLqp9S8TxJbe1PZ01DfV4ofkkPo0TFFhC_pzVXBoPloLw>
+    <xmx:5Vsea8JFoLqALkn1ykJAtEqssQdWgZEt4CsyfAaLPb1v4L-2VveYeoz->
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 13 Dec 2026 03:48:35 -0500 (EST)
+Date: Sun, 13 Dec 2026 09:48:33 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+To: Hao Jiang <haojiang@stu.pku.edu.cn>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>, linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Subject: Re: [PATCH v2] media: rcar-isp: manage the RPP lifetime with devres
+Message-ID: <20261213084833.GB3332142@ragnatech.se>
+References: <20261211173654.GD2981378@ragnatech.se>
+ <20261212100757.2779447-1-haojiang@stu.pku.edu.cn>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -68,30 +129,217 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261212100757.2779447-1-haojiang@stu.pku.edu.cn>
 
-Hi!
+Hi Hao,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+On 2026-12-12 18:07:57 +0800, Hao Jiang wrote:
+> risp_remove() destroys the ISP core while its interrupt handler is still
+> registered.  risp_core_probe_resources() requests risp_core_irq() for the
+> "core" interrupt with devm_request_irq() and IRQF_SHARED, so the action
+> stays live until devres_release_all() runs after risp_remove() returns.
+> risp_remove() first calls risp_core_remove(), which frees struct rppx1
+> through rppx1_destroy(), while risp_core_irq() passes core->rpp to
+> rppx1_interrupt() without checking it.  An interrupt delivered in that
+> window, from another device sharing the IRQ line or from the
+> CONFIG_DEBUG_SHIRQ call in free_irq(), runs rppx1_interrupt() on the
+> freed object.
+> 
+> Manage the RPP lifetime with devres instead of freeing the devm IRQ by
+> hand: create core->rpp before requesting the IRQ, register rppx1_destroy()
+> and put_device() with devm_add_action_or_reset(), then request the IRQ
+> last.  Devres actions run in reverse order, so free_irq() runs before
+> rppx1_destroy() and the handler cannot reach the freed RPP.  The manual
+> rppx1_destroy()/put_device() calls in risp_core_remove() and in the probe
+> error paths are dropped; devm_add_action_or_reset() also releases them if
+> probe fails after they have been set up.  The -ENODEV paths for devices
+> without an ISP core return before any devres action or IRQ is registered.
+> 
+> Fixes: af1ffd628adf ("media: rcar-isp: Add Renesas R-Car Image Signal Processor driver")
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+> ---
+> Changes in v2:
+> - Keep devm_request_irq() and manage the RPP lifetime with devres instead
+>   of calling devm_free_irq() manually: rppx1_create() now runs before the
+>   IRQ is requested and rppx1_destroy()/put_device() are registered with
+>   devm_add_action_or_reset(), so the IRQ action is released before the RPP.
+> - Drop the manual rppx1_destroy()/put_device() calls from
+>   risp_core_remove() and the probe error paths.
+> 
+> On the review questions:
+> - No interrupt was injected: the report is triggered on a plain rmmod by
+>   CONFIG_DEBUG_SHIRQ invoking the shared handler during free_irq().
+>   Because the IRQ is registered with IRQF_SHARED, masking the ISP hardware
+>   interrupt cannot stop another device on the shared line (or DEBUG_SHIRQ)
+>   from invoking risp_core_irq(), and disable_irq() would mask the line for
+>   other devices as well.
+> - The goal is not to remove devm_ for interrupts; the issue was mixing a
+>   devm-managed IRQ with manual teardown of core->rpp.  v2 keeps
+>   devm_request_irq() and moves the RPP cleanup into devres so the lifetime
+>   order is handled automatically.
+> 
+> Test notes:
+> - QEMU, Linux 7.4.0-rc6, CONFIG_KASAN=y and CONFIG_DEBUG_SHIRQ=y, with a
+>   fake R-Car ISP platform device and the unmodified rcar-isp driver.
+> - The report is reproduced by a plain rmmod: when free_irq() releases the
+>   IRQF_SHARED action, the IRQ core invokes the handler once more, after
+>   risp_core_remove() has freed core->rpp.  No interrupt is injected.
+> - Without the patch the report appears in 3 of 3 runs.  With this version
+>   no KASAN report and no warning appears in 2 of 2 runs; unbind completes
+>   and the module unloads normally.
+> - The probe error paths and the -ENODEV path for devices without an ISP
+>   core have been reviewed; those return before any devres action or IRQ is
+>   registered.
+> 
+> [   10.940934] BUG: KASAN: slab-use-after-free in rppx1_interrupt+0x1e/0xf0 [dct_rpp_x1]
+> [   10.940952] Read of size 8 at addr ffff88800c52a008 by task rmmod/91
+> [   10.940961] CPU: 0 UID: 0 PID: 91 Comm: rmmod Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy) 
+> [   10.940974] Call Trace:
+> [   10.940977]  <TASK>
+> [   10.941048]  rppx1_interrupt+0x1e/0xf0 [dct_rpp_x1]
+> [   10.941060]  risp_core_irq+0xf4/0x260 [rcar_isp]
+> [   10.941102]  free_irq+0x34b/0x4c0
+> [   10.941109]  release_nodes+0x55/0x90
+> [   10.941116]  devres_release_all+0xe7/0x130
+> [   10.941141]  device_release_driver_internal+0x255/0x2e0
+> 
+> [   10.941240] Allocated by task 82:
+> [   10.941253]  __kmalloc_cache_noprof+0x235/0x5e0
+> [   10.941258]  rppx1_create+0x31/0x690 [dct_rpp_x1]
+> [   10.941269]  risp_core_probe+0x2d8/0x590 [rcar_isp]
+> [   10.941276]  risp_probe+0x4c4/0x590 [rcar_isp]
+> 
+> [   10.941362] Freed by task 91:
+> [   10.941378]  kfree+0x31f/0x500
+> [   10.941381]  risp_core_remove+0x93/0xc0 [rcar_isp]
+> [   10.941388]  risp_remove+0x32/0x70 [rcar_isp]
+> [   10.941418]  which belongs to the cache kmalloc-2k of size 2048
+> [   10.941421]  freed 2048-byte region [ffff88800c52a000, ffff88800c52a800)
+> 
+>  drivers/media/platform/renesas/rcar-isp/core.c |   54 ++++++++++++++++--------
+>  1 file changed, 35 insertions(+), 19 deletions(-)
+> 
+> diff --git a/drivers/media/platform/renesas/rcar-isp/core.c b/drivers/media/platform/renesas/rcar-isp/core.c
+> index 586a5adbe..acf3683c7 100644
+> --- a/drivers/media/platform/renesas/rcar-isp/core.c
+> +++ b/drivers/media/platform/renesas/rcar-isp/core.c
+> @@ -781,12 +781,23 @@ int risp_core_registered(struct rcar_isp_core *core, struct v4l2_subdev *sd)
+>  	return 0;
+>  }
+>  
+> +static void risp_core_put_vspx(void *data)
+> +{
+> +	put_device(data);
+> +}
+> +
+> +static void risp_core_destroy_rpp(void *data)
+> +{
+> +	rppx1_destroy(data);
+> +}
+> +
+>  static int risp_core_probe_resources(struct rcar_isp_core *core,
+>  				     struct platform_device *pdev)
+>  {
+>  	struct platform_device *vspx;
+>  	struct device_node *of_vspx;
+>  	struct resource *res;
+> +	int irq;
+>  	int ret;
+>  
+>  	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "core");
+> @@ -798,15 +809,10 @@ static int risp_core_probe_resources(struct rcar_isp_core *core,
+>  	if (IS_ERR(core->base))
+>  		return PTR_ERR(core->base);
+>  
+> -	ret = platform_get_irq_byname(pdev, "core");
+> -	if (ret < 0)
+> +	irq = platform_get_irq_byname(pdev, "core");
+> +	if (irq < 0)
+>  		return -ENODEV;
+>  
+> -	ret = devm_request_irq(&pdev->dev, ret, risp_core_irq, IRQF_SHARED,
+> -			       KBUILD_MODNAME, core);
+> -	if (ret)
+> -		return ret;
+> -
+>  	core->clk = devm_clk_get(&pdev->dev, "core");
+>  	if (IS_ERR(core->clk))
+>  		return -ENODEV;
+> @@ -853,6 +859,23 @@ static int risp_core_probe_resources(struct rcar_isp_core *core,
+>  		goto err_put_vspx;
+>  	}
+>  
+> +	ret = devm_add_action_or_reset(&pdev->dev, risp_core_put_vspx,
+> +				       &vspx->dev);
+> +	if (ret) {
+> +		rppx1_destroy(core->rpp);
+> +		return ret;
+> +	}
+> +
+> +	ret = devm_add_action_or_reset(&pdev->dev, risp_core_destroy_rpp,
+> +				       core->rpp);
+> +	if (ret)
+> +		return ret;
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+This is way to complex for the fix, please don't use 
+devm_add_action_or_reset().
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Nacked-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+> +
+> +	ret = devm_request_irq(&pdev->dev, irq, risp_core_irq, IRQF_SHARED,
+> +			       KBUILD_MODNAME, core);
+> +	if (ret)
+> +		return ret;
+> +
+>  	return 0;
+>  
+>  err_put_vspx:
+> @@ -877,24 +900,19 @@ int risp_core_probe(struct rcar_isp_core *core, struct platform_device *pdev,
+>  
+>  	ret = v4l2_device_register(core->dev, &core->v4l2_dev);
+>  	if (ret)
+> -		goto err_destroy_rpp;
+> +		return ret;
+>  
+>  	ret = risp_core_create_subdev(core);
+> -	if (ret)
+> -		goto err_unregister_v4l2;
+> +	if (ret) {
+> +		v4l2_device_unregister(&core->v4l2_dev);
+> +		return ret;
+> +	}
+>  
+>  	mutex_init(&core->io_lock);
+>  	spin_lock_init(&core->lock);
+>  	INIT_LIST_HEAD(&core->risp_jobs);
+>  
+>  	return 0;
+> -
+> -err_unregister_v4l2:
+> -	v4l2_device_unregister(&core->v4l2_dev);
+> -err_destroy_rpp:
+> -	rppx1_destroy(core->rpp);
+> -	put_device(core->vspx.dev);
+> -	return ret;
+>  }
+>  
+>  void risp_core_remove(struct rcar_isp_core *core)
+> @@ -911,6 +929,4 @@ void risp_core_remove(struct rcar_isp_core *core)
+>  	v4l2_device_unregister(&core->v4l2_dev);
+>  
+>  	mutex_destroy(&core->io_lock);
+> -	rppx1_destroy(core->rpp);
+> -	put_device(core->vspx.dev);
+>  }
+> -- 
+> 2.34.1
+> 
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Kind Regards,
+Niklas Söderlund
