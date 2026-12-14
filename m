@@ -1,58 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.191
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797204117;
-	b=p0DSq+tAE1Bm5OjrjoA9AqudV42nVjoax5VhzUsbyFWsOIi6h+OymsDS6jxrj4pwRGyk
-	 3tAgSidcSz0nmtfYw70fm4HmHwLr5Xr3WBUsP6YUOV70OqAreKFpJwNPwDRyX5yXZq2CX
-	 KaWGTt4DJXFi0Du7V2xWRgw2zvARCWGNJhXRC71ODUCMuD2X9WpewVxFygJrVvmy41feg
-	 MdM7MWJs7LtQAihpaK3Han0QfLu/bRzfoCcAS98CwK9qNVn+gYD62W91c9elDYxGNqaR2
-	 XjkxH/1P7MLEZ4fuZkxcgv60GnCBAZEpwWdN4CO3x0SwAHQmAdE/pUXNZvY60dhosSQ==
+	t=1797228154;
+	b=Fal6hq+AQkuAubBLeUDDbNcnuM3fj2A970XTh1rzumMPqejLjcmBW4/8rDtdYX/3a1Nt
+	 Zn+L4ocLmTLtcod8NT+i89mh1+TFdIi//enUzvH+gUOp2EZl5HpC8ISZXzkT4opV7SNeQ
+	 xGmMGFykYY+Chp8jwqdBQwQf5GRk9ZUkD/2UC2CqjWbD+vHgvhwRGpj0ve3nWIx48NPSt
+	 GR3eSahOnh4GdVZvRdjNnPCDhD5Ztpt/FI5/MzQ8QBuJQY2/tw2DDFvzaCbZEKP3vz6jH
+	 uK6Iskh2iyoOmnYbI6KWhoVml+A6bkTUnrDjZToMDBKko88E8QQqHj5pSlR5c8XinAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797204117;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=FjG2U6AWwzoVLojCKPxrZ3tG4Uqq97Jh7gen1AeA4SY=;
-	b=PAZlK8HKFmVeLGK+OSuh7c9L1bBUr2s0f+pHiqKWRfoo5/t1xanaymZ39VmYEXJNMrdf
-	 5dZo9HG6Jo2esOnJLVq4sGP5uOXgB6NAyYcc1V7vEAHBQsQXqi01PRkSleHBxWQ5MIdgI
-	 wwuVhKPv8O3h55HxrLrAipOG+tdghTe5HcgJlwwzW7fZtemndO4NXjBXgffF1zzUVLEhD
-	 9FqM/OQPVyrB/cpN/pEHMv5FxxhdGGaKkP9N3B1UF2ABgxGYJRAb5WLl1Wtsx1MUGrR22
-	 mHcJrfn68HuXPdt3B7xRXUATjkIL9Bm8YbDRALJ6zyboHokXDKSk/ji1GXujP7Nm1lQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797228154;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-OQ-MSGID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FrvIkdrfrxjeFcHdnk/PQ8BWSvYWLc6jBxmOQiwrImk=;
+	b=PpxxzAmZovh1wA2TGrVdBUZQLqLfaqCYUFoC2QjuPZWWN9gveGNXMCIxzKU3/sm/83Go
+	 mT8pLBvoT2Rt62WdU7VxwTmiJXF4Xz5RP/nfxlsOVEmYCXuIaGYm41cPZrhMTyDXQZpBU
+	 O0Aq+NLoYrV04GPAIHEfT9O6ccoQEBRQTnsOLzvn3hqZQudy4kuv4Xr4/9o1wUqGlJ7lb
+	 Dy9SDdBQU959MXuIX+VwCsco1U+ZKNHOxtF+gAC/t47sh+zeVYkg0IGvVGDZ+T/uSAdvb
+	 qZSNc6WH2aB0XVnw0DPmY0WUHLuXqAH/rhoKadBF66tSYhfxmWf9GmcWQCL4GMvGh7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Hgj691LM;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=WIj6QObs;
+	arc=none smtp.remote-ip=203.205.221.191
+Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com [203.205.221.191])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E278606A31D;
-	Sun, 13 Dec 2026 23:21:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E278606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC0D4606A31D;
+	Mon, 14 Dec 2026 06:02:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC0D4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Hgj691LM
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jnfTX6195zKnDD;
-	Mon, 14 Dec 2026 00:21:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797204112;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FjG2U6AWwzoVLojCKPxrZ3tG4Uqq97Jh7gen1AeA4SY=;
-	b=Hgj691LM8XVdD6lZe8IenyHu6BxDjZMxbiUagve6aQIz24cx0zGDEvMs25JPyuBJbiDUkA
-	lcPttj/iry0Z7bZ67zsp48xksjc90HE2UtkV2zaXvOe6ePWoqvFnxE9HU0YcT7FcukkZOK
-	uEH6pIq18K6xH4LXRE0fXq+7OoaEQ48DCNd/j5+m4X/QgB+tSX2oidUIQXb4K/qb7YXv3d
-	XVcHzcqqO19CynE6hE/b2u3KGeVArQZo7ugV2uTteLq6v8Ii/83lBwMtqzoiaDt74vO3l5
-	zHWM/F4drMWZKdS+SSfrYnlFJnIzMtDT03cCe6TAT2fayIJtuwh9rb5u1u3SrQ==
-Message-ID: <05e028fa-bdf9-4dcd-826f-65dde16420c4@mailbox.org>
-Date: Sun, 13 Dec 2026 15:22:16 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=WIj6QObs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797228148;
+	bh=FrvIkdrfrxjeFcHdnk/PQ8BWSvYWLc6jBxmOQiwrImk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=WIj6QObsaQSthBHxlUIeUBd9dqbqvGknhTJDNCEveE1PQzG5337zOzeMpQ+xU0xSB
+	 W/cV353xc+jznywwNU5fBElVIMM992zoNsHigRuk/AD56IkvfpLdQbHxs5iWoWEqy+
+	 wjPBvSpAvuwMXepZJaT0w7CwAFWG4ROWCPD1TKfg=
+Received: from [198.18.0.1] ([58.206.201.31])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 998FC28; Mon, 14 Dec 2026 14:02:25 +0800
+X-QQ-mid: xmsmtpt1797228145t59m2swk4
+Message-ID: <tencent_0B2EF6E70DD20E0C42475DB414DB81673F05@qq.com>
+X-QQ-XMAILINFO: MJf32pulH481IQcSlMVUr1e/9BbpGaj74v1WJnTUS9F3cFqq3hgmizmA0GiD6u
+	 dIOI1guAiJN4KbfPkPEC5FkKBhuVmkRSVSbYwrNJVFRU8o7hJpoLH+WHix3lBzKuil4WkdtiB3Nx
+	 0rM6WdV4zblFYjWpQMoZHzaUKekNfkUr0gCYPwjXTLYcldFEVc6JOgtaGbdwwUAqkgdhcgVVphkF
+	 Tw17D0rwiUkk38lguX0vqb+rahxdOGCHiwlVD2OMWGr4Jz2JCNDcBpXF/MU1KF+c8RwnqhpipEVF
+	 hP5fbobq263sPUr+n3UvL7Em9Kl+Po/ys4ZAOWa0uWMhrTopSrVWlNt7Ey1sEtdEnrQIZ+L2STxN
+	 nkerXvsnWsq3b7bFs8OKUtuk6YuFHwaX4ibkKbZsgDL1nliPTrmB6ZPD+RF9w/hzHljJhaRvrp2C
+	 ikQpdfFik22OiCDCV1rlIy/cC2mnwd+CMINjgvojkWhNvWq9A31kunGv2OF1192Oc6naDU0M4TaB
+	 g42Fso20SA6ZBkyMMkisusilY4DY5GwXsLaMwgrgwCoksu1re+sTTC34ok5olSNeXnhN6PmIB09O
+	 +LRbiEt6c/f07jUng1NFodMx5wCM1MV0PRt9nau7Llt5QC8tmHcTxBg4aKuGbRX4+pIn/AbSE3up
+	 i2C9QJPSOtgGA7W/zKDwl5fAdnHiJY//O4avSf7R0ApTlJosfGYkrXtzysO2W6YGZa3oOG07c1k3
+	 dQaxWls3XYoTFA3iNIx0bZwjN1fuTTZmCHKBi8PT459n86FQXPD+ytV0QgrPuG8tgyT0CsNyUcwH
+	 bwJknCDjthOGCLA401KlgsiKA+FvNuvEQW/aH2MJ/TII5bMaM0qIV9fn6Sn1e51HTI7FSxue0vOE
+	 UIvdaozuESwyadI/3/TVjSi2j+ED+gtM3fM9zezgwuK+uml5wF2gpu136ipHd53LGZ3vV5uWh3R+
+	 iuVR+EdDG/tVOSrUtOHoWW8Qss6ZRM/0VU8XPSJgMGJ4OpdSO7mXmGWmjUmWIOydQBN/amzOucZD
+	 fWuqRYWaAFOLcRw2M2hWxQp9QltGgxWG51JgpItcf0a36o5NlfmySTSwkxocY=
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-OQ-MSGID: <24cf2833-4374-4e2b-a8c6-6d59f729a06b@foxmail.com>
+Date: Mon, 14 Dec 2026 14:02:24 +0800
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -63,86 +73,64 @@ List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 1/2] dt-bindings: usb: dwc3: Document Renesas R-Car
- Gen5 DWC3 xHCI USB controller
-To: Geert Uytterhoeven <geert+renesas@glider.be>,
- Marek Vasut <marek.vasut+renesas@mailbox.org>
-Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Thinh Nguyen <Thinh.Nguyen@synopsys.com>, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-usb@vger.kernel.org
-References: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
- <6bea35a4-280d-4bd9-942c-ef87fb578590@app.fastmail.com>
-Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <6bea35a4-280d-4bd9-942c-ef87fb578590@app.fastmail.com>
+Subject: Re: [PATCH] i2c: rcar: unregister IRQ before releasing DMA channels
+To: Biju Das <biju.das.jz@bp.renesas.com>,
+ wsa+renesas <wsa+renesas@sang-engineering.com>,
+ Andi Shyti <andi.shyti@kernel.org>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ "magnus.damm" <magnus.damm@gmail.com>
+Cc: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+ "linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
+ =?UTF-8?Q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
+ Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+References: <tencent_B387E830B62A8F6BDCDECF2E243358B7CE06@qq.com>
+ <TYYPR01MB660364578C1D80B1CC34870286512@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+From: Cheng Lingfei <chenglingfei@foxmail.com>
+In-Reply-To: <TYYPR01MB660364578C1D80B1CC34870286512@TYYPR01MB6603.jpnprd01.prod.outlook.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-MBO-RS-META: 99i3mo9ey1jmffbo7of93jf5dg4o55im
-X-MBO-RS-ID: 596dbae6ac7a8dbaac8
 
-On 12/13/26 12:14 PM, Geert Uytterhoeven wrote:
+Hi Biju,
 
-Hello Geert,
-
->> +  clocks:
->> +    maxItems: 1
+On 12/13/2026 4:23 PM, Biju Das wrote:
+> Hi Lingfei Cheng,
 > 
-> According to the documentation, there are four clock inputs: two bus
-> clocks (which are always-on, so can be ignored?), the programmable
-> USB suspend clock, and the external reference clock input.
+>> -----Original Message-----
+>> From: Lingfei Cheng <chenglingfei@foxmail.com>
+>> Sent: 13 December 2026 03:17
 > 
-> Missing clock-names: "usbssp" and "usbrefclk"?
-
-Documentation/devicetree/bindings/usb/snps,dwc3.yaml suggests 
-[bus_early, ref, suspend] , but SCMI does not provide any of those 
-clocks, it provides the abstract SCMI clock 336..339, one for each 
-controller instance.
-
-With the remap driver now in place, I think I can send a follow up 
-update to this binding document which models four clocks ?
-
->> +  power-domains:
->> +    maxItems: 1
 > 
-> There are actually 4 power domains (one for each interface?).
+>> Subject: [PATCH] i2c: rcar: unregister IRQ before releasing DMA channels
+>>
+>> [You don't often get email from chenglingfei@foxmail.com. Learn why this is important at
+>> https://aka.ms/LearnAboutSenderIdentification ]
+>>
+>> rcar_i2c_remove() unregisters the adapter and releases the DMA channels while the managed IRQ is
+>> still registered. If an interrupt handler has already fetched a channel pointer in
+>> rcar_i2c_dma(), it may use that pointer after the DMA provider has freed the channel's resources.
 > 
-> Missing power-domain-names.
-
-Does this make sense even for bindings which model one power domain ?
-
->> +  resets:
->> +    maxItems: 1
+> Maybe stop DMA in rcar_i2c_remove() so that there won't be any further interrupt triggering at all??
 > 
-> There are actually 4 resets (one for each interface?).
-> 
-> Missing reset-names.
 
-Does this make sense even for bindings which model one reset ?
+Thanks for the suggestion.
 
->> +examples:
->> +  - |
->> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
->> +
->> +    usb@c8800000 {
->> +        compatible = "renesas,r8a78000-dwc3", "renesas,rcar-gen5-dwc3";
->> +        reg = <0xc8800000 0x100000>, <0xc9c54000 0x2000>;
->> +        reg-names = "dwc3", "glue";
->> +        clocks = <&scmi_clk 336>;
->> +        interrupts = <GIC_SPI 795 IRQ_TYPE_LEVEL_HIGH>;
->> +        phys = <&usb30_phy>, <&mp_phy 2>;
->> +        phy-names = "usb2-phy", "usb3-phy";
->> +        power-domains = <&scmi_devpd 16>;
->> +        resets = <&scmi_reset 336>;
-> 
-> The SCMI clocks, power-domains, and resets do not match the hardware.
-> FTR, current SCMI implementations do not provide the USBSSPCLK_HSCN_USB
-> clock :-(
+Stopping DMA would not stop the interrupts in question. The handler 
+reaches rcar_i2c_dma() from an I2C transfer interrupt, not from a DMA 
+completion interrupt. rcar_i2c_cleanup_dma() only stops the DMA side: it 
+terminates the channel and clears ICDMAER, while the transfer interrupt 
+enable in ICMIER stays set until ID_DONE. The driver expects interrupts 
+to continue after ICDMAER is cleared: the DMA completion path calls
+rcar_i2c_cleanup_dma(priv, false) and then finishes the transfer with PIO.
 
-Maybe the USBSSPCLK_HSCN_USB can be handled in the remap driver ?
+The handler has already copied priv->dma_tx/rx into a local variable 
+when it calls into the DMA provider, and dmaengine_terminate_sync() 
+waits for the DMA engine, not for the I2C interrupt handler, so it 
+cannot stop that call. devm_free_irq() ends in __free_irq(), which 
+removes the action, shuts the line down and then runs 
+__synchronize_irq(); that is what makes it safe to release
+the channels afterwards.
 
 -- 
 Best regards,
-Marek Vasut
+Lingfei Cheng
+
