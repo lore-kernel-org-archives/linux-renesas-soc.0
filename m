@@ -1,58 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280704;
-	b=VBjcogAmFxXq76wQQDIWeVTP9wDbHMqraJ6GxCUs/e25jsDPWbx+iaQbWAzRRCl9Qvdh
-	 eNKaD1CaMxRhhpDZCq4wCHfWb+shjr/fZ3t2xkVMxXtQT9ZeVstGMbVfbkQgLiyxbbRwQ
-	 XLplGx6HqRi0vmkl3qjTk80BpMdfQ1N6A3YXxEKIR1Bk1SEYabOKKWg2fXCrlFjKNjS6S
-	 V8RqtjiDuRltS41bTeHeHkhb4QkfITD+ZMP0VJM4Kg6VYAI7WsCjQoX2ppB2vlH4ZRA6P
-	 76LOMBanenJDnzBxpUhEuZfbH1K1JLVMRC3tD8uRnza85TsQEJAzBqOWSRobhfH1Jfw==
+	t=1797284970;
+	b=r3UgLJxj7ISLJhPMDkpYQCNM89mJ3cYP4s7PYgjk+eiLydlO9ONY1hlQ0xffGWgFlTHA
+	 nD3sHl7/w9SRji6+oc95s2McYgR9TKxV/rLXr9y0H/TMVNQVH6owmJEiyUcRq/Vzi3y1b
+	 EWYj9vh12vCzk21ae4qm0AEDxBLA4pjrd1QfXju3CbviT9gil0Net5cTdMkWawI3VdsFA
+	 QFR00V+N8mnjqHowkoRORzb4lQRf8V6lJs2SkvstwDO/nmfu3ALMI3rDRnCwh8Y2c+EIy
+	 cm5MprpC/CkawsobaX8kIFrI8T23LGn8gYYWJKlFpnTFElJGdJHPNw7wtSfEr828NYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280704;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=3+PiWEvb0347EJtW3Zxh1KkIoUnF07693J+1kNQU64c=;
-	b=ZHXLtDA0X5lWxRD2HMLv1RHLK1zM1yZlUEeoUFsP3HTS+7pYH//a8hPdaoAQVEYTmcQg
-	 UIMMnceUPg9V4M44rXNTJ82I32PgfUJlz2lc7HsBsV2vbT0u6AoP4Gc9hF1lkeGf1gdVR
-	 fdmUWm2XL/+N0stNZ4j0t43RNo3JO4pJS3YxxiLQ077Xj5mm+YTJY/xgSiL5XzDYOewMN
-	 blDWghutGYZ1Yk9Drk2l3qRyiR3Ir1XriuclDBI/Kwf15nc2hWk4+pH1ShMIUgGRW236u
-	 vh6P2RMFK5q68Be1jQxqEW8ybNTH3DlGwuTFleuvjN4J3Fu8MAFgJkZgfpbbbrbcPAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284970;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=5skhEbeO88C4UtzIfzSXd3FaAjBi3OpMIZlJH59e2Yc=;
+	b=Vd4KoAp/RIHjN8nr38efmbgUe7h6rZuaanF6tKrMWcrZjAdAps3GKMXJmFjqJQ3MZK4h
+	 I2zAB4i2DizxEcUFyUEVr1CjsGraP1CVLdzf86/WCdJi3R+z/GrHa4WJdOcZOXzHXWGi7
+	 cvlvx8WXGUkOS8Np9BD2efqxY9AegGjYwAQmI7+P5CzM/v/vdgbOhp3FqAJCxwSuh1K0B
+	 wHJ/4re6o2w1y70xtpR1g/LGoYFG400VqhEeG0iY4GPsfgsRynC4WeUDuOYlfYqtf9OP7
+	 aol73aqeGTyqT/gy15Ah4LfUYDliuQbfxx/7MXeDrCvLq1EagNF8DX2bpEeMM/KcFRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=sFJKTueq;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z9OfKwv8;
+	arc=none smtp.remote-ip=74.125.82.72
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E648E606A31F;
-	Mon, 14 Dec 2026 20:38:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E648E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2EE8606A334
+	for <linux-renesas-soc@vger.kernel.org>; Mon, 14 Dec 2026 21:49:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2EE8606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=sFJKTueq
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jpBpG0WtDz8vgS;
-	Mon, 14 Dec 2026 21:38:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797280694;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3+PiWEvb0347EJtW3Zxh1KkIoUnF07693J+1kNQU64c=;
-	b=sFJKTueqGpQCnlI5+sNNLSQqnPG2vokhS7agX0rYgPgQFFrb8w6Wq6XQnwmEwuId0Cprvh
-	gJ5VU3OZO5z7bVnih4DIY319wisPfvBI8yCJjluKgo+ItP3IwwrwoVTJd+PnyLJ0hd6j2T
-	qXkq5dEYq+N1JIfVBUoCxe09Ov1I4MWKLo8vSB/GcbIGU6keEI/mbWF/e4mmlU/co2G8ny
-	LDFwwSyg3Qz0IjW1tMVvxLqbkxxDFxgpXsk6AzD9eYZ2/lVQlaKesTFsNarkbl7p14/8jD
-	gF9SCxhRsiIswECRdmyS6qDAYJsIagDVnkNOYxDVUFdmbPfn9nZO+WIRgkhUJA==
-Message-ID: <9ef72f0b-32dc-4aa8-b60b-055b67c87417@mailbox.org>
-Date: Mon, 14 Dec 2026 21:38:12 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z9OfKwv8
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b608b74904so103477c88.0
+        for <linux-renesas-soc@vger.kernel.org>; Mon, 14 Dec 2026 13:49:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797284969; x=1797889769; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5skhEbeO88C4UtzIfzSXd3FaAjBi3OpMIZlJH59e2Yc=;
+        b=Z9OfKwv8Vh4cA0vnO+0YASY6VHU+P7Z6SalscpDdKQdPsD/lFsFaeK6zZHp8IkwqnW
+         lLPFAdRqRWFcQZHxvkKeLYeV1xPe6MSebk07X8QCuKJsjUGfUzh1T0+WBFOGyXPZlGcG
+         z9rTFW08oz/1AtWT/8b9rstzkS5qZZWkEHEY7KnGsD8UvXa9mCNmxx1huQGhZjz4a/BU
+         AV3UwsIflYm0OJClRcAlF7yZQbFVGWlk23CHhXhjwSu9YAjZVcF05KEN+9RdoqbyaB9t
+         lzQqHn6Ae6sYOg66tJ2kh9w/MgpU1OcdDajhaEx56FzhumyA7uB/uZh0fxWDWKXxra1Q
+         XPTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797284969; x=1797889769;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5skhEbeO88C4UtzIfzSXd3FaAjBi3OpMIZlJH59e2Yc=;
+        b=HzDk4do/c4Aee3GDrNRdY0puhN6awX6QjZhp/LyCKOVdFT4ppdR8fZZibowLQy/QGt
+         Ch9/fzhZyhAn9oJtL9YtNIlLYDVJ32N3aGeVUNZ8RBaAD73IktCnSm5ygWLqxh5C8u8X
+         ALXHLnXLZPuoNGVagWOW/v+2TlvLFhxGmZyEXLcK9Nu1OUvimMJQkH4vkwq8OXELt7tG
+         JmWZh+qgbKUgo2ZtuTRe5kHbct4R24NqIXIO0R2mK9r5PFZ6Ss5Gmpqe0OVvKsHoo0+g
+         A764RmPWV2YsgW+DVftwtWP9rGvzC5k8gigKSmHQYGzbcgm3gyKO9hAWgMKG2SXsW4b9
+         Mr5g==
+X-Forwarded-Encrypted: i=1; AL+hErG6GGHzGSIwqhDESFm7w679KFJwTayIXlwOdlPi1oGYTVSU8fQk482fcDx2dXGzM1DR/HpBndb/sTlo5p8+ufdXYQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8o4hxGXR+J1WxTmrqdZzGB2Oz1HffaKULPf3A4R6TEbBD7Bsv9
+	fbmvSzFQh8aYbS9gWtNf/TwCc0rT0vSwBz8CieOSnYcjR9phpzW20940qVetcc5o1qXWtybjt0Y
+	yjtcWS+dx/LuRLnpvplFGUHcqcoV60g==
+X-Received: from dleb18-n1.prod.google.com ([2002:a05:701b:4252:10b0:1b2:4da6:71c1])
+ (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:701b:4188:10b0:1b5:9c35:13e with SMTP id a92af1059eb24-1b6252db6b8mr5349720c88.33.1797284968528;
+ Mon, 14 Dec 2026 13:49:28 -0800 (PST)
+Date: Mon, 14 Dec 2026 21:49:26 +0000
+In-Reply-To: <72c5cb3c00c0970eb6c82f22dbaab540659bc1e8.camel@gmail.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -61,60 +78,54 @@ List-Subscribe: <mailto:linux-renesas-soc+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] PCI: rcar-gen4: Use maximum link width from driver data
-To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: linux-pci@vger.kernel.org, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?=
- <kwilczynski@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Koichiro Den <den@valinux.co.jp>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Magnus Damm <magnus.damm@gmail.com>, Manivannan Sadhasivam
- <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
- linux-renesas-soc@vger.kernel.org
-References: <20261129154412.278616-1-marek.vasut+renesas@mailbox.org>
- <179683691437.82809.11802319027253565008.b4-reply@b4>
-Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <179683691437.82809.11802319027253565008.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-MBO-RS-ID: 165f3754ac0529e3a8a
-X-MBO-RS-META: gn9qp73tczrhtxydtpucpadz6k1sb6hw
+Mime-Version: 1.0
+References: <20261208002704.2542659-1-samagazaryan@google.com> <72c5cb3c00c0970eb6c82f22dbaab540659bc1e8.camel@gmail.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214214926.2222005-1-samagazaryan@google.com>
+Subject: Re: [PATCH v6 0/4] i3c: add i3cdev module to expose i3c dev in /dev
+From: Sam Agazaryan <samagazaryan@google.com>
+To: Vitor Soares <ivitro@gmail.com>
+Cc: Sam Agazaryan <samagazaryan@google.com>, 
+	Alexandre Belloni <alexandre.belloni@bootlin.com>, linux-i3c@lists.infradead.org, 
+	Frank Li <Frank.Li@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Andy Shevchenko <andriy.shevchenko@intel.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Meagan Lloyd <meaganlloyd@linux.microsoft.com>, Jonathan Cameron <jic23@kernel.org>, 
+	Asutosh Pathak <asutosh.pathak@linux.intel.com>, Vitor Soares <vitor.soares@toradex.com>, 
+	Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>, 
+	Bart Van Assche <bvanassche@acm.org>, Miquel Raynal <miquel.raynal@bootlin.com>, 
+	Jorge Marques <jorge.marques@analog.com>, 
+	"=?UTF-8?q?Przemys=C5=82aw=20Gaj?=" <pgaj@cadence.com>, Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
+	Jeremy Kerr <jk@codeconstruct.com.au>, Matt Johnston <matt@codeconstruct.com.au>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org, 
+	linux-doc@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-renesas-soc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/9/26 6:21 PM, Manivannan Sadhasivam wrote:
-> On 2026-11-29 16:43 +0100, Marek Vasut wrote:
->> Stop hard-coding comparison with a magic number, instead use maximum
->> link width from newly introduced .max_link_width driver data field.
->> Note that it is not possible to invoke dw_pcie_link_get_max_link_width()
->> to read out the maximum link width out of the controller registers,
->> because the controller is not yet initialized enough for that to pass
->> in rcar_gen4_pcie_common_init(), therefore the driver data approach.
->> No functional change.
->>
->> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
->> ---
->> Cc: "Krzysztof Wilczyński" <kwilczynski@kernel.org>
->> Cc: Bjorn Helgaas <bhelgaas@google.com>
->> Cc: Geert Uytterhoeven <geert+renesas@glider.be>
->> Cc: Koichiro Den <den@valinux.co.jp>
->> Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
->> Cc: Magnus Damm <magnus.damm@gmail.com>
->> Cc: Manivannan Sadhasivam <mani@kernel.org>
->> Cc: Rob Herring <robh@kernel.org>
->> Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
->> Cc: linux-pci@vger.kernel.org
->> Cc: linux-renesas-soc@vger.kernel.org
->> ---
->> DEPENDS: https://lore.kernel.org/linux-pci/20261129154135.277882-1-marek.vasut+renesas@mailbox.org/
->>           patch ordering dependency, not functional dependency
-> 
-> Since the dependent patch is not going to get merged, can you send this patch
-> without that dependency?
+On Sun, 2026-12-13 at 23:04 +0000, Vitor Soares wrote:
+> Hi Sam,
+>
+> Thanks for picking this up and carrying it this far.
 
-V2 is now submitted, thanks !
+Thanks for writing it in the first place.
 
--- 
-Best regards,
-Marek Vasut
+> Sure, for patch 4:
+>
+> Signed-off-by: Vitor Soares <vitor.soares at toradex.com>
+
+Thanks. v7 will add it to the i3ctransfer patch, together with a
+Co-developed-by, since the tool is based on your i3c-tools version.
+
+> On patch 2: v6 is a rework of what I posted in 2020 (new binding model,
+> new UAPI, most of the code), and I have not reviewed this version. I
+> think it should go out under your authorship (From:). Keeping my
+> Co-developed-by and Signed-off-by is fine with me.
+
+Will do. In v7 the i3cdev patch goes out under my authorship, keeping
+your Co-developed-by and Signed-off-by as well as Oleksandr's.
+
+Thanks,
+Sam
