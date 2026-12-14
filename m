@@ -1,68 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.191
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797228154;
-	b=Fal6hq+AQkuAubBLeUDDbNcnuM3fj2A970XTh1rzumMPqejLjcmBW4/8rDtdYX/3a1Nt
-	 Zn+L4ocLmTLtcod8NT+i89mh1+TFdIi//enUzvH+gUOp2EZl5HpC8ISZXzkT4opV7SNeQ
-	 xGmMGFykYY+Chp8jwqdBQwQf5GRk9ZUkD/2UC2CqjWbD+vHgvhwRGpj0ve3nWIx48NPSt
-	 GR3eSahOnh4GdVZvRdjNnPCDhD5Ztpt/FI5/MzQ8QBuJQY2/tw2DDFvzaCbZEKP3vz6jH
-	 uK6Iskh2iyoOmnYbI6KWhoVml+A6bkTUnrDjZToMDBKko88E8QQqHj5pSlR5c8XinAg==
+	t=1797233644;
+	b=JG5eU2CIwiFisHHga4cu7kVbjYamUetOBXrElWgyBS9Ig2niyrAT+kfMgZ3bfo0QFA9K
+	 /GSQP74Tj6CpIaspeqpyoRij+t0gngXHP2jAdNfWx4MavCxF2g0E0maeEiAZFo0HvGggn
+	 iK7JfYb2WlF/zbewilBMkSz3i1BgnmNhCy3i1ro50ZybPlWhsWePliAPSvoKOdVTA/8DQ
+	 eqsRhARAMIGrwjTGDMwbPD7LMLIQWqx7YN+IX4jf2fIT85GNmZOYjt0yMl2QDIvzF9EjR
+	 +A+p09fWqxdkdM+xPuPtam/n1PMYyTXqA647eVx1d+T7hsRg9CUgji6ReCz3J6rsSZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797228154;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-OQ-MSGID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FrvIkdrfrxjeFcHdnk/PQ8BWSvYWLc6jBxmOQiwrImk=;
-	b=PpxxzAmZovh1wA2TGrVdBUZQLqLfaqCYUFoC2QjuPZWWN9gveGNXMCIxzKU3/sm/83Go
-	 mT8pLBvoT2Rt62WdU7VxwTmiJXF4Xz5RP/nfxlsOVEmYCXuIaGYm41cPZrhMTyDXQZpBU
-	 O0Aq+NLoYrV04GPAIHEfT9O6ccoQEBRQTnsOLzvn3hqZQudy4kuv4Xr4/9o1wUqGlJ7lb
-	 Dy9SDdBQU959MXuIX+VwCsco1U+ZKNHOxtF+gAC/t47sh+zeVYkg0IGvVGDZ+T/uSAdvb
-	 qZSNc6WH2aB0XVnw0DPmY0WUHLuXqAH/rhoKadBF66tSYhfxmWf9GmcWQCL4GMvGh7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233644;
+	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=V2ZAY2UEhVMwqtWpA+iuTWDbKKxQUteaBB7aD789AxY=;
+	b=e7sUHf4B4wz6WezzXVwwWZ4oTkI7h+/3Vy4j8X5GSwr5lTA+Mv/axxiPC4AttBEvSVGM
+	 +1yJynMyBc5lY5rp/gQm+4O0WIllaqG9CJcy3P3b5niaz5ITqlpb26dqpDaIzDLeaJvwh
+	 wEPHiPj7xE0w2XX0DdWYEGj29HL6JJUPFLN7y0Scq+yfueuEORUizEi/JDxDFVjT540ZB
+	 qmESTt5Cv9FUceW73PqsGhIAMn+WHCJBTiLzAGd3lSi/x9pI96KNfCMl+lV/TM6HNo4hB
+	 X1fQKBRKVM8+VCkk5kGDo+1y6pwfE0qcCjs0Un0/pEYVKgbzHxSTpiZrhvZkOe5XyZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=WIj6QObs;
-	arc=none smtp.remote-ip=203.205.221.191
-Received: from out203-205-221-191.mail.qq.com (out203-205-221-191.mail.qq.com [203.205.221.191])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HQEHpHl6;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC0D4606A31D;
-	Mon, 14 Dec 2026 06:02:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC0D4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8B7606A32C;
+	Mon, 14 Dec 2026 07:34:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E8B7606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=WIj6QObs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797228148;
-	bh=FrvIkdrfrxjeFcHdnk/PQ8BWSvYWLc6jBxmOQiwrImk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=WIj6QObsaQSthBHxlUIeUBd9dqbqvGknhTJDNCEveE1PQzG5337zOzeMpQ+xU0xSB
-	 W/cV353xc+jznywwNU5fBElVIMM992zoNsHigRuk/AD56IkvfpLdQbHxs5iWoWEqy+
-	 wjPBvSpAvuwMXepZJaT0w7CwAFWG4ROWCPD1TKfg=
-Received: from [198.18.0.1] ([58.206.201.31])
-	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
-	id 998FC28; Mon, 14 Dec 2026 14:02:25 +0800
-X-QQ-mid: xmsmtpt1797228145t59m2swk4
-Message-ID: <tencent_0B2EF6E70DD20E0C42475DB414DB81673F05@qq.com>
-X-QQ-XMAILINFO: MJf32pulH481IQcSlMVUr1e/9BbpGaj74v1WJnTUS9F3cFqq3hgmizmA0GiD6u
-	 dIOI1guAiJN4KbfPkPEC5FkKBhuVmkRSVSbYwrNJVFRU8o7hJpoLH+WHix3lBzKuil4WkdtiB3Nx
-	 0rM6WdV4zblFYjWpQMoZHzaUKekNfkUr0gCYPwjXTLYcldFEVc6JOgtaGbdwwUAqkgdhcgVVphkF
-	 Tw17D0rwiUkk38lguX0vqb+rahxdOGCHiwlVD2OMWGr4Jz2JCNDcBpXF/MU1KF+c8RwnqhpipEVF
-	 hP5fbobq263sPUr+n3UvL7Em9Kl+Po/ys4ZAOWa0uWMhrTopSrVWlNt7Ey1sEtdEnrQIZ+L2STxN
-	 nkerXvsnWsq3b7bFs8OKUtuk6YuFHwaX4ibkKbZsgDL1nliPTrmB6ZPD+RF9w/hzHljJhaRvrp2C
-	 ikQpdfFik22OiCDCV1rlIy/cC2mnwd+CMINjgvojkWhNvWq9A31kunGv2OF1192Oc6naDU0M4TaB
-	 g42Fso20SA6ZBkyMMkisusilY4DY5GwXsLaMwgrgwCoksu1re+sTTC34ok5olSNeXnhN6PmIB09O
-	 +LRbiEt6c/f07jUng1NFodMx5wCM1MV0PRt9nau7Llt5QC8tmHcTxBg4aKuGbRX4+pIn/AbSE3up
-	 i2C9QJPSOtgGA7W/zKDwl5fAdnHiJY//O4avSf7R0ApTlJosfGYkrXtzysO2W6YGZa3oOG07c1k3
-	 dQaxWls3XYoTFA3iNIx0bZwjN1fuTTZmCHKBi8PT459n86FQXPD+ytV0QgrPuG8tgyT0CsNyUcwH
-	 bwJknCDjthOGCLA401KlgsiKA+FvNuvEQW/aH2MJ/TII5bMaM0qIV9fn6Sn1e51HTI7FSxue0vOE
-	 UIvdaozuESwyadI/3/TVjSi2j+ED+gtM3fM9zezgwuK+uml5wF2gpu136ipHd53LGZ3vV5uWh3R+
-	 iuVR+EdDG/tVOSrUtOHoWW8Qss6ZRM/0VU8XPSJgMGJ4OpdSO7mXmGWmjUmWIOydQBN/amzOucZD
-	 fWuqRYWaAFOLcRw2M2hWxQp9QltGgxWG51JgpItcf0a36o5NlfmySTSwkxocY=
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-X-OQ-MSGID: <24cf2833-4374-4e2b-a8c6-6d59f729a06b@foxmail.com>
-Date: Mon, 14 Dec 2026 14:02:24 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=HQEHpHl6
+Received: from [127.0.1.1] (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70d0f2295;
+	Mon, 14 Dec 2026 15:33:56 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Date: Mon, 14 Dec 2026 15:33:57 +0800
+Subject: [PATCH net v3] net: ravb: request the IRQ after driver state is
+ ready
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -72,65 +49,109 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] i2c: rcar: unregister IRQ before releasing DMA channels
-To: Biju Das <biju.das.jz@bp.renesas.com>,
- wsa+renesas <wsa+renesas@sang-engineering.com>,
- Andi Shyti <andi.shyti@kernel.org>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- "magnus.damm" <magnus.damm@gmail.com>
-Cc: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
- "linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
- =?UTF-8?Q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
- Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-References: <tencent_B387E830B62A8F6BDCDECF2E243358B7CE06@qq.com>
- <TYYPR01MB660364578C1D80B1CC34870286512@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-From: Cheng Lingfei <chenglingfei@foxmail.com>
-In-Reply-To: <TYYPR01MB660364578C1D80B1CC34870286512@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-b160-v2-v3-1-4a2ff2f29804@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAOSbH2sC/2WMywrDIBREfyXcdZVc8zDpqv9Rsmj12kjBBB+hJ
+ fjvFbeF2ZyZ4ZwQyFsKcG1O8HTYYDdXoLs0oNaHexGzujCIVowosGNPHFt2CGZmbaQa5DxNPZT
+ 37snYTzXdwVGEpZSrDXHz32o/RJ3+RCXIjJI9GTKIONxCTHx/J046ceVgyTn/AAJjIr+oAAAA
+To: =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
+ netdev@vger.kernel.org, linux-renesas-soc@vger.kernel.org
+Cc: Paul Barker <paul@pbarker.dev>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, 
+ Sergey Shtylyov <s.shtylyov@omp.ru>, 
+ Jacob Keller <jacob.e.keller@intel.com>, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.13.0
+X-HM-Tid: 0aa27378f59203a1kunm19b95f0118cac2
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDT0lNVkpDTExLGkNLShlLHVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=HQEHpHl6Nm7bSYRx3m4DjSdEa6G0PC2LWvFcb5cdeFBROqIDcM+JTC3HFjYijBFNBFQC+Tbo22zKykgGaVtvyvjNSodqCwIslxb0kYDiaxgBdsNNSyK55SaXK4Pilog4hEoKpI9OEsG/XwEmjpfz5Y92W77gvXbQGukIWVRbIRg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=V2ZAY2UEhVMwqtWpA+iuTWDbKKxQUteaBB7aD789AxY=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Biju,
+ravb_setup_irqs() registers ravb_interrupt() with IRQF_SHARED before
+priv->addr, priv->lock and priv->ts_skb_list are initialized.  An
+interrupt on the shared line can therefore run the handler with NULL or
+uninitialized state:
 
-On 12/13/2026 4:23 PM, Biju Das wrote:
-> Hi Lingfei Cheng,
-> 
->> -----Original Message-----
->> From: Lingfei Cheng <chenglingfei@foxmail.com>
->> Sent: 13 December 2026 03:17
-> 
-> 
->> Subject: [PATCH] i2c: rcar: unregister IRQ before releasing DMA channels
->>
->> [You don't often get email from chenglingfei@foxmail.com. Learn why this is important at
->> https://aka.ms/LearnAboutSenderIdentification ]
->>
->> rcar_i2c_remove() unregisters the adapter and releases the DMA channels while the managed IRQ is
->> still registered. If an interrupt handler has already fetched a channel pointer in
->> rcar_i2c_dma(), it may use that pointer after the DMA provider has freed the channel's resources.
-> 
-> Maybe stop DMA in rcar_i2c_remove() so that there won't be any further interrupt triggering at all??
-> 
+  BUG: KASAN: null-ptr-deref in ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
+  Read of size 8 at addr 0000000000000000 by task repro/82
+  Call Trace:
+   <IRQ>
+   ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
+   ravb_interrupt+0x13b/0x1e0 [ravb]
+   __handle_irq_event_percpu+0x115/0x430
+   handle_irq_event+0x59/0xc0
+   handle_simple_irq+0xdf/0x100
+   </IRQ>
+  BUG: kernel NULL pointer dereference, address: 0000000000000000
+  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
 
-Thanks for the suggestion.
+Found by static analysis of the probe() ordering and reproduced with an
+unmodified driver on a KASAN-enabled kernel.
 
-Stopping DMA would not stop the interrupts in question. The handler 
-reaches rcar_i2c_dma() from an I2C transfer interrupt, not from a DMA 
-completion interrupt. rcar_i2c_cleanup_dma() only stops the DMA side: it 
-terminates the channel and clears ICDMAER, while the transfer interrupt 
-enable in ICMIER stays set until ID_DONE. The driver expects interrupts 
-to continue after ICDMAER is cleared: the DMA completion path calls
-rcar_i2c_cleanup_dma(priv, false) and then finishes the transfer with PIO.
+Move ravb_setup_irqs() after netif_napi_add() and before
+register_netdev(), so the driver state and NAPI instances are ready
+before the handler can run.  Use out_napi_del for the new error path.
 
-The handler has already copied priv->dma_tx/rx into a local variable 
-when it calls into the DMA provider, and dmaengine_terminate_sync() 
-waits for the DMA engine, not for the I2C interrupt handler, so it 
-cannot stop that call. devm_free_irq() ends in __free_irq(), which 
-removes the action, shuts the line down and then runs 
-__synchronize_irq(); that is what makes it safe to release
-the channels afterwards.
+Fixes: 32f012b8c01c ("net: ravb: Move getting/requesting IRQs in the probe() method")
+Cc: stable@vger.kernel.org
+Reviewed-by: Jacob Keller <jacob.e.keller@intel.com>
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Changes in v3:
+- Dropped the INIT_LIST_HEAD() move as requested; it can be sent separately
+  against net-next.
+- Restored the BUG signature and the IRQ call trace.
+- Removed the sentence after the tearline.
+- Kept Jacob's Reviewed-by from v1 as the core IRQ ordering fix is unchanged
+  (only dropped the unrelated INIT_LIST_HEAD() move); CC'd for confirmation.
 
--- 
+Link: https://lore.kernel.org/r/20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn
+---
+ drivers/net/ethernet/renesas/ravb_main.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
+index 5a07cc0180d8..578df51f2127 100644
+--- a/drivers/net/ethernet/renesas/ravb_main.c
++++ b/drivers/net/ethernet/renesas/ravb_main.c
+@@ -3057,10 +3057,6 @@ static int ravb_probe(struct platform_device *pdev)
+ 		priv->num_rx_ring[RAVB_NC] = NC_RX_RING_SIZE;
+ 	}
+ 
+-	error = ravb_setup_irqs(priv);
+-	if (error)
+-		goto out_reset_assert;
+-
+ 	priv->clk = devm_clk_get(&pdev->dev, NULL);
+ 	if (IS_ERR(priv->clk)) {
+ 		error = PTR_ERR(priv->clk);
+@@ -3180,6 +3176,10 @@ static int ravb_probe(struct platform_device *pdev)
+ 			netif_threaded_enable(ndev);
+ 	}
+ 
++	error = ravb_setup_irqs(priv);
++	if (error)
++		goto out_napi_del;
++
+ 	/* Network device register */
+ 	error = register_netdev(ndev);
+ 	if (error)
+
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261213-b160-v2-f9df7c579884
+
 Best regards,
-Lingfei Cheng
+-- 
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
