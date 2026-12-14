@@ -1,111 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797280454;
-	b=xkZTC8nXIxZ+scqQgx1cRANXiJTMtx5tJXVmM4CQifYP7sHqe9XsZolCf7rv7714MBkm
-	 gfv43/3YKeyDNf0LisV0tt3mG/qrA2IVesjXiiJMGcrkUiDe5RCfxByYdE8ipyprm1lcH
-	 55HYa5a8CAOaGO28+SYLuAa+Frb5Oywcc91mpgjWRwA9uBN9Gzo9C69PP6WFlUxYrKyMZ
-	 uvoDiG4Nfc+ZuirXH+XhG9S0HVyhjOT6/px6AHOebFDyrfGF1gQ+GV4FBK59bd1DvQdU8
-	 KuNj0UBkPuAhkE/aAW/udwHE24tFfcmSWvbSRTnbdDuEBjz0S+HcbURHHOCJYNjZ8uw==
+	t=1797280678;
+	b=MpnuryNaZLjhRrB8LrBWXR16z2Glk701LmuB+ez6eo3OPpxq5tJrN/thOPuLq+/4mVxE
+	 z6Tj7XlGIkrq3wYBjIabdZlZwQoy3zRH5Us4ODUit+7nDNxi61/sSa2mIqd9Lgscwrbtz
+	 BLHi1PDzQ16wdl7wpBxE6uc+iq4x70BmPVdsGshhmmvIAbHSrHSw/AXt97xvb0HiPppr8
+	 JO5xrJm5Inw/m41gq91hLO91YjMQTzdoFSecnDBZ922d4lk4npQLXEy7/SOaSGJ4Hsu6y
+	 5f3Okz7no4R8UbkYK2wdK2g2sNZIFk74JupKrk0zb4nNRzkN4SnFCi4wjn+UPghDLXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797280454;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=BhCzGvsb1WIq+dP9ihgxyUztXDjf9fSnWcjxXitxISY=;
-	b=V6946y1fymU3cNKhf7N2xrjx61oKGe+QJk6jWMm2m7KfUbbuzgqqKefPf7ZPPtGJne1b
-	 iOua6Dq92M5MCeNWcxt765pfJryVr2hLNfDqRv9MsVPcJM8tMDvWZ3x3W3sqcQ12ZeBQh
-	 bck7U+qfHLotsYLHBjNAU1/qwCTfKQHig89gQECZj4aAmjpZ4IB2f3l2/YSYVPWBXn8Yj
-	 YomnF3MsEkpBFdsS9lBCRrSpotTvMhbD8cnSeGHymoimzViEdbNFtOgZs6UpXiGNOKPHi
-	 Mol3tY+C5OcARTKoOSeEggtvwrcoWybL72j6tWQl5mJV00l2tM25uWXngDh8UNysMIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280678;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=KQpBbJWRxyDGiXXBZeoQzTC5hdz4dAqb1GorbT4eK9E=;
+	b=YyBRLG0+kSTmPER/5rzn+jNKOtI1Vs+TsoxEZxR0pYk/veT7aUuw5SU+8HRXqeLbeNpR
+	 CuxzqHm6OYVsIzhVNBXUlD7z/FECIUEAQp/8qdTpBZDrMeuSsFjSwqBW2uS6tbAxIfr1H
+	 4+DlLggSCSOloaA3nEOTbmLpkXjDambqJIP7bKqum5L6u7mLPW43WbqY139G4A3Y1pEw9
+	 OyISqNigslAdXuyEu/G0DUVOAAOs+56jhWRLvPGeeT3zBPlZnVTaB3juUyzEZXQXz7VfM
+	 YZYYQbc6kDLWHGkyRKR9lHgS2zFn9cyBiEK+QH74Ois8PEJiw+E9qFVvCcJlXMlfZ0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b="M/a82Kgp";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ltxh5PKQ;
-	arc=none smtp.remote-ip=202.12.124.136
-Received: from flow-b1-smtp.messagingengine.com (flow-b1-smtp.messagingengine.com [202.12.124.136])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=iZ6q9JG+;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75534606A31D
-	for <linux-renesas-soc@vger.kernel.org>; Mon, 14 Dec 2026 20:34:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75534606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B829D606A337;
+	Mon, 14 Dec 2026 20:37:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B829D606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=M/a82Kgp;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ltxh5PKQ
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 4ABDF1307CD7
-	for <linux-renesas-soc@vger.kernel.org>; Mon, 14 Dec 2026 15:34:12 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Mon, 14 Dec 2026 15:34:12 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797280447;
-	 x=1797284047; bh=BhCzGvsb1WIq+dP9ihgxyUztXDjf9fSnWcjxXitxISY=; b=
-	M/a82KgpvoPcJPGpG921OYxW9WsMFRcEA7XPCFpiJdjgEQYrWKUCvnlyj4Vy8Yli
-	IriwR7GEnyRwloZLcVfI6aMWeDg3vzjXajzMXh2zbNfWJ9vclJxmTNnF0ALarbz3
-	PptPIvGcj8pXzjTizBUhe+6PxTRsxrAbObPnFiw7fWkRUO+C8TlyP/epmAv5xMCm
-	NXH/12eTh6E9jhU0tT0sz2TGl6YyUQDCP8AcuCHpeXUG8AwicToO4emE3WiROzRu
-	bBAFsd1FyyMDMYn8xilCeC4FjWMajgDY9L+U9HtVGoLWku2KDI0jyw/eyrSVHxl5
-	atg1FnvurL23d1NZnt5WjQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797280447; x=
-	1797284047; bh=BhCzGvsb1WIq+dP9ihgxyUztXDjf9fSnWcjxXitxISY=; b=l
-	txh5PKQgBGv4UMLEMe+LNBFeXoMwOGEGgER/Ua8lSseP+dYSkrurYrgURg0Qe0nn
-	sMGq6xVDSrIDtLZEfrchrd1HnxDooThyWytFrDkF0EysHGu/nb0Ehmjr99UPXJ3G
-	5KB+bmpsbQtOmMceAoJSYetp2nM0cOYFHHcZ9BAWDR7PE2oz2SA8UuvIRqecUMIv
-	X5YBLiPSTv5IWR1RUykMux4YUHPalXGM+MnrNFk9O7yp2iHiRWVbzjowu/U3U2KC
-	wtkUQXYb+xx6BZ4YML1IBBi7Ccy8pbDkZM6cMSvzvMebPc1goYYI0x3mtOfBfjZ3
-	Eejl+t/HG7k9suG0Lhirw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797280447; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:KxItxKNowytK8DhXHpjwQzfM7PK5aLGkpRfP4IDCXBNGLbF
-	G7ObRiFAS8oiEhd4bnKnIZGXKJGrGnk5BvSeOMZLfkA8iIDHo+cxGnrozXHRJLmX
-	r5m+sudALoF9VtgHfygj2jub1LwDnwfjIVTrCrUdBfkmnylkv/bIAeh4bvUiEU6P
-	eKSCSRKsnPrqNP5z73ruyDchu35stIz/izgRq0CWnWZXUpRAbi0RmzkxPtikkSsB
-	LHaLq10mYBhMnPXvUVAR6jzVpEljZrXK8RqfHKTdi91EEC71FxccSYGWsllRc7mh
-	OZlxNCdVjxj/y6BtPBmUy3ZjXr96V5mdIDhpaZw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:n5PVK9TRDgXE3/N0+OOnoCeFPEf7SWnOB2k5L1q7f34=:BaCovx/r9l0gY5UODowNWx/EzKPG6EK35fC8OfoxkaY=;
-X-ME-Sender: <xms:ulIga1nBCW76Z7PcmLmhcbeYkSQgkgXSfwb91BWhpkAtii-mvIR5xQ>
-    <xme:ulIga7oceOU-aZGNZc86oX3OVzWvictxX5sS5JX5RcNNrL-j6TMf0nhoxOr1rkLIC
-    ep5ON1w79oAA_r610HZcvuxyeBFDr1yKeqFJEAXC3Df09GYeSi7uXXP>
-X-ME-Proxy-Cause: dmFkZTGr7X5Erss2Li8M7PoHKcAPmOkjgbb+XPuz1LQmrYtpmSWXfGw0tNedEFpnCZX+iI
-    WQpzph4HSQFbasunuY6lesXMvVk3CGDyHHf82fvl69rbdwxhuCqRjHDSUpULMN5eWQUmqJ
-    F/oF+OSWnlre0GP8xmrNQIKTs+VbbgcRUWxK/gkH+O27laMNSLpfJM02tLlEy8awcYaBo9
-    dl9P4kiJfB+0bGYkNAbo5Wgld4zh5N48B3tkZ6wm03NO+IQp+IEUC+1SVgPTAYB2wANP5q
-    Q3YYpSMTn6BrafjdUq9PEpLQrwnybFjqi3GcsJjYO9SeA0XGPDWFKsFCqGo+sIBQXWLYYr
-    S7fcr3NNWj1gvGMQ3wJQgFmcpMjehILrU/3ZZT2tsikI76teK+iJjfjEaHb7BddDI/TFlq
-    /JCoKxmI31ZcZ3iF3544qEIE5585STxziaRkAx+jyV7YZAKlYyHBRG9IOVQb1kbXPKCnHb
-    k1wm+kDAVIgPylIN85ppY4KMDDF93O9yYz9UlQyk1aEtdV9hQNwDSfYj4RYU1PmgTVcA08
-    hQfTo1/+ecXO9V+WQSfVFSmYEwgJT+Avzb3YwMm36kWweSsof+jhlOtUJUVl6AR06nwBDt
-    uepLAzQId7eQZsJp4+rYMn83a3bVODqbV03Hmn71B1KSQBW4vxcgdDhZ91NA
-X-ME-Proxy: <xmx:vFIga2C5cE36Orqa0QJVUFvfABj-YdhdNvEXHAO_ejJs-UOcohfepw>
-    <xmx:vFIga1fjl3F16sUjDgWjA0MLFozMJkdXwZTXZQlNAbghifDiNo7-Ig>
-    <xmx:vFIga90loFvToFHTlMciAT1qOokkIc_XsVn0lDXkFvxSm-TYLGfZzw>
-    <xmx:vFIga0hjkoRtjwxoPifkdacNeMOZAF3fY2huOx0d4kafgBawtIgyIA>
-    <xmx:vlIga5sUXbtv8uYJ2e6t0GRIn-zKqmd_FpeDfbid-E8oQeVnD8TtBUip>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 78D4AF8009C; Mon, 14 Dec 2026 15:34:02 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=iZ6q9JG+
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jpBnm5hKWzKnCx;
+	Mon, 14 Dec 2026 21:37:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797280668;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=KQpBbJWRxyDGiXXBZeoQzTC5hdz4dAqb1GorbT4eK9E=;
+	b=iZ6q9JG+udUN86mL+1ZQhOl1tyJFDDRDHGtAiaN3bfcBCKqMdh9M6vr1yCmWAASsPlvotd
+	XCiHq+0pV99CfByywYCpq+rK1Jw5ym+LOs8YYFRCOTFOBHf8hjfXErdolR6CkKDT3X1daC
+	3TP2tNRL9H+rQi1yDelnLqRfCJdm53Sq2R76c+EXpMPQi6XX3b27hRFizvew4tWR4htKGg
+	vG0LFO+WXph+JTPoLIdHdX5xfwPo0ZrT3y1brtCLmu2D+ZHr01RPfWNZa6K1ScdVJgOG97
+	IFNdnlEJCX39l0Hrq+CwUe+zFn1FGSQvo5e/7PmIm2Gnyk0u8VSP0tpEweK8NA==
+From: Marek Vasut <marek.vasut+renesas@mailbox.org>
+To: linux-pci@vger.kernel.org
+Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Koichiro Den <den@valinux.co.jp>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	linux-renesas-soc@vger.kernel.org
+Subject: [PATCH v2] PCI: rcar-gen4: Use maximum link width from driver data
+Date: Mon, 14 Dec 2026 21:37:11 +0100
+Message-ID: <20261214203746.321597-1-marek.vasut+renesas@mailbox.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -115,86 +76,120 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 21:33:46 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Frank Li" <Frank.li@oss.nxp.com>
-Cc: "Alexandre Belloni" <alexandre.belloni@bootlin.com>,
- "Diogo Ivo" <diogo.ivo.sx@renesas.com>,
- "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
- "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>,
- "Frank Li" <Frank.Li@nxp.com>, linux-i3c@lists.infradead.org,
- linux-renesas-soc@vger.kernel.org
-Message-Id: <3e72681f-d966-4e7a-91ef-72a47ca94c9b@app.fastmail.com>
-In-Reply-To: <ayBLFlqzk9tvExWN@lizhi-Precision-Tower-5810>
-References: 
- <7218b03901dea6ddb0a3258c38e9f68efeee938e.1797258421.git.geert+renesas@glider.be>
- <ayBLFlqzk9tvExWN@lizhi-Precision-Tower-5810>
-Subject: Re: [PATCH] i3c: Make bus rate constants unsigned long
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: ca8e7ae778e2449c3d8
+X-MBO-RS-META: ag4wha9fk8wjka494zgrepx537gef89p
 
-Hi Frank,
+Stop hard-coding comparison with a magic number, instead use maximum
+link width from newly introduced .max_link_width driver data field.
+Note that it is not possible to invoke dw_pcie_link_get_max_link_width()
+to read out the maximum link width out of the controller registers,
+because the controller is not yet initialized enough for that to pass
+in rcar_gen4_pcie_common_init(), therefore the driver data approach.
+No functional change.
 
-On Mon, Dec 14, 2026, at 21:01, Frank Li wrote:
-> On Mon, Dec 14, 2026 at 03:30:13PM +0100, Geert Uytterhoeven wrote:
->> From: Geert Uytterhoeven <geert+renesas@glider.be>
->>
->> Generic clock rates, i3c_bus.scl_rate.i3c, and i3c_bus.scl_rate.i2c all
->> have type "unsigned long".  Hence add "UL"-suffixes to all definitions
->> denoting I3C bus rate constants, to make them "unsigned long", too.
->
-> Any error report without UL?
+Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+---
+Cc: "Krzysztof Wilczyński" <kwilczynski@kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Koichiro Den <den@valinux.co.jp>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
+Cc: Magnus Damm <magnus.damm@gmail.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
+Cc: linux-pci@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+---
+DEPENDS: https://lore.kernel.org/linux-pci/20261202030253.135982-1-marek.vasut+renesas@mailbox.org/
+         patch ordering dependency, not functional dependency
+---
+V2: Drop dependency on SRIS patchset, retain patch ordering dependency on bifurcation fix
+---
+ drivers/pci/controller/dwc/pcie-rcar-gen4.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-No, I was a bit surprised not getting an error when dropping
-either the UL suffix or the min_t cast...
+diff --git a/drivers/pci/controller/dwc/pcie-rcar-gen4.c b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+index 7e6eeab812bda..26692a8d48c70 100644
+--- a/drivers/pci/controller/dwc/pcie-rcar-gen4.c
++++ b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+@@ -99,6 +99,7 @@ struct rcar_gen4_pcie_drvdata {
+ 	int (*ltssm_control)(struct rcar_gen4_pcie *rcar, bool enable);
+ 	int (*speed_control)(struct rcar_gen4_pcie *rcar);
+ 	enum dw_pcie_device_mode mode;
++	unsigned int max_link_width;
+ 	bool mrrs_256b_limit;
+ 	bool bifurcation_supported;
+ };
+@@ -263,7 +264,7 @@ static int rcar_gen4_pcie_common_init(struct rcar_gen4_pcie *rcar)
+ 		goto err_unprepare;
+ 	}
+ 
+-	if (rcar->drvdata->bifurcation_supported && dw->num_lanes < 4)
++	if (rcar->drvdata->bifurcation_supported && dw->num_lanes < rcar->drvdata->max_link_width)
+ 		val |= BIFUR_MOD_SET_ON;
+ 
+ 	writel(val, rcar->base + PCIEMSR0);
+@@ -308,7 +309,7 @@ static int rcar_gen4_v4h_v4m_pcie_init(struct rcar_gen4_pcie *rcar)
+ 	/* R-Car V4H and V4M specific additional initialization. */
+ 	val = dw_pcie_readl_dbi(dw, PORT_LANE_SKEW);
+ 	val &= ~PORT_LANE_SKEW_INSERT_MASK;
+-	if (dw->num_lanes < 4)
++	if (dw->num_lanes < rcar->drvdata->max_link_width)
+ 		val |= BIT(6);
+ 	dw_pcie_writel_dbi(dw, PORT_LANE_SKEW, val);
+ 
+@@ -339,7 +340,7 @@ static int rcar_gen5_pcie_init(struct rcar_gen4_pcie *rcar)
+ 
+ 	val = dw_pcie_readl_dbi(dw, PORT_LANE_SKEW);
+ 	val &= ~PORT_LANE_SKEW_INSERT_MASK;
+-	if (dw->num_lanes < 8)
++	if (dw->num_lanes < rcar->drvdata->max_link_width)
+ 		val |= BIT(6);
+ 	dw_pcie_writel_dbi(dw, PORT_LANE_SKEW, val);
+ 
+@@ -1139,6 +1140,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_r8a779f0_pcie = {
+ 	.ltssm_control = r8a779f0_pcie_ltssm_control,
+ 	.speed_control = rcar_gen4_pcie_speed_control,
+ 	.mode = DW_PCIE_RC_TYPE,
++	.max_link_width = 4,
+ 	.mrrs_256b_limit = true,
+ 	.bifurcation_supported = true,
+ };
+@@ -1149,6 +1151,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_r8a779f0_pcie_ep = {
+ 	.ltssm_control = r8a779f0_pcie_ltssm_control,
+ 	.speed_control = rcar_gen4_pcie_speed_control,
+ 	.mode = DW_PCIE_EP_TYPE,
++	.max_link_width = 4,
+ 	.mrrs_256b_limit = true,
+ 	.bifurcation_supported = true,
+ };
+@@ -1159,6 +1162,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen4_pcie = {
+ 	.ltssm_control = rcar_gen4_pcie_ltssm_control,
+ 	.speed_control = rcar_gen4_pcie_speed_control,
+ 	.mode = DW_PCIE_RC_TYPE,
++	.max_link_width = 4,
+ 	.mrrs_256b_limit = true,
+ 	.bifurcation_supported = true,
+ };
+@@ -1169,6 +1173,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen4_pcie_ep = {
+ 	.ltssm_control = rcar_gen4_pcie_ltssm_control,
+ 	.speed_control = rcar_gen4_pcie_speed_control,
+ 	.mode = DW_PCIE_EP_TYPE,
++	.max_link_width = 4,
+ 	.mrrs_256b_limit = true,
+ 	.bifurcation_supported = true,
+ };
+@@ -1179,6 +1184,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen5_pcie = {
+ 	.ltssm_control = rcar_gen5_pcie_ltssm_control,
+ 	.speed_control = rcar_gen5_pcie_speed_control,
+ 	.mode = DW_PCIE_RC_TYPE,
++	.max_link_width = 8,
+ };
+ 
+ static const struct of_device_id rcar_gen4_pcie_of_match[] = {
+-- 
+2.53.0
 
-> according to
->
-> commit 80fcac55385ccb710d33a20dc1caaef29bd5a921
-> Author: David Laight <David.Laight@ACULAB.COM>
-> Date:   Mon Sep 18 08:16:30 2023 +0000
->
->     minmax: add umin(a, b) and umax(a, b)
->
-> Patch 5 (rewritted for v4) allows comparisons of unsigned values against
->     non-negative constant integer expressions.  This makes
->     min(unsigned_int_var, 4) be ok.
-
-Ah, that explains it.
-
->> Replace the related unneeded use of min_t(unsigned long, ...) by min().
-
-So min_t() was unneeded before.
-
->> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
->> ---
->>  drivers/i3c/master/renesas-i3c.c | 4 ++--
->>  include/linux/i3c/master.h       | 8 ++++----
->>  2 files changed, 6 insertions(+), 6 deletions(-)
->>
->> diff --git a/drivers/i3c/master/renesas-i3c.c b/drivers/i3c/master/renesas-i3c.c
->> index c473cc99d270a842..793d295859a24228 100644
->> --- a/drivers/i3c/master/renesas-i3c.c
->> +++ b/drivers/i3c/master/renesas-i3c.c
->> @@ -603,8 +603,8 @@ static int renesas_i3c_bus_init(struct i3c_master_controller *m)
->>  	 */
->>  	i2c_total_ticks = DIV_ROUND_UP(i3c->rate,
->>  				       bus->scl_rate.i2c ?:
->> -				       min_t(unsigned long, bus->scl_rate.i3c,
->> -					     I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE));
->> +				       min(bus->scl_rate.i3c,
->> +					   I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE));
->>  	i3c_total_ticks = DIV_ROUND_UP(i3c->rate, bus->scl_rate.i3c);
->>
->>  	i2c_parse_fw_timings(&m->dev, &t, true);
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
