@@ -1,101 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236664;
-	b=C4ByWtmHWjfy4mF41JrxToFQRx3z6/DaajhROcEdyYKfP75ppAR3VL6HRLqg4Gy16fXl
-	 qzoXVqffHMCSzzvKwoA0qAdyfLqLJcr/l/c0BJgikIQES6U4Ju3jjpipapL1k1rQHlyXh
-	 KieJLAi6wUEIATP/JmUJIWxoPmMcByyO1AZpFsXTc362Oahu7i/OE5SxltxYXZyXp2VUo
-	 hAmXQMCFRErA6X+brrLsAFR/oOkK9cfebsujF3hQdnNEEodDr5ivK6uQdqsFTvqvBY+YK
-	 0BaPnjUGfQUfPqqfSzPUYIS78SffWCIQilL2Dn834WnxYA9nNvBI93gV8e2S4ARgRLg==
+	t=1797236811;
+	b=OtBPnGAkZMPzjibJCAMd9ZJJBbRxafrfzoIA8hr+KNNKIEKygEf9BhRgrjekEIYd8Vs/
+	 gURahkrWS0YNqKl/RFL61R/cahGlwpDCG2th9zHoj2qwVZI8AroWu+pJEcMQkaa0xPPL7
+	 22m6OCEJNLQk1SxV+3l0S+QGVwOGijAE5RVHHvXONN83x+h0RAQuiAM2Ql46dlzKuq4Dl
+	 m0Bw1TcnUCb3rEqQVNsuuF6Q/J0ZnltMkhXxTaPBznecb6qb3T1UP1BWRL7eKiUf+WFWy
+	 1aG70tJIGESj8Ffrpf9P31kRPuXYbVU0zhFt48pSpA8BcgtykO5bPQbEZzw0sWzfi3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236664;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=m6TOkXvHzMsXR6cKy09z+OkUJIo5liCt4X9YdDCVEBk=;
-	b=cMmSvwzNipRiytIduFMNsZSuX4EusbdLU76paWULaFsOr/N4czDmjQje1LosDuuhYAVS
-	 TnYLseXkDvaFaNg5KvxUhcWi1sK6pSFiD27syX2Nj2D9EGk47wHfDQ9UY8b8zFE3ZOWWj
-	 WdshR7yl1rGDncTDkrc5kGft1sr07f5P9Xl3eEE/PfEUTRK9bKk5Fy33scaLu7Xi78113
-	 WsB1ZYz96wnqanfWx02alfIwrvrs92Gg4JtNI2pjBiAnW4OhcciZ82G4ZEhot1bH4UfDg
-	 c3EymX+SFVtKmg93omQ4DztjbjCKuw9gfssKMUZtqZvvKe42CTRU0IM7qUk/8dkqulg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236811;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=u9P46KzvZn5O5A0qyUfloruC++b1V/8NnnTJ8vB2z1U=;
+	b=3EqxPR1V29+EoHrZK8Gbb6uOUs90eor1LLwxo9mJEpt7m7erCAOtGx6zzmaM0fKCdCZo
+	 6Kej3DBw3cLCzbEtfTfDi3M+p0tiqkcU7frjRfNW+u7wt6GukMpOKW+SZnKUBN89/TBJA
+	 2K56Inr3dUIR7fDsUFu+BSxTo7Uf+35gNc/jR3Hm7o0XnShhg8+i2sRhD3XY7ptGRXuR8
+	 OkDg7vdUzcxAcLF9pueeoJznPEvk8C4EFF2XaSm/yMQQXBxCMzetbWOJRnsXuL3iwkfkO
+	 BXATiHmyteW7h2PzwJIsmYSkrsWFasY+EKv/0c6x3oGfk7xIrU/VVlDQRw6FJU/5aZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sigma-star.at;
-	spf=pass smtp.mailfrom=sigma-star.at;
-	dkim=pass header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b="F50ZrjP/";
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=hlxVXybc;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=H3yYvyzb;
+	arc=none smtp.remote-ip=103.168.172.136
+Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD29606A327
-	for <linux-renesas-soc@vger.kernel.org>; Mon, 14 Dec 2026 08:24:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD29606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sigma-star.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sigma-star.at
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D48EA606A33A
+	for <linux-renesas-soc@vger.kernel.org>; Mon, 14 Dec 2026 08:26:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D48EA606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=F50ZrjP/
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so37204535e9.1
-        for <linux-renesas-soc@vger.kernel.org>; Mon, 14 Dec 2026 00:24:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sigma-star.at; s=google; t=1797236662; x=1797841462; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=m6TOkXvHzMsXR6cKy09z+OkUJIo5liCt4X9YdDCVEBk=;
-        b=F50ZrjP/ca1S2U/0wkVvFQF+VGexHrJ+Xx0Ib6qzFwZmSuX8VbjpZX9VfGUMId2wYv
-         c3rIOrVgrbjfMtPVmIhKBGy0ubINnmFJYrTrLAT1SwP1HfljW4DVlU9YLX54VtKstSj8
-         qDp8IB+ql4qnD4IXDfSyrQyTsnpwdaZsKK1c0f+SyifGYvjSstPvfBM2n84d91B86B1J
-         GQtAXViM8V33mTBUNY/S5OnEWOd7i/q+m05FKvMfxkxv3rP6CQPG+Zthbz2Y5ZPh1qmM
-         HTePLcef9iLxfDh2SnhyO1uuaHKWpx2ZXwy9Yw9mBynP/lMXMV2nqnXt1CywNqxMoknd
-         93Yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797236662; x=1797841462;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m6TOkXvHzMsXR6cKy09z+OkUJIo5liCt4X9YdDCVEBk=;
-        b=IiOjlCdO7zU+pphfcFpzqArulQEV+YVxX125l9sSiNA92/vV0RLFJ1j4grpjgx0uTv
-         KsQEsMmYWNsiQP3ft2w0dQMY7YFz3IVymaR8RBcpWj169vmb/hDCd4mddltKr72cv/lc
-         G14CylBI2zBV/9P9ANWTmT0RRvqmefY+lpa2G+Fa+gJN7NPDK6oNsVLwY9+8gFCJEIId
-         leE7y5Y3jHSqp/lq1uD775xwuuzaNAAPJx/t8ra+ew/BhlWtIy3qa6da8IiTCOoYmUBP
-         ImKH9eq2wa/2HD0YAB1DRlgNG+Ol5FqINQvKh+stLhsm04LcsTrYXRbbKVdKDNjbed44
-         oY2w==
-X-Forwarded-Encrypted: i=1; AL+hErF+Vm9BrqUtUscYSTY9Bwnad0Kx2e0rJSpnglKGm21uYV0+aKjAYtOc2Hv3HGhHj1LGKztOUqcLJBhUR96MczJw3Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8hJUGFZmnw+xTQQnlxQCRGLtfcHhGCDCV8CHXIshKWo46tYjWP
-	v1LH6/vd3nsG+zlNr6tRgXj1UVNFxulcKfha8RyQ4psEtSCGPbon/xrTiMZouQjht9Z9COEhsGm
-	8NjTma2mZiQ==
-X-Gm-Gg: AZFdTZdB4UG/QndTo1oAuZmXkJqTd9SNoRTu9jio9+hz7iUnFNkzOnX8nZV/t4FE19A
-	/MkkYO6Q2BaXqYQgG1ab8C1NzbXkc3Ti3jsv//Bix2OUQVnFc1lq/k98b/oJqbBZGGu4sgBXDVK
-	u0df3/TbuLNDz95xMHf9WAfgGDXSU6+dSqs195YbR12Ql52QaiXEO3X4a8artgh5gzctbyXOuDk
-	axI0ZFi25+Lzy12Jq8RHtt3powLSqvZL2aU4dVNBuIsvzBzUEJetw6DtxdjIVzdc85hlS1c/Jko
-	7BxyNAx5X1OO7bNF+V+64y50Z2WifCIg9X/0pZXfu1uFRMk/sYWy8Nse338cYADe4PAczLKYhxY
-	Vss4ViWVGCVIVhXJTVfW2RU9zvdVFVMYO+9kSKliX64UAhZLzWD9OKUskMQBf0waghObvTd/5rb
-	CYJEmMYkr7pHAxErqcwr6I0mvfoePUVaXBk6xVu4WMeZGVdKEHOwdkmtTM12s/HzW0DmrHTZtwa
-	6Bk8wjJA4aAlgHkK/UFZacvDa8i8cUQ4HCaKcJyxARmrY47q1+dqMUxqKGQUynUqMJWk6KYJNM4
-	MxE3gvTu4hNsLy0nMWxTxi+0xeKMsBGtqXfTZrOuvheBRPh+z9YnsW++3SuzLGtozFSHopZGXxy
-	581EUsSKpgGbYCQ==
-X-Received: by 2002:a05:600d:118:b0:4bc:3a74:5ccc with SMTP id 5b1f17b1804b1-4bc3a745e5bmr49764025e9.14.1797236661643;
-        Mon, 14 Dec 2026 00:24:21 -0800 (PST)
-Received: from localtoast.corp.sigma-star.at ([82.150.214.1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b118dasm181754245e9.2.2026.12.14.00.24.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 00:24:21 -0800 (PST)
-From: David Oberhollenzer <david.oberhollenzer@sigma-star.at>
-To: paul@pbarker.dev,
-	niklas.soderlund@ragnatech.se,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	upstream+netdev@sigma-star.at,
-	David Oberhollenzer <david.oberhollenzer@sigma-star.at>
-Subject: [PATCH v2] net: ravb: Honor the promiscuous mode state on device re-init
-Date: Mon, 14 Dec 2026 09:22:40 +0100
-Message-ID: <20261214082240.24812-1-david.oberhollenzer@sigma-star.at>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=hlxVXybc;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=H3yYvyzb
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 09F89138015A
+	for <linux-renesas-soc@vger.kernel.org>; Mon, 14 Dec 2026 03:26:49 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Mon, 14 Dec 2026 03:26:50 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797236805;
+	 x=1797240405; bh=u9P46KzvZn5O5A0qyUfloruC++b1V/8NnnTJ8vB2z1U=; b=
+	hlxVXybcSuQXbivAS2or4k9mOVdX3kSjgh+dl3JGY8opDpL00D1Y6OM2ygrmQ9su
+	hXhm7Ry+q5P1vVlrpKUS+4bZRL3Wy4BmpA3Gd2DDipVFSvC7dqEBJVjPoAj9J2zf
+	mv4QFq8x3zCPi2yuKsTualBcX3EOVysXzBtAWhIHW29TzdYCs085PNHz2dKX7Vki
+	gMv+AgnLl1I/QwDlwH7PziyUxeV0ty6XRVvaN2gDs3RMxtykJ5LnzR/b5oLSE3Ag
+	VclguKwNVzkpq8wtjmg3EtD3vioDKdoZoINBkarbRCX/XlyWFKLBmiOgdIEw/xuE
+	FUDgBT2BFRx17KeECYnLlw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797236805; x=
+	1797240405; bh=u9P46KzvZn5O5A0qyUfloruC++b1V/8NnnTJ8vB2z1U=; b=H
+	3yYvyzb1pf456ntbjebvl1KbwUEvlysW4XF2Y6DsYLQQc9lh3Wmdk3FNptYw2fZ+
+	prMIXCiVGfNStzKsL5HqjjCH1nFzTwRXyiokjF4ZqGXMNZfAKEPinL6wvXe6iMAT
+	vVl8Tp31u2l6aEyw6SSEJBV5LF3iRmFs6cKxaXQ0umnETldXjPDwpgxa1fTWUlIy
+	tTxxMPlEJx/shj+CFTj/uLISP/M9kyTVsewnpKOHWjK8gXu2dXRMCsameqFRsfc4
+	H94lVaek1S++pPo0gksLMM3qnRGM9lFyzBlDugbIAZaM5QuH+Y4nVdNG+4yuf+GF
+	AcOkUFzIjZFbCHY/DpCUA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797236805; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:YIjEOvItInDb2bWiVblQsAZQcAi2OfER9M6vo4ZhfWybo4N
+	fRLslxZ+HrXk/7MSTZmQ4gxVGJ6IbS2PC1RI2yNCwLokIw00PapubM/fkgjiPF4d
+	pcfsb0QOoAaSHZqwsKcsiMhP9zYlvkCGOYdzfHQkIoIWTWIPLHc1ONqwUtIuym0h
+	epLEsFpiVN6tebdukflxmOM8RLqhB9ba+aIH1VPlCYQdTC8lVqYQyr9McMXbhr+r
+	RIirmO+IkCzczrByVn2OqtTJRl8daRSv/QtdNNYTqdBIVsKlmOCK/UXjiry091aq
+	kY5elwfkQoid5OD9jb26RhEQv4YrdG+GJgFOWtA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Cvrjr6sBEbDg8eMotYLjPskmUpx2tE4rOletDrLKHCk=:u63OcsD65Usipof54jnTLr3v+ZUL6i/DojgpyWnQKt0=;
+X-ME-Sender: <xms:QKgfawLk8dFGg1Tr0Y1sz32XwY-TuunRe7cc8kORK1fZmPEe31IcEQ>
+    <xme:QKgfa6-0PoCdy2e3Pp6SbZlodxENXdf4EKuq_vT6mtkDgU7xyCFfctttpVBcispbL
+    6yKsF2OjMceT0ec0ip4v1AfnXQqm9fbrHjE2a0umcNfH_ajTdjL25M>
+X-ME-Proxy-Cause: dmFkZTGVyVZuEv2ffJlPnRZDb4VBz16YWr/wHqPRJCGztR3+wwjx6KqfgWzlQfQKyoFRa3
+    E6zcD+4A7BE71IhqIqcXTWZiZIs/+0gaqhWX3Sm460jFqQ1NDUaNd9JJOfIJ6FfzBSWh2A
+    SlK65qlh/smiamT4cTyY+NMLG1Rfy3/BYK6NNRu1MU07wa0+eEo+5LPg+jPTz+m6enGbvC
+    Au7D2JrQAWV/jJBSHyBC9LQa6lVT6WvEk+9W/DtzG0tP8dFCV7pN7/6K8epdFby86VmtmT
+    BLnjlpkPGvfRzCUWPaUsQDpSTLOYTosoRl7bsPBVFX78yUkRr1nCjxbxpQs/wefdPGnBBY
+    zY5d7xZXiLuBWFQBe24c4W8MODaPLzA7tzTnMQqj0hLCXcWUHI2mZe0mqhgDYZHKBdbNF6
+    qmXSGTBf/xsmeh/FngM6IqI8ISCrpSVi4RfYvXPxrtBb6U7Sn4xd48oXJ6Bh+QhNfnNnTk
+    +8ki9f2rjyYF7VtxPX4CEJL78wH5Oj1Uq6ccY+2igAvKn6Vd5OEOSoszp9CVVzUHj7lnBt
+    lbq15POGMXS6iYaX2PuJKUHRVs2USTKfWkZ76xHqx0GI3eY1GD4v/lFP52TnMZ5bqq50AX
+    N8c4sJsK8NPOoiMcih12eB0+L+EZ9u4qN7adbL1fArv3P5ikLeKSKpvvgg/w
+X-ME-Proxy: <xmx:Qqgfa2tjVACvSKmZjX1GQFJF7ualTtFlC0emXRoPz6vQEOQEOxxiIg>
+    <xmx:Qqgfa9CzkpgrNk_PgaJ001Y10dqz-e1l-gbgynM0aV-HFY-Lvj38bw>
+    <xmx:QqgfaxAGTi6TX-ssB-kzZwJ1uPxyTCqfj9Fjul22cfAUYuCGiWDwmA>
+    <xmx:Qqgfa3rGaXJjio-j5vLi3vlMv1bKdQGDJUpDxNwgJg4huDKPcTPBCw>
+    <xmx:RKgfa0xEp6azIzSUDK_WNLX4iXM1K0xo7zoa9m2BSzeuFiVwYm-iqMK0>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 6409FF8009C; Mon, 14 Dec 2026 03:26:40 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -105,101 +115,115 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: A-EUj5bwVk_-
+Date: Mon, 14 Dec 2026 09:25:20 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Marek Vasut" <marek.vasut@mailbox.org>,
+ "Marek Vasut" <marek.vasut+renesas@mailbox.org>
+Cc: "Rob Herring" <robh@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Thinh Nguyen" <Thinh.Nguyen@synopsys.com>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-usb@vger.kernel.org
+Message-Id: <adfb3cee-aaa0-4ba7-9c74-09e5e9b17bab@app.fastmail.com>
+In-Reply-To: <05e028fa-bdf9-4dcd-826f-65dde16420c4@mailbox.org>
+References: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
+ <6bea35a4-280d-4bd9-942c-ef87fb578590@app.fastmail.com>
+ <05e028fa-bdf9-4dcd-826f-65dde16420c4@mailbox.org>
+Subject: Re: [PATCH v9 1/2] dt-bindings: usb: dwc3: Document Renesas R-Car Gen5 DWC3
+ xHCI USB controller
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-When the device is initialized via ravb_emac_init, called from
-the ndo_open implementation, the ECMR register is initialized
-with a configuration that has the promiscuous mode bit cleared.
+Hi Marek,
 
-While this may be desirable for the default case, this device
-(re-)initialization is also performed e.g. when changing the MTU
-or ring params on a running device. An interface that has been set
-into promiscuous mode (e.g because it has been attached to a bridge),
-now silently drops out of promiscuous mode, but with the IFF_PROMISC
-flag still set (leaving the bridge no longer forwarding frames
-correctly).
+On Sun, Dec 13, 2026, at 15:22, Marek Vasut wrote:
+> On 12/13/26 12:14 PM, Geert Uytterhoeven wrote:
+>>> +  clocks:
+>>> +    maxItems: 1
+>> 
+>> According to the documentation, there are four clock inputs: two bus
+>> clocks (which are always-on, so can be ignored?), the programmable
+>> USB suspend clock, and the external reference clock input.
+>> 
+>> Missing clock-names: "usbssp" and "usbrefclk"?
+>
+> Documentation/devicetree/bindings/usb/snps,dwc3.yaml suggests 
+> [bus_early, ref, suspend] , but SCMI does not provide any of those 
 
-For ravb_resume(), this has already been fixed by calling
-ravb_set_rx_mode() after ravb_open().
+DWC3 on R-Car X5H has separate AXI and APB bus clocks.
+OK, so "ref" and "suspend" for the other two.
 
-By moving that rx-mode call into ravb_emac_init() instead, we can
-also fix the configuration change cases.
+> clocks, it provides the abstract SCMI clock 336..339, one for each 
+> controller instance.
 
-This was tested on a proprietary board with a Renesas R9A07G044L2 SoC.
+SCMI is not hardware description, and those abstract clocks don't even
+map to the real bus and suspend clocks inside the firmware, so Linux
+will happily disable the suspend clock as it seems unused...
 
-Fixes: 3d6b24a2ada3 ("ravb: Update ravb_emac_init_gbeth()")
-Signed-off-by: David Oberhollenzer <david.oberhollenzer@sigma-star.at>
----
-Changes in v2:
- - Move the ravb_set_rx_mode() call into ravb_emac_init() instead
-   of fixing all register init variants
- - Document where this was discovered/tested
- - Add a Fixes tag
- - Fix typo in the subject
+> With the remap driver now in place, I think I can send a follow up 
+> update to this binding document which models four clocks ?
 
----
- drivers/net/ethernet/renesas/ravb_main.c | 27 ++++++++++++------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+Yes please!
 
-diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
-index 641ad4054df4..bad456fcc8d0 100644
---- a/drivers/net/ethernet/renesas/ravb_main.c
-+++ b/drivers/net/ethernet/renesas/ravb_main.c
-@@ -597,6 +597,18 @@ static void ravb_emac_init_rcar_gen4(struct net_device *ndev)
- 	ravb_emac_init_rcar(ndev);
- }
- 
-+/* Update promiscuous bit */
-+static void ravb_set_rx_mode(struct net_device *ndev)
-+{
-+	struct ravb_private *priv = netdev_priv(ndev);
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&priv->lock, flags);
-+	ravb_modify(ndev, ECMR, ECMR_PRM,
-+		    ndev->flags & IFF_PROMISC ? ECMR_PRM : 0);
-+	spin_unlock_irqrestore(&priv->lock, flags);
-+}
-+
- /* E-MAC init function */
- static void ravb_emac_init(struct net_device *ndev)
- {
-@@ -604,6 +616,8 @@ static void ravb_emac_init(struct net_device *ndev)
- 	const struct ravb_hw_info *info = priv->info;
- 
- 	info->emac_init(ndev);
-+
-+	ravb_set_rx_mode(ndev);
- }
- 
- static int ravb_dmac_init_gbeth(struct net_device *ndev)
-@@ -2322,18 +2336,6 @@ static struct net_device_stats *ravb_get_stats(struct net_device *ndev)
- 	return nstats;
- }
- 
--/* Update promiscuous bit */
--static void ravb_set_rx_mode(struct net_device *ndev)
--{
--	struct ravb_private *priv = netdev_priv(ndev);
--	unsigned long flags;
--
--	spin_lock_irqsave(&priv->lock, flags);
--	ravb_modify(ndev, ECMR, ECMR_PRM,
--		    ndev->flags & IFF_PROMISC ? ECMR_PRM : 0);
--	spin_unlock_irqrestore(&priv->lock, flags);
--}
--
- /* Device close function for Ethernet AVB */
- static int ravb_close(struct net_device *ndev)
- {
-@@ -3278,7 +3280,6 @@ static int ravb_resume(struct device *dev)
- 	if (ret < 0)
- 		goto out_rpm_put;
- 
--	ravb_set_rx_mode(ndev);
- 	netif_device_attach(ndev);
- 
- 	return 0;
--- 
-2.51.0
+>>> +  power-domains:
+>>> +    maxItems: 1
+>> 
+>> There are actually 4 power domains (one for each interface?).
+>> 
+>> Missing power-domain-names.
+>
+> Does this make sense even for bindings which model one power domain ?
 
+No.
+
+Oh, IC... there are four instances, not one instance with four interfaces?
+
+>>> +  resets:
+>>> +    maxItems: 1
+>> 
+>> There are actually 4 resets (one for each interface?).
+>> 
+>> Missing reset-names.
+>
+> Does this make sense even for bindings which model one reset ?
+
+No.
+
+Oh,IC...  there are four instances, not one instance with four interfaces?
+
+>>> +examples:
+>>> +  - |
+>>> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+>>> +
+>>> +    usb@c8800000 {
+>>> +        compatible = "renesas,r8a78000-dwc3", "renesas,rcar-gen5-dwc3";
+>>> +        reg = <0xc8800000 0x100000>, <0xc9c54000 0x2000>;
+>>> +        reg-names = "dwc3", "glue";
+>>> +        clocks = <&scmi_clk 336>;
+>>> +        interrupts = <GIC_SPI 795 IRQ_TYPE_LEVEL_HIGH>;
+>>> +        phys = <&usb30_phy>, <&mp_phy 2>;
+>>> +        phy-names = "usb2-phy", "usb3-phy";
+>>> +        power-domains = <&scmi_devpd 16>;
+>>> +        resets = <&scmi_reset 336>;
+>> 
+>> The SCMI clocks, power-domains, and resets do not match the hardware.
+>> FTR, current SCMI implementations do not provide the USBSSPCLK_HSCN_USB
+>> clock :-(
+>
+> Maybe the USBSSPCLK_HSCN_USB can be handled in the remap driver ?
+
+Yes it can, just like on MP-PHY (see "[PATCH 10/19] clk: renesas:
+r8a78000: Add MP-PHY clocks" sent by PM).
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
