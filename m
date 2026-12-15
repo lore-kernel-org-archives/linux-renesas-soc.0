@@ -1,71 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359705;
-	b=julgSLEIpX/b904FSM/1OAjEYhRg422AVhRl4k9XDsmV4ODZjHskhxnBzyM9ZTu3/joL
-	 Tu4ZOiZn/5JrDx6vObA6iLZsG9PWZuigOb0V2NFPdpvcgrN4bvFxLjaztbIbd6dj92ov4
-	 N1R7Eu2axRE9wySsJUqCSCyROJ3m4M30pS5Xe3Og+zqmuf1vjhKWgEr0yJuZRPyMDvM7/
-	 d/vxs9kvNZIyvHnpIoJF2x2+bcEq8QmKTmvSSNOMFmeCOrge65UJdqVIFjVv+n/PXm3ew
-	 A7+o8yIp71AS8SrbBPFr25TY2PV7l80lT8snigKkZbe++fkmhJH24207sgiLAONgzGA==
+	t=1797360385;
+	b=HgkDH5SZXvy2kQoqEMgz5dzb4MoVZ1eHNj1kfv1mCyuLkpxfIBVThcnEbK6sJjoYqdKZ
+	 Z5DV+BXdjD21x2BIYDfxCKnJNv3RTVlkSLinBKwND2NJr5F5TZ6hYy8NvrTZc+19fGp06
+	 W0TqtvLPwRgStkEDZW5UUiyg8aJ61a14oNBnADf1g53TmkvErlXaBaep72ntwlIJmMOPx
+	 hFNaZBIJZbSKUz5VOPLRVj5INp7L9/orxaxdPf2U1DscCSQ9q6p4vjmxsWVUBfSOCXvLj
+	 3/D2XMQUD0A5aWYWLCu36zOjrYhW53yTNGqCp6LfT95Ihubii4pea4oLDrrALTGleEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360385;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-MBO-RS-META:X-MBO-RS-ID;
-	bh=K6Y9+lcqo2U9jSwZE8sY4MshiiujwNw4pmx2jHOHEBI=;
-	b=TyTgYmIiJ8rn4BV4FcyhEFyPgwLH+fdC+JDZGnbzCY6/BLcQFzdUlDQUwU/b9kKd/kqw
-	 7VM1xeCKxva/ZEwk9y0q4mT17KKHTs2+QgAUgxuzDpxV+pJzeyQY8Sg43r4le172GooF3
-	 H54gmYkxd6IHah66C/DFv8FuF7v/neVFmrv9ONrGy8TfWXcchjLdRhoByg3lIyPsKCOlL
-	 8dXD8lNf6+gTP2kOrNy8fXdAVh46ef0NP3f/UpDAGGbE8V26ShUjmFcCHLJr9R07lKgIz
-	 ljEaTfiIr7xn53SgRoxTrJhOHrvNsap5VlZzeaQqpEY3LmvSmKom7eGPSCG7WoZuP9g==
+	 X-MBO-RS-ID:X-MBO-RS-META;
+	bh=M9WF3WmS8fwtEb6Tq4eX5bcwm2/vyT1OLIXLagfpNuc=;
+	b=elUZRRBYU7iPfd2GqNIV9hfeUOxQu1BzTxTuTGVOxikX5i//LpNbE/GHHB0RNJabvqfX
+	 TSDrbhGoYDQD+rEOxK3mXJfL+ON6st0ybFmF653iXu6PBqQ77pVcs1hrfv3Qj5H4/BqeR
+	 yzHnDS/+6P3bks9XnGsAJckwe/CcYmqOPOxW3lMDVwJxfbKEkfhRfvkUbXS9bfNDUBHrI
+	 DVd34HzTSS5Fx7SRlCd6XJuG1R7nonDGkeV/v0T0qF284hc9ZpWh+tES8LCGDgnzuDp52
+	 M/6swTj1b/N+qUG69JXt/aS5o1PIQpOc7oDQWsrvE8xN/t17yV/1NPJr75CPpNwLkqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=GOU6bn2L;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Q8G94acc;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C65A606A31D;
-	Tue, 15 Dec 2026 18:35:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C65A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A2F5606A31F;
+	Tue, 15 Dec 2026 18:46:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A2F5606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=GOU6bn2L
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Q8G94acc
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jpm1c5f5ZzKw4G;
-	Tue, 15 Dec 2026 19:35:00 +0100 (CET)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jpmGj1gx2z8vkM;
+	Tue, 15 Dec 2026 19:46:21 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797359700;
+	t=1797360381;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding;
-	bh=K6Y9+lcqo2U9jSwZE8sY4MshiiujwNw4pmx2jHOHEBI=;
-	b=GOU6bn2LwLUdgcTzlK2qJ9SW0J2k7xTsuq+p5KOIl3XaWu/RVcWkCztUCzxQzcv6akmf+w
-	8MlGU+752jPsQyVdDvk0jY/A4u6lw2TU0ycMJeuT5Vo7GxoAYIUg3IOM2Irckl2EAyw9cF
-	oPnMFQEh9jtIWdDIyM6RUC51otImlq93X/Zh/UXyJOE5yCjNhqEwdZtuTxMaaFY2YghBOZ
-	bvZBEXXkxpEX3CZ0u8C45f9xq1qsaYQJ8rhnIO8g0Q1IxfXLnIDFUEbqUZLAewyTiuw4oB
-	NGQbcu1Qd+J3mjnkpWTuP9eAVi/IE9WG98laqviuTjPT/MlPvS8YeIgtPWcABQ==
+	bh=M9WF3WmS8fwtEb6Tq4eX5bcwm2/vyT1OLIXLagfpNuc=;
+	b=Q8G94accU/OnByLPBZKNLtPkGTJdOWqjS9c2nwuYXRnu9x0U4HwFPnNRA0/e7gmLHfPOQV
+	x8MjB8lkpjPoRrHABLZ5fABrfsp/R0Wh854pYtGfgIC0TA3cdGdjRaZnMrvHUAJPGr3Lb2
+	Dl+Oos7UjSViyIpr46ZQfkq3tEf9pEztAdUjcVKMXx33XsVi9PU9gbJMNYI2W/imRgwX5Z
+	ZaOUg8o5Z75znTm71vWKIZ6hSaXal1Zv9vv80IPBMabyqKmZG1VN8SXgkquiFjxflUezQt
+	1w0KGIPtmOk4hrQgfxZcrJx+f2kKkAsKXFLstF/IEprJ6Ls643bqt8I/fzs+2w==
 From: Marek Vasut <marek.vasut+renesas@mailbox.org>
 To: linux-usb@vger.kernel.org
-Cc: Thanh Quan <thanh.quan.xn@renesas.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
 	Geert Uytterhoeven <geert+renesas@glider.be>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	devicetree@vger.kernel.org,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
 	linux-kernel@vger.kernel.org,
 	linux-renesas-soc@vger.kernel.org
-Subject: [PATCH v10] usb: dwc3: dwc3-generic-plat: Add Renesas R-Car Gen5 DWC3 xHCI USB controller glue
-Date: Tue, 15 Dec 2026 19:34:38 +0100
-Message-ID: <20261215183457.326518-1-marek.vasut+renesas@mailbox.org>
+Subject: [PATCH v2] usb: dwc3: dwc3-generic-plat: Assure PD enabled during probe
+Date: Tue, 15 Dec 2026 19:45:38 +0100
+Message-ID: <20261215184617.332050-1-marek.vasut+renesas@mailbox.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
@@ -77,125 +72,157 @@ List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-MBO-RS-META: y18sssmqgcp35nrfbao31c4qkn3dyaet
-X-MBO-RS-ID: 75796141afb7e22e9f4
+X-MBO-RS-ID: 0d9a599041d06d6d264
+X-MBO-RS-META: eh7gs4w95fg4mtiy17znwihehh3wwug3
 
-From: Thanh Quan <thanh.quan.xn@renesas.com>
+The dwc3_generic_probe() currently toggles reset with controller power
+domain and clock disabled, which means the reset has no effect on some
+SoCs. Change the dwc3_generic_probe() function in such a way, that the
+power domain in which the controller is located is powered on first, the
+clock are enabled second, and finally the reset is toggled third. Since
+the dwc3_core_probe() does its own power domain handling, disable the
+power domain again before calling dwc3_core_probe(). Since the driver
+is not fully initialized when the first pm_runtime_resume_and_get() is
+called, make sure the runtime pm .suspend/.resume/.idle callbacks handle
+this partly initialized state simply by doing nothing. A proper runtime
+pm behavior is invoked only when the dwc3_core_probe() ran.
 
-The Renesas R-Car Gen5 SoC contains multiple instances of DWC3 USB
-controller with glue logic wrapper around them. Extend the generic
-DWC3 platform driver with Renesas R-Car Gen5 glue logic specifics.
-
-Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Signed-off-by: Thanh Quan <thanh.quan.xn@renesas.com>
-Co-developed-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 ---
-Cc: Conor Dooley <conor+dt@kernel.org>
 Cc: Geert Uytterhoeven <geert+renesas@glider.be>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: Rob Herring <robh@kernel.org>
 Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Cc: devicetree@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org
 Cc: linux-renesas-soc@vger.kernel.org
 Cc: linux-usb@vger.kernel.org
 ---
-V2: Extend dwc3-generic-plat driver instead
-V3: Handle maximum-speed as optional property, test for USB 3 PHY
-    non-presence to determine whether the controller is USB 2 only,
-    consider optional maximum-speed DT property, but if it is missing
-    then default to maximum controller capabilities based on the
-    presence of PHY phandles.
-V4: No change
-V5: - Drop superfluous code comment
-    - Drop duplicate speed >= USB_SPEED_LOW test
-V6: Reinstate speed >= USB_SPEED_LOW test to avoid triggering on USB_SPEED_UNKNOWN
-V7: Drop wireless USB check
-V8: - Add AB from Thinh
-    - Limit PHY programming to USB 2.0 mode only
-V9: Rebase on next-20261211
-V10: Rebase on next-20261215, drop DWC3_DEFAULT_PROPERTIES
+V2: - Disable runtime PM if pm_runtime_resume_and_get() fails
+    - Move dwc3g->num_clocks = ret below devm_clk_bulk_get_all_enabled()
 ---
- drivers/usb/dwc3/dwc3-generic-plat.c | 50 ++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
+ drivers/usb/dwc3/dwc3-generic-plat.c | 63 +++++++++++++++++++++-------
+ 1 file changed, 47 insertions(+), 16 deletions(-)
 
 diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3-generic-plat.c
-index 74867ba6d812a..cc927e58f1be1 100644
+index 506e208742782..9fe92c4cf270e 100644
 --- a/drivers/usb/dwc3/dwc3-generic-plat.c
 +++ b/drivers/usb/dwc3/dwc3-generic-plat.c
-@@ -81,6 +81,51 @@ static int dwc3_eic7700_init(struct dwc3_generic *dwc3g)
+@@ -11,6 +11,7 @@
+ #include <linux/clk.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
++#include <linux/pm_domain.h>
+ #include <linux/reset.h>
+ #include <linux/regmap.h>
+ #include <linux/mfd/syscon.h>
+@@ -152,26 +153,40 @@ static int dwc3_generic_probe(struct platform_device *pdev)
+ 	if (IS_ERR(dwc3g->resets))
+ 		return dev_err_probe(dev, PTR_ERR(dwc3g->resets), "failed to get resets\n");
+ 
++	pm_runtime_enable(dev);
++	ret = pm_runtime_resume_and_get(dev);
++	if (ret < 0) {
++		dev_err_probe(dev, ret, "failed to enable power domain\n");
++		goto err_rpm;
++	}
++
++	ret = devm_clk_bulk_get_all_enabled(dwc3g->dev, &dwc3g->clks);
++	if (ret < 0) {
++		dev_err_probe(dev, ret, "failed to get clocks\n");
++		goto err_pm;
++	}
++
++	dwc3g->num_clocks = ret;
++
+ 	ret = reset_control_assert(dwc3g->resets);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "failed to assert resets\n");
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to assert resets\n");
++		goto err_pm;
++	}
+ 
+ 	/* Not strict timing, just for safety */
+ 	udelay(2);
+ 
+ 	ret = reset_control_deassert(dwc3g->resets);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "failed to deassert resets\n");
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to deassert resets\n");
++		goto err_pm;
++	}
+ 
+ 	ret = devm_add_action_or_reset(dev, dwc3_generic_reset_control_assert, dwc3g->resets);
+ 	if (ret)
+-		return ret;
++		goto err_pm;
+ 
+-	ret = devm_clk_bulk_get_all_enabled(dwc3g->dev, &dwc3g->clks);
+-	if (ret < 0)
+-		return dev_err_probe(dev, ret, "failed to get clocks\n");
+-
+-	dwc3g->num_clocks = ret;
+ 	dwc3g->dwc.dev = dev;
+ 	probe_data.dwc = &dwc3g->dwc;
+ 	probe_data.res = res;
+@@ -184,17 +199,27 @@ static int dwc3_generic_probe(struct platform_device *pdev)
+ 	probe_data.fixup_properties = plat_config->fixup_properties;
+ 	if (plat_config->init) {
+ 		ret = plat_config->init(dwc3g);
+-		if (ret)
+-			return dev_err_probe(dev, ret,
+-					     "failed to init platform\n");
++		if (ret) {
++			dev_err_probe(dev, ret, "failed to init platform\n");
++			goto err_pm;
++		}
+ 	}
+ 
+ core_probe:
++	pm_runtime_put(dev);
++	pm_runtime_disable(dev);
++
+ 	ret = dwc3_core_probe(&probe_data);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "failed to register DWC3 Core\n");
+ 
  	return 0;
++
++err_pm:
++	pm_runtime_put(dev);
++err_rpm:
++	pm_runtime_disable(dev);
++	return ret;
  }
  
-+static int dwc3_renesas_rcar_gen5_init(struct dwc3_generic *dwc3g)
-+{
-+	struct device *dev = dwc3g->dev;
-+	struct platform_device *pdev = to_platform_device(dev);
-+	enum usb_device_speed speed = usb_get_maximum_speed(dev);
-+	bool usb2only = false;
-+	void __iomem *glue;
-+
-+	/* No USB 3 PHY in DT means this is surely USB 2 controller */
-+	if (device_property_match_string(dev, "phy-names", "usb3-phy") < 0)
-+		usb2only = true;
-+
-+	if (speed >= USB_SPEED_LOW && speed <= USB_SPEED_HIGH)
-+		usb2only = true;
-+
-+	/* USB2 does need additional register programming. */
-+	if (!usb2only)
-+		return 0;
-+
-+	glue = devm_platform_ioremap_resource_byname(pdev, "glue");
-+	if (IS_ERR(glue))
-+		return PTR_ERR(glue);
-+
-+	/*
-+	 * The datasheet describes initialization procedure without full
-+	 * information about the registers. Therefore, the source code is
-+	 * based on the bare metal code shared by the board team.
-+	 */
-+	writew(0x201, glue + 0x26);
-+
-+	writew(0x11, glue + 0x81c);
-+	writew(0x0, glue + 0x81a);
-+	writew(0x1, glue + 0x802);
-+
-+	usleep_range(10000, 20000);
-+
-+	writew(0x0, glue + 0x802);
-+	writew(0x1, glue + 0x2a);
-+	writew(0x1, glue + 0x81a);
-+
-+	usleep_range(10000, 20000);
-+
-+	return 0;
-+}
-+
- static int dwc3_spacemit_k1_init(struct dwc3_generic *dwc3g)
- {
- 	struct device *dev = dwc3g->dev;
-@@ -302,6 +347,10 @@ static const struct dwc3_generic_config eic7700_dwc3 =  {
- 	.init = dwc3_eic7700_init,
- };
+ static void dwc3_generic_remove(struct platform_device *pdev)
+@@ -238,17 +263,23 @@ static int dwc3_generic_resume(struct device *dev)
  
-+static const struct dwc3_generic_config renesas_rcar_gen5_dwc3 = {
-+	.init = dwc3_renesas_rcar_gen5_init,
-+};
+ static int dwc3_generic_runtime_suspend(struct device *dev)
+ {
+-	return dwc3_runtime_suspend(dev_get_drvdata(dev));
++	struct dwc3 *dwc = dev_get_drvdata(dev);
 +
- static const struct dwc3_generic_config stm32mp25_dwc3 =  {
- 	.init = dwc3_stm32mp25_init,
- };
-@@ -312,6 +361,7 @@ static const struct of_device_id dwc3_generic_of_match[] = {
- 	{ .compatible = "spacemit,k3-dwc3", },
- 	{ .compatible = "fsl,ls1028a-dwc3", &fsl_ls1028_dwc3},
- 	{ .compatible = "eswin,eic7700-dwc3", &eic7700_dwc3},
-+	{ .compatible = "renesas,rcar-gen5-dwc3", &renesas_rcar_gen5_dwc3},
- 	{ .compatible = "samsung,exynos8855-dwc3", },
- 	{ .compatible = "starfive,jhb100-dwc3", },
- 	{ .compatible = "st,stm32mp25-dwc3", &stm32mp25_dwc3 },
++	return dwc ? dwc3_runtime_suspend(dwc) : 0;
+ }
+ 
+ static int dwc3_generic_runtime_resume(struct device *dev)
+ {
+-	return dwc3_runtime_resume(dev_get_drvdata(dev));
++	struct dwc3 *dwc = dev_get_drvdata(dev);
++
++	return dwc ? dwc3_runtime_resume(dwc) : 0;
+ }
+ 
+ static int dwc3_generic_runtime_idle(struct device *dev)
+ {
+-	return dwc3_runtime_idle(dev_get_drvdata(dev));
++	struct dwc3 *dwc = dev_get_drvdata(dev);
++
++	return dwc ? dwc3_runtime_idle(dwc) : 0;
+ }
+ 
+ static const struct dev_pm_ops dwc3_generic_dev_pm_ops = {
 -- 
 2.53.0
 
