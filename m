@@ -1,61 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797368036;
-	b=18ob+B4ogYwAKILC6VaqjuvUeE14F7cyxe6NmMRv1nCedlnyBIDMkmw9rkZAZkI/cpCh
-	 98HqQpPhmggP156fqb+vk7dyeZWweh9jJCc6XyhAcSkU/PzWLTuhNTwLeXCaGce3dXr5n
-	 eO0n+TeBu0FaqEqG0LEhld8nMa7LAkE6gsJRFiy0GOgHR57tuhh9vqEP9Bz+rxWBuonA+
-	 cm7T2CqCJXKf07Zgy0BKpOz7VgaEQmxXKwNb1BJarFPO8wd0xL+iA4aGAm5FjSKg3BF59
-	 TiiG+JOTIqIeL9UszGkYYk2l9IfxvFrToJGhKxSZqyit5giR5Z4+fvOReV6knj2iEhw==
+	t=1797369640;
+	b=ff/ZRwvcNfXk5GxvpVt2axJRyJM6gsELqqkI+X/ybE2S2N52Q7pAem1ovhwYv6Uc+NHs
+	 nzJIb/MmM+PCmCjTY1J0anr+ne64jwWo1Bng+781HBs9P8HrmVUyTJFcZcpPlmYIZAmDy
+	 Qo+a+WOVZWZalsyVxlxBb+eGXKk8fO3OXLyRyw5a2MZ7OsYUiqquMXQCuC2oCV1eXutkh
+	 Oz9BykFqtFQTYqqFOiLlfHZO2IuHmgO13r06qLvUawxD5QjDxKKLGXsDPYVFPywO1BxLk
+	 60MJ+KWor5eRkaTw8usHpOMSomHJUBVUcNPkRYyV2saa0pFxpfC9e62/hrFJTqlywkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797368036;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=o7GEqI18c3+IvZN2q+jC+53BgHJAmeou1hqO8TOx1DA=;
-	b=jmday77EXVdD5WUmpW6yxuOzTV+gJ1Nx7zCXYck+Zo2F5Fo3IG/y9xwIPkNqk7yUI+d7
-	 7Mt4EalpFRlwLpOYB8gSTKtKGNX1h3taE8j3HDOm6uYF+Xj9Qd78FTfDU6oI8vo6Wcw7o
-	 AdXfq7VGvwNxNiT8whw3NXLYYfrqsKZE3sqgTHjYRq2opLFjTmBk9kQ+Fr9HKpRR1nS2O
-	 5MEgQ9BEwH98BKr0TdafpqD1XNTrUaFeemtUyEZv9vRzEbt8kvDdXqP6LvZlu00sEGhlo
-	 yEeaO995jBpvuxWNu4qMuAJoKYcVM4G7rsnsGGqawjU+enegvjjbz4maWrqfaiFFHjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797369640;
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=xhBr8oDKa8E+6d+UfppduiN4xlD5X5QNNO8GM5tGH5k=;
+	b=XUvkXPhFxRavEE/TJV0SKOxwPMOQRRRM9kBSAktcQtvzbRuozUnm+AJINBF1WketPVf+
+	 LK19zVoSSPxLPuRRGxs6V00NTp834S6ObEZANsMSx3342o11ZVc7veBsBOp+PIwo8Uch6
+	 ULdUmndNvHo7E/uJKc7I0KMVJregUWlK9aca+M831CsHhHZcScLXj2Kf9hNtXxpYZaI5W
+	 Tv9vLuSlxaPS7fIxmvYT8yoW8A3E6ufibkF2ehnDOqE7QJ+MbPdSi1bcBige+xPG3ub9H
+	 xcAKUuICzntgBkCU89dFcC4l7Wh8MtC8BhAxHZhyBiZayuM7nTubOUqJkeGp5JVcFUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZJEO6py;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xi4fYtcp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B550660A3839;
-	Tue, 15 Dec 2026 20:53:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF0B3606A31F
+	for <linux-renesas-soc@vger.kernel.org>; Tue, 15 Dec 2026 21:20:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZJEO6py
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21DB51F0156A;
-	Tue, 15 Dec 2026 20:53:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xi4fYtcp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41D731F00936
+	for <linux-renesas-soc@vger.kernel.org>; Tue, 15 Dec 2026 21:20:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797368036;
-	bh=o7GEqI18c3+IvZN2q+jC+53BgHJAmeou1hqO8TOx1DA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KZJEO6pyyFboW7nZhOo7oDyj+I+DSYSKvgPT9tPCayQe6SvL5hXZhNQUI1VBWQfQi
-	 fLBM1FHs3d91NqTLhwvbR0NS2Bzny/j9xcawpxUG22mmIsXIU2Q8Zr+FXq5uMbEgq5
-	 txb+r5LtwmWPfPjXVyBwIs6fwyyV5fZfazoE3Ky4Oyf8A19OOsjGwLBCfqU6NKsToQ
-	 gcP7HjaYMDanIB9ZIR2s8E//EFSFuEdJdFigw6pwYr98OMh7EOHFxVNtVwKpqKspIy
-	 /c7ZzL4ed0RuncrcFmanlLsH4Bm8kr5K/6QznZHQWq3DADn4ajNIP6YFSa6ei3oOp1
-	 4vmtLefpD/jlQ==
-Date: Tue, 15 Dec 2026 14:53:54 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Biju Das <biju.das.au@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	devicetree@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-kernel@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH 1/2] dt-bindings: serial: renesas,rsci: Document RZ/T2N
- support
-Message-ID: <179736803409.63484.6716526019441377748.robh@kernel.org>
-References: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
- <20261205-t2n_serial_bindings-v1-1-7d98125dce02@bp.renesas.com>
+	s=k20260515; t=1797369639;
+	bh=xhBr8oDKa8E+6d+UfppduiN4xlD5X5QNNO8GM5tGH5k=;
+	h=From:To:Subject:Date;
+	b=Xi4fYtcpDRkdHoBPag+5+ibNHehMOZiHCi9q45hCy6q/dRcvz0P6udSsjlrcbibe8
+	 +TdmzRrbSQLZkTKB79+9Vn/4X9FWv7Zh/Nvnv2Cchr5IuIN13i9ISp7Z8csp+iLnBM
+	 J7VAOKeecfstTK1j3N5u6vmUheHA8JA55Y+HdUYIfZ8hq8p8Fz2RoqNFbVwpeJLexK
+	 v8uayG60JXM5wcKxgG6fRgVR4xgLzDKHMj5rVP21MNPWvqyc26YKByVcPunuHQ2i8K
+	 weQZemCIgGCa86foLv/yrjee/TVsvEx9EWVLwXk9pFGM8eFCZAFUsHLBozrpScdmEN
+	 DXGZ5lhoVqpUg==
+From: Geert Uytterhoeven <geert@kernel.org>
+To: linux-renesas-soc@vger.kernel.org
+Subject: renesas-drivers-2026-12-15-v7.4-rc7
+Date: Tue, 15 Dec 2026 22:20:36 +0100
+Message-ID: <20261215212036.890573-1-geert@kernel.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -65,28 +54,96 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205-t2n_serial_bindings-v1-1-7d98125dce02@bp.renesas.com>
+Content-Transfer-Encoding: 8bit
 
+I have pushed renesas-drivers-2026-12-15-v7.4-rc7 to
+https://git.kernel.org/cgit/linux/kernel/git/geert/renesas-drivers.git
 
-On Sat, 05 Dec 2026 16:56:29 +0000, Biju Das wrote:
-> From: Biju Das <biju.das.jz@bp.renesas.com>
-> 
-> Document the serial communication interface (RSCI) found on the Renesas
-> RZ/T2N (R9A07G076) SoC.
-> 
-> The RSCI IP on RZ/T2N is similar to that on RZ/T2H (R9A09G077), but its
-> serial clock (SCK) is not a fixed bus clock. It is fed by a CPG mux that
-> selects between the PLL1/PLL4 dividers and an external clock input. Since
-> the clock topology and the resulting clock handling differ from RZ/T2H,
-> add a separate compatible instead of reusing the RZ/T2H one.
-> 
-> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
-> ---
->  Documentation/devicetree/bindings/serial/renesas,rsci.yaml | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
-> 
+This tree is meant to ease development of platform support and drivers
+for Renesas ARM and RISC-V SoCs.  It is created by merging (a) the
+for-next branches of various subsystem trees and (b) branches with
+driver code submitted or planned for submission to maintainers into the
+master branch of my renesas-devel.git tree.
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Today's version is based on renesas-devel-2026-12-14-v7.4-rc7.
 
+Included branches with driver code:
+  - renesas-clk-for-v7.5
+  - renesas-pinctrl-for-v7.5
+  - topic/rcar-x5h-ironhide-scmi-cpg-mdlc-remapping-wip
+
+Included fixes:
+  - [TEST] soc: renesas: rcar-rst: Enable WDT reset on early R-Car V4M
+  - ARM: shmobile: defconfig: Update for renesas-drivers
+  - [LOCAL] arm64: renesas: defconfig: Update for renesas-drivers
+  - [LOCAL] riscv: rzfive: defconfig: Update for renesas-drivers
+
+Included subsystem trees:
+  - git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git#linux-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git#clk-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux.git#gpio/for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git#mtd/next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git#main
+  - git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git#tty-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/andi.shyti/linux.git#i2c/i2c-fixes
+  - git://git.kernel.org/pub/scm/linux/kernel/git/andi.shyti/linux.git#i2c/i2c-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/i3c/linux.git#i3c/next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can-next.git#master
+  - git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git#usb-next
+  - https://gitlab.freedesktop.org/drm/tip.git#drm-for-linux-next
+  - https://gitlab.freedesktop.org/drm/kernel.git#drm-next
+  - https://gitlab.freedesktop.org/drm/misc/kernel.git#for-linux-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/iommu/linux.git#next
+  - git://linuxtv.org/media_tree.git#master
+  - git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/mmc.git#next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git#pwm/for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/daniel.lezcano/linux.git#timers/drivers/next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/vkoul/dmaengine.git#next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging.git#staging-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/rmk/linux.git#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/broonie/regmap.git#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git#irq/core
+  - git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git#irq/drivers
+  - git://git.kernel.org/pub/scm/linux/kernel/git/libata/linux#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/sre/linux-power-supply.git#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git#watchdog-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git#for-next/core
+  - git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git#next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/phy/linux-phy.git#next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.git#thermal/linux-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git#for-mfd-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/robh/linux.git#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/herbert/cryptodev-2.6.git#master
+  - git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git#driver-core-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/glaubitz/sh-linux.git#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/pza/linux.git#reset/next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/krzk/linux-mem-ctrl.git#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/deller/linux-fbdev.git#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi.git#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/mkp/scsi.git#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/riscv/linux.git#fixes
+  - git://git.kernel.org/pub/scm/linux/kernel/git/riscv/linux.git#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/linux-pm.git#next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/andy/linux-auxdisplay.git#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/srini/nvmem.git#for-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc.git#char-misc-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git#togreg
+  - git://git.kernel.org/pub/scm/linux/kernel/git/sudeep.holla/linux.git#for-linux-next
+  - git://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git#kbuild-for-next
+
+Gr{oetje,eeting}s,
+
+						Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+							    -- Linus Torvalds
