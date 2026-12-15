@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797396544;
-	b=LVNm1tRHNBiF2inXR0uHi20SV+O2Tau1qunYhHagVnqKDkLcLSTWanDKeKTnQVOKhpfB
-	 +/4l/h2ENqYPiGCGP65nmYhvwDReA6WTfQAZCOdhnrgNxhH8NbE0AkqtuX2Om1VkYS1V1
-	 g1HwbIi5s9v23EU+YoRCnAU/oTK8c3RLthBzROzhzOdWWdnUb854yLJMsDRzcjtKRYVsB
-	 BR5uR9MbQcbQsDj7cko2+F5kTmgJn4fFShVngjAS302682BDfq7pN8HtOsqHD4wc8ZuJf
-	 WBI+JJ21ymIa6QDSy/HDN2bHkcjexL5YhOiBfGjbmC/mxpuTxn/Qr1FGSkEh8Y/tJJg==
+	t=1797396546;
+	b=xhxi5XpX+H5OPwdnC8OaHOMsevgQIYQyes1vRBVUEZEGVLr45CXqP6kgshFXW3h2JPRn
+	 TMVxW/9A8lqdrTIS0RQd/VeKAiMk9WxWjNS95J9Yt+mzMlAl22S8HkosALJtPN0Vk/53g
+	 x8NIUFKku9DiHOw6wMqxzPrVEiet22ck7UqVnCwfy3GO9WfI+SFwcZZ3AKpWn+5X1q2w8
+	 zhVNDnKop+JpdYBym55FkVtLj3sY0RjYIgtyxLM7frZdEaXYYh91sXH+2HUj8EbcFNBsg
+	 zyOTLzkw8TTUBMKMgqP2jnYGUVrlIVhV6Qxuj9AOY22y07AMM7q6bNKsn2g9C4oXwmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797396544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797396546;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=Y/7ocHTvasp/2dz+074EB2Ryi0ZA4vp/hTK3/FEN5jk=;
-	b=Ico20mt9zlBKewwS0+axXa3JCgoXhvlYeicYYuZ9QL+KF0wWfChKTRuD2e+MF5ittBLI
-	 eaFJJsJbheJKsVtjd16FQxLEuyY47q6B0bQWFjcvWoZh9BYeMtyo8+YrsXF8lSthC09fo
-	 G3m+T7czG9OFDWMU3GYwWdqzABQ7k9OfwBdcS7c24RdoW2jJ9scd7M5o1mRYO2LPwyU/F
-	 JEz70nOndf+8D/tGlQ/FXtPJ/n6f8bzQ/AZMnk45JJrRkenRKyHOuTA2TsZlj28o5MC5S
-	 ZkOoQcuXFPv4uyphacXCq5dC+8ogzYuBDDNL7LOZkTx+R6DMX3eE7J8/LPplyP9vmdA==
+	bh=S68bDlUPMqYuxTkim/BR/tjcJU/8IcuyaIYKQucfQ2Y=;
+	b=WdJyl6/DxpRNetsiK1rG2gE7c/i8kzduRmbQ9CQuisymDxEOTwzRCJdRASsIaKciLzeb
+	 Sf6mJSopZpaZPixDoIzjVfvdj+Bs+Wiml1ysp3f1fdblGIbF1btJvYZarHQhREZmyw2x3
+	 qqZDr7RYnXZfqJl4/wGm4+JBHX+aYlkiJb5tcEt1S5PJ5bmDizeiyShqzclOftsZiAmdq
+	 8nmI8fVJsFR/ihhdK/WTu+g5iEWp3CuTwmIzr+eT5l9pJnYegLgWaVsOSyfqKIiGiSGw9
+	 +Mw9vU8EWTOYyCzIF4YmoZcfLBrUEstgWn3EL336zj0Vito6+S79MG3IlOhtkqR5bjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ydw13e3q;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=REn8AVCX;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97022606A32E;
-	Wed, 16 Dec 2026 04:49:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97022606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94A8C606A329;
+	Wed, 16 Dec 2026 04:49:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94A8C606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ydw13e3q
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=REn8AVCX
 Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jq1f420K7z8vZY;
-	Wed, 16 Dec 2026 05:49:00 +0100 (CET)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jq1f048vCzKmcP;
+	Wed, 16 Dec 2026 05:48:56 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797396540;
+	t=1797396536;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Y/7ocHTvasp/2dz+074EB2Ryi0ZA4vp/hTK3/FEN5jk=;
-	b=ydw13e3qaqvCOxlkw1eGO3ldDsuJs8vj0y9Tm3LUwV7iunjCKstVvVb4V+MiBXkOv5TVAt
-	u26URyIwtcWXCALsy2mSYisIsNomNLNZWR1XfaeVj/WNeKHG/dISqhjxHq/zbb1a0gTg/u
-	xYc+d0kwdowSWxsQPAVfCioRpC5r0kZgnO95mhxcZpxoNLHy2Q1pa0fhg9QUOCQOQaHM+T
-	3ajieBGeO704QeCTsrY7vqjq42sDWbJ/GD/j/fpKgR6gSNg/+hEu0wk98N1kl1zpqSzLRr
-	TO8y6pMdPVF7EdJfD7zjGuNC2K1oruXMZhqGUg8aM9BpJZ/zh2Yr7jzvyOXsIg==
-Message-ID: <19421525-4faa-4809-b488-680f57a16b16@mailbox.org>
-Date: Tue, 15 Dec 2026 17:02:29 +0100
+	bh=S68bDlUPMqYuxTkim/BR/tjcJU/8IcuyaIYKQucfQ2Y=;
+	b=REn8AVCXRsHXOPdffngjO4AEIZ6LsDv0auaqxe7Fxw2Q+XzYxdh38mVMm2wenAjmB3gl0H
+	8FOzpmb1SMerQrBerMvh7POofqw2GmjztR+z0KmiMNgSaA1ghaga9TCnbTHXmDCIy/oCFr
+	CAvDNiG0TWoq44VIHXzd676AKEG5jGssp+znTXtH5u/0BIvPZq+zYesjQYURYClpvgqyyP
+	m/QixKucFpnwEwLrcd+bbeGyrR5zy11rCUvrIPronP6s4J3T2Ct5peAz8UUCcyUUyAkbsK
+	KtQrskFyATyg1NzDjfAdvwByBtqYjm+9IsX4pvDA8d3zuQH1vuSyGzkcAEw6kQ==
+Message-ID: <08dba4ed-2e7c-445e-b703-1c07c9e13d80@mailbox.org>
+Date: Tue, 15 Dec 2026 16:45:14 +0100
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -63,49 +63,86 @@ List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 1/2] dt-bindings: usb: dwc3: Document Renesas R-Car
- Gen5 DWC3 xHCI USB controller
-To: Geert Uytterhoeven <geert+renesas@glider.be>,
- Marek Vasut <marek.vasut+renesas@mailbox.org>
-Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Thinh Nguyen <Thinh.Nguyen@synopsys.com>, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-usb@vger.kernel.org
-References: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
- <6bea35a4-280d-4bd9-942c-ef87fb578590@app.fastmail.com>
- <05e028fa-bdf9-4dcd-826f-65dde16420c4@mailbox.org>
- <adfb3cee-aaa0-4ba7-9c74-09e5e9b17bab@app.fastmail.com>
- <630bf24c-dcb4-4899-ac8b-fea9b255d28a@mailbox.org>
- <394c0e3b-a3d5-41ff-85b3-9cc42b10f23f@app.fastmail.com>
+Subject: Re: R-Car V4H remoteproc and RPMsg support
+To: =?UTF-8?B?TMOqIFZp4buHdCDEkOG7qWM=?= <levietduc0712@gmail.com>
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+ Mathieu Poirier <mathieu.poirier@linaro.org>,
+ linux-renesas-soc@vger.kernel.org, geert+renesas@glider.be,
+ linux-remoteproc@vger.kernel.org
+References: <CAFQZb6JXZPg3Ku2y5bKPFfJRD+qdR7Th5sUa01+t6FB41mYRuA@mail.gmail.com>
+ <CANLsYky79gbFQ0Ogf6fN_7zZjN6grgvTWXprBW_y4N8LLgofSQ@mail.gmail.com>
+ <axGVGtUN8744vafx@ninjato> <08d4990b-6d58-4755-87c3-0ca68f133657@mailbox.org>
+ <CAFQZb6L4=RTWsrjniYhbtEp84-XdQenTD5JaTNf-1TwZ6osYpw@mail.gmail.com>
+ <1d1fcbde-37a8-4ce2-8284-2e3d2e845282@mailbox.org>
+ <CAFQZb6LixZ3MLMB=opjQnsKs14q2bh3UdKXTeUw0LrByjqqoHg@mail.gmail.com>
+ <ec1ab266-672d-4400-91ed-d1b0e879f7be@mailbox.org>
+ <CAFQZb6KisxmLH=TdO3UDGj6R819tTOKzpEucRoC7vomUEjhDaQ@mail.gmail.com>
 Content-Language: en-US
 From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <394c0e3b-a3d5-41ff-85b3-9cc42b10f23f@app.fastmail.com>
+In-Reply-To: <CAFQZb6KisxmLH=TdO3UDGj6R819tTOKzpEucRoC7vomUEjhDaQ@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-MBO-RS-ID: 42bb01587f6e9287ec8
-X-MBO-RS-META: bp1mj7sznfmqtjy5jocmmuax5cuww5n9
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: 1d6e9a769b796b3531c
+X-MBO-RS-META: pguiij6s8s1kp7wqj7jo65a9rgiqpr7m
 
-On 12/15/26 9:25 AM, Geert Uytterhoeven wrote:
+On 12/14/26 10:36 AM, Lê Việt Đức wrote:
 
-Hello Geert,
+Hello Duc Le,
 
->> It seems we might have a problem with the remap driver though. In case
->> of the remap driver, the module clock gating is handled in the power
->> domain, while in the aforementioned example case, the module clock
->> gating is handled in the clocks. The dwc3 driver requires the module
->> clock to be ungated early in probe, which it achieves by enabling the
->> clocks in its probe function ; but with clocks ungated via power domain,
->> I think the driver needs to be patched to force-enable the power domain
->> early on too ? Is there some mechanism to achieve this (we cannot enable
->> and use runtime PM since not all of the components used in runtime
->> resume are initialized yet) ?
+> Thanks for the suggestion!
 > 
-> If a driver needs to work on a variety of platforms, and power
-> management is abstracted using Runtime PM on at least one of these
-> platforms, it must start the device using pm_runtime_resume_and_get()
-> before accessing any hardware components.  Manual clock control only
-> won't do.
-I sent [PATCH] usb: dwc3: dwc3-generic-plat: Assure PD enabled during 
-probe , which should address that for the generic glue.
+> I tried this approach on Sparrow Hawk and it works. The EL2 monitor
+> uses its own physical timer interrupt to handle requests from Linux
+> independently of Zephyr.
+> 
+> I tested this with Zephyr hanging with interrupts disabled and with a
+> kernel panic. In both cases, Linux was able to park and restart Zephyr
+> through EL2 and restore RPMsg communication without resetting the CR
+> core.
+
+Nice !
+
+> What I'm still struggling with is the ownership of DDR and MFIS.
+> 
+> For DDR, I'm considering static memory allocation through
+> reserved-memory in DT, with the corresponding reservations respected
+> by the platform firmware.
+
+Would it be possible to use the "resource table" for this purpose ?
+
+https://www.kernel.org/doc/html/latest/staging/remoteproc.html#binary-firmware-structure
+
+"
+In addition to the standard ELF segments, most remote processors would 
+also include a special section which we call “the resource table”.
+
+The resource table contains system resources that the remote processor 
+requires before it should be powered on, such as allocation of 
+physically contiguous memory, or iommu mapping of certain on-chip 
+peripherals. Remotecore will only power up the device after all the 
+resource table’s requirement are met.
+
+...
+"
+
+> For MFIS, I'm using a shared-memory Bakery lock between Linux and the
+> R52 EL2 monitors to serialize protected register writes. This works in
+> my tests, but it assumes that all users of the common write-protection
+> mechanism participate in the same locking protocol or are otherwise
+> excluded.
+
+I am not quite sure I understand this scheme fully, so I cannot comment 
+on this. Wolfram ?
+
+> Do you think this is a reasonable approach for V4H, or would you
+> suggest handling resource ownership differently?
+
+For the DDR there might be the possibility to use the resource table, 
+but static allocation might be just fine too. For the MFIS, I cannot 
+tell, sorry.
+
+[...]
+
+-- 
+Best regards,
+Marek Vasut
