@@ -1,85 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360466;
-	b=O5frEG0bzuJmgV3k4N0ewsTYI2RoaMJ7Szd4E/gPC/9Ty9bkPHlq6EBMFZJWesHGlV+3
-	 QCQfTpf79Dw31PtUyo5LUcTIZS69sWBTOj6G8u10cRNgrpMUTT4F7tcUxZbRkMEjdVpay
-	 VE35pCAuLQqkSAPL3cVMep6e8RZGROs8dMmMDk2XnRYN/DniFm16zwBRI78uOHQkRCeaF
-	 ByvGJtqt12uWJkty1Oo8CTGHXtVAIy7fXjbGkjbDQw7yhVH3brW6jUtsTODfqVOD9sXyF
-	 emq6wzTMtGK4rhngNM8q0OEw3NH1OUtK4ikDbSGefyNP+etUE9gjgxTPja/jN2JuFuQ==
+	t=1797362479;
+	b=Y2/atYcTVcOD1qdBaiAqsGx2dET7gsGNvJIROodjVBtfjb9n1PWihC6a7x/B3cNMBmG0
+	 p83yEdMHcqb7xStwe1XdB95brWqu0j/HYWEhptjQnSJ7y5N0oZqLJtc2DBbtdBm52ZzFr
+	 Hp0ubpXnFwziZ1KlnXim8QpzHTBTcUuxcz0rFuOJnn+YuMYMtbjb+aGDIwzAPV1V9Rw9n
+	 Z0Y3h+Q/hBpf4wbsVO1gzgAWx34OYkiApKwr+EWz8w3hlHhpUB0x4lKDPEhCpSI2aZrSM
+	 IAqJtNUGf9aQZyjxwNlzqKZuRwxbWbx2tE1N3Dqnh8vHXZp/8ifMWx6CTdxppZUu9PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360466;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=DpWfccWPAtoDcIe21eY5uZdlSsGgaXPaBckf9rBcNyw=;
-	b=ht3A6z8uL89kNb29q/CbZUcLWbVpuYMJhZCvJgKAbRJd79BYSCa1mOvHTinc0c2TBj/w
-	 ie3BTKGhmKjfHkUyhHb+eiWHwFBI0yWAy1G+/f++2DIeef6WI+zR5L3KhA04p0tzoPSz4
-	 ZPWqtVaomzOzks0t8u/pXFCEGuHGzIKoAla65/0x7+p/iIFIQ8QysHnnq8nwedcBpUEXn
-	 F+YfCJHrnaOEqfk1AwoIPTRK0lD+3iRctRqYOS/JP8tgHf4+5rwwBK3Ra7nyvpKJk0EEN
-	 OZRiWwzo1jf3ldtf7jIYoyPFl4oG2jjC3g4Bm/fVSbndFP71z7jKxebBveEJGmAE1bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362479;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Om833KZ8qFha+DTHu1uZE4kROp3Ex9FXBmrJYt5nxJ0=;
+	b=sk/YKa3hN0r5xWZ97rQSpHt1sUH3lYbM01kxxCOloC7VTIMgohFZHB5q0ES0oSP4od05
+	 FQ+7R9P/ms64clxk8rUbwqMtsZkD8b0BQitMsGXV5r7ZGV4AEq4WsVhESCjyzbsauca/P
+	 2rJKz0PBrl+XO24aAAnNKxO0Onz2qCuRWt5+2qTeOymwQlNQmtikxvGNk513XAjUjQxYa
+	 iWkD3fxGnlMNd+iAOyLVO4/CNiCAVzwM2vosiK7u4jVIx4PHLOgNHG1NWVfFOTh3a8tVZ
+	 UTb5Litbzm9B0n2V/bgo9j2edrnU0/4JFWNLDjroQzVX8UJFTGHCwqQ0ARUBVMjJ4tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="g/Z9GXWB";
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BK64Hz7w;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4132C606A337;
-	Tue, 15 Dec 2026 18:47:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4132C606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F63606A31D;
+	Tue, 15 Dec 2026 19:21:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=g/Z9GXWB
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jpmJG07lLzKmCt;
-	Tue, 15 Dec 2026 19:47:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797360462;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=DpWfccWPAtoDcIe21eY5uZdlSsGgaXPaBckf9rBcNyw=;
-	b=g/Z9GXWBvoJl/+Z8KfmeaEJFOMq13sCcGJJdQ9xIqhEPxWl8Vt8Bcgc7KwhRnnS3RX1Vx/
-	DYJVNlrGNDhN7jGRrEHPGFaVKoBzh+j/EReRoj84zFfKXFCX9zu3sHqCCLejTHaXO3kBmc
-	Bb97+u2FJ9ZETDZon/wWe7qEpUMc7EBeDDXwS3kPHaa+h7AD0TeHpgT37aV0GmGGM2QFut
-	2MEUm9fPE+IUaThWzx5g6MZI8RQz6SpOsF08zrwOqBkzHtuzIXT36QqElU+RHQCb4+7jf5
-	3u4SAIPhx8JTVuWbX9CGnLCaKATYVljccJ6dtvIkUDvyFYQMkPZvW5l/SLaVfw==
-From: Marek Vasut <marek.vasut+renesas@mailbox.org>
-To: linux-phy@lists.infradead.org
-Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Hai Pham <hai.pham.ud@renesas.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Phong Hoang <phong.hoang.wz@renesas.com>,
-	Rob Herring <robh@kernel.org>,
-	Tam Nguyen <tam.nguyen.xa@renesas.com>,
-	Thanh Quan <thanh.quan.xn@renesas.com>,
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
-	Vinh Nguyen <vinh.nguyen.xz@renesas.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Subject: [PATCH v4 3/3] phy: renesas: rcar-gen5-mpphy: Document how to obtain firmware
-Date: Tue, 15 Dec 2026 19:46:23 +0100
-Message-ID: <20261215184723.332083-4-marek.vasut+renesas@mailbox.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215184723.332083-1-marek.vasut+renesas@mailbox.org>
-References: <20261215184723.332083-1-marek.vasut+renesas@mailbox.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BK64Hz7w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 516411F00936;
+	Tue, 15 Dec 2026 19:21:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797362479;
+	bh=Om833KZ8qFha+DTHu1uZE4kROp3Ex9FXBmrJYt5nxJ0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=BK64Hz7wawjT4xeccN64vKESPitajbEDDpgUEAgoz6Mo0LILItH6kzkPYVb3YgJI9
+	 uKo7NiG29uJkw2nXdXSkUvQglDmhedcW+yI1BalUJbqnN9m3n6D9+JBc9V5tGiq0i0
+	 IynYKHWTW8Ie4wIW3oEEtttUjEmmHSNDzupZs7E5BoqONwkPeDkxa1fOD9YXvOHrvO
+	 2m2B8DozXubi1lPg3pSOH1eZX0kQFWzfFBX5BLph70ePL2gQXPQDU1NeUExfdzxGjP
+	 XYdjoGOlI7gYnr1S3vf6UyVGLTJNUOIerdbswQYFO9rDcTgPfI/CaDQ97pqwizbHPu
+	 nYH215VhPoKcw==
+Subject:
+ Re: [PATCH net] net: ravb: request the IRQ after driver state is ready
+From: netdev-bot+sashiko@kernel.org
+To: yuanfuxie@stu.pku.edu.cn
+Cc: niklas.soderlund@ragnatech.se, netdev@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, paul@pbarker.dev, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ claudiu.beznea.uj@bp.renesas.com, s.shtylyov@omp.ru,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Tue, 15 Dec 2026 19:21:17 +0000
+Message-ID: <179736247783.3136.15013342413023056414@kernel.org>
+In-Reply-To: <20261211192045.2237063-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211192045.2237063-1-yuanfuxie@stu.pku.edu.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -89,96 +65,222 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-MBO-RS-META: ww7e6g4h6d7je1o4hzu716zueimikbfk
-X-MBO-RS-ID: 9d5a09304505fb6ab66
 
-Renesas R-Car X5H (r8a78000) contains a Multi-Protocol PHY, which requires
-firmware to be downloaded into it. Add documentation on how to obtain the
-firmware in correct format.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
----
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Biju Das <biju.das.jz@bp.renesas.com>
-Cc: Conor Dooley <conor+dt@kernel.org>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Hai Pham <hai.pham.ud@renesas.com>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: Magnus Damm <magnus.damm@gmail.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Phong Hoang <phong.hoang.wz@renesas.com>
-Cc: Rob Herring <robh@kernel.org>
-Cc: Tam Nguyen <tam.nguyen.xa@renesas.com>
-Cc: Thanh Quan <thanh.quan.xn@renesas.com>
-Cc: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
-Cc: Vinh Nguyen <vinh.nguyen.xz@renesas.com>
-Cc: Vinod Koul <vkoul@kernel.org>
-Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
-Cc: devicetree@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-phy@lists.infradead.org
-Cc: linux-renesas-soc@vger.kernel.org
----
-V2: New patch
-V3: Move documentation from Documentation/phy/ to Documentation/driver-api/phy/
-V4: No change
----
- Documentation/driver-api/phy/index.rst        |  1 +
- .../phy/renesas-rcar-gen5-mpphy-firmware.rst  | 33 +++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 2
 
-diff --git a/Documentation/driver-api/phy/index.rst b/Documentation/driver-api/phy/index.rst
-index 579cfe3b7b82f..c53e7eee3bbc5 100644
---- a/Documentation/driver-api/phy/index.rst
-+++ b/Documentation/driver-api/phy/index.rst
-@@ -7,4 +7,5 @@ Generic PHY Framework
- .. toctree::
- 
-    phy
-+   renesas-rcar-gen5-mpphy-firmware
-    samsung-usb2
-diff --git a/Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst b/Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
-new file mode 100644
-index 0000000000000..ce2fba03de0da
---- /dev/null
-+++ b/Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
-@@ -0,0 +1,33 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+====================================================
-+Firmware of Multi-Protocol PHY for Renesas R-Car X5H
-+====================================================
-+
-+Renesas R-Car X5H (r8a78000) has a Multi-Protocol PHY, requiring a specific
-+firmware download during startup.
-+
-+However, Renesas currently cannot distribute the firmware free of charge.
-+
-+The firmware file "MPPHY_fw_offsetaddr_data_ver4p01a_patch0a.xlsx" (note that
-+the file name might be different between different datasheet revisions) can be
-+found in the datasheet encoded as spreadsheet, and as such, the file's content
-+must be converted back to binary form. This can be achieved using the following
-+example script:
-+
-+.. code-block:: sh
-+
-+	$ libreoffice --headless --convert-to csv MPPHY_fw_offsetaddr_data_ver4p01a_patch0a.xlsx
-+	$ tail -n +3 MPPHY_fw_offsetaddr_data_ver4p01a_patch0a.csv | cut -d "," -f 3 | \
-+		sed 's@0x\(..\)\(..\)@0x\2\1@' | xxd -r -p > rcar_gen5_mp_phy.bin
-+
-+Once the text content has been converted into a binary firmware file, verify
-+its checksum as follows:
-+
-+.. code-block:: sh
-+
-+	$ sha256sum rcar_gen5_mp_phy.bin
-+	d9352ba55f095b7f5adaa3f2bce93f5c58eee310b0faf39c290cb5885e1aa7b8  rcar_gen5_mp_phy.bin
-+
-+The resulting binary file called "rcar_gen5_mp_phy.bin" should be placed in
-+the "/lib/firmware" directory before the driver runs.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The patch moves ravb_setup_irqs(), including the
+  platform_get_irq()/platform_get_irq_byname() lookups, to after…
+- [Low] The notes below the '---' line say checkpatch.pl --strict is
+  clean 'apart from the expected Missing Signed-off-by on this unsigned…
+- [Low] On R-Car Gen4 (ravb_gen4_hw_info: .ptp = &ravb_gen4_ptp_info,
+  multi_irqs = 1), info->ptp->probe() runs ravb_gen4_ptp_probe().
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch only
+  closes the probe-time window of the race.
+
+--
+
+net: ravb: request the IRQ after driver state is ready
+
+This commit moves ravb_setup_irqs() in ravb_probe() to a later point.  It
+used to run before the clock lookup.  It now runs after netif_napi_add()
+and just before register_netdev(), so priv->addr, priv->lock,
+priv->ts_skb_list and the NAPI instances are set up before the shared IRQ
+handler can run.
+
+INIT_LIST_HEAD(&priv->ts_skb_list) moves next to spin_lock_init(), and an
+IRQ setup failure now unwinds through out_napi_del.
+
+> - Module build with W=1 and with default options: no new warnings.
+>   checkpatch.pl --strict is clean apart from the expected Missing
+>   Signed-off-by on this unsigned draft.  The patch applies to master
+>   b3b75d4f18c4, and the ordering is unchanged from 7.4-rc6 to master.
+
+[Severity: Low]
+These notes call the patch an unsigned draft, but the commit carries:
+
+    Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+
+Do the notes, and the testing they describe ("Patched: no report in 1 of
+1 boot" on a simulated device), refer to an earlier revision?
+
+This is tagged Cc: stable.  Could you confirm that the tested and submitted
+versions are the same, and that the sign-off was added on purpose?
+
+> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
+> index 5a07cc0180d8b..ddbf6004bdc75 100644
+> --- a/drivers/net/ethernet/renesas/ravb_main.c
+> +++ b/drivers/net/ethernet/renesas/ravb_main.c
+> @@ -3057,10 +3057,6 @@ static int ravb_probe(struct platform_device *pdev)
+>  		priv->num_rx_ring[RAVB_NC] = NC_RX_RING_SIZE;
+>  	}
+>  
+> -	error = ravb_setup_irqs(priv);
+> -	if (error)
+> -		goto out_reset_assert;
+> -
+>  	priv->clk = devm_clk_get(&pdev->dev, NULL);
+>  	if (IS_ERR(priv->clk)) {
+>  		error = PTR_ERR(priv->clk);
+
+[ ... ]
+
+> @@ -3180,6 +3174,10 @@ static int ravb_probe(struct platform_device *pdev)
+>  			netif_threaded_enable(ndev);
+>  	}
+>  
+> +	error = ravb_setup_irqs(priv);
+> +	if (error)
+> +		goto out_napi_del;
+> +
+
+[Severity: Medium]
+Can this make ravb_probe() return -EPROBE_DEFER after it has already
+created child devices?
+
+ravb_setup_irqs() now runs after ravb_mdio_init(), which registers the
+mii_bus and its PHY devices through of_mdiobus_register().
+
+platform_get_irq() and platform_get_irq_byname() can return -EPROBE_DEFER
+when of_irq_get() cannot find the IRQ domain yet.  ravb_setup_irq() passes
+that value straight back:
+
+ravb_setup_irq() {
+    ...
+	if (irq_num < 0)
+		return irq_num;
+    ...
+}
+
+Documentation/driver-api/driver-model/driver.rst says:
+
+    -EPROBE_DEFER must not be returned if probe() has already created
+    child devices, even if those child devices are removed again
+    in a cleanup path.
+
+Here is how that could loop:
+
+1. A PHY driver binds to one of the new PHY devices.
+2. driver_bound() calls driver_deferred_probe_trigger().
+3. driver_probe_device() sees that the trigger count changed during the
+   probe and triggers deferred probing again.
+4. ravb_probe() registers the PHYs again and defers again.
+
+Before this patch the IRQ lookup ran before ravb_mdio_init(), and none of
+the later failure points returned -EPROBE_DEFER.
+
+Would it work to keep the platform_get_irq*() lookups where the old call
+was, and only do the devm_request_irq() calls here?
+
+[Severity: Low]
+Does this leak the priv->of_gptp device_node reference on R-Car Gen4?
+
+On Gen4, info->ptp->probe() runs ravb_gen4_ptp_probe() earlier in
+ravb_probe():
+
+ravb_gen4_ptp_probe() {
+    ...
+	priv->of_gptp = of_parse_phandle(priv->pdev->dev.of_node, "ptp-timer", 0);
+    ...
+}
+
+Only of_node_put(priv->of_gptp) in ravb_remove() drops that reference.
+No probe error label drops it, and out_free_netdev frees priv along with
+the only pointer to the node.
+
+Before this patch, ravb_setup_irqs() ran before ptp->probe(), so IRQ
+failures returned before the reference was taken.  Now any of these
+failures in the Gen4 multi-IRQ setup goes to out_napi_del and leaks one
+reference:
+
+  - a missing named IRQ
+  - devm_kasprintf() returning -ENOMEM
+  - a devm_request_irq() failure
+  - -EPROBE_DEFER
+
+Each deferral retry leaks one more.
+
+The other probe failures after ptp->probe() already leak it.  So when the
+commit message says out_napi_del works "exactly like the existing
+register_netdev() failure path", that also means the new failure point
+leaks the same way.
+
+>  	/* Network device register */
+>  	error = register_netdev(ndev);
+>  	if (error)
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the teardown side of the
+same race still looks open.
+
+On the single-IRQ variants (ravb_gen2_hw_info and gbeth_hw_info), the IRQ
+is requested through devres as IRQF_SHARED, with ndev as dev_id:
+
+ravb_setup_irq() {
+    ...
+	error = devm_request_irq(dev, irq_num, handler, flags, devname, ndev);
+    ...
+}
+
+The handler stays installed until devres_release_all(), which runs after
+ravb_remove() or a failed ravb_probe() has returned.
+
+ravb_remove() tears down NAPI, the MDIO bus and desc_bat.  It then calls
+pm_runtime_disable() and reset_control_assert(), and finally
+free_netdev(ndev).
+
+The probe unwind from out_napi_del does the same.  After this patch it is
+reached from a register_netdev() failure with the IRQ already registered.
+
+With CONFIG_DEBUG_SHIRQ, __free_irq() calls action->handler(irq, dev_id)
+for every IRQF_SHARED action.  So ravb_interrupt() runs with a freed ndev
+on every unbind or module removal.  A real interrupt from another device
+on a shared line would do the same.
+
+In that case ravb_interrupt() reads priv->info and priv->pdev from freed
+memory.  The guard then passes because pm_runtime_disable() has made
+disable_depth non-zero again.  The commit message gives the same reason
+for the probe-side bug:
+
+ravb_interrupt() {
+    ...
+	pm_runtime_get_noresume(dev);
+
+	if (unlikely(!pm_runtime_active(dev)))
+		goto out_rpm_put;
+
+	spin_lock(&priv->lock);
+	/* Get interrupt status */
+	iss = ravb_read(ndev, ISS);
+    ...
+}
+
+spin_lock(&priv->lock) then writes to freed memory, and ISS is read from a
+module that is clock-gated and held in reset.
+
+The same guard also lets the handler through in ravb_suspend(), after
+pm_runtime_force_suspend() and reset_control_assert() and before the noirq
+phase.
+
+Would two changes close these windows?
+
+  - use pm_runtime_get_if_active() in ravb_interrupt()
+  - free the IRQ with devm_free_irq() (or disable it and call
+    synchronize_irq()) before the NAPI, DMA and netdev teardown
+
+The submission notes describe only the probe error path replay, as a
+separate pre-existing devres ordering problem.  ravb_remove() hits the
+same problem on every unbind.
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211192045.2237063-1-yuanfuxie%40stu.pku.edu.cn
