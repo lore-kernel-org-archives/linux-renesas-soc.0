@@ -1,62 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797420683;
-	b=Uy6a4T4i+rzoff+XREQlDSnY+/6DzdsZmDMeSIg+vow7uVQ4fiUzbf63RkRhWvZHEjMd
-	 dDY/UAtZO08hrPVJ1NH+YzK+rep6BqCt2CW2ZcI4tZ0SQoWo/5qLXO19L39/ZO3Xu0Gjo
-	 eHMLG1htiibdHUvGEmcF2RSeuPG7qknvKTQ+2qweh4mAHkmbeua2SId5zM6rJ9LoXIY8x
-	 tQB9Gvxw89zTFHdmXkfrCzT6UtwiNDRbdBnePHe0FjQMbdK3UiSPTDe+vcIIvIaa5zG89
-	 wr2TaEp/OGElc7Nz7yGY6d3A6dhGCITaseuum+aaebKmUkoB8glo6FyI5tciaeR+PNg==
+	b=IOzOFgkTGjCIim6ImNwcZ1s+hGXZhuF6V1LgeJVoFeIV/3DRu+wLX9o5gvk51hB/sOVd
+	 oLu+I+LyRzoTMbFAF8KNSWGirdMdTIlwBkLua5FwRHy+3/dbkh1T+bBvvTeyoynC/JvgD
+	 NG7bkcITTypxG9XdnkQGKAP8eLtgUQ2qF6hTyp+V1fxSLxR7JBClUBaVsukJjduWsxFUD
+	 zb1GY/lTdn/6HN+DfDAeayPm/07OtS+nTnqFvRvlQL5+LbOCTUjw6E6t5fUeSZNM76Fah
+	 VTGLyRT1o0SuAyNd0R5Dsp5Ksu4KHYD3NC02hNWtMSvoea+fRFf9DeVm+y2xAaqrPaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797420683;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:From:
 	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IdNVMz/kidrObekGQTHQIYmZjnnWq0RE9lhAIs6q6Zs=;
-	b=cXLpe8b9iym9V0JXkJUc/JhdJoU4rpPBVgyNGDIgjIkHZXBfoeK+Dalt49NxecrjXOvR
-	 ICgWTmz8jeEmTaOvMVjLArIKgpQN8tVrqzC8Q9epxE41yYClijbyz4WMAPu9t5K4tb6AF
-	 5lByJ5ZtXHqGM3l88Usm5C8i/V9/7T5KHnRPxzZeWufFQ7/M2019N12PG/zPoWUCeeipI
-	 GSoySxwjM7anvjpsqZaSy82s1gtO4TswZUS1KXBSCu2SAtJZlbTlAtKnPGyhNtYrjgl9y
-	 W5fYvpbfQhk0F+auE+44T1MrhyzG/U5NHMopPBgWIsHCF+d5kz4k8MTvh1jAJbFhUFg==
+	bh=L4ojwedSAxLheMozMj59rrLrQQQNlwrWi7PPxPongmo=;
+	b=Mb2aTNlXnoZ121TSiOvWGjjZhEaB0YdcwAsilt0OC8oT0mxoIH2ytzX/SIsCSmTpcLGB
+	 jjxQIz2cFEaAR3PjWEXiyqV0mDombw3T2yK/ZXKC2lnFhKZEyqQEcugRhC+miKXDhXZXv
+	 X5zLrtkPRib5gWglEBeqkNRzyZU2XS7mbAqFwyqcO5EkrvSTj6nRB43LFd17QSC6yT8UC
+	 ovRbbGSGi4Vo6jSayQyr2peqHCPfBRixm+bmDTZrN/Haf8Lj8ip+GH6bAqFs9xXqbs/Z2
+	 mlEACBjq36eZJd1ZmlLHhRCMfULHNA9neP1jqDObsHq8RejSR50PWeszSE32+vl03jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=sang-engineering.com;
 	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=DQUpN4Xj;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=bVzb71Eh;
 	arc=none smtp.remote-ip=194.117.254.33
 Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42771606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C15A2606A324
 	for <linux-renesas-soc@vger.kernel.org>; Wed, 16 Dec 2026 11:31:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42771606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C15A2606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=DQUpN4Xj
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=bVzb71Eh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	sang-engineering.com; h=from:to:cc:subject:date:message-id
 	:in-reply-to:references:mime-version:content-transfer-encoding;
-	 s=k1; bh=IdNVMz/kidrObekGQTHQIYmZjnnWq0RE9lhAIs6q6Zs=; b=DQUpN4
-	Xj37dwG+RCDZUSXZQYHtJnujYI7lRloGt5Y7fHf0IUNO3vNWALUItV/8qCNNc2yR
-	QsSjRD23QL3XMEivmizsgO7QD1e6rKmtiiOU6a1W7QrXZxP1BBbyQCdhBgPPQ0ES
-	aldudiMKriUsmr/5nn7V8mynR0T7EMEJlq4FqHWIs0Dh4vg7ieXUWvFZJK/2gW9T
-	oWPUa3hoEr2Dk8LJ8ghYlKhbEd0zqkvA/VWiMriSOisTPRVCCpF9rcaC3ExtoAZX
-	4kUf8hpTtvymfP64lhiszeDZAsuuf9vCt3MvQ6N7NyPTXrzvnTqtRc6tfzYDZ7GA
-	c5IjYNJ0+XRnD4nQ==
-Received: (qmail 1025028 invoked from network); 16 Dec 2026 12:31:19 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 16 Dec 2026 12:31:19 +0100
-X-UD-Smtp-Session: l3s3148p1@LkEYnb5i2Jsujnvj
+	 s=k1; bh=L4ojwedSAxLheMozMj59rrLrQQQNlwrWi7PPxPongmo=; b=bVzb71
+	EhRZXYp8nUPrEhWwUC+gIU312MOvVOK0uS3BxJVbaRi+zoeq0PB2C6NCrhOWgGFA
+	gpYNXR/wFNXqZ1jKCbOD0LT+qTIK2w7OlyJ8r2Z6JQ1D/BbGIIxmeybYPWtmDYvE
+	p3qiyvOplUqBtNpjdeDCOSJ2CiSa8VqEkCGHZSCtIgftJ/kjhzr7VOLz3/FoiHPU
+	uGvImpmaquDxOh6pT27L3wkbMiLHM5pn5Y/533TFKzfTxMh+3jDZPmKmoaxcD0vb
+	93xEXt4JQddV/HkDvUzx7fv08B5S6yZ7DjcdStxf299hU97QtSblpiylz5WMVDUG
+	ojKHgQZWekmm7otQ==
+Received: (qmail 1024983 invoked from network); 16 Dec 2026 12:31:18 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 16 Dec 2026 12:31:18 +0100
+X-UD-Smtp-Session: l3s3148p1@z2QMnb5izpsujnvj
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
 To: linux-renesas-soc@vger.kernel.org
 Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
 	Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Guenter Roeck <linux@roeck-us.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Geert Uytterhoeven <geert+renesas@glider.be>,
 	Magnus Damm <magnus.damm@gmail.com>,
-	linux-watchdog@vger.kernel.org
-Subject: [PATCH 2/2] watchdog: renesas_wwdt: add support for R-Car Gen5 SoCs
-Date: Wed, 16 Dec 2026 12:31:12 +0100
-Message-ID: <20261216113109.5510-6-wsa+renesas@sang-engineering.com>
+	linux-watchdog@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: [PATCH 1/2] dt-bindings: watchdog: rcar-gen3-wwdt: Add R-Car X5H support
+Date: Wed, 16 Dec 2026 12:31:11 +0100
+Message-ID: <20261216113109.5510-5-wsa+renesas@sang-engineering.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216113109.5510-4-wsa+renesas@sang-engineering.com>
 References: <20261216113109.5510-4-wsa+renesas@sang-engineering.com>
@@ -71,77 +75,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These SoC utilize only one interrupt. Adapt the driver for that.
+And with it, the family compatible for the Gen5 family. This instance
+utilizes 2 resets, but only 1 interrupt and clock.
 
 Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 ---
- drivers/watchdog/renesas_wwdt.c | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ .../watchdog/renesas,rcar-gen3-wwdt.yaml      | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/drivers/watchdog/renesas_wwdt.c b/drivers/watchdog/renesas_wwdt.c
-index 6204300e7785..648c91e5cdf9 100644
---- a/drivers/watchdog/renesas_wwdt.c
-+++ b/drivers/watchdog/renesas_wwdt.c
-@@ -17,6 +17,7 @@
- #include <linux/kernel.h>
- #include <linux/module.h>
- #include <linux/of.h>
-+#include <linux/of_irq.h>
- #include <linux/platform_device.h>
- #include <linux/watchdog.h>
+diff --git a/Documentation/devicetree/bindings/watchdog/renesas,rcar-gen3-wwdt.yaml b/Documentation/devicetree/bindings/watchdog/renesas,rcar-gen3-wwdt.yaml
+index ffafe9a6d3f5..8f0faec932e2 100644
+--- a/Documentation/devicetree/bindings/watchdog/renesas,rcar-gen3-wwdt.yaml
++++ b/Documentation/devicetree/bindings/watchdog/renesas,rcar-gen3-wwdt.yaml
+@@ -26,25 +26,34 @@ properties:
+               - renesas,r8a779h0-wwdt  # R-Car V4M
+           - const: renesas,rcar-gen4-wwdt
  
-@@ -77,7 +78,7 @@ static int wwdt_probe(struct platform_device *pdev)
- 	struct clk *clk;
- 	unsigned long rate;
- 	unsigned int interval, window_size;
--	int ret;
-+	int num_irqs, ret;
- 	u8 val;
- 
- 	priv = devm_kzalloc_obj(dev, *priv);
-@@ -115,24 +116,26 @@ static int wwdt_probe(struct platform_device *pdev)
- 	wdev->timeout = DIV_ROUND_UP(wdev->max_hw_heartbeat_ms, 1000);
- 	watchdog_set_nowayout(wdev, true);
- 
--	if (!(val & WDTA0ERM)) {
--		ret = platform_get_irq_byname(pdev, "error");
-+	if (val & WDTA0WIE) {
-+		ret = platform_get_irq_byname(pdev, "pretimeout");
- 		if (ret < 0)
- 			return ret;
- 
--		ret = devm_request_threaded_irq(dev, ret, NULL, wwdt_error_irq,
--						IRQF_ONESHOT, NULL, dev);
-+		ret = devm_request_threaded_irq(dev, ret, NULL, wwdt_pretimeout_irq,
-+						IRQF_ONESHOT, NULL, wdev);
- 		if (ret < 0)
- 			return ret;
- 	}
- 
--	if (val & WDTA0WIE) {
--		ret = platform_get_irq_byname(pdev, "pretimeout");
-+	num_irqs = of_irq_count(dev->of_node);
++      - items:
++          - enum:
++              - renesas,r8a78000-wwdt  # R-Car X5H
++          - const: renesas,rcar-gen5-wwdt
 +
-+	if (num_irqs > 1 && !(val & WDTA0ERM)) {
-+		ret = platform_get_irq_byname(pdev, "error");
- 		if (ret < 0)
- 			return ret;
+   reg:
+     maxItems: 1
  
--		ret = devm_request_threaded_irq(dev, ret, NULL, wwdt_pretimeout_irq,
--						IRQF_ONESHOT, NULL, wdev);
-+		ret = devm_request_threaded_irq(dev, ret, NULL, wwdt_error_irq,
-+						IRQF_ONESHOT, NULL, dev);
- 		if (ret < 0)
- 			return ret;
- 	}
-@@ -145,6 +148,7 @@ static int wwdt_probe(struct platform_device *pdev)
- static const struct of_device_id renesas_wwdt_ids[] = {
- 	{ .compatible = "renesas,rcar-gen3-wwdt", },
- 	{ .compatible = "renesas,rcar-gen4-wwdt", },
-+	{ .compatible = "renesas,rcar-gen5-wwdt", },
- 	{ /* sentinel */ }
- };
- MODULE_DEVICE_TABLE(of, renesas_wwdt_ids);
+   interrupts:
++    minItems: 1
+     items:
+       - description: Pretimeout, 75% of overflow reached
+       - description: Error occurred
+ 
+   interrupt-names:
++    minItems: 1
+     items:
+       - const: pretimeout
+       - const: error
+ 
+   clocks:
++    minItems: 1
+     items:
+       - description: Counting clock
+       - description: Bus clock
+ 
+   clock-names:
++    minItems: 1
+     items:
+       - const: cnt
+       - const: bus
+@@ -83,6 +92,7 @@ allOf:
+             enum:
+               - renesas,r8a779a0-wwdt
+               - renesas,r8a779f0-wwdt
++              - renesas,rcar-gen5-wwdt
+     then:
+       properties:
+         resets:
+@@ -90,6 +100,23 @@ allOf:
+         reset-names:
+           minItems: 2
+ 
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - renesas,rcar-gen5-wwdt
++    then:
++      properties:
++        interrupts:
++          maxItems: 1
++        interrupt-names:
++          maxItems: 1
++        clocks:
++          maxItems: 1
++        clock-names:
++          maxItems: 1
++
+ additionalProperties: false
+ 
+ examples:
 -- 
 2.53.0
 
