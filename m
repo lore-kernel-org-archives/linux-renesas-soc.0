@@ -1,61 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423789;
-	b=Rxij/1fItCkIO9dE3ih2oAbjRGp+WIpgT1+nJ3poYdtSlWJd1NCpmOGRrBaYFTBNxk9/
-	 Af7JDwsrz7yi2Rg5xNMAFQsJtm5X9T6qlQiDuKQZX4SneN0Wo6OMZmwLG4z8APbwzvP3C
-	 oR5isTjSONDzK5Dt8ce93KR21s9THG8sqav4ujMEUhIYxq/qnqXk/y+VPvAVdz4Fx7cGv
-	 tjXx1yJAm3H4aYfu2AgdTPQZ2z3z3qpQ/tM1W5HHxW6zI+qN/y06gkKQu+v+2BXRYbbpF
-	 u1S51Vu46YdHCstEKPtnhqrVvUmDpFZXE3Agon8F7pH/Cl1BJTQ/WBt6T8bB64bXMDQ==
+	t=1797426924;
+	b=vjO3q55M7A9ZJ3dnJIDU40TlN2lzPUphI9q4ZVt9ttyepgMiPQEhR0KA1GU5vpMHRoTs
+	 v5uYEkLvgd0OFznD7SQaibF0Vqexw9Y0cS6AVz1hHhWYfCAcJgzdTMf6HjYOKUR1Gfsdo
+	 h5k9E8iJrzOqrRAz8Vw04a6cfgRKkPY9/4muPWMupNiNGfocq7bt6tTchYbNgI3P6VVew
+	 eI4Djx4oYIw/LooAlJmDmr373PGSfWRgpaU2Ows3i8qUBh0Cdeq5jn7Es4JaGacvrecOm
+	 K47HyJ/yxElze/T+af8lHQcmsEAJY1vHVDTK6gC8qxUU40uTcJdjFnR51XjRJGLJjaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423789;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=xxaJVrJQj3IY9fX+fXWvtLCZBJlHupB7f9kjPW+mquI=;
-	b=yfqZ0rdItAhXkQXmVZOKiBIUXBxZkFiGb7+gWF+WWi5KgL4zbrOOWaoX1dgD4ia8LeLm
-	 XVtkWERQZBKWI7pV/bxxENCOcgPX9IRFRYUJEJ2plNZWh30kYQCi3TZgNIqYOLYi8hBWe
-	 dnpjW+zWsx89QZbaAzsWsJ4Dv8ObTkYgd2vqNUFgcr+vM5/eJEgFsjjqw22K91REJmuU+
-	 dAkWDB/Kp2R4h6y+OeByFlCnoh0nwPA3NyAEPfojnPdEYrefWyygaSqq/vBKi9uttwh8T
-	 Fh6mJQQmtW8rsEGXD6cbhPxUvTU499jAWHObLJcnTMk5cLfVUE2UDydP7KN3PUd5bXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426924;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=XmNdOIBEKRmC/sysE0pmBrqMUBqL8JOFqAv95GzcR30=;
+	b=ScV7wuvlgXwhx3Pq+Cecc42sWPiZl+88VdrQrndkCFD87kCBK7w6YCV71OnHl2EQW4kw
+	 DXhEL6j4cGjQyfqcmwgl7PapB+LtFCWQQdrlb81PoSyMNiWoaLTtWfeduujrs6xTXIeOv
+	 fIslNDGUE08irXT7yBJ8FRadQpzykiijrd4QgsMltQ45qGBDUugnXI8WKGTwBzK/qKgIL
+	 /CUdDhvHSL9kmfPffbY6PlG8qP63Hs07iIke6Qtc4CTz0ACLrtYeFcPn3qk++EEIA1PMv
+	 8LthugvoWVBCbnGsLFYXXeUwKUoZB1fwz4HDwHMt8GCnxg6PN3jcXmAFvheYvYTXQWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWfMivUv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="CBMQdp/u";
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A720606A31D;
-	Wed, 16 Dec 2026 12:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63CA0606A321;
+	Wed, 16 Dec 2026 13:15:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63CA0606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWfMivUv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FB2A1F00936;
-	Wed, 16 Dec 2026 12:23:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423789;
-	bh=xxaJVrJQj3IY9fX+fXWvtLCZBJlHupB7f9kjPW+mquI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CWfMivUvxKUX+bGl5XUbFf2q+7amzLszUHlIGASn6VEnO9/RJ+AAORwVTfmeWL7kM
-	 7U/Z5F9Pcso5o9+lhjk861fR80CEcOK0MoeEwgNaLjWjgrJzs6A+VEUYdESrHkwIYJ
-	 uhu4k2p/MsGToNef8HhcoLLMa+N48e3CgRYfSp8QlWZIZEk2f/5dgcQ0GPqsW3v24a
-	 /skfliEcXL2QnAGnCIbjScLJSSMfWAoRCUH+fb3xOj9YPt6TNNvuR9ryezcUY7d1ZZ
-	 sCAJIsYEoVk/AxQFQs6+1kMzhGdDZv+3IyIJac8erfYHu4PbOBAdQ/03CZ7bZHgOzK
-	 Ou1BrbI6eukPA==
-Subject:
- Re: [PATCH net v2] net: ravb: request the IRQ after driver state is ready
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: niklas.soderlund@ragnatech.se, netdev@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, paul@pbarker.dev, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- claudiu.beznea.uj@bp.renesas.com, s.shtylyov@omp.ru,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Wed, 16 Dec 2026 12:23:08 +0000
-Message-ID: <179742378816.3136.3195229045269248167@kernel.org>
-In-Reply-To: <20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn>
-References: <20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=CBMQdp/u
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jqDtC0pZczKsXx;
+	Wed, 16 Dec 2026 14:15:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797426915;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=XmNdOIBEKRmC/sysE0pmBrqMUBqL8JOFqAv95GzcR30=;
+	b=CBMQdp/uOnYVICkdjODG1+9gYyEYdnadhgMB6YtfycM6HUixRNv1FM2inSNbwpDW4vYc+p
+	bhJBCiIenXlqgTKgsi9yu/Sh7fLA2UYT2jAbVEJZekHhBfxNsu3IJQZNWkHXkEnM8kiBXn
+	mgJo+DWgIpmMDT4yfrxxp6wAekVw/BrAa9CNkkML5gIwc6mqZ5sx497lEczoMEu5gGaj9y
+	vOn5z5BWMHYkuOcPk7FPsGbS0z6ulTcEJdvX2/0J/7aNaqsh/67Dzs7FXGL3hOxLmRbgXa
+	PC9JCtdZohXPrrnFRkqI383/gohCToK86q1Hd0KnJoaMJw554DLRnymjIkzWkg==
+Message-ID: <8d488613-e3cb-408a-9356-625d390927bd@mailbox.org>
+Date: Wed, 16 Dec 2026 12:59:26 +0100
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -65,171 +62,67 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: R-Car V4H remoteproc and RPMsg support
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+ =?UTF-8?B?TMOqIFZp4buHdCDEkOG7qWM=?= <levietduc0712@gmail.com>
+Cc: Mathieu Poirier <mathieu.poirier@linaro.org>,
+ linux-renesas-soc@vger.kernel.org, geert+renesas@glider.be,
+ linux-remoteproc@vger.kernel.org
+References: <CANLsYky79gbFQ0Ogf6fN_7zZjN6grgvTWXprBW_y4N8LLgofSQ@mail.gmail.com>
+ <axGVGtUN8744vafx@ninjato> <08d4990b-6d58-4755-87c3-0ca68f133657@mailbox.org>
+ <CAFQZb6L4=RTWsrjniYhbtEp84-XdQenTD5JaTNf-1TwZ6osYpw@mail.gmail.com>
+ <1d1fcbde-37a8-4ce2-8284-2e3d2e845282@mailbox.org>
+ <CAFQZb6LixZ3MLMB=opjQnsKs14q2bh3UdKXTeUw0LrByjqqoHg@mail.gmail.com>
+ <ec1ab266-672d-4400-91ed-d1b0e879f7be@mailbox.org>
+ <CAFQZb6KisxmLH=TdO3UDGj6R819tTOKzpEucRoC7vomUEjhDaQ@mail.gmail.com>
+ <08dba4ed-2e7c-445e-b703-1c07c9e13d80@mailbox.org>
+ <CAFQZb6Je8QqJqWJzMLg+tVCZ9xof9MXV5FsAv16y_82XCBQMqg@mail.gmail.com>
+ <ayJq1bgU1gglT0aR@shikoro>
+Content-Language: en-US
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <ayJq1bgU1gglT0aR@shikoro>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-MBO-RS-META: 75b39a31cfi88g1y1ttq8j99rfi74khy
+X-MBO-RS-ID: f5b3eafecbbeab4187e
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 12/16/26 11:41 AM, Wolfram Sang wrote:
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
+Hello everyone,
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+>> Regarding MFIS, the issue is that Linux and the CR cores share the
+>> same write-protection mechanism. A protected register write requires
+>> an authorization write followed by the actual register write.
+> 
+> Yes, this is sadly cumbersome. Later MFIS revisions seem to be better.
+> 
+>> I'm using the Bakery lock to serialize this sequence across
+>> processors, including the readback before releasing the lock. On the
+>> CR side, the lock is managed by EL2 rather than Zephyr.
+> 
+> "the Bakery lock"? Is that one you implemented or is there a hardware
+> based one?
+> 
+>> This works in my tests, but I'm not sure how to establish which
+>> firmware components may use the shared write-protection mechanism.
+>>
+>> Wolfram, do you have any thoughts on this?
+> 
+> My idea was to define a contract between all components that one HW
+> spinlock is used to serialize the write-protection mechanism. Getting a
+> HW lock requires only a read, so I thought this should work. For U-Boot
+> and Linux, the special lock should be described in DT. For earlier
+> components, well, you just pray they keep the contract :/
 
-- [Medium] Moving ravb_setup_irqs() moves the IRQ number lookup too, not
-  just the request.
-- [Low] On Gen4, IRQ setup failures now leak the ptp-timer OF node
-  reference.
+Note that on V4H Sparrow Hawk, U-Boot SPL and U-Boot are the first 
+components, so that is a non-issue.
 
-Pre-existing issues:
-- [High] The teardown side has the same problem the patch fixes on the
-  request side, and it can lead to a use-after-free.
+> I never had the time to implement something in this direction, though.
+> So, I am very excited to see you working on this!
+> 
 
---
-
-net: ravb: request the IRQ after driver state is ready
-
-This patch moves ravb_setup_irqs() in ravb_probe(). It used to run right
-after the netdev was allocated and now runs just before register_netdev().
-The goal is that the IRQ handlers cannot run before priv->addr, priv->lock,
-priv->ts_skb_list and NAPI are initialized.
-
-> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
-> index 5a07cc0180d8b..ddbf6004bdc75 100644
-> --- a/drivers/net/ethernet/renesas/ravb_main.c
-> +++ b/drivers/net/ethernet/renesas/ravb_main.c
-> @@ -3057,10 +3057,6 @@ static int ravb_probe(struct platform_device *pdev)
->  		priv->num_rx_ring[RAVB_NC] = NC_RX_RING_SIZE;
->  	}
->  
-> -	error = ravb_setup_irqs(priv);
-> -	if (error)
-> -		goto out_reset_assert;
-> -
->  	priv->clk = devm_clk_get(&pdev->dev, NULL);
->  	if (IS_ERR(priv->clk)) {
->  		error = PTR_ERR(priv->clk);
-
-[ ... ]
-
-> @@ -3180,6 +3174,10 @@ static int ravb_probe(struct platform_device *pdev)
->  			netif_threaded_enable(ndev);
->  	}
->  
-> +	error = ravb_setup_irqs(priv);
-> +	if (error)
-> +		goto out_napi_del;
-> +
-
-[Severity: Medium]
-This moves the IRQ number lookup as well as the request. Can ravb_probe()
-now return -EPROBE_DEFER after it has already registered child devices?
-
-ravb_setup_irq() returns any negative lookup result unchanged:
-
-ravb_setup_irq() {
-    ...
-		irq_num = platform_get_irq_byname(pdev, irq_name);
-    ...
-		irq_num = platform_get_irq(pdev, 0);
-    ...
-	if (irq_num < 0)
-		return irq_num;
-    ...
-}
-
-Before this patch the lookup ran before probe had set up anything that
-needed unwinding. It now runs after ravb_mdio_init()->of_mdiobus_register().
-By then the mii_bus device (parent &pdev->dev) and its PHY devices are
-registered, and the PHYs may have bound to drivers.
-
-Documentation/driver-api/driver-model/driver.rst says -EPROBE_DEFER must
-not be returned once probe has created child devices. Bindings during probe
-re-trigger deferred probing, which can lead to repeated .probe() calls.
-
-The commit message doesn't mention this change in behaviour, and the patch
-is tagged for stable. Could the platform_get_irq*() lookups stay early, with
-only devm_request_irq() moved after the state setup?
-
-[Severity: Low]
-On Gen4, does a failure here leak the ptp-timer OF node reference?
-
-info->ptp->probe() now runs before this point. ravb_gen4_ptp_probe() keeps
-a counted reference:
-
-	priv->of_gptp = of_parse_phandle(priv->pdev->dev.of_node, "ptp-timer", 0);
-
-Only ravb_remove() calls of_node_put(priv->of_gptp). None of the probe
-unwind labels from out_napi_del down to out_free_netdev drop it.
-
-Before this patch, a ravb_setup_irqs() failure returned before the
-reference was taken. Now each of these failures reaches free_netdev() with
-the reference still held:
-
-- a platform_get_irq_byname() error
-- a devm_kasprintf() failure
-- a devm_request_irq() failure
-
-With -EPROBE_DEFER, every retry leaks another reference.
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. The
-teardown side seems to have the same ordering problem that this patch
-fixes on the request side, and the new error path can reach it.
-
-The IRQs are requested through devres with dev_id = ndev. On the single-IRQ
-variants (multi_irqs not set) they are also IRQF_SHARED:
-
-	error = devm_request_irq(dev, irq_num, handler, flags, devname, ndev);
-
-devres frees these IRQs only after probe has failed or remove has returned.
-By then, both the probe unwind and ravb_remove() have already done:
-
-	pm_runtime_disable(&pdev->dev);
-	...
-	reset_control_assert(priv->rstc);
-	free_netdev(ndev);
-
-The handler's only guard is a runtime PM check:
-
-ravb_interrupt() {
-    ...
-	pm_runtime_get_noresume(dev);
-
-	if (unlikely(!pm_runtime_active(dev)))
-		goto out_rpm_put;
-
-	spin_lock(&priv->lock);
-	/* Get interrupt status */
-	iss = ravb_read(ndev, ISS);
-    ...
-}
-
-pm_runtime_active() returns true when disable_depth is non-zero, so this
-check passes once runtime PM is disabled. Would ravb_interrupt() then take
-priv->lock and read through priv->addr from the freed ndev, against a
-block that is held in reset? ravb_multi_interrupt() and
-ravb_emac_interrupt() dereference priv in the same way.
-
-With CONFIG_DEBUG_SHIRQ, __free_irq() calls an IRQF_SHARED handler one
-extra time on purpose:
-
-devm_irq_release()->free_irq()->__free_irq()->ravb_interrupt(irq, ndev)
-
-That would make it happen on every unbind of a Gen2 or RZ/G2L device and
-on every register_netdev() failure. The same applies when a later
-ravb_setup_irq() call fails after earlier IRQs are already live. Without
-DEBUG_SHIRQ, an interrupt from another device on the shared line during
-that window has the same effect.
-
-This looks like it dates back to commit 32f012b8c01c ("net: ravb: Move
-getting/requesting IRQs in the probe() method"), and ravb_remove() is not
-changed here.
-
->  	/* Network device register */
->  	error = register_netdev(ndev);
->  	if (error)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-b160-v2-v2-1-fc74efef1115%40stu.pku.edu.cn
+Best regards,
+Marek Vasut
