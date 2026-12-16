@@ -1,70 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417688;
-	b=pmdmHmyJ0HT7rS/tmhCxXkI5uhfMWN8pvVNXQkkWQKCTBUV+wHbY4ODFkTsZnEKKg46W
-	 mtdXuMa9fuvZqj99sVlZsQn8dN2HKnfMGOYVbQAlFFEljAtazLTQLveeg9odzEhd0Kqcm
-	 0KE37ZwezVQRAkaRroBiK7lswDQZmFSru9FQJ9fIAH29R/TEbX8mbYkjmfkKtONNefkoT
-	 uwvlp0ws1WPuINTpCDkDGsGwhEw6EFOc9WpQFB2Sk1myWG2vb9+ynt68BUHcgHDF6TFEK
-	 tABUK7M4hV9JWrrOb4clAf6N3gAnij1zQuGRkTqjQobpetd65hsJJFNfKPUg/9cMgCw==
+	t=1797418708;
+	b=uYTspcSmLjeYERsF3G9EcIQHIxps51ZqF+/sHHt9RyqoGcfsmmjkx3Y8E8EiC8fU+ISa
+	 huiDGu7eLUl6n1vfsBSN2zAnnzNfaY8Njnov5FBuIJRy6mMpos07bYhY0H7u02YChyZOQ
+	 Hj/X6/yMk2Zjhzaefn6PJtek5vKrOzOsVF5sFWZVVfB75c+9UEp153RMPEaLR8A+elHiV
+	 l7nfN3xn2rH4HI8r4js9mbwxXuqHCE2EgjaPF5co333nv+0DvpbBaETS0e5a1Y9hs0m8H
+	 8H0in62DcUhrA+/sD7IlfbOtFwwgI3qwReMFKjWhu0SadNl6yTNt3JFw3yxMV8wHoBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418708;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
 	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=FvTPmdBZHbE6CRHmDiqICp/LKizlmwXaQXilUNXQAH4=;
-	b=wun9y+vcdZP9EWmTRNE15WEBLeHyL6Tg0oj9qNrtGYhf7cvK4SUK3v8NMHdxwDR6Afz3
-	 3kcOtKgB1JooEg+Rc6vPhvPMGnPk7BGXZWZorqneKln+IhgjTuOOuf484GebfbCb2eLgQ
-	 1rFaKe/27EqohVOaLEmEIi+mFmdmyWtiUjq4oUp1tNw8+Hnjx7fOY+K9n6SX5AzanMCMG
-	 sy5pS6w6jz9CmbKC6osa6kzA1l2GSfuQI/23YbBM9ocXxWL5hj2W9B4PL90ie9AVK1tmv
-	 hoALmwOIy+abWP1JtNMAxNs1tPDENE8d+hiseDpfSY8OMY5mSNJ1U3PaijoscOKCT0g==
+	bh=fwDWT4Mmpm8BMhFiAZtu5y8GsjtunbyJMoZlSgIyM+Q=;
+	b=J82IEbBWt2Mbd/C/si+IU1yzfZyN4jW84z1x5gBhW7oSaubBgFNZKvkag8wxXHGWDnNH
+	 CKsXi5CeWVwiqhQ5VRI8nRkxuY7VmviAbz0G6O98HFLm2i+np+FNVXvkXaOgILCQPjSOa
+	 ic74qfEiQhdfLGOuM0vecqyQs/hAsZmQsj9A16zgwuZP5B7xLHRssJ190X2/qdfRwzX5f
+	 emNuYUWpNOfvTaSD5Ndfaf9y7OJf2RP5Am+3/LPKY4wsRo+6h89ov4DYM6FC9UjTfyutK
+	 0ul2I08RYFybp5+SZdCHI5+OvZl2p5IlPZYr3mzugQnTYFbHwDBlEGU8P1Y8Q1RuKjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=sang-engineering.com;
 	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=QXXImvVz;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=a8hczlo4;
 	arc=none smtp.remote-ip=194.117.254.33
 Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33BE606A31F
-	for <linux-renesas-soc@vger.kernel.org>; Wed, 16 Dec 2026 10:41:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E33BE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 708C9606A333
+	for <linux-renesas-soc@vger.kernel.org>; Wed, 16 Dec 2026 10:58:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 708C9606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=QXXImvVz
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=a8hczlo4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=FvTP
-	mdBZHbE6CRHmDiqICp/LKizlmwXaQXilUNXQAH4=; b=QXXImvVzE+DytcHFhMAv
-	jnDlkmdZUUgNvPu4xvKTW7ir7PCtx4xfNhqS1bUEuQHih0eSJRVAU1bYizi7WsWF
-	KX+xTl83L2JjE3Ce+qtrfeTKnlQMckc7BDRSECUt9BdyHuCRS53WfwqX6ydPDea5
-	uERV0Hs9pfaSM7vwfV5Q/yUFZ/9VqZP5Yn/WSbIcMKgiiLkYJbqi74kMtE5e48wM
-	xwQs0CBMKIyqsLP7JaFWudDYD2tc80cKyr/RMpZx7bJS9s8cZjeR2eIa0WmWn+sa
-	o92aDLQ3yf4aB5OszgNZ+ifbe8fYcSToORj+R2zkKXPoKZ4r3DqTxIFKPdl86sGG
-	Aw==
-Received: (qmail 1009504 invoked from network); 16 Dec 2026 11:41:25 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 16 Dec 2026 11:41:25 +0100
-X-UD-Smtp-Session: l3s3148p1@21Kp6r1iSIsujnvj
-Date: Wed, 16 Dec 2026 11:41:25 +0100
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=fwDW
+	T4Mmpm8BMhFiAZtu5y8GsjtunbyJMoZlSgIyM+Q=; b=a8hczlo4Qphl+1eHAih4
+	fUKtnFnULgMNehaRs4Ybiz9qK1k8NaLJ1rfEeZRjqcLxU2Yp+VTu0ggEKVNSWSMv
+	J6Lmpea5uW7j+GRi47kQLXBMNxbwkFQ4i7PfL3cWSa9oXXB/DoOgHm0EA55W/iZT
+	ntCLeFJ5xFJucrUNeP+8Dyw9lR7EYdVT9TZdjfmeFANkM4qU+Pfr8dfQe44JnExr
+	xmbdlFgBLXho8NTZDXU/BrvZjO8ekv9i1Ns1rSJeMfJXSSGg6Axi2reX5IZdCAGK
+	fA8nXDGdyE8oG8wt2wfJmYQoKyPqUAudO9ZHbcGoVG3yoGDxPXyg0e5Htkeut4hJ
+	Bw==
+Received: (qmail 1014582 invoked from network); 16 Dec 2026 11:58:24 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 16 Dec 2026 11:58:24 +0100
+X-UD-Smtp-Session: l3s3148p1@87BmJ75i1KYujnvj
+Date: Wed, 16 Dec 2026 11:58:24 +0100
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: =?utf-8?B?TMOqIFZp4buHdCDEkOG7qWM=?= <levietduc0712@gmail.com>
-Cc: Marek Vasut <marek.vasut@mailbox.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	linux-renesas-soc@vger.kernel.org, geert+renesas@glider.be,
-	linux-remoteproc@vger.kernel.org
-Subject: Re: R-Car V4H remoteproc and RPMsg support
-Message-ID: <ayJq1bgU1gglT0aR@shikoro>
-References: <CANLsYky79gbFQ0Ogf6fN_7zZjN6grgvTWXprBW_y4N8LLgofSQ@mail.gmail.com>
- <axGVGtUN8744vafx@ninjato>
- <08d4990b-6d58-4755-87c3-0ca68f133657@mailbox.org>
- <CAFQZb6L4=RTWsrjniYhbtEp84-XdQenTD5JaTNf-1TwZ6osYpw@mail.gmail.com>
- <1d1fcbde-37a8-4ce2-8284-2e3d2e845282@mailbox.org>
- <CAFQZb6LixZ3MLMB=opjQnsKs14q2bh3UdKXTeUw0LrByjqqoHg@mail.gmail.com>
- <ec1ab266-672d-4400-91ed-d1b0e879f7be@mailbox.org>
- <CAFQZb6KisxmLH=TdO3UDGj6R819tTOKzpEucRoC7vomUEjhDaQ@mail.gmail.com>
- <08dba4ed-2e7c-445e-b703-1c07c9e13d80@mailbox.org>
- <CAFQZb6Je8QqJqWJzMLg+tVCZ9xof9MXV5FsAv16y_82XCBQMqg@mail.gmail.com>
+To: linux-renesas-soc@vger.kernel.org
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>, linux-watchdog@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: watchdog: renesas,wdt: Add R-Car X5H
+ support
+Message-ID: <ayJu0HlZcpP6bh00@shikoro>
+References: <20261207091127.6862-4-wsa+renesas@sang-engineering.com>
+ <20261207091127.6862-5-wsa+renesas@sang-engineering.com>
+ <axcppgdTG2jMV-TD@shikoro>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -76,33 +74,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAFQZb6Je8QqJqWJzMLg+tVCZ9xof9MXV5FsAv16y_82XCBQMqg@mail.gmail.com>
+In-Reply-To: <axcppgdTG2jMV-TD@shikoro>
 
-
-> Regarding MFIS, the issue is that Linux and the CR cores share the
-> same write-protection mechanism. A protected register write requires
-> an authorization write followed by the actual register write.
-
-Yes, this is sadly cumbersome. Later MFIS revisions seem to be better.
-
-> I'm using the Bakery lock to serialize this sequence across
-> processors, including the readback before releasing the lock. On the
-> CR side, the lock is managed by EL2 rather than Zephyr.
-
-"the Bakery lock"? Is that one you implemented or is there a hardware
-based one?
-
-> This works in my tests, but I'm not sure how to establish which
-> firmware components may use the shared write-protection mechanism.
+On Mon, Dec 07, 2026 at 10:48:22PM +0100, Wolfram Sang wrote:
+> On Mon, Dec 07, 2026 at 10:11:28AM +0100, Wolfram Sang wrote:
+> > And with it, the family compatible for the Gen5 family.
+> > 
+> > Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+> > Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> > Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 > 
-> Wolfram, do you have any thoughts on this?
+> Please do not apply yet. I had a misunderstanding and Geert and I are
+> still discussing if we need to add a second reset here.
 
-My idea was to define a contract between all components that one HW
-spinlock is used to serialize the write-protection mechanism. Getting a
-HW lock requires only a read, so I thought this should work. For U-Boot
-and Linux, the special lock should be described in DT. For earlier
-components, well, you just pray they keep the contract :/
-
-I never had the time to implement something in this direction, though.
-So, I am very excited to see you working on this!
+v3 with second reset is coming up.
 
