@@ -1,61 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797406542;
-	b=iD0fhuvN8HZ84pGlCbGCFvDotTDJUml44T/0/2D2CXwOKOeIAS+b0j5fmBrYPG16R4S+
-	 YyjkaH39n0Yrf9v38o3rdVk9dt7C78wX2vwC5k6MkSx0DkI/eOLJTPdBuikTF+D8ArWou
-	 hGqCWC5SOBJ2d2PvPkDJtG+ubf4ogaxmn9E7WI1f802p39aF0Cg09kYq0HSLo04rbX37b
-	 tr5Tmb1jMORzANp2G0kdyL2l4fnZ1PEycd4hEfiZ77zUBjMccG5wygQ8Omq0LGttvoOV8
-	 gywWpYwjKBbCnhXMUOEiK4nPVKT0UX/C9jxc4IE6qzutJu7hGJaPzAtA7mb3KKG1erA==
+	t=1797415318;
+	b=5gTb3DkonbTakfQgc7W5VLcOwQ4nFIAX/D3S+9JwkHQLP5JB034aS7N4YYGn6wjr6Mlh
+	 2Td7j9z4czdDx29qr9tOnLAtG0sye4j/6jC02v9RqznpObuV3z0MaVjK7oHXHyKPzmr4R
+	 H7Klr/YyDxjcNUEawMby1L5H+euIEi4t2zw6G6IpYLvZvnEMw7Bgf7ELPkdhEkKO4vkVi
+	 tiBDY0ZiNU4Kz9nJXq+tlHz/esa4qFIP5C3e3jS+GK2Cmbz8zC3uwbRXneNmTcVYRhWPw
+	 VBDnCH8jEZElfxMqgLCsOUV4lu8NALDIR6FZ9dYlN9EBrZ9cyuEMm5zUR/rfUhL9BOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797406542;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=l9qOTWij+y88JIbRZOl5iBSZjna1N83WRz+7vTmK6GI=;
-	b=atN3RjUYkQ3zPUQF9XwOze7mMx3D0EVbKHjEffXzFkovIiM41JxJzgUwsm8WHQTBvzl/
-	 5dFz22HLDTIH9Oge1RzkjQKbBOnMOs3ZFY1nTrfFTDwfUGO7AVmkNacMV8kQMFDXpW0j+
-	 XHv5oQyGi4QqgjrY/v++MHBn82XFf3uzJtYzz9S3EFLmGCeCsSv6q49JBLX+4znHvp+vR
-	 Q7WKh1zmsskaOILS8jmm+H2W2yHNPh8MOquahfLDRWNiaZW0N1Zviu2BYNRRn9jsBJdjW
-	 1N8UYwg2BW+Te+WrdrxD/9UjyCD4vb2sqRhp6StnCZLrgd83xny6aRF8l+H9Pxd9D3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415318;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=ylabkLWO7kkapLDGaWpMSNoaN8aedywT6W7q8V0SiUI=;
+	b=cZJWGcDErhnRupQCb3DK+MZDQK0MAaJW+3WlZGiSe80v8RBkMU+2/KOGS1mQ5bAfz6yP
+	 VPuyAhKvd1hDG1xR5aZUiVuhrGPpbW52+/6aKFFQS4iY3dIDw215J3xcpw0elkvU6uHah
+	 m/30M5IklPu5aDMgu9VSCI1Qoohiu5w3jFOyDindQzPd/rvL/wN2XJ7qaGtC1B3tskTJF
+	 2bcZU1PrQ6AKUSihiJLvtotn7VDFlgBI06oGuZweiMJH86uTMDm6b7cRoAqLBmqQzifb8
+	 IgK8QmcuV3G1HEvOVhvpHAv33+RFZKCnDb9vNqF2AJq6oVJxARYgrEFSm56g7KVM1Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbYtk7h8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b="poLO1d/U";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Irste54f;
+	arc=none smtp.remote-ip=202.12.124.146
+Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDB7606A31D;
-	Wed, 16 Dec 2026 07:35:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CDE9606A321
+	for <linux-renesas-soc@vger.kernel.org>; Wed, 16 Dec 2026 10:01:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CDE9606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbYtk7h8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E308E1F01565;
-	Wed, 16 Dec 2026 07:35:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797406541;
-	bh=l9qOTWij+y88JIbRZOl5iBSZjna1N83WRz+7vTmK6GI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mbYtk7h8qIz/pwb9O5Xb8Ss0/js3KoxayHiq9PggpZTu6LahJzz9VZ9xBsYUWuDDK
-	 VXMYPRj6B8h5OQm/xVk7vlKEYmhMZe+5N/OIaMxAuh7Wyp24g8/jMtdIxbF1ebDx3I
-	 ykvVFfIEBIJTRT4EhLCHpAeFeqxBC6FuaaGJwKegn/X9SjeE+8BrUGknSBjCepedfW
-	 p61ATTvKh3AAS4SBPp4DcwWthX0ldJkLwZ3oZDveevEhbRXjK3c+31NyEqG70iNyZJ
-	 sns7U7gbKuMIyoF9f7MLTrphbcHMIQlA8wjbgOPHkPSs1PBrmUwr8uEmVVOwUR91k5
-	 BeMoVPhVw0TSw==
-Subject:
- Re: [PATCH net v3] net: ravb: request the IRQ after driver state is ready
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: niklas.soderlund@ragnatech.se, netdev@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, paul@pbarker.dev, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- claudiu.beznea.uj@bp.renesas.com, s.shtylyov@omp.ru, jacob.e.keller@intel.com,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Wed, 16 Dec 2026 07:35:40 +0000
-Message-ID: <179740654045.3136.14302863761240395468@kernel.org>
-In-Reply-To: <20261214-b160-v2-v3-1-4a2ff2f29804@stu.pku.edu.cn>
-References: <20261214-b160-v2-v3-1-4a2ff2f29804@stu.pku.edu.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=poLO1d/U;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Irste54f
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.stl.internal (Postfix) with ESMTP id CDEED1D0016B
+	for <linux-renesas-soc@vger.kernel.org>; Wed, 16 Dec 2026 05:01:56 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Wed, 16 Dec 2026 05:01:56 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797415314;
+	 x=1797501714; bh=ylabkLWO7kkapLDGaWpMSNoaN8aedywT6W7q8V0SiUI=; b=
+	poLO1d/U9eZgKXCqDFmT2PXS3PS5X/pEvr6nbSkw3ZFRZScuqp67pu/tVL7RzeBv
+	QNIPMcQoucWVubB1Ysw+gJnoNuOh7SSZ4cMCDdqxcQ3Y4UoTS5sXP7ovw90Fnegl
+	7Vp7zXqW2WYjpjegAQtniszFSaMCCr4LtgLtMaes//MKXby/Re12U0jZdNqaGGOH
+	gOF5d66PWKn7Pn7783KzgrTrwSHJxwNkK9lHwmyuqWd9IcPVB/2lz+buhmJ6Aeuu
+	7MZejyE1fM1X/xUjD43qcSgjETxPBxzRPxgkQtRp/2Ge20um4TfJWlOW44kRO5Ld
+	s0pUcvrLU1Z5Uy9CDt5ZkA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797415314; x=
+	1797501714; bh=ylabkLWO7kkapLDGaWpMSNoaN8aedywT6W7q8V0SiUI=; b=I
+	rste54fSSNcNX4BAzc5jJlB50YDeqkfLNWLvoswjXAHj3wJ/jb0PmacBA3FkxHBm
+	sXdLHqHZMVOXrpvOsw43ITd6xI/iZmjiqDpKK94wzdJZGsWr3Ukbun5ZzZ4e5r1a
+	JVq7RWFaC8GBVDWZrYE0RyT/SQ5iWte6HiZlxwkHhhWV7HF0fAym2tinwJ/tClu2
+	YDMufyuiAxlMH9kH/Iiroda81eDwcLMs3JetLg9o96qmkpoE7MStpKXCW/D7QUVn
+	TlSzvGDw7Pe53/YgIK4+C2xAYph51hLOx5ZEePgAnGkGaiZyaXqjuLNBrjcBFQ/6
+	7wt2ealA9TfWKAAFoEjaw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797415314; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmQrcmVuZXNhc0ByYWduYXRlY2guc2U+;
+	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm3:rsa-sha256:pK6ywCsTKkyi5mKVCGfLUKq9RbxdcB8dfvLDzcJ3fy1234Z
+	t6kzA6FpJ8+Nr1XI+vsG1kE1gHlwiNfxPZ282GvUcFnd25YdMk33HFmjgG7uNjn3
+	3y8WYHl4QCSc0fPOtnnBIKCPAoFMVXMvT2ViSLParQyhsK3H0WECLlxpf8O2R4ZC
+	86eRHtUbG53aUOPQSBhd3VFPiygryoejcLOTkx4YHcInEtqa8UPZiKx4WM+3hdyq
+	or2diNFljhU1/vocsjFaEAJeJA9XP8x+GZxEIm+tyFD5g44QXhMD4QfpTfpXXGpj
+	ksfYJ278muGaJbSgyKMac2LDQNDOla68Gjrp3Qg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:3uv6VaozY0TTy3vnn4tPTuOsQ833VuPmQkQZ7dwPir0=:8F76qdOiGyeA632Flc+efYFmI8ENbRs1CpnoTEGuNK0=;
+X-ME-Sender: <xms:kmEia8l8fhewPVy5bTI3uWBSpLYfnZtq6sZBpnkSrkzIgcor9L55Ew>
+    <xme:kmEia4gD7gnhdA9skMhVrrcjIlvbY1OVoKBoycvQFbwB-dmABLW_QxzVido5Kistw
+    L8361umgUGa2KsSdF4jE-kgchZ84gNPSryXzBcy-aTvkZq-wiHPBoQ>
+X-ME-Received: <xmr:kmEia-iT0bwVtKYU_IL296gnfyC_76IgXJzxEE__ul4wk4ZeoTYa_ck2GalNidJpTsFPdXDEWJp5TxN_IZsqw3pdPraP0gU>
+X-ME-Proxy-Cause: dmFkZTEsUJIJrEORVLgWR7SbSQOZ71IzA3QMfrr9eb9WUH7HYFhg5xBZupIGivZGrFS5k2
+    k4qxY4QwBpOFOJ+kMNm+ueBUlkK/63KB9hCAcY2NjgU9vjzavbcEpwIzvFV/QkP1a4wX3k
+    zHSESO9Uxf7Ga5xLdaIMHdB9J/ko72MUAVaocYr6GLC2CStqwnhKBvgefnlUoy5fZOBEUG
+    k7cIdp1swWr41eKLqAU0ydqyG+le04fkE/SZjiwvL09BWGgCDEZ+3FMRIKAZz2GJl5o1Td
+    dybsV5G2c9lVunIjiRwkaIJ21RHyG2TbqgPPHwAMW/BlvUGNF1H5GoR3US6lQYtWD1rzhj
+    8nC6Ixt7JS0dOemfO2z0wUt+j/raPaLnUPYfRUi7QNn3+WMOMIIdlXncS5oKW50KDk6FRS
+    B0FSwzsNPQLRghU+L8K9nUv9bV2AHGNv8RiDERAxZpGssSLbNrbEE9NiNWJ3m2hPZD2TUM
+    RlFUbGK9/8tEEhVmk8Ow+/8dNSyfl1abA243KNl4+jAEhKhyubTcnq0GrsKTeaols/C4ql
+    Kr/0WLB/vV9dwBXgEGl1bOUAhMCpvtpI4+a0G3TTAYo/cyzvoFLePcqIyJbLWC4INMEc6e
+    dvEfyJd3s6kdHrTF5VbWE2xMvIR+DqaPogZfL4xLvwEXL/qhvXjRk88CVwaw
+X-ME-Proxy: <xmx:kmEiaytdxNcWGoox7oJCwR7jqzPKZZZz8xyrWyKnFae_v3bdcPhHaQ>
+    <xmx:kmEia-uaaz_kIuzDQg6qC-WvII_6ZCg4cpHH0Qb5FcBhYhLsleEP1Q>
+    <xmx:kmEia4pfJHntheCt9V9zUSZcn6Y4gXMoCcb6zoky9pZ569QjutoKWQ>
+    <xmx:kmEia9Ix9SBRhinR3kJpU7V7St5MvN70-ymj7oHdXk2DQYmj4amTnw>
+    <xmx:kmEia2N90BAoB_AsRTlIQXrFjKeq8YDH1L8YcAYFFNYHdeHQEcmkmArc>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 05:01:53 -0500 (EST)
+Date: Wed, 16 Dec 2026 11:01:47 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
+To: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+Cc: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>,
+	Jai Luthra <jai.luthra+renesas@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	=?utf-8?Q?Barnab=C3=A1s_P=C5=91cze?= <barnabas.pocze+renesas@ideasonboard.com>,
+	Yusuke Goda <yusuke.goda.sx@renesas.com>,
+	Yuya Hamamachi <yuya.hamamachi.sx@renesas.com>,
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH v2 1/4] media: rcar-isp: ispcore: Honour requested
+ bytesperline on RAW input
+Message-ID: <20261216100147.GA970860@ragnatech.se>
+References: <20261114-v4l2-add-nv12-v2-0-a3f5ecfd48d6@ragnatech.se>
+ <20261114-v4l2-add-nv12-v2-1-a3f5ecfd48d6@ragnatech.se>
+ <avrjjCYcqsQOzhvf@zed>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -65,185 +137,123 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <avrjjCYcqsQOzhvf@zed>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Hi Jacopo,
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
+Thanks for your feedback, and sorry for getting back a bit late.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On 2026-11-16 12:21:17 +0100, Jacopo Mondi wrote:
+> Hi Niklas,
+> 
+> On Sat, Nov 14, 2026 at 08:55:16PM +0100, Niklas Söderlund wrote:
+> > From: Yuya Hamamachi <yuya.hamamachi.sx@renesas.com>
+> >
+> > The RAW input video device always overwrote the bytesperline requested
+> > by userspace with width * bpp. The input buffers are however shared with
+> > the VIN, which may use a larger line stride (for example 3296 instead of
+> > 3280 bytes for a 1640 pixel wide 10 bit image). The dmabuf exported by
+> > the ISP was then smaller than the VIN buffer size, and queueing it to
+> > the VIN failed with -EINVAL:
+> >
+> >   __prepare_dmabuf: invalid dmabuf length 4042752 for plane 0,
+> >   minimum length 4060672
+> >
+> > Use the requested bytesperline if it is larger than the minimum.
+> >
+> 
+> This is worth a fixes imo
 
-- [Medium] This patch moves ravb_setup_irqs() in ravb_probe()
-  (drivers/net/ethernet/renesas/ravb_main.c:3179) to after…
-- [Low] After this patch, ravb_setup_irqs() (ravb_probe(),
-  drivers/net/ethernet/renesas/ravb_main.c:3179) runs after…
+Ack.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the shared IRQ
-  handler can still run on a freed net_device.
+> 
+> > Signed-off-by: Yuya Hamamachi <yuya.hamamachi.sx@renesas.com>
+> > [Niklas: Use clamp(..) instead of if statements]
+> > Signed-off-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+> > ---
+> > * Changes since v1
+> > - Use clamp() instead of max(min()).
+> > - Upper limit at SZ_64K - 1, not SZ_64K.
+> > ---
+> >  drivers/media/platform/renesas/rcar-isp/core-io.c | 11 ++++++++++-
+> >  1 file changed, 10 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
+> > index b60b91f43d42..cc538e984aa1 100644
+> > --- a/drivers/media/platform/renesas/rcar-isp/core-io.c
+> > +++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
+> > @@ -5,6 +5,8 @@
+> >   * Copyright (C) 2026 Ragnatech AB
+> >   */
+> >
+> > +#include <linux/sizes.h>
+> > +
+> >  #include <media/v4l2-ctrls.h>
+> >  #include <media/v4l2-event.h>
+> >  #include <media/v4l2-ioctl.h>
+> > @@ -335,6 +337,7 @@ static void risp_io_input_try_format(struct rcar_isp_core_io *io,
+> >  				     struct v4l2_pix_format_mplane *pix)
+> >  {
+> >  	unsigned int bpp = 0;
+> > +	unsigned int bpl;
+> >
+> >  	v4l_bound_align_image(&pix->width, RISP_MIN_WIDTH, RISP_MAX_WIDTH, RISP_SIZE_ALIGNMENT,
+> >  			      &pix->height, RISP_MIN_HEIGHT, RISP_MAX_HEIGHT, RISP_SIZE_ALIGNMENT,
+> > @@ -352,11 +355,17 @@ static void risp_io_input_try_format(struct rcar_isp_core_io *io,
+> >  		bpp = risp_io_input_formats[0].bpp;
+> >  	}
+> >
+> > +	/*
+> > +	 * Honour the line stride requested by userspace, the buffers are
+> > +	 * shared with the VIN which may use a larger stride than the minimum.
+> > +	 */
+> > +	bpl = clamp(pix->plane_fmt[0].bytesperline, pix->width * bpp, SZ_64K - 1);
+> > +
+> 
+> There is a (quite long) anlysis of this bug in our forge:
+> https://git.ideasonboard.com/renesas-v4h-isp/libcamera/issues/14
+> 
+> and while the commit message of this patch correctly identify the issue
+> it doesn't take into account any requirement (stride alignment and max
+> stride length) of the VSP-X unit which actually does the transfer on
+> behalf of the ISP.
+> 
+> We didn't get to the bottom of VSP-X stride alignment constraints, but
+> the RPF unit documentation specifies a max size for the source picture
+> stride (which is the SZ_64K - 1 value that is used by this patch).
+> https://git.ideasonboard.com/renesas-v4h-isp/libcamera/issues/14#issuecomment-40317
+> 
+> Laurent suggested to get the VSP-X stride alignment and max size by
+> adding a function (possibily a try format) in the ISP/VSP-X interface.
+> 
+> I'm more of the opinion that as the ISP-core, VSP-X and VIN are part
+> of the same SoC it is not too crazy to use (SZ_64K - 1) here directly
+> (maybe adding a comment on where the limits comes from).
+> 
+> What do you think ?
 
---
+I agree with you and using SZ_64K - 1 is OK IMHO.
 
-net: ravb: request the IRQ after driver state is ready
-
-This patch moves ravb_setup_irqs() in ravb_probe() from early in probe to
-just before register_netdev(). At that point the MMIO mapping, spinlock,
-timestamp list, MDIO bus and NAPI instances are already set up. The goal
-is to keep the shared ravb_interrupt() handler from running against
-uninitialized driver state.
-
-Link: https://lore.kernel.org/r/20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn
-
-> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
-> index 5a07cc0180d8b..578df51f2127a 100644
-> --- a/drivers/net/ethernet/renesas/ravb_main.c
-> +++ b/drivers/net/ethernet/renesas/ravb_main.c
-> @@ -3057,10 +3057,6 @@ static int ravb_probe(struct platform_device *pdev)
->  		priv->num_rx_ring[RAVB_NC] = NC_RX_RING_SIZE;
->  	}
->  
-> -	error = ravb_setup_irqs(priv);
-> -	if (error)
-> -		goto out_reset_assert;
-> -
->  	priv->clk = devm_clk_get(&pdev->dev, NULL);
->  	if (IS_ERR(priv->clk)) {
->  		error = PTR_ERR(priv->clk);
-
-[ ... ]
-
-> @@ -3180,6 +3176,10 @@ static int ravb_probe(struct platform_device *pdev)
->  			netif_threaded_enable(ndev);
->  	}
->  
-> +	error = ravb_setup_irqs(priv);
-> +	if (error)
-> +		goto out_napi_del;
-> +
-
-[Severity: Medium]
-Can probe now return -EPROBE_DEFER from here, after child devices have
-already been registered?
-
-By this point ravb_mdio_init() has called of_mdiobus_register(). That
-registers the mii_bus device and the PHY devices under it.
-ravb_setup_irq() then looks up the IRQ and returns any error unchanged:
-
-ravb_setup_irq() {
-    ...
-		irq_num = platform_get_irq_byname(pdev, irq_name);
-    ...
-		irq_num = platform_get_irq(pdev, 0);
-    ...
-	if (irq_num < 0)
-		return irq_num;
-    ...
-}
-
-Both lookups go through platform_get_irq_affinity()->of_irq_get(). That
-returns -EPROBE_DEFER when the interrupt parent's irq domain is not
-registered yet.
-
-Documentation/driver-api/driver-model/driver.rst says -EPROBE_DEFER must
-not be returned once probe() has created child devices, because it can
-cause an infinite loop of probe() calls. The loop works like this:
-
-- A PHY driver binds during of_mdiobus_register().
-- driver_bound() bumps deferred_trigger_count.
-- driver_probe_device() sees the change and re-triggers deferred probe
-  straight away.
-- ravb_probe() registers and unregisters the MDIO bus and PHYs again.
-
-This repeats for as long as the IRQ domain is missing.
-
-Before this patch the lookup ran before any child device existed, so
-deferring did no harm.
-
-Would it work to keep the platform_get_irq*() lookups early, store the IRQ
-numbers, and move only devm_request_irq() to this point?
-
-The commit message also doesn't mention that the deferral point moved past
-child-device registration, and the patch is tagged for stable.
-
-[Severity: Low]
-Does this new error path leak the priv->of_gptp node reference on Gen4?
-
-ravb_setup_irqs() now runs after info->ptp->probe(). On Gen4,
-ravb_gen4_ptp_probe() keeps a reference:
-
-	priv->of_gptp = of_parse_phandle(priv->pdev->dev.of_node, "ptp-timer", 0);
-
-None of the labels from out_napi_del through out_free_netdev call
-of_node_put(priv->of_gptp). Only ravb_remove() does.
-
-Any ravb_setup_irqs() failure therefore leaks one reference. That covers
-platform_get_irq_byname() errors, devm_kasprintf() returning -ENOMEM and
-devm_request_irq() failures. Each -EPROBE_DEFER retry leaks another one.
-
-Before this patch, IRQ setup failures happened before ptp->probe() and
-could not leak it. Other later error paths already have the same leak.
-Adding of_node_put(priv->of_gptp) to the unwind, as ravb_remove() does,
-would cover all of them.
-
->  	/* Network device register */
->  	error = register_netdev(ndev);
->  	if (error)
-
-[Severity: High]
-This is a pre-existing issue, but can ravb_interrupt() still run on a
-freed net_device?
-
-ravb_setup_irq() requests the single IRQ through devres, with
-flags = IRQF_SHARED and dev_id = ndev:
-
-	error = devm_request_irq(dev, irq_num, handler, flags, devname, ndev);
-
-devres only frees this IRQ after probe() returns an error or after
-ravb_remove() returns.
-
-If register_netdev() fails here, the unwind goes out_napi_del -> ... ->
-out_free_netdev. free_netdev(ndev) then runs while the shared handler is
-still installed.
-
-ravb_remove() has the same ordering:
-
-ravb_remove() {
-    ...
-	pm_runtime_disable(&pdev->dev);
-    ...
-	reset_control_assert(priv->rstc);
-	free_netdev(ndev);
-    ...
-}
-
-The IRQ is only freed later, from devres_release_all().
-
-With CONFIG_DEBUG_SHIRQ, __free_irq() calls the handler one more time for
-IRQF_SHARED actions:
-
-	if (action->flags & IRQF_SHARED) {
-		local_irq_save(flags);
-		action->handler(irq, dev_id);
-		local_irq_restore(flags);
-
-So every unbind runs ravb_interrupt() on the freed ndev. The handler reads
-priv->info and priv->pdev and takes spin_lock(&priv->lock).
-
-Its only gate is pm_runtime_get_noresume() plus pm_runtime_active().
-pm_runtime_active() returns true once pm_runtime_disable() has run, so the
-handler goes on to ravb_read(ndev, ISS) on a device held in reset.
-
-Without DEBUG_SHIRQ, the same thing happens if another device on the shared
-line raises an interrupt in that window.
-
-This patch narrows the window but does not close it. Would freeing the IRQ
-explicitly fix this, with devm_free_irq() or request_irq()/free_irq(),
-before netif_napi_del()/free_netdev() on both the probe error path and in
-ravb_remove()?
+> 
+> 
+> >  	pix->field = V4L2_FIELD_NONE;
+> >  	pix->colorspace = V4L2_COLORSPACE_RAW;
+> >
+> >  	pix->num_planes = 1;
+> > -	pix->plane_fmt[0].bytesperline = pix->width * bpp;
+> > +	pix->plane_fmt[0].bytesperline = bpl;
+> >  	pix->plane_fmt[0].sizeimage = pix->plane_fmt[0].bytesperline * pix->height;
+> >  }
+> >
+> >
+> > --
+> > 2.55.0
+> >
+> >
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-b160-v2-v3-1-4a2ff2f29804%40stu.pku.edu.cn
+Kind Regards,
+Niklas Söderlund
