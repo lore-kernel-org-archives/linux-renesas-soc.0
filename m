@@ -1,100 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797401807;
-	b=r/oeTxc1VHhLMMY5yrMLgGxQaufBn5Mgl+h28uJUAP8S/n7fM5vP/nRgmJWhro/IOC07
-	 ZDZ0wYkcWEbnzcFg3TSqbKiS6674snV7SdS/Qu7dN8M1P7dFvOJT6+UEDIQYvJABMC0cb
-	 AxQswS3yy2NmtddcTEwbqNsuqGRz1+BqmH+s4v1ueGnEz1H/GbAOeauYh9IUBdKDEYfcA
-	 hBUKtfzzVDJ2ddd76cddmkCZl0xNBqfRQyIi2IiAvRd76Xk24bNFVXSPE6fJ5/ls+BnBe
-	 4LS1JYUfGMKO4Q8HRTEQKn3h8LSw2Oxk/2Er3beBzfrFBIrywW1d8ahW2/uajPE0A3A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797401807;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iBoWPrfPzrH3N8wy146McmC0HiXfAvnFSm5UUM3lCic=;
-	b=pXeOYXEWj2du1ohVJcdkHrsb/yY5KUhkYde7f6dwzuTpmX7nQVdXH6Kmkgokdu8kMB9X
-	 xdrspqCO6MzdubuXrtyWJogev1ZwU+RlosrKOolcbczHNA+dqNI/DGI+gZz3RZq+VSg5E
-	 78Co8iWqRtvmsDPiGGiOnzGxO6LqXfQqJPAQA65yhNKtlUzm4V8CoeyElVypeNC3mXp3M
-	 hOpCiXUnI/k7Qf6d9LyoNhNOqdTAw4qREiI6f6JFkZwGGtmVrS6rvczsG8Fp71iVQfEuH
-	 ct9P90CcUy/xgqGvGUxm6bIsEgvhyiedjwnPoV2TyFEh+hVl4/SoerBkTUJndGzTgxg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTyi2O5u;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797406542;
+	b=iD0fhuvN8HZ84pGlCbGCFvDotTDJUml44T/0/2D2CXwOKOeIAS+b0j5fmBrYPG16R4S+
+	 YyjkaH39n0Yrf9v38o3rdVk9dt7C78wX2vwC5k6MkSx0DkI/eOLJTPdBuikTF+D8ArWou
+	 hGqCWC5SOBJ2d2PvPkDJtG+ubf4ogaxmn9E7WI1f802p39aF0Cg09kYq0HSLo04rbX37b
+	 tr5Tmb1jMORzANp2G0kdyL2l4fnZ1PEycd4hEfiZ77zUBjMccG5wygQ8Omq0LGttvoOV8
+	 gywWpYwjKBbCnhXMUOEiK4nPVKT0UX/C9jxc4IE6qzutJu7hGJaPzAtA7mb3KKG1erA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406542;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=l9qOTWij+y88JIbRZOl5iBSZjna1N83WRz+7vTmK6GI=;
+	b=atN3RjUYkQ3zPUQF9XwOze7mMx3D0EVbKHjEffXzFkovIiM41JxJzgUwsm8WHQTBvzl/
+	 5dFz22HLDTIH9Oge1RzkjQKbBOnMOs3ZFY1nTrfFTDwfUGO7AVmkNacMV8kQMFDXpW0j+
+	 XHv5oQyGi4QqgjrY/v++MHBn82XFf3uzJtYzz9S3EFLmGCeCsSv6q49JBLX+4znHvp+vR
+	 Q7WKh1zmsskaOILS8jmm+H2W2yHNPh8MOquahfLDRWNiaZW0N1Zviu2BYNRRn9jsBJdjW
+	 1N8UYwg2BW+Te+WrdrxD/9UjyCD4vb2sqRhp6StnCZLrgd83xny6aRF8l+H9Pxd9D3Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbYtk7h8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F0AA606A31D
-	for <linux-renesas-soc@vger.kernel.org>; Wed, 16 Dec 2026 06:16:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F0AA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDB7606A31D;
+	Wed, 16 Dec 2026 07:35:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTyi2O5u
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-56026665960so19964191cf.2
-        for <linux-renesas-soc@vger.kernel.org>; Tue, 15 Dec 2026 22:16:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797401806; cv=none;
-        d=google.com; s=arc-20260327;
-        b=md0JWMW95vJzNG6oWVHyLvQ+Js38p9zsX5eehMBz7LTEKu88Re55nAKbximRjm2a5C
-         PVAVEj1Umu9A+K1tVuLLx10ZJ7QxY3dAfYqoCzfMvxOWwvgRZVsZQXeTPQR8jVXV6Pd1
-         602X/hY/Peqe/QuAPn9Os8iyiO4+vkSuTiIRmHwxGS9/ov1Mtj2wGTw1zvGn95qqazew
-         VM8EMllmtH2LV5GQgovLyK2QS2nQ8jFGdANVAO+TaWEEUf8KMTRfPu0wky0qUSf76sGN
-         AAGZCNedlQM1EmuqwoBSH4Dr/1Go752sbkQa5YAePEpCDYPG4jIMlxqffAGx6D49+pbG
-         lvUQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=iBoWPrfPzrH3N8wy146McmC0HiXfAvnFSm5UUM3lCic=;
-        fh=XW3ubiIY4xLIKKgUMRhag+lDkBvhHKWHJn9/i1Ooeuc=;
-        b=mm/2Xnkj95U6qZxSSl2j/EbwJ+li8ry4I5SMCOWqRlPMPoQyteQz2ZsxFtBBOR9XqY
-         SX89t8VcAf1AJcb9MxrgszfWgqjegL7XkEVvO4c/Igw808vu/YTT+RAqy2kCgHk/Rfh8
-         Qp/+eUDzSFNtUAoFxXIwxgu2nN76GKVoIazVSwyBEpeyKN3n/VXYZcf0oEOHjNJzF87B
-         oKyIIf5MW2QSg0T6KYVyFAyh3aKssOxWFIZjTYcMGtt/EZuWgUNHifEYTP9amBRW/ZJk
-         w9bRJxJDMPYBP0JImRZQ3rJXr9tSYq498dEvHnseQzx2KBpcsu/X6fXnc9oX+L1jQjVg
-         KQCA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797401806; x=1798006606; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=iBoWPrfPzrH3N8wy146McmC0HiXfAvnFSm5UUM3lCic=;
-        b=OTyi2O5uVhQVOAWUEAdIkDJii9vkDvTM56BAWM7o5pCLmi5+WOVBXVOxtTNCLa1u+h
-         JcSENQKTWZHarnt0VTdQIBbt7awvDQOKW/Bki3bR1YKRcCKzMdLY4UUdQoW+krs961ej
-         BGLD59dfg2K4bvU+DJ35bRXKwsiU6iGgguAI9GihjBdynNuo3hj0DbbVLU8Lxow3OYFZ
-         N88OaWZSCTHsR8gbY6TiWvRL9G1XskEmgP0sEd8JJwL5L8dZexVrbSgNzlOXgSxFflPB
-         xVReHgwwxTeYNHyn3C58DKCMPxWVOKnCJQCwAaioXiiQAoEEeocGTQqt1+Y5j/9+AGZX
-         OTMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797401806; x=1798006606;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iBoWPrfPzrH3N8wy146McmC0HiXfAvnFSm5UUM3lCic=;
-        b=iJgSJqAF0t4nxhZ6kdVl4yPT9k3Xk0mVsgv+PaM6aWmJB2ecQsr9FmvH+9zQZ/dZI+
-         uX4o2IbGO0Nl5A/YRewn8+EDY6YVnboRFMkofoXgFK7AaZhZaoqTEBJWoithBu8bqj5+
-         pKcBouvFwY5SLdyw/Cz9JN3310E8jPB3P4iiZr+6bHl4KMxLppMsqWNWGPGrN5qvFiIn
-         ZfvwhM0h5+Zy4+CGahtCmg6owwNM+OK2M3SOtBbaaLhowmTuY8YnNBcuSRxhrqnzrTvA
-         n6SGuXxSyS4K8XPKPsm52LE9kw7GUXp7qhMJ7G1hEmDSspBXzBvXZDpxDk3qs76YTdJp
-         uaiQ==
-X-Forwarded-Encrypted: i=1; AL+hErHfLlsIRFXeF/svbOPj4eWpBrYjgfCwkxnmX/VSYOLj89oeIfyQ2nDz3HJj4p9Uu1OPpTRl8GPwUyGedll2YFyCpQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+wjCX2OZZc9rmJN3NLT731S4pJRplVboElG0F+u+HaEiYqcJL
-	UihDJ+V2SYuA/bdHy9X0f2C1hAmYXyHlP+d2Kn5Ca1lynMcfLoeIU7bqOkz6aTQGPkZLsUab6LU
-	by7QZp+kX1vsU6WZ8lNyWQtf5bl5krQA=
-X-Gm-Gg: AZFdTZdTgVmG4Sd8g5B4QK6RVYYzBbceo5KtObRuUypvDmcdI12Gc9rDEAUaG6gtP15
-	fm6M8zjkY+99NGGUlF+hAek4YDUxASH3/QmcAj4il/W9UQ5KizXFYmrHXI9HtDxUU2FHORPNoUq
-	ML+kvL3btK3MdJxmmYxfv0aDpLdBwdxyOhMkFWy23Y7sY1JYyLmZUsxrVT8XX86M60I50BZy5At
-	CgSwpW2maVBacAFYTLacjeVPPCYXBZifoGtR5OoNRg2hZeP9vY4QBSbL/HtXOHe8BH7MpwLS0ze
-	1CBgrW0rr1Ya3t0owGzj6ulZUwiadwRg533i5WdxqD3DJAi9GWXjkIJfXrt6W+0yzV0eqFuicpB
-	JfouyWC4cRyTvFNGyPBdJmXzJY5JV4h5SCAquNb1QaJWv7uB4NkW4BuadeA==
-X-Received: by 2002:a05:622a:650:b0:560:3107:4186 with SMTP id
- d75a77b69052e-5603fd21edfmr20125281cf.2.1797401806168; Tue, 15 Dec 2026
- 22:16:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbYtk7h8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E308E1F01565;
+	Wed, 16 Dec 2026 07:35:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797406541;
+	bh=l9qOTWij+y88JIbRZOl5iBSZjna1N83WRz+7vTmK6GI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=mbYtk7h8qIz/pwb9O5Xb8Ss0/js3KoxayHiq9PggpZTu6LahJzz9VZ9xBsYUWuDDK
+	 VXMYPRj6B8h5OQm/xVk7vlKEYmhMZe+5N/OIaMxAuh7Wyp24g8/jMtdIxbF1ebDx3I
+	 ykvVFfIEBIJTRT4EhLCHpAeFeqxBC6FuaaGJwKegn/X9SjeE+8BrUGknSBjCepedfW
+	 p61ATTvKh3AAS4SBPp4DcwWthX0ldJkLwZ3oZDveevEhbRXjK3c+31NyEqG70iNyZJ
+	 sns7U7gbKuMIyoF9f7MLTrphbcHMIQlA8wjbgOPHkPSs1PBrmUwr8uEmVVOwUR91k5
+	 BeMoVPhVw0TSw==
+Subject:
+ Re: [PATCH net v3] net: ravb: request the IRQ after driver state is ready
+From: netdev-bot+sashiko@kernel.org
+To: yuanfuxie@stu.pku.edu.cn
+Cc: niklas.soderlund@ragnatech.se, netdev@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, paul@pbarker.dev, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ claudiu.beznea.uj@bp.renesas.com, s.shtylyov@omp.ru, jacob.e.keller@intel.com,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 16 Dec 2026 07:35:40 +0000
+Message-ID: <179740654045.3136.14302863761240395468@kernel.org>
+In-Reply-To: <20261214-b160-v2-v3-1-4a2ff2f29804@stu.pku.edu.cn>
+References: <20261214-b160-v2-v3-1-4a2ff2f29804@stu.pku.edu.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -104,117 +65,185 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAFQZb6JXZPg3Ku2y5bKPFfJRD+qdR7Th5sUa01+t6FB41mYRuA@mail.gmail.com>
- <CANLsYky79gbFQ0Ogf6fN_7zZjN6grgvTWXprBW_y4N8LLgofSQ@mail.gmail.com>
- <axGVGtUN8744vafx@ninjato> <08d4990b-6d58-4755-87c3-0ca68f133657@mailbox.org>
- <CAFQZb6L4=RTWsrjniYhbtEp84-XdQenTD5JaTNf-1TwZ6osYpw@mail.gmail.com>
- <1d1fcbde-37a8-4ce2-8284-2e3d2e845282@mailbox.org> <CAFQZb6LixZ3MLMB=opjQnsKs14q2bh3UdKXTeUw0LrByjqqoHg@mail.gmail.com>
- <ec1ab266-672d-4400-91ed-d1b0e879f7be@mailbox.org> <CAFQZb6KisxmLH=TdO3UDGj6R819tTOKzpEucRoC7vomUEjhDaQ@mail.gmail.com>
- <08dba4ed-2e7c-445e-b703-1c07c9e13d80@mailbox.org>
-In-Reply-To: <08dba4ed-2e7c-445e-b703-1c07c9e13d80@mailbox.org>
-From: =?UTF-8?B?TMOqIFZp4buHdCDEkOG7qWM=?= <levietduc0712@gmail.com>
-Date: Wed, 16 Dec 2026 13:16:54 +0700
-X-Gm-Features: Aa3M54oHBhCEXcALdJmwHdRofD_sxNbjSG40PXrjl_d6g4_RyTUwNNKEFUixcA4
-Message-ID: <CAFQZb6Je8QqJqWJzMLg+tVCZ9xof9MXV5FsAv16y_82XCBQMqg@mail.gmail.com>
-Subject: Re: R-Car V4H remoteproc and RPMsg support
-To: Marek Vasut <marek.vasut@mailbox.org>
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Mathieu Poirier <mathieu.poirier@linaro.org>, linux-renesas-soc@vger.kernel.org, 
-	geert+renesas@glider.be, linux-remoteproc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Marek,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Thanks for the pointer!
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
 
-I'm already using the resource table for VirtIO/RPMsg, but I haven't
-explored RSC_CARVEOUT for DDR allocation yet.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Since the EL2 monitor is started by U-Boot before Linux boots, I
-wonder if we could keep a static reservation for the monitor and use
-the resource table for the guest and IPC memory requirements. I'll
-look into this.
+- [Medium] This patch moves ravb_setup_irqs() in ravb_probe()
+  (drivers/net/ethernet/renesas/ravb_main.c:3179) to after…
+- [Low] After this patch, ravb_setup_irqs() (ravb_probe(),
+  drivers/net/ethernet/renesas/ravb_main.c:3179) runs after…
 
-Regarding MFIS, the issue is that Linux and the CR cores share the
-same write-protection mechanism. A protected register write requires
-an authorization write followed by the actual register write.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the shared IRQ
+  handler can still run on a freed net_device.
 
-I'm using the Bakery lock to serialize this sequence across
-processors, including the readback before releasing the lock. On the
-CR side, the lock is managed by EL2 rather than Zephyr.
+--
 
-This works in my tests, but I'm not sure how to establish which
-firmware components may use the shared write-protection mechanism.
+net: ravb: request the IRQ after driver state is ready
 
-Wolfram, do you have any thoughts on this?
+This patch moves ravb_setup_irqs() in ravb_probe() from early in probe to
+just before register_netdev(). At that point the MMIO mapping, spinlock,
+timestamp list, MDIO bus and NAPI instances are already set up. The goal
+is to keep the shared ravb_interrupt() handler from running against
+uninitialized driver state.
 
-Thanks,
-Duc Le
+Link: https://lore.kernel.org/r/20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn
 
-On Wed, Dec 16, 2026 at 11:48=E2=80=AFAM Marek Vasut <marek.vasut@mailbox.o=
-rg> wrote:
->
-> On 12/14/26 10:36 AM, L=C3=AA Vi=E1=BB=87t =C4=90=E1=BB=A9c wrote:
->
-> Hello Duc Le,
->
-> > Thanks for the suggestion!
-> >
-> > I tried this approach on Sparrow Hawk and it works. The EL2 monitor
-> > uses its own physical timer interrupt to handle requests from Linux
-> > independently of Zephyr.
-> >
-> > I tested this with Zephyr hanging with interrupts disabled and with a
-> > kernel panic. In both cases, Linux was able to park and restart Zephyr
-> > through EL2 and restore RPMsg communication without resetting the CR
-> > core.
->
-> Nice !
->
-> > What I'm still struggling with is the ownership of DDR and MFIS.
-> >
-> > For DDR, I'm considering static memory allocation through
-> > reserved-memory in DT, with the corresponding reservations respected
-> > by the platform firmware.
->
-> Would it be possible to use the "resource table" for this purpose ?
->
-> https://www.kernel.org/doc/html/latest/staging/remoteproc.html#binary-fir=
-mware-structure
->
-> "
-> In addition to the standard ELF segments, most remote processors would
-> also include a special section which we call =E2=80=9Cthe resource table=
-=E2=80=9D.
->
-> The resource table contains system resources that the remote processor
-> requires before it should be powered on, such as allocation of
-> physically contiguous memory, or iommu mapping of certain on-chip
-> peripherals. Remotecore will only power up the device after all the
-> resource table=E2=80=99s requirement are met.
->
-> ...
-> "
->
-> > For MFIS, I'm using a shared-memory Bakery lock between Linux and the
-> > R52 EL2 monitors to serialize protected register writes. This works in
-> > my tests, but it assumes that all users of the common write-protection
-> > mechanism participate in the same locking protocol or are otherwise
-> > excluded.
->
-> I am not quite sure I understand this scheme fully, so I cannot comment
-> on this. Wolfram ?
->
-> > Do you think this is a reasonable approach for V4H, or would you
-> > suggest handling resource ownership differently?
->
-> For the DDR there might be the possibility to use the resource table,
-> but static allocation might be just fine too. For the MFIS, I cannot
-> tell, sorry.
->
-> [...]
->
-> --
-> Best regards,
-> Marek Vasut
+> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
+> index 5a07cc0180d8b..578df51f2127a 100644
+> --- a/drivers/net/ethernet/renesas/ravb_main.c
+> +++ b/drivers/net/ethernet/renesas/ravb_main.c
+> @@ -3057,10 +3057,6 @@ static int ravb_probe(struct platform_device *pdev)
+>  		priv->num_rx_ring[RAVB_NC] = NC_RX_RING_SIZE;
+>  	}
+>  
+> -	error = ravb_setup_irqs(priv);
+> -	if (error)
+> -		goto out_reset_assert;
+> -
+>  	priv->clk = devm_clk_get(&pdev->dev, NULL);
+>  	if (IS_ERR(priv->clk)) {
+>  		error = PTR_ERR(priv->clk);
+
+[ ... ]
+
+> @@ -3180,6 +3176,10 @@ static int ravb_probe(struct platform_device *pdev)
+>  			netif_threaded_enable(ndev);
+>  	}
+>  
+> +	error = ravb_setup_irqs(priv);
+> +	if (error)
+> +		goto out_napi_del;
+> +
+
+[Severity: Medium]
+Can probe now return -EPROBE_DEFER from here, after child devices have
+already been registered?
+
+By this point ravb_mdio_init() has called of_mdiobus_register(). That
+registers the mii_bus device and the PHY devices under it.
+ravb_setup_irq() then looks up the IRQ and returns any error unchanged:
+
+ravb_setup_irq() {
+    ...
+		irq_num = platform_get_irq_byname(pdev, irq_name);
+    ...
+		irq_num = platform_get_irq(pdev, 0);
+    ...
+	if (irq_num < 0)
+		return irq_num;
+    ...
+}
+
+Both lookups go through platform_get_irq_affinity()->of_irq_get(). That
+returns -EPROBE_DEFER when the interrupt parent's irq domain is not
+registered yet.
+
+Documentation/driver-api/driver-model/driver.rst says -EPROBE_DEFER must
+not be returned once probe() has created child devices, because it can
+cause an infinite loop of probe() calls. The loop works like this:
+
+- A PHY driver binds during of_mdiobus_register().
+- driver_bound() bumps deferred_trigger_count.
+- driver_probe_device() sees the change and re-triggers deferred probe
+  straight away.
+- ravb_probe() registers and unregisters the MDIO bus and PHYs again.
+
+This repeats for as long as the IRQ domain is missing.
+
+Before this patch the lookup ran before any child device existed, so
+deferring did no harm.
+
+Would it work to keep the platform_get_irq*() lookups early, store the IRQ
+numbers, and move only devm_request_irq() to this point?
+
+The commit message also doesn't mention that the deferral point moved past
+child-device registration, and the patch is tagged for stable.
+
+[Severity: Low]
+Does this new error path leak the priv->of_gptp node reference on Gen4?
+
+ravb_setup_irqs() now runs after info->ptp->probe(). On Gen4,
+ravb_gen4_ptp_probe() keeps a reference:
+
+	priv->of_gptp = of_parse_phandle(priv->pdev->dev.of_node, "ptp-timer", 0);
+
+None of the labels from out_napi_del through out_free_netdev call
+of_node_put(priv->of_gptp). Only ravb_remove() does.
+
+Any ravb_setup_irqs() failure therefore leaks one reference. That covers
+platform_get_irq_byname() errors, devm_kasprintf() returning -ENOMEM and
+devm_request_irq() failures. Each -EPROBE_DEFER retry leaks another one.
+
+Before this patch, IRQ setup failures happened before ptp->probe() and
+could not leak it. Other later error paths already have the same leak.
+Adding of_node_put(priv->of_gptp) to the unwind, as ravb_remove() does,
+would cover all of them.
+
+>  	/* Network device register */
+>  	error = register_netdev(ndev);
+>  	if (error)
+
+[Severity: High]
+This is a pre-existing issue, but can ravb_interrupt() still run on a
+freed net_device?
+
+ravb_setup_irq() requests the single IRQ through devres, with
+flags = IRQF_SHARED and dev_id = ndev:
+
+	error = devm_request_irq(dev, irq_num, handler, flags, devname, ndev);
+
+devres only frees this IRQ after probe() returns an error or after
+ravb_remove() returns.
+
+If register_netdev() fails here, the unwind goes out_napi_del -> ... ->
+out_free_netdev. free_netdev(ndev) then runs while the shared handler is
+still installed.
+
+ravb_remove() has the same ordering:
+
+ravb_remove() {
+    ...
+	pm_runtime_disable(&pdev->dev);
+    ...
+	reset_control_assert(priv->rstc);
+	free_netdev(ndev);
+    ...
+}
+
+The IRQ is only freed later, from devres_release_all().
+
+With CONFIG_DEBUG_SHIRQ, __free_irq() calls the handler one more time for
+IRQF_SHARED actions:
+
+	if (action->flags & IRQF_SHARED) {
+		local_irq_save(flags);
+		action->handler(irq, dev_id);
+		local_irq_restore(flags);
+
+So every unbind runs ravb_interrupt() on the freed ndev. The handler reads
+priv->info and priv->pdev and takes spin_lock(&priv->lock).
+
+Its only gate is pm_runtime_get_noresume() plus pm_runtime_active().
+pm_runtime_active() returns true once pm_runtime_disable() has run, so the
+handler goes on to ravb_read(ndev, ISS) on a device held in reset.
+
+Without DEBUG_SHIRQ, the same thing happens if another device on the shared
+line raises an interrupt in that window.
+
+This patch narrows the window but does not close it. Would freeing the IRQ
+explicitly fix this, with devm_free_irq() or request_irq()/free_irq(),
+before netif_napi_del()/free_netdev() on both the probe error path and in
+ravb_remove()?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-b160-v2-v3-1-4a2ff2f29804%40stu.pku.edu.cn
