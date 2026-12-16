@@ -1,110 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431026;
-	b=3PgxR8ZEsAKvGsEwU0yLcPXk0+O/Rx8gDKhlUql7DUO4fagWj+kLYsFqU966ZOptXqTE
-	 eL26BX7nJGbME7WU8xJfFYpSVkNYLmE3+GL2Oba0SRhXSqX6SXnarCLiPrJVVPWJrjpTD
-	 rMDeRoiP3wgvzzhyCOnU3G2gGfmUhonLoGa451QfDGPDn2ZuZ0qugOfPJkqB+0Pcq+/0D
-	 tsfaazuGwaotXeLr6KvbJ041p8h2ycbdqaSPu1A5GinwEhDXF2uJDsQbMEBTuu4g2ZijL
-	 KI0VGn6mCVoqRYJ6hNrFu5ztVRYzEp3qMZe4Rz6+osGf7gAOdYZ20Q1tmqAVfzbKR4A==
+	t=1797431262;
+	b=mIXmxVTsLBmRKOPq9jRivvq4TBXZ1M0xATGT6wAitPqqQCZ+lsgxSXP48djzXRELc9e+
+	 OAbr9Y5UQr7MWIpONnFYdvAgmdv+ZHvbG0wUiG36BtfJhgKcEyLscHp6f42GAGLuZX0uE
+	 6u9MNCfNeXPiyyB9x7Q0B3UMsC/v8NZioee7GCHDkDpTw5zoUH/uRhBMgXVqhAsBsMnNX
+	 xHdWiR/knRZS0iLBwz3hrBNhnrF4oZHCBctcjS3JZDYpkH7IQ432GAMCoTiSPIlYgTTUQ
+	 t7To7aZVH4NDtdWEkICy/59ISEkJQsVflUNBdbsBKAsjFEorotAannl8jcZJTBPOl0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431262;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
 	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=dd/S7FnoTGIUxC28EZHH3Hf/xF0tbZduHYY+EV5EUyU=;
-	b=qbFYQAgZN1RdHudO7LC1aij1/k0YpcjByc6gBN2W+M+jpdVXfsFMbboifQjMiurQ4yAw
-	 y699gB2Saf7UiRZuc3ZZn0QR1OfxyksEg96fdIKQ5oUv/H5IA35xZ510mSgYQ77NY8CQ8
-	 oxpQm42giDj9JPBBdfVKKoplqgbX+MX0cONJEjxojD/yA2ClZX6X4YHqrkIWDKqY418IB
-	 0xp/nebXF2x2ilmURMdhnKJk0o3DL9S9xaw9i1hAvAgJQ6vIAU0Op8ySt1P9o1a5eGqUL
-	 OI9yG10E//43unXQPnC60AJjydU7zCExMija7njR75IUSfJbG/2KuXPFxEpDNBdZcwQ==
+	bh=3L8TN5rrziWb5Rgme471cdklMkYQyiaOuzXTt0ozw88=;
+	b=M/I/L0MNqQzpXT/ilNca2i9xnxBxzS90yAnOGR+YdcYnoIog4tBtYuC3z+p++9iFbpKM
+	 RHRJj0R6fiMgEjrHuIUURUK42D+BYKqjs5sw8Y7y9GC8/rX27wE6okf1yYZuntFe6gLpJ
+	 +xTRN7oOVRQraySZpt12FSo3EE3+EjrTxQiVy14zyHzrpkTWYf7NUGTJ8fF5R21klW2X5
+	 xUnoalufO/Hklx8pswueieudO+SrOWTyihKLztA2EYg6PcGiex2NzDCTusgv060yz4Tx1
+	 nZyG+hQ2ACg0W3iPuImBhc7jZIc8g1HU73kWFaN3DuZQsmkuVpH51W51irRmGyIz0AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=glider.be;
 	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=dyUZHFeh;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3xHJqsyY;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=U52g9BI6;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WIVcRCs6;
 	arc=none smtp.remote-ip=103.168.172.140
 Received: from flow-a5-smtp.messagingengine.com (flow-a5-smtp.messagingengine.com [103.168.172.140])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB58606A327
-	for <linux-renesas-soc@vger.kernel.org>; Wed, 16 Dec 2026 14:23:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EB58606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46ED3606A6A6
+	for <linux-renesas-soc@vger.kernel.org>; Wed, 16 Dec 2026 14:27:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46ED3606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=dyUZHFeh;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=3xHJqsyY
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=U52g9BI6;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WIVcRCs6
 Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 652FF13800EA
-	for <linux-renesas-soc@vger.kernel.org>; Wed, 16 Dec 2026 09:23:45 -0500 (EST)
+	by mailflow.phl.internal (Postfix) with ESMTP id 5B4AE138023A
+	for <linux-renesas-soc@vger.kernel.org>; Wed, 16 Dec 2026 09:27:41 -0500 (EST)
 Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 09:23:45 -0500
+  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 09:27:41 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
 	:cc:content-transfer-encoding:content-type:content-type:date
 	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797431017;
-	 x=1797434617; bh=dd/S7FnoTGIUxC28EZHH3Hf/xF0tbZduHYY+EV5EUyU=; b=
-	dyUZHFehAbZhj/bOaK311UQDTDhRqUgfwJ3f8B1oMeOgq8zKn6KZ9KRpthWsvBXm
-	5EFG6Y2evSjZ01AoqAbmZMiXiYaUCshOH8e6wXr50z4oCZ88W950Lhelr2Z+VlmS
-	9Y/2qqChyElXX+ds3Bc/AYXV0WaU4k+eb73U6LpGfzBGtmF36vBe85dwgtYyN61m
-	pGs95uG9pBJIcxZto35xfXCYHo52Unc8S8BF0QkfkZs5zMSBhb77niw4R6DgA6/u
-	VhErQEbhBif0559Wp8fUYj1Z7KiFsI+riJ5nnPJd4qe2VAE+ZGXQvwZXRNUm6ujZ
-	kBr1k/IxC2h6JHt0m2DeiQ==
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797431254;
+	 x=1797434854; bh=3L8TN5rrziWb5Rgme471cdklMkYQyiaOuzXTt0ozw88=; b=
+	U52g9BI6V5MIfko4RHyPpBK4sm8elidsNvFZU1eRjbDBMYNschnAmdQZmjLXfHQt
+	C1LdA1uzbP8mAvkrSn3Rjva5c4ZslfUDABjDrltKJ1UFdeWlxO6a0YC5IUwfKU6P
+	pBwsbsuId4uAoYzfveL0UEaBuBr4aXRt+lf69BFGZ1Zfd+eaUOX1lbVBwnuLWa6d
+	Z/X0SD4Y7T6X7eM/uhiPXqk7gG22MHxlVpeWoGjQm3vE4Q9U6OeC2YuMChMOxv4o
+	uI9wCox2w1RjOGWSFqR9tB9qUznjbPdl3RFjaP14Zkt0BNMnkRb61wOVyE4bsixw
+	ypVP7pGKUWY5XE857ddD5A==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:content-type:date:date:feedback-id:feedback-id
 	:from:from:in-reply-to:in-reply-to:message-id:mime-version
 	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797431017; x=
-	1797434617; bh=dd/S7FnoTGIUxC28EZHH3Hf/xF0tbZduHYY+EV5EUyU=; b=3
-	xHJqsyY49hOg8G+M3Xhvl19Pm8LSF56gdyScrsDOXvAR+nYkPKRj3jgJexliUQOb
-	lSW8NZt8TUvpRFPTZRaopx3eiL8d3elA8/dyATM1O9yzlPn/Oj7bTF+5twHrz3Xu
-	mTB60GjiJHnYvu91Zcm8nq67Bv1sTEM+M1z1DO3nPTnyHd7tPyMlVV1gD91BfFur
-	/DgAg56hoeOZqalN1KczWmNdsZ9HPcptT59KSujCO6j+bU2YR7+HN+9dsHm0SVxX
-	TUgPxNA1Qvo+/1IezG0ysjvq3K7bb3wAdRv1VG4kBLEDg1topnGCA1p2hjilRTVO
-	Wh3MXpjWA5jDjXo4WCJhQ==
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797431254; x=
+	1797434854; bh=3L8TN5rrziWb5Rgme471cdklMkYQyiaOuzXTt0ozw88=; b=W
+	IVcRCs6m1EmpQbPpAeeJwQePKs2zwwPRv5IFJ1ZN7n/5fo3PAlOQkTqW2HDMndCN
+	kOeJuEHWe3s4Bf8XpsCSLi9rDERyZqhQjggIsLzGyp/5jn7ZLexEVN74CTL+1COm
+	kscW9jZVRtCHUljBBxHdWNE82sbvnL6dtPEmPILGpkhLm0jBWz73NI4Cdr6+zSvX
+	RiasZT2u0lMhZZSQz2DRXIm2A43FRlyq8kfXBpFD5kiyF2ADYs7djlvgvkVAwfAM
+	Wk+K9aBmx5jueLY6f3OG0dW02WiF5sf3XVKXAuUG7PDhXgt4AccWMS8/NoNf+VK9
+	61u41/eHR+qaoOBVHW8Tw==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797431017; d=glider.be;
+DKIM2-Signature: i=1; m=1; t=1797431254; d=glider.be;
 	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
 	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:G8Hj1O7kL8jVUcwxc2XPgv8CNjpC2msCaDmRWNcXlxsBG8Z
-	BGS+7tEo9TIHzW9CyHvwkebrBe5/c6w2GuV7qXFBkGQNLfsdsAbtm19CYJqq376w
-	3c3w/hNdtjkJKEswJTLjutbnYygARMOV62VVC6bLGcJWLfrddFyD8fbi6XN0BLj/
-	xMblcMIuUt4DSXFf7yHdujrhcEoJEYghncaqrOrJBW+cmC7rlwOCLsYsQRkdURjH
-	/d2nowtsyc8SKR4TTp8iSRlWJSLwRwDmt5kBXdsDfenjNaLmcs7bEzYiEnrTaIFm
-	3ZX9ePKAGNBQ40Abj/tBgCNUxxJlAUFtfLb4g4g==;
+	s=fm1:rsa-sha256:L9NpSnW74ksj7/Ol9pY9UNYiLMij6H70TsdPe7vAxyCugkm
+	z010RxnDm4UULvT8RAbDnTeMb0M5DHre+BwEPC8Z2a+TXssYoI6DOSoOh5gdfma9
+	W576jPUc9vLyEigDRLt+S4UtPtq3phnzbb/jzhxf8ATPYOUFrIqqbDtT5+zgB7Xx
+	DN5GaVxWpgb4NO68xtvLGTdkfAUov2fPCswpbeKoI8hlF996FaeM/Fv9aQ3hWwBB
+	DOWhmDnYocSoZj2jFzO99fAQFPJGByB6Lk6ntqu544AwYYEti0fnmx8c/zP21X5I
+	iudzkj8qPEF5IV9RGVK3aVloCtPaVhCPxr1wzlg==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=12;
 	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
 	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:31bmVcjTaypOyjHfIJpfe5PPStNrlY51z2/sAT3/j0w=:OHaN8fOGH7MSM9mmlrgX6Rd70kCqNy6AVL17GSlkcpg=;
-X-ME-Sender: <xms:5Z4ia1L0bksuUAclcOu0Ex4LQWhJQsDmvwU_pIM4RNXUclJZ43ltBA>
-    <xme:5Z4ia7-G5gDIdv8qWzvfOQfJkEnU8Tg-gokgd_WX4P50qw3dKXL__6W6-Q1PJLt70
-    0tXmWzLPLEMk1WONm3KA_08EwSzK_YzSZOmxq74RC70znnrl5C8tHgP>
-X-ME-Proxy-Cause: dmFkZTFyFE8/ygsdyLKz3zT+aWdAovNFFJ7aLoBObQvnYSggX7EgN2AiQgWdZhftxG47L+
-    iRlW8/dQrU+dvlYQReT/3882r5Gx2TN6aj5eCEGSnuOb18eC7T1S0byAXdNm9BzV8qEjmN
-    xqmTGsylHac8rjIx3QJfsN2pGCGyVJUfjOQsNfVVzJL6ly+YFl2EeayNyIwitadh9ICxX2
-    6NU8rgcrEN9YaK8jsLRcKsLFXxKZxXnUPBGwHUvkMRqcWU8wBBgiXEnfUmPm0RuhuwGY7Q
-    pl+MGticJ52T5YPX2lGa/mSHgxzLMWnvKmm4sUdR3maRc+6hemkb3JZyomvdrDAxj13rm2
-    5DhVgVldqcM5G3YfcpZE9gDG1bFQe/OWmUObFgaY+DttnghLs5zdVi/yVNvdyR9Z43Iq31
-    L9aVIQHlUvO+oC4aInjYfjkSeH/Dh+ahXHy8aIijo4M3qy2oPnxEIJ/wmzQoq39qtkUyrE
-    rrA3OgFA77laTnEQHz8WsgMPtM3ouhEVrLbZF7geKTpGr65V1IH0tmr38Uv4kYcDIT3D5b
-    YmZ5rgUCV6A3Pa5/z95sD7a3EHMxY+yVwCyc+qX3xLLp4IbaKlnBPLNGofjeHURw6+aIRA
-    i4j3shrv1Hluc2r8S33rK7aCTOtcOLIK7vtojoifBiO7yOMqbaOvXrcBoRhQ
-X-ME-Proxy: <xmx:554ia2MRsmfzMpnuaaj4yDEf3Ze5zOgtWOitb49GmMdDFcBq0IkaTg>
-    <xmx:554ia6i4Z7fZxhmuuQEWs4y13aXRUqcYj_ZxBbnbCYYHIC6Rv3niKQ>
-    <xmx:554ia20XQka0qJRH8nbLVVhixpd_U3KWnJBKn-6ByzY55NK7FFWg4Q>
-    <xmx:554ia3klMknn4kN8Cvny1q0-JCVCCrclRhRdSG3BbZi0zACH9nPH4g>
-    <xmx:6Z4ia05O49S-Bk1slCH0DwPAO9KthQxiLRiOt1CnJkXnc6j1Ix6Fla7J>
+Message-Instance: m=1; h=sha256:rPedGNXKLdfjKN941sIdAjXm9MBGbudCfH3V2ubdwUA=:cCN0CVXQzH4IgxK7V1EsypgwmBZu0hkXn4F5RSZfX68=;
+X-ME-Sender: <xms:0Z8ia7Jid7Mo9I9oPCFC_c7SHVy8bHEbTPhDlTxap1BpwVVn1_9R7w>
+    <xme:0Z8ia5_FJ-CRS-ljZyRCZK0oG5MegeiS1ZkmSgrAAHs6z8Inm1WhgquHOLj7ez8RO
+    xxwg7RCbjEEZq2_2uORufz5Gx8ttjIJ-L4NxDiowGy9eOAUUmbxce1Q>
+X-ME-Proxy-Cause: dmFkZTEhn/HpExwlWEFZ/N5eHr9d/njHZFboftCH9OxWhGaq28dOU+zUqnCzgbmziYOlG7
+    Nr0m/WxJTtIuZWU6UNPWMzeirQ2TUYCVD5yZGl7WHfTKoOk1OUuTkk0n3k/uCTWTU+7uca
+    tpsHhISgpDo1GCVRbOfXzBV9/grqgfDvGIUODJHMfhZwgswFrC5kNZ7uOk07ViGVWC7rAd
+    9KUiJQh4BSh0kf3vAewxOy1Qj6Tpo/CJMCp40fq1AAD06in7ydeRJINMPOszXR4TpVysCm
+    yKXmMuvLaMK792sZ0bwT7YBYNssKJVL1u2JRfAHGqo06vQ5AUNnyAonhi8bWZBCQcahqlS
+    Z4NsW7ec7YsUbZ2X5KJnOvIntxzCL4FIrWOqFtdmpS2Rgf86cFglHcmESmOe8xx4TRkeLC
+    YN2D5cj/u0sntndhVxrxDq3iaDmTkVpEnkXLZqc4UwM1CTWFDSLLq+jSsQ1XMLSzpEMhs5
+    BWYdb4N/jbKSwOyPWaMlGFecH8XOYtsf3r3qSm81m1Fc9cxP86W4dzkXXkYK1svcFNab3J
+    umaNf3PhVGLiGUKk9SuSehrIV8IGm4NWSum+mN1KMWo9C5ZgjIlAImgs3R4i6Is847tTJs
+    dMS5qQcLCv3LP0AYIzD95B0iookFniH8l12/PQnFUzQfx/w95OSekKdKhPNg
+X-ME-Proxy: <xmx:058ia4hQjr-NsBmfEATe8u2PgWgYPZCnparkM7lH1yG_UFRuDExshw>
+    <xmx:058ia80BpK3rNzjXqXGGyC0Ng_-5zR1a7ic76ZBGIMTqG58o87T2KA>
+    <xmx:058ia1kw9ZahGS7W-IzZ3ZflqLgoVB1a7PZTK-Z5aQoZhFxwFd_-XA>
+    <xmx:058ia7un3cUPKPJFGFUWlGd8WrMp9MQgUk703TxQPw-vvUhL-T5RKQ>
+    <xmx:1p8iayGv6fuC-ChWz8XBmdfcVO__pCEKrbYix-LIeIRyl8MreV2rpd3Z>
 Feedback-ID: ia0f84a9e:Fastmail
 Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 7A440F8009C; Wed, 16 Dec 2026 09:23:33 -0500 (EST)
+	id 8DFD4F8009C; Wed, 16 Dec 2026 09:27:29 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
@@ -115,8 +115,8 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AhZYsIXfSURB
-Date: Wed, 16 Dec 2026 15:23:11 +0100
+X-ThreadId: AR2yGQ-LV1Tc
+Date: Wed, 16 Dec 2026 15:27:09 +0100
 From: "Geert Uytterhoeven" <geert+renesas@glider.be>
 To: "Diogo Ivo" <diogo.ivo.sx@renesas.com>
 Cc: linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
@@ -128,27 +128,117 @@ Cc: linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
  "Conor Dooley" <conor+dt@kernel.org>, "Magnus Damm" <magnus.damm@gmail.com>,
  "Lad Prabhakar" <prabhakar.mahadev-lad.rj@bp.renesas.com>,
  "Jacopo Mondi" <jacopo.mondi@ideasonboard.com>
-Message-Id: <e39391ad-3861-47e1-be23-6be557c3385a@app.fastmail.com>
+Message-Id: <5f236f25-4420-40a2-a007-69d6fbe6164f@app.fastmail.com>
 In-Reply-To: 
- <20261216-divo-ssgrlpcsrc-2954-cru-v1-1-c86c73762e16@renesas.com>
+ <20261216-divo-ssgrlpcsrc-2954-cru-v1-7-c86c73762e16@renesas.com>
 References: <20261216-divo-ssgrlpcsrc-2954-cru-v1-0-c86c73762e16@renesas.com>
- <20261216-divo-ssgrlpcsrc-2954-cru-v1-1-c86c73762e16@renesas.com>
-Subject: Re: [PATCH 1/7] clk: renesas: r9a08g046: Add CRU and CSI-2 clocks and resets
+ <20261216-divo-ssgrlpcsrc-2954-cru-v1-7-c86c73762e16@renesas.com>
+Subject: Re: [PATCH 7/7] arm64: dts: renesas: r9a08g046: Add CSI-2 and CRU nodes
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
+Hi Diogo,
+
 On Wed, Dec 16, 2026, at 12:42, Diogo Ivo wrote:
-> Add the CRU and CSI-2 modules clocks (cru_sysclk, cru_vclk, cru_pclk,
-> cru_aclk), with parent clocks P9, P10 and M6, and module resets
-> (CRU_CMN_RSTB, CRU_PRESETN, CRU_ARESETN) for the RZ/G3L SoC.
->
-> Exclude CRU_SYSCLK and CRU_VCLK from automatic PM clock control so the
-> CSI-2 driver can sequence them during PHY and link initialization.
+> Add the CSI-2 and CRU nodes for the RZ/G3L SoC.
 >
 > Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
 
+Thanks for your patch!
+
+> --- a/arch/arm64/boot/dts/renesas/r9a08g046.dtsi
+> +++ b/arch/arm64/boot/dts/renesas/r9a08g046.dtsi
+> @@ -772,6 +772,76 @@ ssi3: ssi@100e4c00 {
+>  			status = "disabled";
+>  		};
+> 
+> +		cru: video@10830000 {
+> +			compatible = "renesas,r9a08g046-cru", "renesas,r9a09g047-cru";
+> +			reg = <0 0x10830000 0 0x400>;
+> +			clocks = <&cpg CPG_MOD R9A08G046_CRU_VCLK>,
+> +				 <&cpg CPG_MOD R9A08G046_CRU_PCLK>,
+> +				 <&cpg CPG_MOD R9A08G046_CRU_ACLK>;
+> +			clock-names = "video", "apb", "axi";
+> +			interrupts = <GIC_SPI 196 IRQ_TYPE_LEVEL_HIGH>,
+> +				     <GIC_SPI 197 IRQ_TYPE_LEVEL_HIGH>,
+> +				     <GIC_SPI 198 IRQ_TYPE_EDGE_RISING>,
+> +				     <GIC_SPI 199 IRQ_TYPE_EDGE_RISING>,
+> +				     <GIC_SPI 200 IRQ_TYPE_LEVEL_HIGH>;
+> +			interrupt-names = "image_conv", "axi_mst_err",
+> +					  "vd_addr_wend", "sd_addr_wend",
+> +					  "vsd_addr_wend";
+> +			resets = <&cpg R9A08G046_CRU_PRESETN>,
+> +				 <&cpg R9A08G046_CRU_ARESETN>;
+> +			reset-names = "presetn", "aresetn";
+> +			power-domains = <&cpg>;
+> +			status = "disabled";
+
+The hardware parameters LGTM, so
 Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-i.e. will queue in renesas-clk for v7.6.
+
+> +
+> +			ports {
+> +				#address-cells = <1>;
+> +				#size-cells = <0>;
+> +
+> +				port@1 {
+> +					reg = <1>;
+
+No address/size-cells?
+
+> +
+> +					crucsi2: endpoint {
+
+No unit-address?
+
+> +						remote-endpoint = <&csi2cru>;
+> +					};
+> +				};
+> +			};
+> +		};
+> +
+> +		csi2: csi2@10830400 {
+> +			compatible = "renesas,r9a08g046-csi2";
+> +			reg = <0 0x10830400 0 0xfc00>;
+> +			interrupts = <GIC_SPI 195 IRQ_TYPE_LEVEL_HIGH>;
+> +			clocks = <&cpg CPG_MOD R9A08G046_CRU_SYSCLK>,
+> +				 <&cpg CPG_MOD R9A08G046_CRU_VCLK>,
+> +				 <&cpg CPG_MOD R9A08G046_CRU_PCLK>;
+> +			clock-names = "system", "video", "apb";
+> +			resets = <&cpg R9A08G046_CRU_PRESETN>,
+> +				 <&cpg R9A08G046_CRU_CMN_RSTB>;
+> +			reset-names = "presetn", "cmn-rstb";
+> +			power-domains = <&cpg>;
+> +			status = "disabled";
+> +
+> +			ports {
+> +				#address-cells = <1>;
+> +				#size-cells = <0>;
+> +
+> +				port@0 {
+> +					reg = <0>;
+> +				};
+> +
+> +				port@1 {
+> +					#address-cells = <1>;
+> +					#size-cells = <0>;
+> +					reg = <1>;
+> +
+> +					csi2cru: endpoint@0 {
+
+... while here you have all of them.
+
+> +						reg = <0>;
+> +						remote-endpoint = <&crucsi2>;
+> +					};
+> +				};
+> +			};
+> +		};
+> +
+>  		dsi: dsi@10850000 {
+>  			compatible = "renesas,r9a08g046-mipi-dsi";
+>  			reg = <0 0x10850000 0 0x20000>;
+>
 
 Gr{oetje,eeting}s,
 
