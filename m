@@ -1,64 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512797;
-	b=fBfAjOIWgAC09eLpANSdxOQJR+sqjd6Dk+yS4PHrVJEFY81bNo1mde0Obh9VJhV98tmp
-	 Fk6DQZVy7iZfLDxiYu5296j4Oz8IztgFE7YACPdC/2kxWCDi5i1PKKs2DSPo6mhnPxP3O
-	 TTG7aJq5ECaPuBAVZf9jbr3WYbeMCak62vqLLyhOh1yoCwD5ntyRe/iQmDQ02c/GldfER
-	 C+evAUxmentShHfeNMyPxfI9oD9FLo3h8qZh8q0Eim/+iuvMtX0EJbh1pldtOPcWZ9eXX
-	 L043FAjLAbuyTsExTMx2HdV2nL8ezO7B2rP1rjAOJ29B+CocJXWDzsnaQC7Ta6eWQAg==
+	t=1797514656;
+	b=4R7z/BRuJAhXN++kQ9U+RIZjW9gN+EUpKdrrAu0PC+7xeQ+CpgtLMe/ohRDysNmUjhzP
+	 0SQn1v85wUi99qkFHcDiOHm3XYyy7z5fv0v18yKazl4aQkassylaXsGJnfkcQYlOuBYR4
+	 wJ5vmLoHk6/0cleD5nU9Bup+BUHQKKEEZ1r+8qy9cqZoN1K52/8MDQ9QePCED7+90hHJZ
+	 qKworldCjFwfpZ/WNis2IZ3UTi8aqHi+dKx1izBfB6OSUrvtVkuxnH8Bt0n6XI/ycDw1+
+	 0wUCmCsmFarCQXfSb0YyU3rucOlSyVgSVzeF2XBOS/7UnDSGOoKCrOFRwrCED1+ayOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512797;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=xm0ieyDMhzDwGTuQ9Egb6f8nBwuaz3xv45nOz/+8skk=;
-	b=dT2aU6ZffAQ7Q71d/n5wW4uJCKFPY/sfFEictt5ShufQa89hMxsWTZvRAX9vJe8wnqsJ
-	 TQksWDkHo7GD7q/G5HGi0PeDzNrCjJQlp03GB8xXPd9XBqfQPHwJh1qTgV7hK+c86Cxf1
-	 DSfm3x6SG80sbnSUW6HFqzbt7/yZ44ZyS0fjlD7+5TyQFrPZ6TPmYpwLWmYseL7SfxyYP
-	 gETcx6NA/3ERWfn5d/EOsmg7dzlOPe+pZOl150BdHvjIUyg9eZFMy6WD7cx2GJ8OrqePJ
-	 bewD1I3jSwOujkpKg0+NjJ+UluEzzoLiCq4SBrxF6fl00hcf180H25pL/NqjZU6kTcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514656;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=VfYZwZi8SjwVG6P8CzergN5Ua9iQfdt76eEzFS8DekY=;
+	b=1MZUZNzukPw38pP6iUjWb9ZBtdXyoGN906f+VvLl1sx8KZ+u9ih6galPeJ6kWTLweoqz
+	 reFoHsxu5Sf73sRpup6/zitYUvahkl95aPQOOiue6nN9UARfrt0OelQP0Kvl2QkvpCK02
+	 39BfKANbhBhGO1hwlvh+UPcmqBrdM0g8vYs9uFKmb9O5Wx8iTXHjC9v++odIdVry4QzD3
+	 /o5yDY0nB6wSOFviYQk94hDWdjwHpVuHS/RTnGnPmqSUcST87ZXitpiWNOeNTTxDBPB4u
+	 61p8sEwN6Qmiu2b+PPlzbFtNyTHQUaqIqkJjnMLHrRxw4izXYt+vAV4aYsOs8tKJXdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=hlWlmhgH;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=i0Aval5W;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bOpeqbtg;
+	arc=none smtp.remote-ip=103.168.172.136
+Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46DD1606A329
-	for <linux-renesas-soc@vger.kernel.org>; Thu, 17 Dec 2026 13:06:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46DD1606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC32606A32E
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 17 Dec 2026 13:37:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DC32606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=hlWlmhgH
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=i0Aval5W;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bOpeqbtg
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 57EE913806CD
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 17 Dec 2026 08:37:35 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Thu, 17 Dec 2026 08:37:35 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797514651;
+	 x=1797518251; bh=VfYZwZi8SjwVG6P8CzergN5Ua9iQfdt76eEzFS8DekY=; b=
+	i0Aval5WfLaqVDwthNDKD41/NBFRnpw+ICSJfma1fgQ3TLsR/yBpADyenm3UXbL2
+	IgVJ84luyNMcgoQ/QpfJdz8BU5TIb2pVQZn6A+nq9YQixgxm/+f8yRsiNZ5pEftp
+	9ONQMeL7pntBEintZOrqsEoEcekoTttPnSLz0UuRTwzJJBfnoXXK6lbv3H292pIs
+	MPFJ4pHOCT2zGS92DuViV1KMB5BxAKr0y1IKWqo4PyBNUi/BqvPBPjUiC7Wu4SVS
+	RpB4Q8Dqfat79q2wGOmDH9qmPVUBu0CHwLiz5pAEorxmdQmCBqX0iC++5pZHKHJm
+	GJ09RlyP1dIwzOa+uq3tvg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=xm0i
-	eyDMhzDwGTuQ9Egb6f8nBwuaz3xv45nOz/+8skk=; b=hlWlmhgHwxAuZjh2UD7I
-	JDYUQXTuk/G7A/HZPZ1zUTmAODHtA+c+lQifhKsZnMqHsIlBJuTWZ0bdjMtZYWV3
-	LcSlNNS+WvuPmtYgk+LbA6XLq3PuN/kxFX53MFCWLarXO5XzRcQ9t2Y2LCYECQfK
-	j4RXkWfvhyIkIJEtZp1QmnHgqTGxQ4BgC0MLOubOHGWzMfzpFBR1KGfz7UIbROYk
-	tDzFuo/QLLCJqh9MfNeUPvZ72q1BO7taB5y6zVjmTuHYbxTYf+L6LAhFoWKxzyaG
-	5+J2pwYBawsGjfeLchNTYj7Q1kuw6ZuG2/u5qczGkg6HE1Jnqn3oLx8ktGJ+ejC+
-	AQ==
-Received: (qmail 2042357 invoked from network); 17 Dec 2026 14:06:31 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 17 Dec 2026 14:06:31 +0100
-X-UD-Smtp-Session: l3s3148p1@fYxgD9Riyq8ujnuN
-Date: Thu, 17 Dec 2026 14:06:30 +0100
-From: wsa+renesas <wsa+renesas@sang-engineering.com>
-To: Biju Das <biju.das.jz@bp.renesas.com>
-Cc: "biju.das.au" <biju.das.au@gmail.com>,
-	"sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>,
-	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>
-Subject: Re: [PATCH v6 3/3] mmc: renesas_sdhi: Add RZ/G3L HS400 support
-Message-ID: <ayPeUt6w3HJqk28b@shikoro>
-References: <20261214-sdhi_hs400-v6-0-03c8ec67199b@bp.renesas.com>
- <20261214-sdhi_hs400-v6-3-03c8ec67199b@bp.renesas.com>
- <sashiko-outbox-269267@kernel.org>
- <CADT+UeAB_p5uaj9fTC1DFJycGEavNpF+K7pPviNDEoAqRBBwgQ@mail.gmail.com>
- <TYYPR01MB6603E25C4B6FD13D2B5E7A0A865D2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797514651; x=
+	1797518251; bh=VfYZwZi8SjwVG6P8CzergN5Ua9iQfdt76eEzFS8DekY=; b=b
+	Opeqbtgn//XYXgKlhc4+RJZxXslNmpBkJiLe6QkhUy9eciOMigtRKxKzFbpDZ2Yv
+	5Apl1nmlsItvdva13YgBmsSO0eTbXd21lwOUf1+mx/r/Y/erY2iAtsPUydEBgn9g
+	SEjCPQO79SSs+L6nNBAYx/G4uXuuDyLMWmzMfNSklO0G1TgD01JSDPsgwY+xOkqA
+	MAiBY4uz5actOVpdKd58unKaBs5GV3jzvBfpzM3vdjN5IQgHHlsmqsPpbNY5Mz7B
+	OP5Xx56im3qb6ibTAH1laES32pjwRySB5a4gzf0W7VsrfZrEwH9mwuUeeQ774AyV
+	3wuY4WPao0sXj4hqcjyUw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797514651; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:a2iNGaPPxpmUpym3SlLb41nU6fdbdpqW1fCXjTOXN9eivAS
+	hnxrfDUBhRjTydx5P+gzHjGPab8jdcTgjI0NhkZd2pecpbAsVfepXGsW66MEnH3o
+	MzP6qgE3CnZfI9qXpWUQEtN0VqfxDTEaNKztZczwQ9zzP+Cz4ShCHFnLcfi/lmXF
+	j2kTadV3wrsZKPVZRca+Tv6jDdK3nTCSn+tZGp8PuBHhkQdaxxpAjN6aVq88noEB
+	9o1nWGKkFtJi3b2ekNMsanWqDVBqSDgyVq5Xe2/cnCq1u/C5lQf8gUGipMVqM+6y
+	hWRBg99cM+ovdKjGqjPheVdYnqU3FyXTrfJYp3Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:+YfaBGDq5JbjwxJ1ZZRkttKKeRdl8z03gmmBrnVmoo0=:5aLsNmztDSYPLIupBDFQgPqXJYewnvAaPsp7SG74wIo=;
+X-ME-Sender: <xms:mOUja7fgQBlO6XMaYVCg9Cv_XaTkQxQtthWBmxT9Mq5esSznotS_dA>
+    <xme:mOUja8DrxsAhi87-DPPegfIkHgl54sfoozSOBG-esFcZxp76HOl9Cvjkvby_iWOc0
+    Nux40AlhBESePeLHAH79OVay4sjOrutGoumwRlxnyGYmF6fkNXhSnti>
+X-ME-Proxy-Cause: dmFkZTGKrmqedlJOnAfZUzO4iW+OHfe2NjbO9jEW5X/knvmzbLNeHhkEf/RqRedEtwcQG1
+    dIQmclLVSLHYTTI0T52/t1z1vW7ymJGC7z5yKbPMFIhy8rx+8OVyjIcwnODmY3anm66Hto
+    6nhzr5gecxTCzfp8XYX3VSyaZ1o5lr6DIQ7EcxAa4bH0ved/90v4IW2iDMMOrvuNPJQ9SZ
+    Cyjfu+2p3orvqy3F2a7eefkxZlgI+xpAD9abNZKgpzwEKC6xqDkY9GBn2dmgotz8xtvQAj
+    w7rEIPxMD1Y1mFwrIvgQ+chzX/yDX7Ic2AfV/dw1mbZR7/xcTGjX96HMUOaEuH3TeHb1Qg
+    MIQMpIHDS01FoJ542QEsVQ7pnUwWweuM2yZHL6A6FsBkD21YaYrWm9WFEEGqR3uojK7x0a
+    t52I78fuUSpBnPinQ7pogLHmJIfBDLfSFqWHg2GNnpAwS8f4cDzFSUTK2OWzzGtSrGRF5d
+    7MPRRLh49LrRlBXnaTpB+LzU3Lt6Agaj3fz8LhdtMJePOjA/Y4tBZ5cuRs6rnhgcISwyq+
+    DJ678SOLxFmZ2Hy8wr68qB85IzNNLmeh1W7k0vy+aMvut87gon/8Xtj/YI5vdNlo1DeN12
+    y00E1xI4StWkn0wHa2uEabIkiGaLivmyQq0Q+QlzqvyM9CKBbiJ0sbNUlYUQ
+X-ME-Proxy: <xmx:muUjay4VPx8nfAqDkNPIWKaIf5wQj5xBs52DAvjzDgg2-AqlC3OayQ>
+    <xmx:muUjaw0O2HKF1Ps_IcZoWlGnHALvygwr9NWWeuQq989OsvjaIJgXKg>
+    <xmx:muUja1vZGb6SFNPR6m1G_OjLpOFKQdvr9U_dZ5fOcg6KpvZLePNFcQ>
+    <xmx:muUja-4Dz4VpXjgnvVv5DUNdDnQPS4V84dcfAzyrnMSOo4ANVxpKUA>
+    <xmx:m-Uja33q3QMYcB_fXRsdoueIZciXEKaPDBnZO9ew6PqLVN7Lfe2vOq_N>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 5A6E8F8009C; Thu, 17 Dec 2026 08:37:28 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -68,49 +115,130 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="PHyuARV/40h7ehON"
-Content-Disposition: inline
-In-Reply-To: <TYYPR01MB6603E25C4B6FD13D2B5E7A0A865D2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-
---PHyuARV/40h7ehON
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+X-ThreadId: APN8NE9fMq4R
+Date: Thu, 17 Dec 2026 14:37:07 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Biju Das" <biju.das.au@gmail.com>
+Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+ "Rob Herring" <robh@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
+ "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
+ linux-renesas-soc@vger.kernel.org, sashiko-reviews@lists.linux.dev
+Message-Id: <7d82402e-1b29-4155-9bc8-22334b3a3b7b@app.fastmail.com>
+In-Reply-To: 
+ <CADT+UeCphkpndxSFsvLbOFxqJEfj5sK-u=ttLaaM2+gPD2d-jw@mail.gmail.com>
+References: <20261205-t2n_serial_bindings-v1-0-7d98125dce02@bp.renesas.com>
+ <20261205-t2n_serial_bindings-v1-1-7d98125dce02@bp.renesas.com>
+ <sashiko-outbox-251754@kernel.org>
+ <CADT+UeCphkpndxSFsvLbOFxqJEfj5sK-u=ttLaaM2+gPD2d-jw@mail.gmail.com>
+Subject: Re: [PATCH 1/2] dt-bindings: serial: renesas,rsci: Document RZ/T2N support
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
 Hi Biju,
 
-> I have found a way to trigger the issue using debugfs.
->=20
-> Also confirms the bug: HS200 retuning ran at 25 MHz instead of 150 MHz.
-> That's even lower than the 50 MHz the sashiko review predicted.
+On Sat, Dec 5, 2026, at 19:34, Biju Das wrote:
+> On Sat, Dec 5, 2026 at 5:10=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+>> Thank you for your contribution! Sashiko AI review found 1 potential
+>> issue to consider:
+>> - [Medium] dt-bindings: serial: RZ/T2N compatible rationale contradic=
+ts
+>>   RZ/T2H schema
+>> --
+>>
+>> commit 6726688cff01b759b63a07dc6671eeb693fb433f
+>> Author: Biju Das <biju.das.jz@bp.renesas.com>
+>>
+>> dt-bindings: serial: renesas,rsci: Document RZ/T2N support
+>>
+>> This commit adds the renesas,r9a07g076-rsci compatible string for the
+>> Renesas RZ/T2N SoC to the RSCI serial binding and applies the existing
+>> RZ/T2H property constraints to it.
+>>
+>> > diff --git a/Documentation/devicetree/bindings/serial/renesas,rsci.=
+yaml b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
+>> > index 85ebb3056066f..4fc9a7b0a9e89 100644
+>> > --- a/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
+>> > +++ b/Documentation/devicetree/bindings/serial/renesas,rsci.yaml
+>> > @@ -14,6 +14,7 @@ properties:
+>> >    compatible:
+>> >      oneOf:
+>> >        - enum:
+>> > +          - renesas,r9a07g076-rsci # RZ/T2N
+>> >            - renesas,r9a08g046-rsci # RZ/G3L
+>> >            - renesas,r9a09g047-rsci # RZ/G3E
+>> >            - renesas,r9a09g077-rsci # RZ/T2H
+>> > @@ -102,7 +103,9 @@ allOf:
+>> >        properties:
+>> >          compatible:
+>> >            contains:
+>> > -            const: renesas,r9a09g077-rsci
+>> > +            enum:
+>> > +              - renesas,r9a07g076-rsci
+>> > +              - renesas,r9a09g077-rsci
+>> >      then:
+>> >        properties:
+>> >          interrupts:
+>>
+>> [Severity: Medium]
+>> Should renesas,r9a07g076-rsci declare renesas,r9a09g077-rsci as a fal=
+lback
+>> compatible like renesas,r9a09g087-rsci (RZ/N2H), or are RZ/T2N's clock
+>> differences missing from the schema?
+>>
+>> The commit message justifies a standalone compatible by claiming SCK =
+on
 
-Really thanks for the heads up. I wanted to review this series today.
-Will wait for v7 now.
+I believe SCK should be PCLKSCIn?
 
-Happy hacking,
+>> RZ/T2N is fed by a CPG mux rather than a fixed bus clock as on RZ/T2H.
+>> In fact, RZ/T2H already defines operation, bus, and optional external=
+ sck,
 
-   Wolfram
+... to avoid confusion with the external clock input SCKn?
 
+>> with r9a09g077-cpg.c driving sci0fck from CLK_SCI0ASYNC and bus from =
+PCLKM.
+>>
+>> Meanwhile, this allOf block applies the exact same interrupts, clocks,
+>> clock-names, and resets constraints to RZ/T2N as to RZ/T2H.  The foll=
+ow-up
+>> commit "serial: sh-sci: Add support for RZ/T2N RSCI" also binds
+>> renesas,r9a07g076-rsci directly to of_rsci_rzt2h_data with no clock c=
+hanges.
+>>
+>> Because Devicetree bindings define a permanent ABI, omitting a fallba=
+ck
+>> breaks compatibility with existing RZ/T2H drivers if only the upstrea=
+m CPG
+>> mux differs.  If RZ/T2N instead has distinct RSCI clock inputs or IP
+>> differences, the schema should constrain them and the changelog expla=
+in why.
+>
+> RZ/T2H hardware manual does not mention about External clk connected t=
+o CPG.
+>
+> From the clk frequency driver needs to distinguish External serial clk
+> for RZ/T2N
+> and program the  serial register. Currently the driver does not suppor=
+t external
+> clock as we don't have a board with external serial clk to validate
+> the  feature.
 
---PHyuARV/40h7ehON
-Content-Type: application/pgp-signature; name=signature.asc
+SCK0 is available on P09_2, and SCK1 becomes available on P04_4 if
+you disable eMMC and NAND first (SW7-7 and SW7-8), so you can feed an
+external clock to these clock inputs?
 
------BEGIN PGP SIGNATURE-----
+Gr{oetje,eeting}s,
 
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsj3lIACgkQFA3kzBSg
-Kbb3/w//QPlovQg9Z3qVh/XvDV1cwuE8Q883wUgLY9xdFevh+ucCw/5rNNS5MZd8
-eN9R3xC32XiC8iWoJ1PQS/bG/kRMdiOwVt+j2j4c3/1TRBgLkIcfYtql934G0L7t
-u56SgEmEjtH8oAMSL1e80PZnjLeC9tfI0VXdGGN1krpHsm3mK5yi6Epq1dfB0TLp
-Hf0+TQm3gUJ8tlvwr1dYylt0JQ9KZZ0Ei7PWML7k6Qm6RQTb0iXbFT6GOX48ENGI
-UpvaydPzbPAAEGWaNC23rEljciCUXDeKPWP7eXAROhbVx2mkk3GYM62WsLrSF0PP
-5GgYUSap3PmwbCxygj4ivqxBY7UwBaiUgFWIqUoFYtGa6BhD7xbha2x1U0n4obC6
-qmuT6EO5MT1J6lfQNBxGXdbog+47pMN8svvAtDuoiYxEbl2PLoEkjRSw6H9ZVwCp
-cXUFoSxdjEKuvX+yLliASe98wc46nztEajWFKHzbED4Z6aHh3+F2OoOPn4gV0UZ2
-VxIG8IGcyS4qw3/vIHOjtbbn0OYlXoZDOnpux2b2j71riYQaW6zs9C9XhS1cP73t
-0nbK39NctbNmf643kWwRtiUlSCFRo/Eo4GfEmczJDe7hVg8pbIC3Ai3Rw11xB0tm
-4ldH8fUdjdHjCualR/Y0nak+teHvM9CwP1sIbIuzBk8QCGohR00=
-=EhDh
------END PGP SIGNATURE-----
+                                                Geert
 
---PHyuARV/40h7ehON--
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m=
+68k.org
+
+In personal conversations with technical people, I call myself a hacker.=
+ But
+when I'm talking to journalists I just say "programmer" or something lik=
+e that.
+                                                            -- Linus Tor=
+valds
