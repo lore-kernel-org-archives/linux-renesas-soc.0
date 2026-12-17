@@ -1,66 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507824;
-	b=GeoQ3CYpIlOY9ZLaUa9XkcJyOke1IOwNIcR72Bsvg3yZAoL88meszjGJ0sRRpnPP4rtR
-	 JN/tRG2iRu6eiRyP97+v2uoVj5mvZErI9ch5RO8xNQEM00YdwmQ1xkqzkJkNRG4GJypD4
-	 T21SLAh+5nBW7MN58eYOzBOoptbE95RRDa7opCOj/83MdG9LpTKR/d7gBhHmpuWav0zEN
-	 z8OLetDBPaGDrCiN3jSTyO6sVDSU1GoKP5kWHrHebZCh3h22ivgKrnl4NYVMnaVhZCTqp
-	 tLh/el2qNvXzfvR8Ia6KFZYiuD4da2EfWrnXBHxEXKsw86hK/9KDbAX66oL0221FLYA==
+	t=1797508801;
+	b=ynF4vR7z4GrANQH1bDFztwj/Te7R2MZrg0i3JypYvJ4JdTr2+hb2LCCQRVRDrvJOdDVf
+	 N3FTZ97qc6XNqhnKHJQS4/qQy+9mVuuA3M4f9hI2F5ElyR9SP6Db7gYsoSekYlgjZ2EfJ
+	 eGP0njBSVpCpKdxaqxoZStX1qdPGEz1M4rhP4opa5iOGHvocvXwGNuaWzrXdUqRt0EzbP
+	 RQ5NQOZR3f71VY2y5XT6O1CiMW26qav7GXL3PsQRFl4uGYKBlZz8Q/5cdtgFerIcrQ5Tf
+	 euecNm/3W2bA0CSsOqcs3xx+BWitui/V27AXg3EmO2gNz5zTmX+sq7NuTRvY1zS9gSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507824;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VoJu5MYwg4B/lznyMzd35x52lF/Q1Jj3CrPT1sVZ49o=;
-	b=4pBv3oXSRRIiN2r8zb+obbbMzDhsiyoKMVcATxNhimNVc7WTEzbsJn55fYsfYZcJ2ozg
-	 1TUUMUKoXNTIjVI4UdnJipA2U/QaU/scshdLRDLZbyoCFRvJHra5z35J2DWhVZVWQc7N1
-	 ZqfrEiuC7XNkzYrW6zw5icAhCvixt/9R2XtLaNqIQdHa+FFBIe/jheGs+LXS813EBm/qs
-	 NGiOQkSJf9anXOJP69O7XSmofohVpFRUzaCQA2K+l9hGO2ICa1g4Omgu5UlOOf+6rWC45
-	 C4dbWkBSDVdaw0L0eWrlWSOIKEUSuaz5X2QcJh/cjK7lLirZvgcf5dfkWuKBG85gvwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797508801;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=WGBvgp3YANV8zqZ3JQP94C1WDsj9193OTXDbKRe4URI=;
+	b=afxqo8sF07bZnLfYTsN88sJ+4HAz2YOw6Bo5mRK2f/vRqfP3bT2skj9yrIP9H24dg88h
+	 cY4MN79bS2pHueTSUJqXe9X9JgchzDYdKNGTLha5EYPMLX69BzSMKNkrWmoyBs7KJjqQd
+	 bHMcIFkhT7NWmqFTVunt9Pj3tIB6YFCnyjhjyfjYOXkOv/6AsKJOcGAebnbzSI8jeaq/I
+	 lPjtByqV7qMuskGQI/MK7gov6LHrE5RMpBU0zDm4Cs1ajAZEBqRqCwEzGQcvsd92paxmS
+	 fr0b4/mDGq8zd/V+cIhP7AENqnmlohTn0syTXrIxCNCUprmjK72sM0fqfOUcgdI2jnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=sang-engineering.com;
 	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=ST2zAGAq;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=NervqJD8;
 	arc=none smtp.remote-ip=194.117.254.33
 Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B44D606A329
-	for <linux-renesas-soc@vger.kernel.org>; Thu, 17 Dec 2026 11:43:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B44D606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00C76606A329
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 17 Dec 2026 12:00:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00C76606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=ST2zAGAq
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=NervqJD8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=from:to:cc:subject:date:message-id
-	:mime-version:content-transfer-encoding; s=k1; bh=VoJu5MYwg4B/lz
-	nyMzd35x52lF/Q1Jj3CrPT1sVZ49o=; b=ST2zAGAqLMxf5v7xE5x+N5mMC8HHSn
-	zKk7CSMtIDm52gNO7/sUZG1c23y/Y/HzgtKUbsDT9FDhItB/VVHxtewtjk42Gb7y
-	09UpHYjF+t0F2sy3C9Dyy6y5qmivXr5eAkcK4ikH0OQN5Iodo0xNXggl9bQO5nrk
-	NLOevAcUxiEPjoehE9/NgtEjhEtw2TH9Tm9WOO0HcHongpD+Ayh5IIZgBNAKj9gU
-	l2vWPCDYPBHvTzkKFqrngM6VS6zh9ok/hqtAjvpXlNVSgxF+/ppfzkQybY+u6ltP
-	/GhfVY2uwe5K5atv9db2CM6O+AhkEn7UfzcWFESDgscnLa+QdcWnHklA==
-Received: (qmail 1983907 invoked from network); 17 Dec 2026 12:43:38 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 17 Dec 2026 12:43:38 +0100
-X-UD-Smtp-Session: l3s3148p1@5Ef25tJiTMQujnuN
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=WGBv
+	gp3YANV8zqZ3JQP94C1WDsj9193OTXDbKRe4URI=; b=NervqJD8EjDmMFivxtRf
+	HO1xXpt5FP+NdUASWPUUoLrqaq36vnQOPx399nv3WQ6F7OiWCPIojP4PKL28fO/W
+	I84Nz+pqWp+0bvKAyYWnnm3gfRHj8arTFC30XiS9KOoDBzkW9AmJ7js/PmTxMtzK
+	x6bHetQy6ecG6a28ZvCVc/B7dv2IDrKXDZvv0PvUkzvT3DmwWLLFEBr2KPafbvCW
+	SaKkzLg4+/VMrnTF/u8yiA4fP7nVanOaDrbHuc2jpqr703gJb2PzCOLp7UySIm7K
+	Ek5wVtKnf4R7+YgGMP7oivN4+lWnh7uZ0+xBLJY6tdrpJeLKvgOSJlohTbVkkW+7
+	ZA==
+Received: (qmail 2001531 invoked from network); 17 Dec 2026 12:59:58 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 17 Dec 2026 12:59:58 +0100
+X-UD-Smtp-Session: l3s3148p1@4alrIdNihoYujnuN
+Date: Thu, 17 Dec 2026 12:59:58 +0100
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
 To: linux-renesas-soc@vger.kernel.org
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
+Cc: Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
 	Geert Uytterhoeven <geert+renesas@glider.be>,
 	Guenter Roeck <linux@roeck-us.net>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-watchdog@vger.kernel.org,
-	Magnus Damm <magnus.damm@gmail.com>,
+	linux-watchdog@vger.kernel.org, Magnus Damm <magnus.damm@gmail.com>,
 	Rob Herring <robh@kernel.org>,
 	Wim Van Sebroeck <wim@linux-watchdog.org>
-Subject: [PATCH v2 0/2] watchdog: renesas_wwdt: add support for R-Car X5H and Gen5 SoCs
-Date: Thu, 17 Dec 2026 12:43:29 +0100
-Message-ID: <20261217114329.21153-4-wsa+renesas@sang-engineering.com>
-X-Mailer: git-send-email 2.53.0
+Subject: Re: [PATCH v2 0/2] watchdog: renesas_wwdt: add support for R-Car X5H
+ and Gen5 SoCs
+Message-ID: <ayPOvkI4tNA-9uyv@ninjato>
+References: <20261217114329.21153-4-wsa+renesas@sang-engineering.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -70,28 +69,15 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217114329.21153-4-wsa+renesas@sang-engineering.com>
 
-Changes since v1:
-* patch 1: added tag (Thanks Krzysztof)
-* patch 2: handled get_match_data() returning NULL
+On Thu, Dec 17, 2026 at 12:43:29PM +0100, Wolfram Sang wrote:
+> Changes since v1:
+> * patch 1: added tag (Thanks Krzysztof)
+> * patch 2: handled get_match_data() returning NULL
 
-Gen5 describes a second reset but only one clock and interrupt, so
-update the binding description. The driver needs to be adapted to deal
-with one interrupt only.
-
-Tested on a Ironhide board (R-Car X5H). Regression tested on a
-SparrowHawk (R-Car V4H).
-
-
-Wolfram Sang (2):
-  dt-bindings: watchdog: rcar-gen3-wwdt: Add R-Car X5H support
-  watchdog: renesas_wwdt: add support for R-Car Gen5 SoCs
-
- .../watchdog/renesas,rcar-gen3-wwdt.yaml      | 37 +++++++++++++++++++
- drivers/watchdog/renesas_wwdt.c               | 26 +++++++++++--
- 2 files changed, 60 insertions(+), 3 deletions(-)
-
--- 
-2.53.0
+Off-by-one :( This series is v3 and above are the changes since v2. I
+am sorry for the inconvenience. Shall I resend?
 
