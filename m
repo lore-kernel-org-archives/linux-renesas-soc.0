@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797492096;
-	b=Ox4CWt9jDxcKgmJQDzIPeXoHVOURdP0vsupmX7hqmMz2nNJw+g9lQiFlCcjAL+TIYAIx
-	 597/fhdra+YfasbMHfvnMhEvXTNQ/n1l7ovYJE5KfxowVSPYcudXDW+WcQmqRDyagSr4E
-	 mBrpJypisJwV8GLUWA4u/KhxGPh64vm9f41ksTBbZv1YaUtmzh6xpZWyw7nCUdkRirMXc
-	 sCHaiTESZREeF7xv76XzGee06drt58wUyy7ubqdlK4mFebL7DlkJE2ElXlgg6Ujpzxhrr
-	 K69gZ84KEv45z0QJjvCO6NbacrC4W2vqjGH4H6oz2lNQfGmqxpx4VWgk9auHXeKsJTw==
+	t=1797494859;
+	b=WZzQRNN3F4U2qYaWBI6CQDBBTnoODANVqjdwqES+56XocawUzbNN1eDhSTTSC7NJvFuY
+	 7C3+vjRu1chb5i72zPpWwahtkfKeIXd2ADQCuj7YX/GpdR+mJJo3ztoQ+mso82BwyG6Fa
+	 yGG2sECp901eJueiGaQwrRwBlHwhsRKPBPoSJ6UoUph8PZpbpFIkCJhO7pIEEI0HtaSrL
+	 HCgMTswkFmuhWBwopi0Fls2wOJm2AY+r6psyS5LXimLS9E9D6uaLH3EWW64E7V2HCPHGL
+	 nC5Jjckee12S51TeQMaqKp+8odZbQ5B2qb6Rk0Su3LB0ESBqvwJ2EQ9a/oGkUYZnPLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494859;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Ylagpe4A7Bi1N3z1IkEQEVu0LfkiMBNuwXSu6q6Rwq8=;
-	b=KPbcTF/+J+wwLv/k5XNj5HtTf2ql4MjwzrHihhOsbCHVSfvFoSAF8DMydnuyv4v9jqlW
-	 3TOAFPISnKL/0Z/9FXQ4tsvfPkItQsTqMMzB1U/Mhnqa05aexQFt6YXy2fhSXv7fipkeV
-	 FeRIPQeIzuvlE4xBe0WcuAP3K7Wsw58q5qvRQTQIpNDjNBSHgR4NQmX8ozMt2/a/b8jX8
-	 u+DkJU9zbk2CnRVjhCT8Fua2Lq5Nv2MzL9kFrVAZCBxU/24WAHWZt28TIBA5C9h+TGajG
-	 MAonax8IoIVE0azzNclWsOkEIJEVM3VMwaao3RnxVaWJEyVo4GP13ZhltsOuq6sRGdQ==
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=HHNacLNpz+6Vgia+yPNolognabBbaX2af0VfdIdnpy0=;
+	b=dfc+hZokFs2sN/AHDLwonF/o80FdWcf2XBgIxO3A3Cjy0Es3BdYHdu+7rcDotSk84Z8O
+	 xsQ3sEP5mKduDVIH17VEXFRAgPWki97jIhDjgE8pMt4HkWmuviA/G1L6DWBgSqgQzc0tD
+	 fTVpkqkmed13940o+KlFHPlY68gHgacaHAXyDGhXNiOETZ5/pS/Vc2jMTh908CEeesIYE
+	 bayXrdOfjxjhZiBnpEikLj7da+Yl5Sd6CyOK0AdJyXseHOIEjhxf1VAKtkvQ5rw0+aP8+
+	 sRiG4CStPBSoPxBE4dQXvPMooxaN3SraxAvn2K7ozYMUOpB5Nle518f8cMoCTzs697Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=kikm0ley;
-	arc=none smtp.remote-ip=115.124.28.1
-Received: from out28-1.mail.aliyun.com (out28-1.mail.aliyun.com [115.124.28.1])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=EVBVcLuO;
+	arc=none smtp.remote-ip=115.124.28.147
+Received: from out28-147.mail.aliyun.com (out28-147.mail.aliyun.com [115.124.28.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC738606A6A7;
-	Thu, 17 Dec 2026 07:21:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC738606A6A7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F03F606A32C;
+	Thu, 17 Dec 2026 08:07:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F03F606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=kikm0ley
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=EVBVcLuO
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797492085; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=Ylagpe4A7Bi1N3z1IkEQEVu0LfkiMBNuwXSu6q6Rwq8=;
-	b=kikm0leylFW/yZcV+ly8rIUSo6MipFj4lE1mDOvo+y+x6OKlNd0HkGeCuPL5o1dhihQi6Q4z0yjUVGiiFNnfgMwqKqXBvI4yZVm7PBD99IWaqe+kyezf5S89vgFublBYB0UtXx6hL7dzKe2wXbMeEL/VILbUuRJhVaykuCNVy1A=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.5571056|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00103699-0.000176263-0.998787;FP=14951944607688814054|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kPufDze_1797492084;
-Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kPufDze_1797492084 cluster:ay29)
+	t=1797494854; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	bh=HHNacLNpz+6Vgia+yPNolognabBbaX2af0VfdIdnpy0=;
+	b=EVBVcLuO9R/8gwSRCIltblyvSSXACtAYSMLKzYWNM5zwtPk6vk+w6/lhJMkRDjx6GHiYUy7YFf7IiD8q71pgi4d+wp5RN5Sjg9N+iaZ5jLgMOXBX87Pys6nm9u6YwBBoOt60vRc/r6OJZ8VAwz1juC2wLmmLwpzSkV9tlLHfzys=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2605285|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_social|0.000526483-4.1177e-05-0.999432;FP=14874116499331818935|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kQ3s.GK_1797494852;
+Received: from 127.0.0.1(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kQ3s.GK_1797494852 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 15:21:24 +0800
+          Thu, 17 Dec 2026 16:07:33 +0800
 From: Guo Zihao <guozh23@xiaopeng.com>
 To: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Linus Walleij <linusw@kernel.org>
-Cc: linux-renesas-soc@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] pinctrl: rzn1: count a group only when it has pins
-Date: Thu, 17 Dec 2026 15:21:23 +0800
-Message-ID: <20261217072123.2323163-1-guozh23@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+ Linus Walleij <linusw@kernel.org>
+Cc: linux-gpio@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, sashiko-bot@kernel.org,
+ sashiko-reviews@lists.linux.dev, wsa+renesas@sang-engineering.com
+Subject: Re: [PATCH] pinctrl: rzn1: count a group only when it has pins
+Date: Thu, 17 Dec 2026 16:07:32 +0800
+Message-ID: <179749485270.2814839.6809265415818065538@xiaopeng.com>
+In-Reply-To: <sashiko-outbox-274686@kernel.org>
+References: <20261217072123.2323163-1-guozh23@xiaopeng.com>
+ <sashiko-outbox-274686@kernel.org>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -62,61 +63,30 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
-rzn1_pinctrl_count_function_groups() counts the subnodes of a function that
-carry the pins property, and that count sizes two arrays:
+Hi,
 
-    func->groups = devm_kmalloc_array(ipctl->dev,
-                                      func->num_groups, sizeof(char *),
-                                      GFP_KERNEL);
+Thanks for the review.
 
-The filling loop then walks every subnode, including the ones without the
-property, and stores the name of each of them:
+A function child node without a pinmux property is not a valid device
+tree: the binding (renesas,rzn1-pinctrl.yaml) requires pinmux on every
+group sub-node.
 
-    for_each_child_of_node_scoped(np, child) {
-            func->groups[i] = child->name;
-            grp = &ipctl->groups[ipctl->ngroups];
-            ...
-            i++;
-            ipctl->ngroups++;
-    }
+Before this change, such a node made the probe fail: the filling loop in
+rzn1_pinctrl_parse_functions() stored the name of the child past the end
+of func->groups[]/ipctl->groups[], and then
+rzn1_pinctrl_parse_groups() returned -EINVAL, which aborted the probe.
 
-A subnode without pins makes the loop store one entry more than the count,
-which writes past the end of both arrays.
+After this change the malformed child is skipped while the groups are
+built, so the probe succeeds.  rzn1_dt_node_to_map() still looks up
+every child, so if a consumer pinctrl state references the node that had
+no pinmux, the mapping still fails with -EINVAL, which seems the right
+outcome for an invalid DT.  Silently skipping the node there would lose
+the mapping without an error.
 
-Skip the subnodes that the counting step does not count.
+So I'd prefer to leave rzn1_dt_node_to_map() as it is.
 
-A userspace copy of rzn1_pinctrl_parse_functions(), given a function node
-with one child that has no pinmux property, is reported by
-AddressSanitizer:
-
-  ERROR: AddressSanitizer: heap-buffer-overflow
-  WRITE of size 8
-  0 bytes to the right of 16-byte region
-
-Fixes: 4e53b5004745 ("pinctrl: renesas: Renesas RZ/N1 pinctrl driver")
-Cc: stable@vger.kernel.org
-Reviewed-by: Weibin Liu <liuwb@xiaopeng.com>
-Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
----
- drivers/pinctrl/renesas/pinctrl-rzn1.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/pinctrl/renesas/pinctrl-rzn1.c b/drivers/pinctrl/renesas/pinctrl-rzn1.c
-index fb874867dbfb..8627ec49439d 100644
---- a/drivers/pinctrl/renesas/pinctrl-rzn1.c
-+++ b/drivers/pinctrl/renesas/pinctrl-rzn1.c
-@@ -791,6 +791,9 @@ static int rzn1_pinctrl_parse_functions(struct device_node *np,
- 	}
- 
- 	for_each_child_of_node_scoped(np, child) {
-+		if (of_property_count_u32_elems(child, RZN1_PINS_PROP) <= 0)
-+			continue;
-+
- 		func->groups[i] = child->name;
- 		grp = &ipctl->groups[ipctl->ngroups];
- 		grp->func = func->name;
--- 
-2.50.1
-
+Thanks,
+Guo Zihao
