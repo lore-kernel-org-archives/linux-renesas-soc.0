@@ -1,75 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797478525;
-	b=MBDH4KoGBwdU3RL/ZVwjzZiPnj6fgfUSAOuAMYR9N2eleZQVFgtBKwXbVd7e+GTj/r5o
-	 N2uYGhygT7k2QFBRxjDmxFkXXtAqoWwmdUW44JQq41teOgdSIP6BBOQ1on7c+RIbmPdmc
-	 FvAaVr5IhhzxvLswi336xDiMUIL7MTorK4LfbzDhrMnnT+ne2/GJRqEjsghImqeoXT9Tx
-	 Kp2s77EFjAHkCHbGcHBw4rXmwBa1HG63k9ojRK6RpT0cUfJiXLho66bWPFdv7fGUFwQnO
-	 jdWanNvvckpwbRQEPSBXdJHrDET6nrv0LrXld/yO6PPC49USzApX51E1+uWcp+oUY1Q==
+	t=1797478585;
+	b=H65WkdiqVttih2bvWKTj9flDFN0z1OSHO3bmR7TnnBIobSJpq7GEMtuwm+aGe68cNMyF
+	 Rj9yJPnwu12dmnKW+feLQUrmZRsCgKgJONHiNLYXP6HKpm53scYwugjmcft7NyrSci+qx
+	 7EWuK+h4xDpJglfJS/49mPUTXzazerU9iqgOLTFJ9EeUgT3ycmnv3N+gw3VCqOQCL6zy4
+	 me7M+sNeahy/VmKqr5d3SQutMCF0erlznrFzt6/PPVtiCYuacQD80KYSwnUC89ssoEo9q
+	 D0KW7LE3MYjefvy9pyO94r1FEjiIS2DQTa88I6yL6uv5Q/oWXWTYodzjrZYR6fWOevg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478585;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:User-Agent;
-	bh=RiGcFHnNlWLzICYegB02xgKpmYSAfJsxO4Eqb3JqGi4=;
-	b=grJJZoXO5vf1Ea3lmGP0/rd2xnnew33R+rcs9Ts67xL8dbHmF/pkF9flQVIfyfzmMdmr
-	 QSWVVpAQOl4jL5rVXmdkGioffyXyflYsySaoWQtg0ql6KQDy8MSGA8WQb/6pg3L/Rd1G8
-	 mVxJj2m+y6D52WWBIwB2HsWa5pa5s9DJvrJIvpyIKyEQw9HWjszAOa/2nXa0+8rHRAuRF
-	 wwdrv8xdcr6s+dg1rYpxoOvrxmw+EcdiJkAHRCcZjjRnHiCLpKEIFRgRh07JpIEpYc8vx
-	 STH4wtafc4k5zDkz1XB7xWDT7WqyNLgIq5F6pvD0b/Au97GGv9y1044jJ2ceK8SW2OA==
+	bh=paAlFMSE+fwXVGlOe+rhyL8+H7q/INmz5RU0p3fWogQ=;
+	b=ntg4InImcYfnhnC5Sb5KDjHj9rRuHd2lk1lHpurN6rliSBOMfRbaXh6Qgp5bTpHXLQA7
+	 KKeyJu1UUSJ5UADdM1xQoYPLq+CDR1FxqJKEb2etLV6pGozzRHChz/zG3KfnGTHQkCSCY
+	 /O/ymCm4tN88lDLy60aD3377s4SIxEr3n152l4ACzMkJPru5FGbsRLwXe7qwxmw8BfGOX
+	 vuS9BaKLlgz52hPRXAvFRfZSIOPP7rDqK0M8A31qCSiY06jIM1sxGuVwgbPzb/j0Z23Jc
+	 zrLc2XMHa8mhRYYiUxtEdzrZ0tDgrlB6k4srNhUOqk6VpxGqlouIFHgts0t4MarXhqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j6SLODyp;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AXDsVZXY;
 	arc=none smtp.remote-ip=198.175.65.21
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD07606A31D
-	for <linux-renesas-soc@vger.kernel.org>; Thu, 17 Dec 2026 03:35:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CD07606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97493606A31D
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 17 Dec 2026 03:36:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97493606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j6SLODyp
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AXDsVZXY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797478524; x=1829014524;
+  t=1797478584; x=1829014584;
   h=date:from:to:cc:subject:message-id;
-  bh=RiGcFHnNlWLzICYegB02xgKpmYSAfJsxO4Eqb3JqGi4=;
-  b=j6SLODypg79+GRYtXvktZFpHaiNTpwOB89Dnl4gf24JkdjIkg0h9qg9X
-   y6YytBaZqxDZEifoKVdxhCxTpAj6gxctzoSNxRz5obtaP74gju3WS1WFd
-   MHHXslb3J5A/4p8t7ie7BKFwZF0zy/Mwrm+alMpCw67fwVhlNNNbDS5FW
-   lCc+hRlowRcT7h/Ju5TkYrHYa7UnVlupYAfTAc+mi3hpn+oaPfgd3sVBF
-   dcakebA4/6aCrmNCxKNg/zR9ZW9sM0dFxgcgu9x86VmWh4EeAG1CRviaa
-   MFkC1hXxQhwvkE4zwOL9q0LPw2Mp7c6wQwd2yx1ZtqFKdIrbxLXUMO9ac
-   w==;
-X-CSE-ConnectionGUID: /vpPa6+SSbOwJsl+jO6MtQ==
-X-CSE-MsgGUID: QekDTmrLSfi9mxQ6tWOn4Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6724152"
+  bh=paAlFMSE+fwXVGlOe+rhyL8+H7q/INmz5RU0p3fWogQ=;
+  b=AXDsVZXYB0Dq0gjmkB26gAQEJu382Hxgi5p/1wDNInHQPYWDcTdJX5sd
+   4cOM7AhUNm5b3Sy0pokZx8ehYKDenxHtHgHmEXwFvKaA32TLCpusVYvca
+   Y7t7F0CPblrQ1Eg8PTD/5vSc3KOdsiXc99wdUcckhBrJxI7dlcpg0lh5F
+   10j0zuhlgD75do33xesv/7F36ffMwC6SQ+qUJxvUSJfKSeWcwqNHVb9JK
+   /NOE04MvxzKwYB7jluba73pP69j+AKUgvj2MpitXFHMb4AOTKSBx04+nH
+   fSjS+0QQfNMGDeijcnqd6uCwEcQF+0e9lcxPkFB1HF+7k9UYm8DkwQ5Kp
+   g==;
+X-CSE-ConnectionGUID: xfqooqEHQ3CW/aglItojfw==
+X-CSE-MsgGUID: bkcE6K5uRRGhrVug6TUmHg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6724205"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6724152"
+   d="scan'208";a="6724205"
 Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 19:35:24 -0800
-X-CSE-ConnectionGUID: 71iQMDyFT9S8RnGr67domQ==
-X-CSE-MsgGUID: id/BRvnXTQa4UrY44oWW7g==
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 19:36:24 -0800
+X-CSE-ConnectionGUID: evZnbgQ/Tuan8e5WtJfFvw==
+X-CSE-MsgGUID: lIV6+uIbSIWv2y0O2fBd+A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17417279"
+   d="scan'208";a="17417400"
 Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa008.jf.intel.com with ESMTP; 16 Dec 2026 19:35:23 -0800
+  by orviesa008.jf.intel.com with ESMTP; 16 Dec 2026 19:36:23 -0800
 Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xe2H2-00000000MJd-0P75;
-	Thu, 17 Dec 2026 03:35:20 +0000
-Date: Thu, 17 Dec 2026 11:35:03 +0800
+	id 1xe2I0-00000000MKN-1oFe;
+	Thu, 17 Dec 2026 03:36:20 +0000
+Date: Thu, 17 Dec 2026 11:35:45 +0800
 From: kernel test robot <lkp@intel.com>
 To: Geert Uytterhoeven <geert+renesas@glider.be>
 Cc: linux-renesas-soc@vger.kernel.org
-Subject: [geert-renesas-drivers:master] BUILD SUCCESS
- 7d6094c784369f31a0a10becfbe6cd52ea4ee44e
-Message-ID: <20261217113503.HLBCVSbp-lkp@intel.com>
+Subject: 
+ [geert-renesas-drivers:topic:rcar-x5h-ironhide-scmi-cpg-mdlc-remapping-wip]
+ BUILD SUCCESS WITH UNVERIFIED WARNING
+ 6fbec4a57e53d8e0496078f78c2d3b260ae0b81c
+Message-ID: <20261217113545.vMPXH7tg-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
@@ -80,16 +82,51 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-drivers.git master
-branch HEAD: 7d6094c784369f31a0a10becfbe6cd52ea4ee44e  [LOCAL] riscv: rzfive: defconfig: Update for renesas-drivers
+tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-drivers.git topic/rcar-x5h-ironhide-scmi-cpg-mdlc-remapping-wip
+branch HEAD: 6fbec4a57e53d8e0496078f78c2d3b260ae0b81c  [RFC] pmdomain: renesas: r8a78000: Convert to of_dev_clk_get_from_provider()
+
+Unverified Warning (likely false positive, kindly check if interested):
+
+    https://lore.kernel.org/oe-kbuild/20261216154441.Zpo6C9VI-lkp@intel.com
+
+    arch/arm64/boot/dts/renesas/r8a78000-ironhide.dtb: i3c@c0788000 (renesas,r8a78000-i3c): clock-names: ['pclk', 'tclk'] is too short
+    arch/arm64/boot/dts/renesas/r8a78000-ironhide.dtb: i3c@c0788000 (renesas,r8a78000-i3c): clocks: [[74, 26], [74, 31]] is too short
+    arch/arm64/boot/dts/renesas/r8a78000-ironhide.dtb: i3c@c0788000 (renesas,r8a78000-i3c): interrupt-names: ['main'] is too short
+    arch/arm64/boot/dts/renesas/r8a78000-ironhide.dtb: i3c@c0788000 (renesas,r8a78000-i3c): interrupts: [[2, 4, 4]] is too short
+    arch/arm64/boot/dts/renesas/r8a78000-ironhide.dtb: i3c@c0789000 (renesas,r8a78000-i3c): clock-names: ['pclk', 'tclk'] is too short
+    arch/arm64/boot/dts/renesas/r8a78000-ironhide.dtb: i3c@c0789000 (renesas,r8a78000-i3c): clocks: [[74, 26], [74, 31]] is too short
+    arch/arm64/boot/dts/renesas/r8a78000-ironhide.dtb: i3c@c0789000 (renesas,r8a78000-i3c): interrupt-names: ['main'] is too short
+    arch/arm64/boot/dts/renesas/r8a78000-ironhide.dtb: i3c@c0789000 (renesas,r8a78000-i3c): interrupts: [[2, 5, 8]] is too short
+    arch/arm64/boot/dts/renesas/r8a78000-ironhide.dtb: i3c@c078a000 (renesas,r8a78000-i3c): clock-names: ['pclk', 'tclk'] is too short
+    arch/arm64/boot/dts/renesas/r8a78000-ironhide.dtb: i3c@c078a000 (renesas,r8a78000-i3c): clocks: [[74, 26], [74, 31]] is too short
+    arch/arm64/boot/dts/renesas/r8a78000-ironhide.dtb: i3c@c078a000 (renesas,r8a78000-i3c): interrupt-names: ['main'] is too short
+    arch/arm64/boot/dts/renesas/r8a78000-ironhide.dtb: i3c@c078a000 (renesas,r8a78000-i3c): interrupts: [[2, 6, 8]] is too short
+
+Warning ids grouped by kconfigs:
+
+recent_errors
+|-- arm64-allnoconfig
+|   |-- arch-arm64-boot-dts-renesas-r8a78000-ironhide.dtb:i3c-c0788000-(renesas-r8a78000-i3c):clock-names:pclk-tclk-is-too-short
+|   |-- arch-arm64-boot-dts-renesas-r8a78000-ironhide.dtb:i3c-c0788000-(renesas-r8a78000-i3c):clocks:is-too-short
+|   |-- arch-arm64-boot-dts-renesas-r8a78000-ironhide.dtb:i3c-c0788000-(renesas-r8a78000-i3c):interrupt-names:main-is-too-short
+|   |-- arch-arm64-boot-dts-renesas-r8a78000-ironhide.dtb:i3c-c0788000-(renesas-r8a78000-i3c):interrupts:is-too-short
+|   |-- arch-arm64-boot-dts-renesas-r8a78000-ironhide.dtb:i3c-c0789000-(renesas-r8a78000-i3c):clock-names:pclk-tclk-is-too-short
+|   |-- arch-arm64-boot-dts-renesas-r8a78000-ironhide.dtb:i3c-c0789000-(renesas-r8a78000-i3c):clocks:is-too-short
+|   |-- arch-arm64-boot-dts-renesas-r8a78000-ironhide.dtb:i3c-c0789000-(renesas-r8a78000-i3c):interrupt-names:main-is-too-short
+|   |-- arch-arm64-boot-dts-renesas-r8a78000-ironhide.dtb:i3c-c0789000-(renesas-r8a78000-i3c):interrupts:is-too-short
+|   |-- arch-arm64-boot-dts-renesas-r8a78000-ironhide.dtb:i3c-c078a000-(renesas-r8a78000-i3c):clock-names:pclk-tclk-is-too-short
+|   |-- arch-arm64-boot-dts-renesas-r8a78000-ironhide.dtb:i3c-c078a000-(renesas-r8a78000-i3c):clocks:is-too-short
+|   |-- arch-arm64-boot-dts-renesas-r8a78000-ironhide.dtb:i3c-c078a000-(renesas-r8a78000-i3c):interrupt-names:main-is-too-short
+|   `-- arch-arm64-boot-dts-renesas-r8a78000-ironhide.dtb:i3c-c078a000-(renesas-r8a78000-i3c):interrupts:is-too-short
+|-- arm64-randconfig-2200-20261215
+|   `-- drivers-watchdog-renesas_wwdt.c-wwdt_probe()-warn:inconsistent-indenting
+`-- microblaze-randconfig-2200-20261215
+    `-- drivers-watchdog-renesas_wwdt.c-wwdt_probe()-warn:inconsistent-indenting
 
 elapsed time: 1716m
 
-configs tested: 355
+configs tested: 358
 configs skipped: 7
-
-The following configs have been built successfully.
-More configs may be tested in the coming days.
 
 tested configs:
 alpha                       defconfig    gcc-16.2.0
@@ -247,6 +284,7 @@ nios2        randconfig-2001-20261215    gcc-9.5.0
 nios2        randconfig-2001-20261216    gcc-10.5.0
 nios2        randconfig-2002-20261216    clang-24
 nios2        randconfig-2003-20261216    clang-24
+nios2        randconfig-2200-20261215    gcc-9.5.0  smatch
 nios2        randconfig-2200-20261216    gcc-8.5.0  smatch
 openrisc                    defconfig    gcc-16.2.0
 openrisc     randconfig-2000-20261215    gcc-8.5.0
@@ -285,6 +323,7 @@ powerpc      randconfig-2003-20261215    gcc-10.5.0
 powerpc      randconfig-2003-20261216    gcc-13.5.0
 powerpc      randconfig-2004-20261215    gcc-10.5.0
 powerpc      randconfig-2004-20261216    gcc-13.5.0
+powerpc      randconfig-2200-20261215    gcc-12.5.0 smatch
 powerpc      randconfig-2200-20261216    clang-24   smatch
 powerpc     randconfig-r2101-20261216    gcc-16.2.0 cocci
 powerpc     randconfig-r2106-20261216    gcc-10.5.0 cocci
@@ -380,6 +419,7 @@ um           randconfig-2001-20261215    clang-21
 um           randconfig-2001-20261216    clang-24
 um           randconfig-2002-20261216    clang-24
 um           randconfig-2003-20261216    clang-24
+um           randconfig-2200-20261215    gcc-14     smatch
 um           randconfig-2200-20261216    clang-24   smatch
 um          randconfig-r2107-20261216    gcc-10.5.0 cocci
 um                   x86_64_defconfig    gcc-14
