@@ -1,120 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797495323;
-	b=G7p7xwX7Io0ocICfGb9KHL2HQIjmbiHrW3Td8Ije0IMNPiSwIDaZESLIG3eclBUUfyqH
-	 1R0n+eb3ss81v7vVkhoRaZ6SH8De1CCkk2mnAcFaAq02auH5h3OrIqE0a9wEzf81v9NuC
-	 QP3Hg266MGGoGnv5geujcOpsGMHwrIW2X3WTomFi0uLcApa40shvBpwodbt7w7ou4/qcY
-	 OD+WV0HrzqtLTgldhZM9JonW7XELzgyDM9rYNwqmH8kOC6Jccrv6ZY7RtnlSvH9/p9waH
-	 yf1XnhhTZPoZeRAoFSsgGpZMn7wEbU7Mu5XQGD25VnURc85pJa4KQbksv/P3oEL3png==
+	t=1797507449;
+	b=3IRvx6ukfqXoFUlwOMZW51Fpz31J81rPdJC4/RH5Du+cTE0aFBS4HGlLUdgfgGQSLG69
+	 4BPqzHy2BVf3tl2uUCKp1Tx7S+4+GmeVxwAmUjE11uFgCrfHQePInFSWD7sZ7LSZqh2sW
+	 6RQTya86Fp7SRwhhEuLnR84AHsnK/vcbmhtIQOXVHrHYa1uUhGlg2LNUp+7OHdXEabbYe
+	 63N6hta0Ccco0uVGb8FiLWujw0mSLrnlwVmk1iuu3k03yUB8w+P3x0n3TdzGFYgEs61Vn
+	 T+Jh4GSDN38glQQvWtJ8ckbokKR2zYJN8rRNC7LI/sMRB57JXQivjXjVopj1hTqA7gg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495323;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/p9mL3w1/zZfl0iFsBbjkDrjhxXzn2yOkoWEiTZaDEU=;
-	b=LDQyfBVxN0VK2bmwGE504YYJ1LCcI8Oc98VYq4GvuvJRj0mIDJlTqZ2r5cAhEfMgRqn0
-	 Ak5SsNVxSF1ykB//fUY72lclSjlFYUmmXANj4GFhH14jHrTSywSTO35CJtu9ouv6mQHDk
-	 mgjWNiRlJlrOz4qlnn88DdBw+JcQC7aqTELBvmfaVKBgMBb4mgPCG8eL9R9SIlnM+bvrN
-	 OmmPz6DwVGhRj2xgN0noxxCu99vx588ugBCU1lg4WhTOk837Dkq/FlQZGzLB3GLj2tU84
-	 ngPGV3BhPby4dILSn7VGnanln1gD4mZvv32lN8d/wI7XeegCTQgyGzeVR+wy07TDEJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507449;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=em6bds8MXhfkpu86fpTHmdR4DSM95pzubpp6Qpt/BY4=;
+	b=gsvLnJIcTnyfVGIqs/ERdlrMRdBQzwXD7sgPwOoP9tq1yaUxzZf5Ffrl/DBUuYhW5U4D
+	 KuFu51KqX2AL2zFuU52urlM+oSiiEZ0S3ZP/2TJqxmDMI8yjGQfpWUCfcKjnuj+8WbPMl
+	 e8uv1koVcnS932bHoR8xtZVRaFEeKYIh2s/ommZHBDAnIfsVlJ26a34BVNVMA+D8o7U7I
+	 +cNqyBq3QAYrWct0AS+5rbPdQP7HYwut5YG3ZtGoVWtydBl2l+gSq+shPSdyFxbXBmmaX
+	 OCuCzi+usPpCI46ima5pAmeYBAwSY804SUQ5gd9uxaFeCscq7dQmIx0o9SnBHqsZEmA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Xjbj3rN9;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=NxGcANhV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MJrrcJvH;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bCHGa6JX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28C9B606A32D
-	for <linux-renesas-soc@vger.kernel.org>; Thu, 17 Dec 2026 08:15:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28C9B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EE89606A31D
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 17 Dec 2026 11:37:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EE89606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Xjbj3rN9;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=NxGcANhV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797495321;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=/p9mL3w1/zZfl0iFsBbjkDrjhxXzn2yOkoWEiTZaDEU=;
-	b=Xjbj3rN9amnzmogJLQrIia8k2y3s/MZH8BUZGFMeUWyOO5YBtuJxJd/fljsrZOL9IpE1Pc
-	N5tkYKE9NeTchLLA76Ma+b+9/Y5VXltaSaHsYkF5VzaY7vSGxt6bMtLtsJ0UG835wNukzx
-	kS+3VuZ7JWrrwjbdfmXfipMMkxRRwZA=
-Received: from mail-lj1-f197.google.com (mail-lj1-f197.google.com
- [209.85.208.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-52-ixT79Ll_O-O8WxN7G7m7MQ-1; Thu, 17 Dec 2026 08:15:19 +0000
-X-MC-Unique: ixT79Ll_O-O8WxN7G7m7MQ-1
-X-Mimecast-MFC-AGG-ID: ixT79Ll_O-O8WxN7G7m7MQ_1797495318
-Received: by mail-lj1-f197.google.com with SMTP id 38308e7fff4ca-3afffc199dfso265401fa.3
-        for <linux-renesas-soc@vger.kernel.org>; Thu, 17 Dec 2026 00:15:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797495317; cv=none;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MJrrcJvH;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bCHGa6JX
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBQr0Z1023198
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 17 Dec 2026 11:37:28 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	em6bds8MXhfkpu86fpTHmdR4DSM95pzubpp6Qpt/BY4=; b=MJrrcJvHjxYuvvrD
+	vjz85jsRmXamNmsvIpdfTlAPas7Lip9bKGqlVqAyl/hGyenvBFdizjW7Xdlms9CM
+	4JCpK+9wrdjYKEyz8chk4VCNyTBoBKrZsd7hpJEaxIgPAqE6Oymm1rmoa7bMvbs1
+	u618/Hj30kf6byq5eNwOvhf493A8fvMOXCGA3A8qvPXlU5h5FsWmDCLDURCdcB6i
+	/aQiB16FAfs2HiXZUoCbdMXXwr2cDGd5ix83/DcOTCxqAcClvvszWPmPjOpqh1kj
+	eRLQh4WGDXHzDXihlKbQyy+GFoGEfMepXAtIfRNpv6gfY500ieT7V5Ag+CWWY9OW
+	zqRCIA==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm0nn3cdb-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 17 Dec 2026 11:37:28 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f1a5506329so7673455ad.0
+        for <linux-renesas-soc@vger.kernel.org>; Thu, 17 Dec 2026 03:37:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797507447; cv=none;
         d=google.com; s=arc-20260327;
-        b=YvHVUyDqEWaUk++UY5oPLXUF1NZkF8+8F7CgtmI1KICMQ5hGwG5zvIQlCq8OaUbpoM
-         GkNNqvhv+XYNdp6BgbvXOPPmxO+nIreTLSPkuxl1Ict8xoCxb6OhD+3nkKSz98UkxiFo
-         KuxdrV8I8Y8wRFx1QmXkIlbULndlpdQlT3ZBRxTqreUBFknMvIi50mBxbhAERtUfVj/H
-         s6N9n6SUHgmNapyQ2oIp4O+5tAWiEroM9o9SYSeKn79j6cq8Mn18jsjI7KeeYjx68KMb
-         40A6rPcEht3u2o5/cFKk+LnQ6yvc+stN6ke3eP2cd0UoN/Tqgp1+cHeTxFrTyvnIsymZ
-         XhaQ==
+        b=FJZtud9lmf4i+8ipyASoQaM8mIlBWm3xQA215cY83PxKzbkgAAN0vC6WblNW3hEPL7
+         kyhpeL1zVZo8teB5OgsT4S80O+909h7gy25gsCgO2VHpu3neRlzA/WLUpBtSR6mvdLhd
+         z/lw8/nlkkzGPXtG7+PoOFN+eXXZ7XWFRB4yqmkBXijZOdC6Z8Q6AdFHZEoj3DK8V54F
+         T+CNoKSshjyznaz8Od1F56cfnGoi6HeLa/eGWe4vKhGX2I6JWx1nf9BX9zhZtZuk5VT7
+         ajIUogdPGR6DQJHNgVsdJLQdVvVjOZ3CTlkxp4J+XSOpmCgozgC2PLd7ew+UykLRtBZ2
+         m37Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=/p9mL3w1/zZfl0iFsBbjkDrjhxXzn2yOkoWEiTZaDEU=;
-        fh=mJI+GzsKlLc8GF4kYCWH6NgzFgtdFxSgREr+xJUjRAc=;
-        b=oF6WrgTecsrX6zAvWxIOuLmFf5C4YFmPmHxOMZCOiR1+q3VtapEzCfXH6pppM+UTFx
-         Y7ZtF6mCwtbxyrHEm3ro727fEPVSh+jIQ6QlIX40jA2vkd8AGifxbfZg+uDiHjdcJoWj
-         ul/xftcqnLn/FVoehcGCeFZ67alGXXsCsrFAKDUa0piTUB8IoCfJ7mYlJfQZPunYwfKb
-         3ePpn8ba1nRhQlCjL1QAVH1mXjoUoBTyI964y51IEVOueswEa25bmJjvTvJHiQWJH+PT
-         7yL2FLZdG3uqlLKhj+MfivvoMgBSPGYkyyqegyguCKPhLmQ3jiqD439M5wIA9FDcGBVf
-         h6ug==;
+        bh=em6bds8MXhfkpu86fpTHmdR4DSM95pzubpp6Qpt/BY4=;
+        fh=UQ6AASKKWaCUNqoVJGHhXV4KkjRXLK9jCE76lqIk/0s=;
+        b=gicxl/BBw5tnThFurcDti5lFtNpIYaHdqqB3577ezxRSpTa1ivIjIoXH5siXBUZOTw
+         BlLDbwrC4dHiM6xHOxEohhgGkOStLSLu/KTG2E14I/ql2pj0Ly51l2fo28WUpXSdrxWd
+         S+DjvolE6Dyc9bSDdx0n2bbfHvQgG0CWrUfKULBQYwgUgJfDvalD+ytYSAzk10aPNZyn
+         kqtjVX/LyXn9SANtC/LfOqe7g1/X/fWuZzu57hcvjFtPWsPjgkHsVfMFVfTRnW+L0AED
+         8A+xt5IcRLKkA/KZyDBT0KZge4PooZ3IeVhdtw3xrS+lMrHo9WcDK37juu9M+hmroEJG
+         88dw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797495317; x=1798100117; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797507447; x=1798112247; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=/p9mL3w1/zZfl0iFsBbjkDrjhxXzn2yOkoWEiTZaDEU=;
-        b=NxGcANhViSagzQQIw75/GO90exXwprGrQPZB24xuBQYCensR+ktNmoCDAo7cVM6ATU
-         gF+TVuwdaqG1XEE8RtchCrpSvvTtq40l5XlRedbEhuQvY/FTMe1sifGIE8y/nqGcLE2p
-         YkZD0H39wxuPiLyImg8SKCp9CuyEefmWy/VkcHIVvLUCYLaEMShoy7PbXNLZ7uHvStqC
-         wIyzVOdePcmiPmi0yqO1y/r4+/pDiJkw3JjqYLXVeOXn2xQcNqk+X65QDYfY5mHm4Iyc
-         ta29fSf2k35oY2Z1KjKj2TDxzOrnFVUhs0PYhzlj0w7ep9oJqT4H/W3lSph7/Yt/Ibj9
-         tzZA==
+        bh=em6bds8MXhfkpu86fpTHmdR4DSM95pzubpp6Qpt/BY4=;
+        b=bCHGa6JXhOXHSV4SxjvNikRVVoBwQ6N0vHFss64qkMwACa8Cl3gIvvWS2Nf9gi/5R0
+         t7iMgctqGSLrlT0sIP477NZQgWodmYkt4F2CG2k4erFVSmoJHLxaDdSOVlCz4Ipc9w0H
+         PHMOtGXLLBzb/gE5QI7EPGsiugnAHzxxZJui4OB9y9kny/NupNrA2DgoE5URLaG+NmfK
+         pfBrIIqC9vg+TtmjUxWUrf4Tj3ytvixWgaBkDPSPnLbkuhXps0cpKWWzg3EHLEZpjW0X
+         P1VYhR067+RyyeXGZFvOKu1H0p760cFUJ3mBxVGmcJN/6+R2if5RxVGSy0lRQOQ7WKAE
+         mIFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797495317; x=1798100117;
+        d=1e100.net; s=20260707; t=1797507447; x=1798112247;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/p9mL3w1/zZfl0iFsBbjkDrjhxXzn2yOkoWEiTZaDEU=;
-        b=S7Hg07MFDeh6n0M+Kix11ITZoEelKtLeT2UGWHckEEtfdUsWQrRXaPXf6g/flmHj4P
-         gVGJB1FuFgrQbaMHCzp32rM/bA9Y35NaHWgpo+w7K1t9lgd2av426opOptYqXneo6vJh
-         9RjhDBKeYi1yqS3oQegMJQV9/2i7vhTGuM98fcZtkCa1I0ikKP4dSGyqkbT/7RNcH0yP
-         uVk437FoLxPdEJbqooU+OeuwZ+tm1g6Spj9TG9GiMpByD5YMo52V0XqhXR94Jt0lPyjj
-         iafe9J5GTL6sTH346EEgrSOqoAbAezArKo2ejyDEhDby9shvx9gEppu2rQeLNYxdLDuO
-         LUBQ==
-X-Forwarded-Encrypted: i=1; AL+hErHg81iI1QvFABIg19nE7j4ycp5/EXlYegxvqV9wkUnk9JcLVbLPa1O1BLrRxLbbZqv3RTniwmGbj+0xc5n1eX4Q+g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfB6E0qyECFqdQRMt1lF2g5NSq8sBzNLcn52PUBDaGhDj8kTtL
-	OlCZGBBpjR2RFfnSHoiWkro9WQ+Ii4TaOEo6jzT02aAHckPuuy/FvqSdEvHUMaFj9diEkEJiaTD
-	jgeC/Tlv4JDWMVGFufEED6fyJGnFAoQvA/e1F0d2yQt+G04ogQxkigtgMwGnYA3oMKY2NtAenzF
-	DEBbjKXugr0xbWJ99lFmPR8JPxzzN9QOYnQiv16EbJ62YqsTk=
-X-Gm-Gg: AZFdTZculAagkt8QsJQHrkLmWCMGbb1k9jLkhOrQB3hYSwcz2abIMGNQoKW9gfhyCye
-	Rc1yaiTeU2jSgNormwr633wuTwbe9lVHDCFVAthhOi/Bk2VDTsASCL1OsdinYKtn0pkopmC2yIB
-	hPNtgpQzZ1ZxXbwM4un23nnz9RtxTFuqfrlIb88jcSeQUd++gCg9Ip5focHCX3tNoucuI=
-X-Received: by 2002:ac2:4bd4:0:b0:5bf:fab6:c41a with SMTP id 2adb3069b0e04-5c55af1794emr286235e87.3.1797495317217;
-        Thu, 17 Dec 2026 00:15:17 -0800 (PST)
-X-Received: by 2002:ac2:4bd4:0:b0:5bf:fab6:c41a with SMTP id
- 2adb3069b0e04-5c55af1794emr286218e87.3.1797495316561; Thu, 17 Dec 2026
- 00:15:16 -0800 (PST)
+        bh=em6bds8MXhfkpu86fpTHmdR4DSM95pzubpp6Qpt/BY4=;
+        b=Qp/TyQ3tCSbJdqu+Atgwf0blLM0CIHJy/lFcEUxGIpMC6MTSWQjWbtTzf1jVcrTHGm
+         lM4+2a8Ve0C3RhYjRaaxW/AflCgBGx2gC6Si0bxMmPuuk9zky8rz9WRtjezUhGeNX516
+         DbGgw5ZpJFRpolUoz+JlK0rZd97ald+pXwOezsiQ+xpBUQl9tVlaas9pw8GBqyG152zC
+         0eLIz9A6mnHtss2tInWdnsLd8vWqP3Dod2DsqleTcxnjez3Ayv36k8G723FizwFqEwKD
+         oYqQg8CM27fvzUw+BINEnH9HYLGvyy+si1IXpSdtZCsvd+207/H7r8uuO7OaU1ejrbsa
+         dUaQ==
+X-Forwarded-Encrypted: i=1; AL+hErEqiSSE2vJjW7Fz2xSQwFWo579n3jYCNC7MAr9yBbKygW9Zq7Te2yT0MfMiotN75oorc+bU0wxHSk/vq1V7GEZ5cA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5KAmddzhYA55XioIsRzZB0e1si3QkSe5hCeY22U98/6tebCeE
+	7c7QEJvj5v/DQ0d4awkHImL7zVWfVZWujKGPvJBXHKM8QxS+LGDkUbaZzGFMtIjRzr8Lq/jG+Yk
+	BH7sNSRlPa+M98H+UAuhxiWklitqPIokOZh5uDnI2mASZ4+4txjT4SVhxvLA79SlCE1/P2lSfv5
+	++VvIGRbiNM44By6RgiFv9OSmPlvlV6qSu7XcJ2mQwK+pxw9iO
+X-Gm-Gg: AZFdTZclb4a8YgUgD12XspyColJl8vo5tTtnYyc4D8fyyqN4s8GCjZCdqITPKvnOwbs
+	77x/g923jS6duyGBIqm83ANktF2TfKJ/3V0GHNHeRdPxM8C1J/HSNibljbz+NxECrn/u4CBAnbE
+	dgLTm03gbzK6xva5rxDEc9A+3k21NLZErYroK/fpjyW5YwBHz2o8k489O5ZWemQUgtHJFR
+X-Received: by 2002:a17:903:3246:b0:2e9:6645:e9a9 with SMTP id d9443c01a7336-2f548eb5a82mr11744855ad.32.1797507447214;
+        Thu, 17 Dec 2026 03:37:27 -0800 (PST)
+X-Received: by 2002:a17:903:3246:b0:2e9:6645:e9a9 with SMTP id
+ d9443c01a7336-2f548eb5a82mr11744415ad.32.1797507446566; Thu, 17 Dec 2026
+ 03:37:26 -0800 (PST)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -124,463 +127,552 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204-b4-ufs-s32n7-v12-0-4cf32fc871a0@oss.nxp.com>
-In-Reply-To: <20261204-b4-ufs-s32n7-v12-0-4cf32fc871a0@oss.nxp.com>
-From: Enric Balletbo i Serra <eballetb@redhat.com>
-Date: Thu, 17 Dec 2026 09:15:04 +0100
-X-Gm-Features: Aa3M54qqQDxHg3EUS2myZ_cZtEtj0b2esyBg6kQUJVfULjuGTCHaJ9lccPi_VEA
-Message-ID: <CALE0LRvd+QejFm1+KrXcJTe3ThYYVhAG9v7Tc=nP3YXcB-NEjA@mail.gmail.com>
-Subject: Re: [PATCH v12 00/14] Add S32N79RDB UFS support
-To: Larisa Grigore <larisa.grigore@oss.nxp.com>
-Cc: Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
-	Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, 
-	Pedro Sousa <pedrom.sousa@synopsys.com>, 
-	Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>, Ajay Neeli <ajay.neeli@amd.com>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
-	Krzysztof Kozlowski <krzk@kernel.org>, Peter Wang <peter.wang@mediatek.com>, 
-	Chaotian Jing <chaotian.jing@mediatek.com>, Stanley Jhu <chu.stanley@gmail.com>, 
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, Heiko Stuebner <heiko@sntech.de>, 
-	Orson Zhai <orsonzhai@gmail.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Chunyan Zhang <zhang.lyra@gmail.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, NXP S32 Linux Team <s32@nxp.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
-	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	imx@lists.linux.dev, devicetree@vger.kernel.org, aruizrui@redhat.com, 
-	echanude@redhat.com, clizzi@redhat.com, Frank Li <Frank.Li@nxp.com>
+References: <6087d7ec492688f796a8797f51bf6958d188a9a3.1797369734.git.geert+renesas@glider.be>
+In-Reply-To: <6087d7ec492688f796a8797f51bf6958d188a9a3.1797369734.git.geert+renesas@glider.be>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 12:37:15 +0100
+X-Gm-Features: Aa3M54p5QwU8LsOoE-wzuLdHjLV3Eh_4uaLk6P3TFXqCidXWwzTGxOU1341sgrk
+Message-ID: <CAPx+jO-9QF1NFbb5W4NDs74fGr+46CohLcP92yHpbM7YsSvZ7g@mail.gmail.com>
+Subject: Re: [PATCH treewide v2] pmdomain: Pass genpdspec to .attach_dev() callback
+To: Geert Uytterhoeven <geert@kernel.org>
+Cc: Ulf Hansson <ulfh@kernel.org>, David Lechner <david@lechnology.com>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Sudeep Holla <sudeep.holla@kernel.org>,
+        Cristian Marussi <cristian.marussi@arm.com>,
+        Matthias Brugger <matthias.bgg@gmail.com>,
+        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Heiko Stuebner <heiko@sntech.de>, Nishanth Menon <nm@ti.com>,
+        Santosh Shilimkar <ssantosh@kernel.org>,
+        Michal Simek <michal.simek@amd.com>,
+        "Rafael J . Wysocki" <rafael@kernel.org>,
+        Dong Aisheng <aisheng.dong@nxp.com>,
+        Marek Vasut <marek.vasut+renesas@mailbox.org>,
+        Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+        Wolfram Sang <wsa+renesas@sang-engineering.com>,
+        Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>,
+        linux-pm@vger.kernel.org, linux-clk@vger.kernel.org,
+        linux-renesas-soc@vger.kernel.org, arm-scmi@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+        linux-rockchip@lists.infradead.org,
+        Geert Uytterhoeven <geert+renesas@glider.be>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-ORIG-GUID: E994_yIB1xZm7yrWf-nBiiM_v0mxWu2j
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0NiBTYWx0ZWRfX4txCGAtPAxj+
+ kKrtnR8e4W+u6cmlsSR+TK45Y3IDsMYpYek/Zgs8YPoVIN08F05IMsQg9BV2JDcxcSOcQV//9ZN
+ qEF9qvZqoS6V0/nASoZIF6Ap6s/T2r0AJgpiQZ/OaE93mf0J3co2k5EDj7WZzMNxIchof6zZTOC
+ SsB1wGe6zm4stjOjchoWJwrEhjG6iTQyPCLqH6TsBFIQfqkH6b7LU4pHZJYj5nirTN3bV25SIit
+ IYpy01NhYVQh5keLhwRa5y5AyVWkRhO00Ttc9omYlGaI1ueyOfv0N1Ne5q9c3OTtGfPl+2/+UPb
+ rIU9dziuiKurNzf2Kqkp5W+8cl5+xBbhKpb+khZCANHISqNcjSZzacb+2SPfN+RpsDnKeEOf6Fr
+ ZCdtVCJc2EHslajiumxqsOwFrabLBNc4zW7HekI0bp5qVZXv2TAqRA4zJoVfeVTZfIrKOvttlxD
+ swT7P4jk/P7/J2ttcDg==
+X-Proofpoint-GUID: E994_yIB1xZm7yrWf-nBiiM_v0mxWu2j
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0NiBTYWx0ZWRfX38M8LquNO5Eb
+ frZ/vhqFNWPxOxtQkRUr/E4y6bbHncGOZs3melLOVOcfbwFRSoHQiYrCF7Cbl5cByZcwpAFgUrB
+ 3ONR9oOQMqvVeOaseKd09/CB6UzEBxs=
+X-Authority-Analysis: v=2.4 cv=a9KlZkSF c=1 sm=1 tr=0 ts=6b23c978 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=_K5XuSEh1TEqbUxoQ0s3:22 a=VwQbUJbxAAAA:8 a=N64HQ3zn1_DqcqbSE8wA:9
+ a=QEXdDO2ut3YA:10 a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 clxscore=1015 impostorscore=0 adultscore=0
+ suspectscore=0 malwarescore=0 bulkscore=0 phishscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170046
 
-Hi Larisa,
+On Tue, Dec 15, 2026 at 10:31=E2=80=AFPM Geert Uytterhoeven <geert@kernel.o=
+rg> wrote:
+>
+> From: Geert Uytterhoeven <geert+renesas@glider.be>
+>
+> R-Car X5H Module Controller (MDLC) power domain specifiers contain both
+> domain/provider-specific and module/consumer-specific parts.  The latter
+> cause issues when a device is part of multiple power domains:
+>   - The genpd_xlate_t callback to look up a PM Domain is passed an
+>     of_phandle_args structure, so the translation function has access to
+>     the full power domain specifier.
+>   - The optional callback to attach a device to a PM Domain is passed
+>     only the domain and device, so it has no direct access to the power
+>     domain specifier.
+>     r8a78000_mdlc_attach_dev() works around this by parsing the
+>     "power-domains" property of the device, but that works only when it
+>     contains a single item.  When the property contains multiple items,
+>     there is no reliable way to find out the relevant one.
+>
+> Fix this by passing the full power domain specifier to the
+> generic_pm_domain.attach_dev() callback, too, and to the intermediate
+> genpd_add_device() function.  Adjust its lifetime in
+> __genpd_dev_pm_attach() accordingly.
+>
+> Update all .attach() callbacks to take the new parameter.
+> Simplify omap_prm_domain_attach_dev() and r8a78000_mdlc_attach_dev() by
+> using the passed genpdspec instead of reparsing "power-domains".
+>
+> Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
+
+Applied for next, thanks!
+
+Not sure if this can cause conflicts - and if so, I will simply drop this.
+
+Kind regards
+Uffe
 
 
-On Fri, Dec 4, 2026 at 9:36=E2=80=AFAM Larisa Grigore
-<larisa.grigore@oss.nxp.com> wrote:
+> ---
+> v2:
+>   - Update zynqmp_gpd_power_off() kerneldoc,
+>   - Rebase on top of commit 672021266a14e1a9 ("pmdomain: renesas:
+>     r8a78000: Add SCMI remapping support") in pmdomain/next.
 >
-> This series adds support for the UFS host controller found on the NXP S32=
-N79
-> platform. The controller is based on the Synopsys DesignWare (DWC) UFS ho=
-st
-> architecture and requires S32N79-specific M-PHY initialization/calibratio=
-n
-> sequence. It is compliant with JESD-223D "Universal Flash Storage Host
-> Controller Interface" v3.0, and supports up to HS-Gear 4 speed grade. It =
-is
-> compatible with UFS 2.1, 3.0 and 3.1 devices. The MIPI UniPro is complian=
-t with
-> "MIPI Alliance Specification for Unified Protocol", v1.8. The MIPI M-PHY =
-is
-> compliant to version 4.1.
+> This also seems to match the problem description in the comments at the
+> top of drivers/pmdomain/imx/scu-pd.c, mentioning both the need for
+> device-specific "resource ids" and supporting multiple domains.
 >
-> In order to keep the S32N79 platform driver small and avoid duplicating c=
-ommon
-> DWC code across platform glue drivers, the series also refactors and expo=
-rts a
-> few reusable DWC helpers. In particular, M-PHY CREG (CBCREG*) register ac=
-cess
-> helpers and the shared M-PHY CR bitfield definitions are moved from the
-> existing AMD Versal2 glue driver into the common ufshcd-dwc layer, and ar=
-e then
-> used by the platform drivers. The series also introduces a generic Hibern=
-8
-> TX-FSM polling helper so that multiple platforms can reuse the same pre-l=
-ink
-> checks.
+> Tested on R-Car X5H Ironhide and BeagleBone Black.
+> Changes to other drivers were compile-tested.
+> ---
+>  drivers/clk/davinci/psc.c                    |  3 ++-
+>  drivers/clk/renesas/clk-mstp.c               |  3 ++-
+>  drivers/clk/renesas/r9a06g032-clocks.c       |  3 ++-
+>  drivers/clk/renesas/renesas-cpg-mssr.c       |  3 ++-
+>  drivers/clk/renesas/rzg2l-cpg.c              |  4 +++-
+>  drivers/clk/renesas/rzv2h-cpg.c              |  4 +++-
+>  drivers/pmdomain/arm/scmi_perf_domain.c      |  3 ++-
+>  drivers/pmdomain/core.c                      | 14 +++++++-----
+>  drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c |  3 ++-
+>  drivers/pmdomain/qcom/cpr.c                  |  3 ++-
+>  drivers/pmdomain/renesas/r8a78000-mdlc.c     | 22 ++++++++----------
+>  drivers/pmdomain/rockchip/pm-domains.c       |  3 ++-
+>  drivers/pmdomain/ti/omap_prm.c               | 24 +++++++-------------
+>  drivers/pmdomain/xilinx/zynqmp-pm-domains.c  |  4 +++-
+>  include/linux/clk/renesas.h                  |  7 ++++--
+>  include/linux/pm_domain.h                    |  3 ++-
+>  16 files changed, 57 insertions(+), 49 deletions(-)
 >
-> Device tree binding documentation for the S32N79 UFS controller is includ=
-ed.
-> The SoC and board DTS updates that instantiate and enable the controller =
-are
-> no longer part of this series and will be posted separately.
+> diff --git a/drivers/clk/davinci/psc.c b/drivers/clk/davinci/psc.c
+> index 73dce7ce2be6cc88..58fc22e69c633c06 100644
+> --- a/drivers/clk/davinci/psc.c
+> +++ b/drivers/clk/davinci/psc.c
+> @@ -174,7 +174,8 @@ static const struct clk_ops davinci_lpsc_clk_ops =3D =
+{
+>  };
 >
-> Changes in v12:
+>  static int davinci_psc_genpd_attach_dev(struct generic_pm_domain *pm_dom=
+ain,
+> -                                       struct device *dev)
+> +                                       struct device *dev,
+> +                                       const struct of_phandle_args *gen=
+pdspec)
+>  {
+>         struct davinci_lpsc_clk *lpsc =3D to_davinci_lpsc_clk(pm_domain);
+>         struct clk *clk;
+> diff --git a/drivers/clk/renesas/clk-mstp.c b/drivers/clk/renesas/clk-mst=
+p.c
+> index 0ab3b290aa631111..3a27c57a9efe5aec 100644
+> --- a/drivers/clk/renesas/clk-mstp.c
+> +++ b/drivers/clk/renesas/clk-mstp.c
+> @@ -249,7 +249,8 @@ static void __init cpg_mstp_clocks_init(struct device=
+_node *np)
+>  }
+>  CLK_OF_DECLARE(cpg_mstp_clks, "renesas,cpg-mstp-clocks", cpg_mstp_clocks=
+_init);
 >
-> dt-bindings: ufs: Add NXP S32N79 UFS host controller:
-> - Dropped lanes-per-direction, it is implied by the compatible.
-> - Dropped the related paragraph from the commit message.
+> -int cpg_mstp_attach_dev(struct generic_pm_domain *unused, struct device =
+*dev)
+> +int cpg_mstp_attach_dev(struct generic_pm_domain *unused, struct device =
+*dev,
+> +                       const struct of_phandle_args *genpdspec)
+>  {
+>         struct device_node *np =3D dev->of_node;
+>         struct of_phandle_args clkspec;
+> diff --git a/drivers/clk/renesas/r9a06g032-clocks.c b/drivers/clk/renesas=
+/r9a06g032-clocks.c
+> index 77c6ac903bbfb8c2..1a130fa874cc4554 100644
+> --- a/drivers/clk/renesas/r9a06g032-clocks.c
+> +++ b/drivers/clk/renesas/r9a06g032-clocks.c
+> @@ -768,7 +768,8 @@ static int create_add_module_clock(struct of_phandle_=
+args *clkspec,
+>  }
 >
-> - Link to v11: https://patch.msgid.link/20261114-b4-ufs-s32n7-v11-0-dc36e=
-11919d5@oss.nxp.com
+>  static int r9a06g032_attach_dev(struct generic_pm_domain *pd,
+> -                               struct device *dev)
+> +                               struct device *dev,
+> +                               const struct of_phandle_args *genpdspec)
+>  {
+>         struct device_node *np =3D dev->of_node;
+>         struct of_phandle_args clkspec;
+> diff --git a/drivers/clk/renesas/renesas-cpg-mssr.c b/drivers/clk/renesas=
+/renesas-cpg-mssr.c
+> index 42236917a830ecce..847e2b586f57aa21 100644
+> --- a/drivers/clk/renesas/renesas-cpg-mssr.c
+> +++ b/drivers/clk/renesas/renesas-cpg-mssr.c
+> @@ -615,7 +615,8 @@ static bool cpg_mssr_is_pm_clk(const struct of_phandl=
+e_args *clkspec,
+>         }
+>  }
 >
-> Changes in v11:
+> -int cpg_mssr_attach_dev(struct generic_pm_domain *unused, struct device =
+*dev)
+> +int cpg_mssr_attach_dev(struct generic_pm_domain *unused, struct device =
+*dev,
+> +                       const struct of_phandle_args *genpdspec)
+>  {
+>         struct cpg_mssr_clk_domain *pd =3D cpg_mssr_clk_domain;
+>         struct device_node *np =3D dev->of_node;
+> diff --git a/drivers/clk/renesas/rzg2l-cpg.c b/drivers/clk/renesas/rzg2l-=
+cpg.c
+> index a69e5433d0c74fd8..7b7f96e127a75b00 100644
+> --- a/drivers/clk/renesas/rzg2l-cpg.c
+> +++ b/drivers/clk/renesas/rzg2l-cpg.c
+> @@ -2533,7 +2533,9 @@ static bool rzg2l_cpg_is_pm_clk(struct rzg2l_cpg_pr=
+iv *priv,
+>         }
+>  }
 >
-> ufs: dwc: Move shared M-PHY CR bitfield macros to ufshcd-dwc.h:
-> - New patch. Move the FAST_FLAGS, FW_CALIB_CCFG, RX_OVRD_IN_1 and RX_PCS_=
-OUT
->   bitfield macros from the AMD Versal2 driver to ufshcd-dwc.h, so the S32=
-N7
->   driver can use them instead of raw values.
+> -static int rzg2l_cpg_attach_dev(struct generic_pm_domain *domain, struct=
+ device *dev)
+> +static int rzg2l_cpg_attach_dev(struct generic_pm_domain *domain,
+> +                               struct device *dev,
+> +                               const struct of_phandle_args *genpdspec)
+>  {
+>         struct rzg2l_cpg_priv *priv =3D container_of(domain, struct rzg2l=
+_cpg_priv, genpd);
+>         struct device_node *np =3D dev->of_node;
+> diff --git a/drivers/clk/renesas/rzv2h-cpg.c b/drivers/clk/renesas/rzv2h-=
+cpg.c
+> index 589c4d56ded06de2..c9067341279bad4a 100644
+> --- a/drivers/clk/renesas/rzv2h-cpg.c
+> +++ b/drivers/clk/renesas/rzv2h-cpg.c
+> @@ -1459,7 +1459,9 @@ static bool rzv2h_cpg_is_pm_clk(struct rzv2h_cpg_pd=
+ *pd,
+>         }
+>  }
 >
-> ufs: pltfrm: Add a flags argument to ufshcd_pltfrm_init():
-> - New patch. Let glue drivers request optional behavior from the common
->   platform code. All existing callers pass 0, no functional change.
+> -static int rzv2h_cpg_attach_dev(struct generic_pm_domain *domain, struct=
+ device *dev)
+> +static int rzv2h_cpg_attach_dev(struct generic_pm_domain *domain,
+> +                               struct device *dev,
+> +                               const struct of_phandle_args *genpdspec)
+>  {
+>         struct rzv2h_cpg_pd *pd =3D container_of(domain, struct rzv2h_cpg=
+_pd, genpd);
+>         struct device_node *np =3D dev->of_node;
+> diff --git a/drivers/pmdomain/arm/scmi_perf_domain.c b/drivers/pmdomain/a=
+rm/scmi_perf_domain.c
+> index b1d20fecaf3e43fa..fcd9b896bb0c0f44 100644
+> --- a/drivers/pmdomain/arm/scmi_perf_domain.c
+> +++ b/drivers/pmdomain/arm/scmi_perf_domain.c
+> @@ -44,7 +44,8 @@ scmi_pd_set_perf_state(struct generic_pm_domain *genpd,=
+ unsigned int state)
+>  }
 >
-> ufs: pltfrm: Add a flag to manage fixed rate clocks:
-> - New patch. Add UFSHCD_PLTFRM_FIXED_RATE_CLKS. When it is set and neithe=
-r
->   freq-table-hz nor operating-points-v2 is present, register the clocks
->   listed in clock-names with a 0 Hz min/max rate, so the UFS core enables
->   and gates them without scaling. This replaces the dummy single 0 Hz
->   operating-points-v2 table used in v10.
+>  static int
+> -scmi_pd_attach_dev(struct generic_pm_domain *genpd, struct device *dev)
+> +scmi_pd_attach_dev(struct generic_pm_domain *genpd, struct device *dev,
+> +                  const struct of_phandle_args *genpdspec)
+>  {
+>         struct scmi_perf_domain *pd =3D to_scmi_pd(genpd);
+>         int ret;
+> diff --git a/drivers/pmdomain/core.c b/drivers/pmdomain/core.c
+> index 467d6e6e34dc21f8..9c362b4faa430fe3 100644
+> --- a/drivers/pmdomain/core.c
+> +++ b/drivers/pmdomain/core.c
+> @@ -2046,7 +2046,8 @@ static int genpd_get_cpu(struct generic_pm_domain *=
+genpd, struct device *dev)
+>  }
 >
-> dt-bindings: ufs: Add NXP S32N79 UFS host controller:
-> - Dropped operating-points-v2 from the required properties and the OPP
->   table from the example, the fixed rate core clock is now handled by
->   UFSHCD_PLTFRM_FIXED_RATE_CLKS.
-> - Reworded the commit message accordingly.
+>  static int genpd_add_device(struct generic_pm_domain *genpd, struct devi=
+ce *dev,
+> -                           struct device *base_dev)
+> +                           struct device *base_dev,
+> +                           const struct of_phandle_args *genpdspec)
+>  {
+>         struct genpd_governor_data *gd =3D genpd->gd;
+>         struct generic_pm_domain_data *gpd_data;
+> @@ -2062,7 +2063,7 @@ static int genpd_add_device(struct generic_pm_domai=
+n *genpd, struct device *dev,
 >
-> ufs: s32n7: Add NXP S32N79 UFS host controller driver:
-> - Pass UFSHCD_PLTFRM_FIXED_RATE_CLKS to ufshcd_pltfrm_init() so the UFS
->   core manages the fixed rate "core" clock without an OPP table.
-> - Also clear the DWC BUSTHRTL clock gating enable (CGE) after each HCE
->   enable, as clock gating is not supported on this platform. Added the
->   DWC_UFS_BUSTHRTL_CGE definition to ufshci-dwc.h.
-> - Moved the local N_DeviceID programming from the link startup POST_CHANG=
-E
->   to the PRE_CHANGE hook, before DME_LINKSTARTUP, as in the recommended
->   sequence. Kept the local-only CPort 0 setup instead of
->   ufshcd_dwc_connection_setup(), which programs different settings (it
->   clears the host N_DeviceID_valid and sets the device T_PeerDeviceID
->   to 1). This additional context is provided here rather than in the comm=
-it
->   message, as it explains why the suggested alternative was not used rath=
-er
->   than the change itself.
-> - Defined the CBREFCLKCTRL2 ref_clk_en_unipro and ref_clk_en_app override
->   enable bits in ufshcd-dwc.h, next to the existing ref_clk_gating_suppor=
-t
->   one.
-> - Embedded the variant ops in struct s32n7_soc_data and recovered the SoC=
- data
->   in init() with container_of_const(), so device_get_match_data() is only
->   called once, in probe().
-> - Documented why SCM_STATUS is first written back to its reset value: eac=
-h
->   M-PHY start-up sequence must start with the PHY in reset, and the PHY m=
-ay
->   still be running on the host reset / error recovery paths.
-> - Replaced the raw M-PHY values with the shared bitfield macros, includin=
-g
->   the CBREFCLKCTRL2 override enable bits.
-> - Updated the commit message for the CGE and fixed rate clock changes.
-> - Dropped the Reviewed-by tag of Frank Li.
+>         gpd_data->hw_mode =3D genpd->get_hwmode_dev ? genpd->get_hwmode_d=
+ev(genpd, dev) : false;
 >
-> - Link to v10: https://lore.kernel.org/all/20261103133215.1385823-1-laris=
-a.grigore@oss.nxp.com/
+> -       ret =3D genpd->attach_dev ? genpd->attach_dev(genpd, dev) : 0;
+> +       ret =3D genpd->attach_dev ? genpd->attach_dev(genpd, dev, genpdsp=
+ec) : 0;
+>         if (ret)
+>                 goto out;
 >
-> Changes in v10:
+> @@ -2101,7 +2102,7 @@ int pm_genpd_add_device(struct generic_pm_domain *g=
+enpd, struct device *dev)
+>                 return -EINVAL;
 >
-> All patches:
-> - Dropped the "scsi:" subject prefix.
+>         mutex_lock(&gpd_list_lock);
+> -       ret =3D genpd_add_device(genpd, dev, dev);
+> +       ret =3D genpd_add_device(genpd, dev, dev, NULL);
+>         mutex_unlock(&gpd_list_lock);
 >
-> ufs: core: Return a negative errno from WLUN suspend/resume:
-> - New patch. __ufshcd_wl_suspend() and __ufshcd_wl_resume() may return a
->   positive result code, e.g. from ufshcd_link_startup(). The runtime PM c=
-ore
->   treats it as a failure, but rpm_get_suppliers() only checks for a negat=
-ive
->   value, so the LUs consuming the WLUN are reported as resumed while the =
-host
->   is in the error state. Convert positive values to -EIO at the WLUN PM
->   callback boundary, as ufshcd_init() already does. This replaces the
->   Fixes: rationale previously carried by the dwc link_is_up() patch and
->   covers every source of positive values, not only the DWC glue.
+>         return ret;
+> @@ -3249,7 +3250,7 @@ int of_genpd_add_device(const struct of_phandle_arg=
+s *genpdspec, struct device *
+>                 goto out;
+>         }
 >
-> ufs: dwc: Return a negative error if the link is down:
-> - Dropped the Fixes: tag. The PM-boundary issue is now fixed in the core;
->   this patch is a cleanup so the helper returns an errno before it is
->   exported.
+> -       ret =3D genpd_add_device(genpd, dev, dev);
+> +       ret =3D genpd_add_device(genpd, dev, dev, genpdspec);
 >
-> ufs: unipro: Add TX/RX FSM state attributes:
-> - Fixed the commit message: AMD Versal2 has no header with these
->   definitions, only users in the .c file.
+>  out:
+>         mutex_unlock(&gpd_list_lock);
+> @@ -3508,8 +3509,8 @@ static int __genpd_dev_pm_attach(struct device *dev=
+, struct device *base_dev,
 >
-> ufs: core: Add common Hibern8 TX FSM polling helper:
-> - Changed the subject prefix from "ufs: host:" to "ufs: core:".
-> - Fixed the helper name in the commit message.
-> - Renamed the internal per-lane poller from ufshcd_poll_tx_hibern8_lanes(=
+>         mutex_lock(&gpd_list_lock);
+>         pd =3D of_genpd_get_from_provider(&pd_args);
+> -       of_node_put(pd_args.np);
+>         if (IS_ERR(pd)) {
+> +               of_node_put(pd_args.np);
+>                 mutex_unlock(&gpd_list_lock);
+>                 dev_dbg(dev, "%s() failed to find PM domain: %ld\n",
+>                         __func__, PTR_ERR(pd));
+> @@ -3518,7 +3519,8 @@ static int __genpd_dev_pm_attach(struct device *dev=
+, struct device *base_dev,
+>
+>         dev_dbg(dev, "adding to PM domain %s\n", pd->name);
+>
+> -       ret =3D genpd_add_device(pd, dev, base_dev);
+> +       ret =3D genpd_add_device(pd, dev, base_dev, &pd_args);
+> +       of_node_put(pd_args.np);
+>         mutex_unlock(&gpd_list_lock);
+>
+>         if (ret < 0)
+> diff --git a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c b/drivers/pmdom=
+ain/mediatek/mtk-mfg-pmdomain.c
+> index a52e71b3912afe00..d2c9a95564d6dcea 100644
+> --- a/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+> +++ b/drivers/pmdomain/mediatek/mtk-mfg-pmdomain.c
+> @@ -636,7 +636,8 @@ static void mtk_mfg_mbox_rx_callback(struct mbox_clie=
+nt *cl, void *mssg)
+>         complete(&mb->rx_done);
+>  }
+>
+> -static int mtk_mfg_attach_dev(struct generic_pm_domain *pd, struct devic=
+e *dev)
+> +static int mtk_mfg_attach_dev(struct generic_pm_domain *pd, struct devic=
+e *dev,
+> +                             const struct of_phandle_args *genpdspec)
+>  {
+>         struct mtk_mfg *mfg =3D mtk_mfg_from_genpd(pd);
+>         struct dev_pm_opp_data *so =3D mfg->stack_opps;
+> diff --git a/drivers/pmdomain/qcom/cpr.c b/drivers/pmdomain/qcom/cpr.c
+> index 4e86ffc85a5b390d..cf0d5bcde7c84f78 100644
+> --- a/drivers/pmdomain/qcom/cpr.c
+> +++ b/drivers/pmdomain/qcom/cpr.c
+> @@ -1428,7 +1428,8 @@ static int cpr_power_on(struct generic_pm_domain *d=
+omain)
+>  }
+>
+>  static int cpr_pd_attach_dev(struct generic_pm_domain *domain,
+> -                            struct device *dev)
+> +                            struct device *dev,
+> +                            const struct of_phandle_args *genpdspec)
+>  {
+>         struct cpr_drv *drv =3D container_of(domain, struct cpr_drv, pd);
+>         const struct acc_desc *acc_desc =3D drv->acc_desc;
+> diff --git a/drivers/pmdomain/renesas/r8a78000-mdlc.c b/drivers/pmdomain/=
+renesas/r8a78000-mdlc.c
+> index e32d44bf2526da4b..424d3f401582eed2 100644
+> --- a/drivers/pmdomain/renesas/r8a78000-mdlc.c
+> +++ b/drivers/pmdomain/renesas/r8a78000-mdlc.c
+> @@ -242,38 +242,34 @@ static struct clk *scmi_get_clk(struct device *dev,=
+ struct device_node *np,
+>  }
+>
+>  static int r8a78000_mdlc_attach_dev(struct generic_pm_domain *domain,
+> -                                   struct device *dev)
+> +                                   struct device *dev,
+> +                                   const struct of_phandle_args *genpdsp=
+ec)
+>  {
+> -       struct device_node *np =3D dev->of_node;
+>         const struct mod_id_map_entry *entry;
+>         struct r8a78000_mdlc_priv *priv;
+> -       struct of_phandle_args pd_spec;
+>         struct clk *clk, *parent;
+>         int ret, idx;
+>         u32 id;
+>
+> -       ret =3D of_parse_phandle_with_args(np, "power-domains",
+> -                                        "#power-domain-cells", 0, &pd_sp=
+ec);
+> -       if (ret < 0)
+> -               return ret;
+> +       if (!genpdspec) {
+> +               dev_warn(dev, "No genpdspec for domain %s\n", domain->nam=
+e);
+> +               return 0;
+> +       }
+>
+>         scoped_guard(mutex, &r8a78000_mdlc_lock) {
+>                 hlist_for_each_entry(priv, &r8a78000_mdlc_list, link) {
+> -                       if (priv->np =3D=3D pd_spec.np)
+> +                       if (priv->np =3D=3D genpdspec->np)
+>                                 break;
+>                 }
+>         }
+>
+>         if (!priv) {
+>                 dev_warn(dev, "%s: Ignoring non-MDLC %pOF\n", __func__,
+> -                        pd_spec.np);
+> -               of_node_put(pd_spec.np);
+> +                        genpdspec->np);
+>                 return 0;
+>         }
+>
+> -       id =3D pd_spec.args[1];
+> -       of_node_put(pd_spec.np);
+> -
+> +       id =3D genpdspec->args[1];
+>         idx =3D mod_id_map_find(priv->mod_map, id);
+>         if (idx < 0) {
+>                 dev_err(dev, "Unknown module 0x%x\n", id);
+> diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/ro=
+ckchip/pm-domains.c
+> index e56651de84a3f767..44ad85baba05c6b9 100644
+> --- a/drivers/pmdomain/rockchip/pm-domains.c
+> +++ b/drivers/pmdomain/rockchip/pm-domains.c
+> @@ -781,7 +781,8 @@ static int rockchip_pd_power_off(struct generic_pm_do=
+main *domain)
+>  }
+>
+>  static int rockchip_pd_attach_dev(struct generic_pm_domain *genpd,
+> -                                 struct device *dev)
+> +                                 struct device *dev,
+> +                                 const struct of_phandle_args *genpdspec=
 )
->   to ufshcd_tx_lanes_in_hibern8().
-> - Log the TX_FSM_STATE of each lane that did not reach Hibern8 on timeout=
-.
-> - Moved the prototype to the non-extern declarations and dropped "extern"=
-.
-> - Report a positive UIC result from DME_GET as -EIO, so the helper really
->   returns a negative errno as documented.
-> - Fixed checkpatch --strict alignment checks.
-> - Dropped the Reviewed-by tags of Frank Li and Stanley Jhu, as the patch
->   changed significantly.
+>  {
+>         struct clk *clk;
+>         int i;
+> diff --git a/drivers/pmdomain/ti/omap_prm.c b/drivers/pmdomain/ti/omap_pr=
+m.c
+> index eb4ce7cf9c176936..ca329525af5f701c 100644
+> --- a/drivers/pmdomain/ti/omap_prm.c
+> +++ b/drivers/pmdomain/ti/omap_prm.c
+> @@ -633,25 +633,17 @@ static int omap_prm_domain_attach_clock(struct devi=
+ce *dev,
+>  }
 >
-> ufs: dwc: Move Versal2 M-PHY CREG access helpers into ufshcd-dwc:
-> - Reworded the commit message and explained the static array race.
-> - Use the "name() - description" kernel-doc style like the rest of the
->   file.
+>  static int omap_prm_domain_attach_dev(struct generic_pm_domain *domain,
+> -                                     struct device *dev)
+> +                                     struct device *dev,
+> +                                     const struct of_phandle_args *genpd=
+spec)
+>  {
+> -       struct of_phandle_args pd_args;
+> -       struct omap_prm_domain *prmd;
+> -       struct device_node *np;
+> +       struct omap_prm_domain *prmd =3D genpd_to_prm_domain(domain);
+>         int ret;
 >
-> dt-bindings: ufs: Add NXP S32N79 UFS host controller:
-> - Restricted lanes-per-direction to 2, matching the driver.
-> - Explained in the commit message why clock-names and the single 0 Hz
->   operating-points-v2 entry are required.
->
-> ufs: s32n7: Add NXP S32N79 UFS host controller driver:
-> - Changed the subject prefix to "ufs: s32n7:".
-> - Added <linux/bitfield.h> and <linux/bits.h>.
-> - Reject lanes-per-direction other than 2.
-> - Dropped redundant error messages and the remove() wrapper.
-> - Used u32 for the ufshcd_dme_get() result, aligned register offset style=
+> -       prmd =3D genpd_to_prm_domain(domain);
+> -       np =3D dev->of_node;
+> -
+> -       ret =3D of_parse_phandle_with_args(np, "power-domains",
+> -                                        "#power-domain-cells", 0, &pd_ar=
+gs);
+> -       if (ret < 0)
+> -               return ret;
+> -
+> -       if (pd_args.args_count !=3D 0)
+> -               dev_warn(dev, "%s: unusupported #power-domain-cells: %i\n=
+",
+> -                        prmd->pd.name, pd_args.args_count);
+> -       of_node_put(pd_args.np);
+> +       if (!genpdspec)
+> +               dev_warn(dev, "%s: no genpdspec\n", prmd->pd.name);
+> +       else if (genpdspec->args_count !=3D 0)
+> +               dev_warn(dev, "%s: unsupported #power-domain-cells: %i\n"=
 ,
->   clarified the SCM_STATUS comments.
-> - Documented the PERFORM_LINK_STARTUP_ONCE quirk and spm_lvl in the commi=
-t
->   message, and updated the HS rate-select bullet.
-> - Documented in the commit message that the DWC BUSTHRTL power gating is
->   disabled because it is not supported on this platform.
+> +                        prmd->pd.name, genpdspec->args_count);
 >
-> Changes in v9:
+>         ret =3D omap_prm_domain_attach_clock(dev, prmd);
+>         if (ret)
+> diff --git a/drivers/pmdomain/xilinx/zynqmp-pm-domains.c b/drivers/pmdoma=
+in/xilinx/zynqmp-pm-domains.c
+> index 892c0709334094a9..fad22f775ef3fa38 100644
+> --- a/drivers/pmdomain/xilinx/zynqmp-pm-domains.c
+> +++ b/drivers/pmdomain/xilinx/zynqmp-pm-domains.c
+> @@ -146,11 +146,13 @@ static int zynqmp_gpd_power_off(struct generic_pm_d=
+omain *domain)
+>   * zynqmp_gpd_attach_dev() - Attach device to the PM domain
+>   * @domain:    Generic PM domain
+>   * @dev:       Device to attach
+> + * @genpdspec: Power domain specifier used for looking up the PM domain
+>   *
+>   * Return: 0 on success, error code otherwise
+>   */
+>  static int zynqmp_gpd_attach_dev(struct generic_pm_domain *domain,
+> -                                struct device *dev)
+> +                                struct device *dev,
+> +                                const struct of_phandle_args *genpdspec)
+>  {
+>         struct zynqmp_pm_domain *pd =3D to_zynqmp_pm_domain(domain);
+>         int ret;
+> diff --git a/include/linux/clk/renesas.h b/include/linux/clk/renesas.h
+> index c9495558cd5c0b3e..e4f805c77b2fb154 100644
+> --- a/include/linux/clk/renesas.h
+> +++ b/include/linux/clk/renesas.h
+> @@ -17,10 +17,12 @@
+>  struct device;
+>  struct device_node;
+>  struct generic_pm_domain;
+> +struct of_phandle_args;
 >
-> ufs: unipro: Move Tx/Rx FSM state definitions to unipro.h:
-> - Prefixed the RX_STATE_* and TX_STATE_* enum constants with UFS_ to avoi=
-d
->   polluting the global namespace, and updated the existing users
->   (AMD Versal2, HiSilicon, Qualcomm).
+>  void cpg_mstp_add_clk_domain(struct device_node *np);
+>  #ifdef CONFIG_CLK_RENESAS_CPG_MSTP
+> -int cpg_mstp_attach_dev(struct generic_pm_domain *unused, struct device =
+*dev);
+> +int cpg_mstp_attach_dev(struct generic_pm_domain *unused, struct device =
+*dev,
+> +                       const struct of_phandle_args *genpdspec);
+>  void cpg_mstp_detach_dev(struct generic_pm_domain *unused, struct device=
+ *dev);
+>  #else
+>  #define cpg_mstp_attach_dev    NULL
+> @@ -28,7 +30,8 @@ void cpg_mstp_detach_dev(struct generic_pm_domain *unus=
+ed, struct device *dev);
+>  #endif
 >
-> ufs: host: Add common Hibern8 TX FSM polling helper:
-> - Use the renamed UFS_TX_STATE_HIBERN8 constant.
->
-> dt-bindings: ufs: Add NXP S32N79 UFS host controller:
-> - Added Reviewed-by: Frank Li.
->
-> MAINTAINERS: Add NXP S32N7 UFS host controller entry:
-> - Added the imx@lists.linux.dev mailing list.
->
-> arm64: dts: freescale: s32n79: Add UFS host controller:
-> arm64: dts: freescale: s32n79-rdb: Enable UFS:
-> - Dropped from this series, as requested; they will be sent separately.
->
-> Changes in v8:
->
-> ufs: host: Add common Hibern8 TX FSM polling helper:
-> - Added Reviewed-by: Stanley Jhu.
->
-> scsi: ufs: Add NXP S32N79 UFS host controller driver:
-> - Let the UFS core manage the core reference clock: declare it in DT via
->   clock-names/operating-points-v2 so the core adds it to hba->clk_list_he=
-ad
->   and gates it across system suspend and runtime idle. Dropped the manual
->   devm_clk_get_enabled() and the struct s32n7_ufs core_clk member, and no=
-w
->   read the clock rate from the core clock list.
-> - Dropped the ufs_s32n7_calculate_us_tick() wrapper and inlined the divis=
-ion.
-> - Dropped the unused struct s32n7_ufs hba member.
->
-> dt-bindings: ufs: Add NXP S32N79 UFS host controller:
-> - Added the required clock-names and operating-points-v2 properties.
-> - Dropped the Reviewed-by and Acked-by tags.
->
-> arm64: dts: freescale: s32n79: Add UFS host controller:
-> - Added clock-names =3D "core" and an operating-points-v2 table with
->   opp-hz =3D <0> (fixed-rate clock) so the UFS core manages (and gates) t=
-he
->   core reference clock.
->
-> Changes in v7:
->
-> scsi: ufs: Add NXP S32N79 UFS host controller driver:
-> - Wrapped .prepare/.complete in pm_sleep_ptr() instead of pm_ptr().
-> - Fixed code alignment issues.
->
-> Changes in v6:
->
-> scsi: ufs: dwc: Return a negative error if the link is down:
-> - Translate a positive UIC command result from ufshcd_dme_get() into -EIO=
-.
-> - Declare dme_result as u32 to match the ufshcd_dme_get() parameter type.
->
-> scsi: ufs: dwc: Sort CBCRCTRL and CBREFCLKCTRL2 by offset:
-> - Added Reviewed-by: Frank Li.
->
-> scsi: ufs: Add NXP S32N79 UFS host controller driver:
-> - Added Reviewed-by: Frank Li.
->
-> Changes in v5:
->
-> scsi: ufs: dwc: Sort CBCRCTRL and CBREFCLKCTRL2 by offset:
-> - New patch. Split the macro reorder into its own cleanup.
->
-> ufs: host: Add common Hibern8 TX FSM polling helper:
-> - Return the real poller error on timeout, not a forced -ETIMEDOUT.
->
-> dt-bindings: ufs: Add NXP S32N79 UFS host controller:
-> - Dropped the jedec,ufs-2.0 fallback.
-> - Removed the select: block and the clocks description.
->
-> scsi: ufs: Add NXP S32N79 UFS host controller driver:
-> - Documented the timeout values as driver-defined bounds.
-> - Wrapped .prepare/.complete in pm_ptr().
->
-> arm64: dts: freescale: s32n79: Add UFS host controller:
-> - Dropped the jedec,ufs-2.0 fallback.
->
-> Changes in v4:
->
-> scsi: ufs: dwc: Return a negative error if the link is down:
-> - New patch. ufshcd_dwc_link_is_up() now returns a negative errno on fail=
-ure
->   instead of a positive value.
->
-> ufs: unipro: Move Tx/Rx FSM state definitions to unipro.h
-> - Added Reviewed-by: Frank Li.
->
-> ufs: host: Add common Hibern8 TX FSM polling helper:
-> - Refactored ufshcd_dme_check_tx_hibern8() to use read_poll_timeout().
->
-> scsi: ufs: Move Versal2 M-PHY CREG access helpers into ufshcd-dwc:
-> - Added Reviewed-by: Frank Li.
->
-> dt-bindings: ufs: Add NXP S32N79 UFS host controller:
-> - Added Reviewed-by: Frank Li.
->
-> Changes in v3:
->
-> ufs: host: Add common Hibern8 TX FSM polling helper:
-> - Use -EAGAIN while polling and only normalize to -ETIMEDOUT on timeout, =
-so
->   real attribute-read errors are returned instead of masked.
-> - Drop the stray delay.h include in ufshcd-pltfrm.c; the helper lives in
->   ufshcd.c.
-> - Drop the now-redundant dev_err() after the check in the HiSilicon drive=
-r.
->
-> scsi: ufs: Add NXP S32N79 UFS host controller driver:
-> - Use devm_clk_get_enabled() to enable the core reference clock.
-> - Rename the family-level identifiers from the s32n_ prefix to s32n7_
->   (structs and functions), keeping the s32n79_ prefix only for the
->   chip-specific data.
->
-> Changes in v2:
->
-> ufs: unipro: Move Tx/Rx FSM state definitions to unipro.h:
-> - Improved the enum comments. They now cite the MIPI M-PHY v6.0 tables.
->
-> ufs: unipro: Add TX/RX FSM state attributes:
-> - Added Reviewed-by: Frank Li.
->
-> ufs: host: Add common Hibern8 TX FSM polling helper:
-> - Moved the helper into the UFS core (ufshcd.c).
-> - Split out an inner per-lane poller, ufshcd_poll_tx_hibern8_lanes().
-> - Expanded the commit message to document the -ETIMEDOUT normalization do=
-ne
->   when converting the qcom/hisi checks to the helper. No code behaviour c=
-hange.
->
-> scsi: ufs: Move Versal2 M-PHY CREG access helpers into ufshcd-dwc:
-> - Made the DME attribute arrays const. They are now initialized inline in=
-stead
->   of by later field assignments.
->
-> scsi: ufs: dwc: Export common clock divider and link status helpers:
-> - Added Reviewed-by: Frank Li.
->
-> dt-bindings: ufs: Add NXP S32N79 UFS host controller:
-> - Renamed the patch subject and simplified the commit message.
-> - Renamed the binding file to nxp,s32n79-ufshc.yaml so it matches the
->   nxp,s32n79-ufshc compatible string.
-> - Removed the nxp,mphy-boot-mode property.
-> - Made reg-names and clocks required.
-> - Removed the conditional if/then/else schema.
-> - Removed clock-names.
-> - Changed the compatible from jedec,ufs-3.0 to jedec,ufs-2.0.
-> - Updated the example clocks to <&clks 0x92>.
->
-> scsi: ufs: Add NXP S32N79 UFS host controller driver:
-> - Removed the nxp,mphy-boot-mode handling and the mphy_boot_mode enum. Th=
-e
->   M-PHY firmware always runs from ROM now.
-> - Added a struct s32n_soc_data for SoC match data.
-> - Moved the calibration writes out to static const tables.
-> - Renamed struct phy_reg_cfg to s32n_phy_reg.
-> - Moved the rate-select sequence out of link_startup_post_change() into a=
- new
->   pwr_change_notify() pre-change path.
-> - Used devm_clk_get(dev, NULL) and dropped the redundant core_clk NULL ch=
-eck.
-> - Switched to *_PM_OPS() macros and pm_ptr() for the PM ops.
-> - Clarified the Hibern8 poll timeout comment.
-> - Enabled Auto-Hibern8 instead of setting UFSHCD_QUIRK_BROKEN_AUTO_HIBERN=
-8.
-> - Reworked and improved the M-PHY initialization sequence.
->
-> arm64: dts: freescale: s32n79: Add UFS host controller:
-> - Changed the compatible from jedec,ufs-3.0 to jedec,ufs-2.0.
-> - Removed clock-names.
->
-> arm64: dts: freescale: s32n79-rdb: Enable UFS:
-> - Removed the nxp,mphy-boot-mode property.
->
-> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
-
-I tested these patch series applied on top of my tree based on current
-mainline on the S32N79RDB board. Booting the kernel and running with
-the root filesystem on UFS the system operated successfully and
-without observing any problem.
-
-Tested-by: Enric Balletbo i Serra <eballetb@redhat.com>
-
-> ---
-> Larisa Grigore (14):
->       ufs: core: Return a negative errno from WLUN suspend/resume
->       ufs: dwc: Return a negative error if the link is down
->       ufs: unipro: Move Tx/Rx FSM state definitions to unipro.h
->       ufs: unipro: Add TX/RX FSM state attributes
->       ufs: core: Add common Hibern8 TX FSM polling helper
->       ufs: dwc: Move Versal2 M-PHY CREG access helpers into ufshcd-dwc
->       ufs: dwc: Export common clock divider and link status helpers
->       ufs: dwc: Sort CBCRCTRL and CBREFCLKCTRL2 by offset
->       ufs: dwc: Move shared M-PHY CR bitfield macros to ufshcd-dwc.h
->       ufs: pltfrm: Add a flags argument to ufshcd_pltfrm_init()
->       ufs: pltfrm: Add a flag to manage fixed rate clocks
->       dt-bindings: ufs: Add NXP S32N79 UFS host controller
->       ufs: s32n7: Add NXP S32N79 UFS host controller driver
->       MAINTAINERS: Add NXP S32N7 UFS host controller entry
->
->  .../devicetree/bindings/ufs/nxp,s32n79-ufshc.yaml  |  55 +++
->  MAINTAINERS                                        |   9 +
->  drivers/ufs/core/ufshcd.c                          | 101 +++-
->  drivers/ufs/host/Kconfig                           |  12 +
->  drivers/ufs/host/Makefile                          |   1 +
->  drivers/ufs/host/cdns-pltfrm.c                     |   2 +-
->  drivers/ufs/host/tc-dwc-g210-pltfrm.c              |   2 +-
->  drivers/ufs/host/ufs-amd-versal2.c                 | 106 +---
->  drivers/ufs/host/ufs-exynos.c                      |   2 +-
->  drivers/ufs/host/ufs-hisi.c                        |  50 +-
->  drivers/ufs/host/ufs-hisi.h                        |   6 -
->  drivers/ufs/host/ufs-mediatek.c                    |   2 +-
->  drivers/ufs/host/ufs-nxp-s32n7.c                   | 546 +++++++++++++++=
-++++++
->  drivers/ufs/host/ufs-qcom.c                        |  44 +-
->  drivers/ufs/host/ufs-qcom.h                        |   2 -
->  drivers/ufs/host/ufs-renesas.c                     |   2 +-
->  drivers/ufs/host/ufs-rockchip.c                    |   2 +-
->  drivers/ufs/host/ufs-sprd.c                        |   2 +-
->  drivers/ufs/host/ufshcd-dwc.c                      |  86 +++-
->  drivers/ufs/host/ufshcd-dwc.h                      |  50 +-
->  drivers/ufs/host/ufshcd-pltfrm.c                   |  61 ++-
->  drivers/ufs/host/ufshcd-pltfrm.h                   |  12 +-
->  drivers/ufs/host/ufshci-dwc.h                      |   8 +
->  include/ufs/ufshcd.h                               |   2 +
->  include/ufs/unipro.h                               |  22 +
->  25 files changed, 946 insertions(+), 241 deletions(-)
-> ---
-> base-commit: 7e1392a42ea288d70a266f6553fe06f57f8647ea
-> change-id: 20261114-b4-ufs-s32n7-b8763256eaa7
->
-> Best regards,
+>  #ifdef CONFIG_CLK_RENESAS_CPG_MSSR
+> -int cpg_mssr_attach_dev(struct generic_pm_domain *unused, struct device =
+*dev);
+> +int cpg_mssr_attach_dev(struct generic_pm_domain *unused, struct device =
+*dev,
+> +                       const struct of_phandle_args *genpdspec);
+>  void cpg_mssr_detach_dev(struct generic_pm_domain *unused, struct device=
+ *dev);
+>  #else
+>  #define cpg_mssr_attach_dev    NULL
+> diff --git a/include/linux/pm_domain.h b/include/linux/pm_domain.h
+> index 0f2a9bf48c3e388d..a58550490781370e 100644
+> --- a/include/linux/pm_domain.h
+> +++ b/include/linux/pm_domain.h
+> @@ -237,7 +237,8 @@ struct generic_pm_domain {
+>         bool (*get_hwmode_dev)(struct generic_pm_domain *domain,
+>                               struct device *dev);
+>         int (*attach_dev)(struct generic_pm_domain *domain,
+> -                         struct device *dev);
+> +                         struct device *dev,
+> +                         const struct of_phandle_args *genpdspec);
+>         void (*detach_dev)(struct generic_pm_domain *domain,
+>                            struct device *dev);
+>         unsigned int flags;             /* Bit field of configs for genpd=
+ */
 > --
-> Larisa Grigore <larisa.grigore@oss.nxp.com>
->
+> 2.43.0
 >
