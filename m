@@ -1,129 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527692;
-	b=aZnOT/hsVuT8GJ7IV1LyCZUQ/0podrmYjTTjq8z5EOK6oKcRB85cI5OXibGhJixTYYC4
-	 hRo1Z+2dtmRZZB9acgjOOmTMYFKhd6dGyOicfpzfoVkjY0hO38FyNSbW5dyxiLHMD3Hmw
-	 g5gB9s6Hey5Ypf8ucOxvcVTuwku2FYMqK+Myar5Qt5iudBLT8FPgZr9ygG+fbFJcqrgvP
-	 rTqmvdraLSs1DCRaROaVKiMBxRrVg1E3BYxUAMqRVgrday5/bYM6ugd5T8f7rPTWvZpAj
-	 8Apw+2xCLfvwUhvs07UziUFRFq+z3z0xBTGIM03TMqJzNCEOgz/ZvPUvm4mL4zwa4rA==
+	t=1797532781;
+	b=5LN+UoQ1q4mSwyYFCwCVc0olVcq8n3usAdPovYmAaRBhODOiSDVAU5c1UnYS/2KJGnKB
+	 YY5crZmR6Af1zBj7dsu2UMp9ZYgwKEMT+nFeRQrxj3rZHYr7cu0xnLHU24ZHHpe1JXpF6
+	 ehtF90WwgY/sDJRXG6jFmT835JT4w5uTWJr8soiI8XBjc/gMfcvXztPDkp1KZ5vOZ0fiB
+	 6T+3YHeSDTPgE2Wr2zwSFIxshWAC+d8FgDoc1VmPuZCvhz6wzcAvpWoP+aekgaTNzWaFw
+	 j/wslAss8Xzu4Yz/WocxwIqjI0vfr6f2DiGeS4Z/7uLdRjO+mck0SwfVgXRFju1YT6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527692;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=y2pBQflpAqOl3IgDr0Nor39eJsxIHhevCYj+Ndzjo48=;
-	b=WrsTog01FKoRsnmKlDnLVq0WQLSKuoKr+tFnCU/XjnqSxTkUzwHZpTYnfoYPS9/oRBfW
-	 ZtX8cEqlQMPlLh7mt/2h4c97hyWJ9gzSFhhZvY4bC1nAK+zNqbzeoLhu/eN4MHW1RAAAZ
-	 NaxDPWHXr60Ojpx4o49wBw06T9UDfXXBjfyA/l5DwVKuWt6BC6Jln50KnF6A5fER2Ro3h
-	 LKcdJQfEFSK45caqqnKybv5JTbDfs/O9bWRvPmUhtAI6TVL8v1qEVCvVpdFvg5SkDWbyi
-	 QrodkgORVUxRVpAOoabL7RvVsIJz/A09cDau1MPF6Pgqt3dIjCQczA03mYT6/hGwqXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532781;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=FKp7dFVkSnzrbtEGSUs7gek/2hTwATMFcRi2o8nFzYo=;
+	b=gadr/Tgo6d75dWmReURFFQ0NFwzyIGHWH1tq4avOgDIjywpe7q26WMfHYqYAnDwIwVBx
+	 stc2+4TAxtjGrXW5I3YeMm/M/4W6jTrX9xvTNO9/8657cSXd/GFcTNZRSlsj7HgwT8zpM
+	 Ns2b4eIGykEA8RFsUL12WWVoxz3gm1v7fRe+FIZ8IvR/5jCtdt76ardsDzh+RsPWUVSON
+	 jcJ2xM8GTU6YcFX/V2OZUiMwCscJEjtrYkUIGfKT7Megex/WwiQbB0P2Qm/TaPziYtRt6
+	 vWiHRffWwyE+KwNQ0QfK32iUItJ6FQm5xr7F0OtTsQXRxGR3TiYKnaGbcRab5o0AAYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=QGSR+PJQ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sPu7Dgux;
-	arc=none smtp.remote-ip=103.168.172.150
-Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ebdFn5X8;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01000606AB1F
-	for <linux-renesas-soc@vger.kernel.org>; Thu, 17 Dec 2026 17:14:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01000606AB1F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D87606A336
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 17 Dec 2026 18:39:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1D87606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=QGSR+PJQ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=sPu7Dgux
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.phl.internal (Postfix) with ESMTP id ED634EC03C8
-	for <linux-renesas-soc@vger.kernel.org>; Thu, 17 Dec 2026 12:14:50 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Thu, 17 Dec 2026 12:14:50 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797527690;
-	 x=1797614090; bh=y2pBQflpAqOl3IgDr0Nor39eJsxIHhevCYj+Ndzjo48=; b=
-	QGSR+PJQo+p/uyR+JbGHy/aeCmnnYjhvwSwi9Rt+MNrs/b+18mfQqEB0ClHo6tW/
-	1pdtHlcQiiEQjjKiIX0LWMAyZUQauaexkZIGykm/1scnbwvmX7QTW9XMwYKzZ6Gu
-	PNLnZ0V+QnlzSGLP8HjU4oW3EK8+Ysk54O1VJru/v/fu0ACt4ofeOeEDvWeirlyI
-	OpheSsAd3corPjahihiS03WzpXIjw3pry0cpofRc0Y82TBm7aW3we89l5eKuUgCY
-	mRbU2PFA7rx4sfB49v7NKRQFpW2btpE6+KZUYlikcsr7UWN+/JVlpyzMnf+saK1+
-	uSopYjXyBEio7HnZlCizIQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797527690; x=
-	1797614090; bh=y2pBQflpAqOl3IgDr0Nor39eJsxIHhevCYj+Ndzjo48=; b=s
-	Pu7Dgux+S8jDNdSEApgpgsLhwnjOpauxnxni/nxgfzR4YYvMy0zT8cYOmGixTeRI
-	1mEJy6T5+cZpOaDgvdIQLPbNV56arXY/ZqPExRiIdymcAsMqJmGiHR6m14T68ZrF
-	skb5sVCGrMBEmOG252kxS3cK9mOLCQRZpUvavioKLejaS1A3qu53IRBdPkS8DsyS
-	hEv07KaDdwaRPOESYqrGK8NRzU0fGGENhM4YMy35mKhHsCVUwR0l3XQCAV9x9QCp
-	PtWMsmyReBKWwm1nyQ3DZDVEzUhmu7i8N0Xip17/w/nsT+iBQeZOshjVRXDOQtsN
-	zgrjyKDqB4SRZZorQrAlg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797527690; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:yps91K90y0ZRid2N8vr4OXCGue98+GXI1MJqNk2SVijDfSH
-	FBZJlzDB9aW/jCJCQ4L4VaI9/yAmZ4aSTJAKtHRlp9dQRnJXSn1NtRegZ2fby7Ib
-	4nbJT3F5YPHmxUMy42Wmtu8foNfKi81mE6Lq3kCfeEANTfaxao40YJRqgQAGhsYk
-	cV0y5ZhCqvQ5YODqcLdaOTESTJCWoBTWN09KQaJeiyoMMkhk5kAEzn7xF1D2sOmI
-	qLEfoYk80mH3S2KWzapFOwkAnbeuKBNahOWKvRVy88vB1BG8Uz8ZrQKJXHDY/7Mb
-	Od4HbnSpYT+iRnWVRXf9+vntB6cizmoJ5h06nOg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:nm9HQRbEWm2hchLRuEB/t20ZmqyuXVr57MEzLz7fldY=:Djmpjnk5LQ7940splctHd9mGWECFyJkxOwi2MzZlkWQ=;
-X-ME-Sender: <xms:ihgka6vLq0QsQURa3xLK5OeNQ9lMF2dWgDTG6y6c4CLQvHe2AdxIqA>
-    <xme:ihgka13YL_SNWa4MgkRSZlkLF2-AVs1suxjUTRiEH4ocaEhmXE2T8e1AJDTsmqgYl
-    VJTU-vhy3QVmPlrduOZvYIrkiVZ6NNFuj_2XM7UBdOYh2EIslkJazkF>
-X-ME-Received: <xmr:ihgkayDPbo0mirQv7GBYCm0tB7gKGsIzNlV3JaOtCLaZKa1h0iRE5u4_PyRoirmhrxG06LvRwK3O_PZzrZBQOu5Yxs3_tyc>
-X-ME-Proxy-Cause: dmFkZTFfOhRBuy0EQ4nmpk/vyOTvOssasv1tu57dYBLkpVLQbvdWZ2hCXGSUdb+GZvaHHo
-    AEFNQqA+reWmD+eZejeU0DTdZKOLF124xgTnN3jlZOwzmsQUNqFt6olEMVgrWNNaBYdYze
-    PVP8WnXXuOcXybtGN4KoorO0XRc9VlxHl3jCWZ0cUMMWM+0w2dSrKOhPO/8qm0l4gSAIw5
-    NUcylm3bIxY2t2n9gF9lqBPC39nUD9PKSqynck8hG68QRR5KM5ffwYEM7I782ltZIOq2ga
-    ersPXZv49lYxuD2vNWb1VMIYFHE0ncQHa2hPsh/YXkl4YQMSGxjYliAf52EUEV8Siuwxgm
-    0G0nXSPEX2J7SSdPhW2C8WZkD7udsRri2ErEAviNelGHH2nCHiCQBFP5N2xGpGvrdO89Iz
-    Su25KLpzczv3+ovZ+J2IZYuGPpAsFsp/qVZsgZg9cljGNWE1BK0aOiaclspTmquoT9LPsx
-    0ksZ0n8am/8/X5dhsC/ifUdVBDHMqjt9yuI3lTHXslY0mtI5J9fDrkgI+VFqCbudHcQdc/
-    qhQ+KhCwjePedCii/QxWZXAw4eKopi3ETExQSmsyY83M7h0evKO8c2rQmzjqW/GSW/fSZQ
-    4S21JjnOKoCwaTkIxDILElGx0J01rQpVvGJA6pMB2tuQmFZHC9vFLdRWnRdA
-X-ME-Proxy: <xmx:ihgkazCQMt1dlWcys8Iya3EoiAV2VL82UBl83eanfvBG6nZkfumh4w>
-    <xmx:ihgkazmPPMGpmrpHGv1LSyNpSlIMqtTqXsVZDFoD0YdZe4rwEwpuBw>
-    <xmx:ihgkazh9rDN6_vDKRKQjfD7FA5FCS_1jumaFULLSnLPJ1aPDY7QefA>
-    <xmx:ihgka9iDf3Ja61xDEfkRS4Lnus34cs-mQPijBvbKh-0fqXKNjgkDgg>
-    <xmx:ihgka2qlNYvm01fNelR_9hTH60eQb9eRKnhFivc_8jnaIxg8Hr4Pfrug>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 12:14:49 -0500 (EST)
-Date: Thu, 17 Dec 2026 18:14:47 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-To: Lee Jones <lee@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 4/5] thermal/drivers/rcar: Disable delayed work and
- free IRQs on remove
-Message-ID: <20261217171447.GC1104229@ragnatech.se>
-References: <20261217162622.3203486-1-lee@kernel.org>
- <20261217162622.3203486-5-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ebdFn5X8
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-498f5fa5103so630441f8f.2
+        for <linux-renesas-soc@vger.kernel.org>; Thu, 17 Dec 2026 10:39:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797532779; x=1798137579; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FKp7dFVkSnzrbtEGSUs7gek/2hTwATMFcRi2o8nFzYo=;
+        b=ebdFn5X8CFF4rDUD6DF0VFFPQUv+A9HDDe19Gah4QQiHDDXGiiWjsNslCqugcaIG8T
+         ldfx9a1QHCL7s9CmjbX4Tsv/WZTH33yhlglDD4tLTmsZTPNiWgiy2sqhAcAXPuyI21zk
+         TooxwQ1vErxjEc8iJ56U/AHNtd0xbNYYeJElKWoEXE9i0oUFzbTgNCmTcMbtK21hk6zy
+         XxBacvBmbFNQyFPt3nJoStAzKQ+7JkjshWRS4q/xRIL0et3RO1ZfQ5a09+rKk3Hj3bWz
+         AXdxOytqp4TUkECe8tW8yiH55KX0oyDm3EDZltEBoUeCbR5WZ1wUhQz346rMDhTYazms
+         X5uQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797532779; x=1798137579;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FKp7dFVkSnzrbtEGSUs7gek/2hTwATMFcRi2o8nFzYo=;
+        b=sDpduGd7IUVns8V0LxQFrTtdcuiUMQ8LxbaMfjaRqlhobbc+TUNTdjyw12QZtIE8jt
+         +bZvAyNyZ4kTt5sIVn/0+amT5qSNk/yGw8Iz17iZe7iBM/UyaM5gQzDm1esvJcEKPWCs
+         CwM4ObsKrafcUKYQ2gWcnH6Rkko2GoBiA3AGxU86PU86shK2oY+65grEHz2SHTLUM43l
+         a2uDdEM1LSiOsbegTz3kqddOUko0kDYN5S5V7kIJm7PV9tKmDPncjzveALY9OQYg4z7P
+         k7uGRKYPVtb3650xiT4GGBKyyjvGOvXZlAxgN2oqh6sYVAFwgLYvU2NmS+dk90nbhwBl
+         /1uw==
+X-Forwarded-Encrypted: i=1; AL+hErENqTQn0IuGF4B6mKsgBMiFlXigXwcmVHqIG+56pLqyH5/9n736OVE/JEpF73cbdupDKT/jnPF1x/zSZxdUZYuWfQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4W8wclO7lkbRg/PU1Zxx8a4jpbYijK0glhT7wdT8a8Bxw1P9p
+	dl3vtgXpq4+xROSGFhOns+X02ZsK0c5GloYF99Z9gUYe/CVFJoKSDv6+
+X-Gm-Gg: AZFdTZdc6+c5NmHTL2CU6UCc8duT01yFXMXVYKFeRVF/AW52q1HHE1QCljPPjAzhPVh
+	7KSv8dXVgGBxONiqULa3S+pA3h8Au0rbQxtXNSyDRKmKD3nUemHyXIFSWeMJu36S70yob9pWZ3s
+	rZmbU90HmjD/BknGKCk+cjrqyyXrQiLtj3B040HIszopzmxX0oWtkdpwx6F/ncHl2heEB3S00LD
+	+m4UvKCJVtumMXppksmrV8ymS61Al07KuPsldhJ7d4W1BgNUptPhDOJuZL2lOx8rBlT29mJjfCN
+	p62var+k3N1IhS4oLHpan0ZJLQ3eXNqtolSwG0ykx/7SEkr+L/I2hmutu97/gdrImsCh5kslamM
+	aSac4mTNJ8J1diUKRCRVcV75sHHrBBmRWR13BNlAyKBqTootk3BGF9Z+4SLjIMscKdPTZaAyXNs
+	aEpczMrNkBonMrRH5GuiKhXTU8YFF2nCmcySL+dik9x+NydhFRVKvtQXUp96oqu2dpoxTDaeZxq
+	ZtX3u9xAVVaL12vtfN1Ygc0YU4giFhoUYFMHAZUQlR8YlYteWgNfby3scW6lmAWMGkO0CyFqCeg
+	JivsG3zen37n112k7FOecsuGOEisGig5aXaaxDggJC+nJ5XJ9uzOiU9z12YtIOJm8o3Q7ZLNIsl
+	KxQ9D7G8OLIqH
+X-Received: by 2002:a05:6000:430b:b0:48e:7470:9e98 with SMTP id ffacd0b85a97d-4ec1d5ae802mr4459766f8f.39.1797532779179;
+        Thu, 17 Dec 2026 10:39:39 -0800 (PST)
+Received: from [127.0.1.1] ([2a00:23c4:a702:d301:a2af:d8db:2126:510e])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecab643c23sm3315757f8f.12.2026.12.17.10.39.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 10:39:38 -0800 (PST)
+From: Biju Das <biju.das.au@gmail.com>
+Date: Thu, 17 Dec 2026 18:39:36 +0000
+Subject: [PATCH v7 1/3] mmc: renesas_sdhi: Add macros for RZ/G3L
+ SCC_HS400MODE1 TMPOUT values
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -133,127 +94,78 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261217162622.3203486-5-lee@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-sdhi_hs400-v7-1-16833f932065@bp.renesas.com>
+References: <20261217-sdhi_hs400-v7-0-16833f932065@bp.renesas.com>
+In-Reply-To: <20261217-sdhi_hs400-v7-0-16833f932065@bp.renesas.com>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+ Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-mmc@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797532777; l=2023;
+ i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
+ bh=cBBG08P/N2lvqV2fIHSv8Shje2S0LnSjYc2nDnkZW94=;
+ b=XCZpLXmkyvB+lfKvcJ8vW4nLl1ASCqwsX8rBQAShMkSGeGgNSwaRFRbEzd3tGjaOaWTV4/fJs
+ 3BGxS93wBURB6RHJoIgvg5TgSQeybYjZxjeZ7UogH7SN7z9tPrqnnDb
+X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
+ pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
 
-Hi Lee,
+From: Biju Das <biju.das.jz@bp.renesas.com>
 
-Thanks for your work.
+Replace the magic values 0x0 and 0x1 written to
+SH_MOBILE_SDHI_SCC_TMPPORT2 in renesas_sdhi_set_hw_adjustment_delay()
+with named macros RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_3_3V and
+RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_1_8V, making it clear that the value
+selects the TMPOUT setting according to the signal voltage.
 
-On 2026-12-17 16:25:33 +0000, Lee Jones wrote:
-> rcar_thermal_probe() requests shared IRQs via devm_request_irq() before
-> allocating per-sensor driver data, so devres frees those IRQs only after
-> rcar_thermal_remove() has already torn down thermal zones, runtime PM,
-> and per-sensor state.  Furthermore, calling cancel_delayed_work_sync()
-> while the IRQ handler is still registered allows a racing interrupt to
-> re-queue priv->work, and an in-flight rcar_thermal_work() can re-enable
-> hardware interrupts after an earlier rcar_thermal_irq_disable().
-> 
-> Record the requested IRQ numbers in struct rcar_thermal_common.  In
-> rcar_thermal_remove(), first call disable_delayed_work_sync() on every
-> sensor's delayed work (draining any running worker and preventing the
-> IRQ handler from re-queueing it), then permanently disable each
-> sensor's hardware interrupts with rcar_thermal_irq_disable(), and then
-> free the shared IRQs via devm_free_irq() before unregistering the
-> thermal zones and tearing down runtime PM.
-> 
-> Fixes: e0a5172e9eec ("thermal: rcar: add interrupt support")
-> Closes: https://sashiko.dev/#/bug/linux-45588606-8892-47eb-8398-6b410ae17278
-> Cc: stable@vger.kernel.org
-> Suggested-by: Niklas Söderlund <niklas.soderlund@ragnatech.se>
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
-> 
-> v2 => v3:
->  - Call disable_delayed_work_sync() first, then disable hardware
->    interrupts and free shared IRQs via devm_free_irq() per Niklas
->    Soderlund; add Suggested-by
->  - Rebase onto latest linux-next
-> 
-> v1 => v2:
->  - Rebase onto thermal/linux-next (no functional change)
-> 
->  drivers/thermal/renesas/rcar_thermal.c | 18 +++++++++++++++++-
->  1 file changed, 17 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
-> index af6d09a75bb6..f4e93052d81a 100644
-> --- a/drivers/thermal/renesas/rcar_thermal.c
-> +++ b/drivers/thermal/renesas/rcar_thermal.c
-> @@ -39,11 +39,15 @@
->  /* THSSR */
->  #define CTEMP	0x3f
->  
-> +#define RCAR_THERMAL_MAX_IRQS	2
-> +
->  struct rcar_thermal_common {
->  	void __iomem *base;
->  	struct device *dev;
->  	struct list_head head;
->  	spinlock_t lock;
-> +	int irqs[RCAR_THERMAL_MAX_IRQS];
-> +	unsigned int nirqs;
->  };
->  
->  struct rcar_thermal_chip {
-> @@ -378,8 +382,14 @@ static void rcar_thermal_remove(struct platform_device *pdev)
->  	struct rcar_thermal_priv *priv;
->  
->  	rcar_thermal_for_each_priv(priv, common) {
-> +		disable_delayed_work_sync(&priv->work);
->  		rcar_thermal_irq_disable(priv);
-> -		cancel_delayed_work_sync(&priv->work);
-> +	}
-> +
-> +	for (unsigned int i = 0; i < common->nirqs; i++)
-> +		devm_free_irq(dev, common->irqs[i], common);
+No functional change.
 
-Since the interrupts can not re-arm itself with the delayed work being 
-drained and disabled, do we really need to free the interrupts managed 
-by devm here? If so shall we not just remove all devm from managing the 
-interrupts altogether?
+Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+---
+v6->v7:
+- No change.
+v5->v6:
+- Updated the commit header to mention SCC_HS400MODE1.
+v5:
+ New patch
+---
+ drivers/mmc/host/renesas_sdhi_core.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-> +
-> +	rcar_thermal_for_each_priv(priv, common) {
->  		if (priv->chip->use_of_thermal)
->  			thermal_remove_hwmon_sysfs(priv->zone);
->  		else
-> @@ -444,10 +454,16 @@ static int rcar_thermal_probe(struct platform_device *pdev)
->  			idle = 0; /* polling delay is not needed */
->  		}
->  
-> +		if (common->nirqs >= RCAR_THERMAL_MAX_IRQS) {
-> +			ret = -EINVAL;
-> +			goto error_unregister;
-> +		}
-
-This feels like it was added to satisfy the tool. The for loop this is 
-part of
-
-    for (i = 0; i < chip->nirqs; i++)
-
-Takes the bound chip->nirqs from const per-platform data. If you really 
-really want to add a guard here can't we do
-
-    for (i = 0; i < min(chip->nirqs, RCAR_THERMAL_MAX_IRQS); i++)
-
-?
-
-> +
->  		ret = devm_request_irq(dev, irq, rcar_thermal_irq,
->  				       IRQF_SHARED, dev_name(dev), common);
->  		if (ret)
->  			goto error_unregister;
-> +		common->irqs[common->nirqs++] = irq;
->  
->  		/* update ENR bits */
->  		if (chip->irq_per_ch)
-> -- 
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
-> 
+diff --git a/drivers/mmc/host/renesas_sdhi_core.c b/drivers/mmc/host/renesas_sdhi_core.c
+index 5e649ef20990..17ac01ff5e82 100644
+--- a/drivers/mmc/host/renesas_sdhi_core.c
++++ b/drivers/mmc/host/renesas_sdhi_core.c
+@@ -336,6 +336,9 @@ static int renesas_sdhi_card_busy(struct mmc_host *mmc)
+ #define SH_MOBILE_SDHI_SCC_TMPPORT2_HS400OSEL	BIT(4)
+ #define SH_MOBILE_SDHI_SCC_TMPPORT2_HS400EN	BIT(31)
+ 
++#define RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_1_8V	0x1
++#define RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_3_3V	0x0
++
+ #define RZG3L_SDHI_SCC_HWADJ2_1_8V	0xff
+ #define RZG3L_SDHI_SCC_HWADJ2_3_3V	0x3fff
+ 
+@@ -375,12 +378,14 @@ static void renesas_sdhi_set_hw_adjustment_delay(struct tmio_mmc_host *host,
+ 		return;
+ 
+ 	if (host->mmc->ios.signal_voltage == MMC_SIGNAL_VOLTAGE_330 || force_clear) {
+-		sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2, 0x0);
++		sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2,
++			       RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_3_3V);
+ 		if (hwadj2)
+ 			sd_scc_write32(host, priv, RZG3L_SDHI_SCC_HWADJ2,
+ 				       RZG3L_SDHI_SCC_HWADJ2_3_3V);
+ 	} else {
+-		sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2, 0x1);
++		sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TMPPORT2,
++			       RZG3L_SDHI_SCC_HS400MODE1_TMPOUT_1_8V);
+ 		if (hwadj2)
+ 			sd_scc_write32(host, priv, RZG3L_SDHI_SCC_HWADJ2,
+ 				       RZG3L_SDHI_SCC_HWADJ2_1_8V);
 
 -- 
-Kind Regards,
-Niklas Söderlund
+2.43.0
+
