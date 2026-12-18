@@ -1,64 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583975;
-	b=Np+R0X5VKRu90l7UPLpPTOGKW6R89Jw/rsALTQ8/5FZRSMVzsmi0F8WQyNizB/pkHX4h
-	 PuSZ/U5iPWBLRl5g5hM3oarhlBv0uLU/af5KX+m50ortUKyGmWVdF4LRq82xvlAu3kfyT
-	 KlDr6aoFx1Vpa2JgwmLyunqRRb6EyQ3BxyJc0Ovgj4XEXTjZCcqwKTbrRz7A4sPsJsjDM
-	 4jfYwLRbqxukTT4Es7NFmIOF7mPKKAhMkKPcXyTQHjmjcvgHIfB8lkv/NHGpeiah7HIi6
-	 xKGX41V46xuKdqy4Hi9pzv5Ht92Fx9wBS3KegYniF7S82enX+rJWgHmKnlSbNLO0Ozg==
+	t=1797585132;
+	b=Bm0dEB+qC+1XcEJgmDte5iOK0zjGJmsaXcCCVsh4JH5r6teOLazYnvFJLgLzbzzFQqqk
+	 ODnBT73fukDvV5Rmn+NK67SDkK0mvpU3P9Rz8RcO3j5hUvPxW/V2YxY3jTLO5JbcuE9lx
+	 iJBi811EGd99kxB4rBa1ipJrLqWHbzpy3ceBYJNE5na2i4Y3RMrfwX/bRyDDafnYS/IX0
+	 AdF5yP9rjbiv4EmjXvKoE8IR5azQX9mfivwo3nQvupKbvKiWG7UJQclybLAIs1hoWANnp
+	 VeFydUOgHV60HjYlwoTuWOJ7fUSZ+0SYaSRiWGycngX0Jsz1IoRZNMErUqiNmpo59/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583975;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=7v/GgGwtz6jR/3WbEpW8fhPJXaOXVU8t4pUlzq0fqkM=;
-	b=kLYHa5gcWn+EJFqnTGyp05U+NuewMmGN1JNwgPEbv5pE31aBRnqSSO9m8EweJVKx3kdv
-	 iIq4FrI18aMidx4b+NanSptSiBTE0iYS/dXgmat9y7ela3Q1yDz3BhXwYQQY9o/me7StN
-	 T4ZkNrqWE2X+PPfimhzw6TPscFS8g1aJE6CeLX56MaBfQiOtmf1zm6ej2mk6b5H4MJ2ua
-	 ms+pzCHr1Qf9Uzmvl3Twy6dIF+mhE35nSXUBnGa+7BtWE5hsDB/1Q2lqD5TQ5CERtE/FK
-	 u7oDk7XHLFrvjHvevv1aE4/N0KbKZMYffGQ7pTyIUOxSw8rTD1Kfi5iSBjNmeetVvTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585132;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=zy4gzn5108PKD/QZbZ/wYZ20obQrfXVnshLJYklcPCQ=;
+	b=AR9F33lbV5unZM3zp1CHSlcfS5uMYIxEUB3eDy8h7kOsggKIrEiJNbMUrRvg594ywkbg
+	 X8OPVCrvKrbOTY9iLLQ0RO8EaAxhrGd5Lz9IkyPPKbKXw4LFRdAbQs/1Q8co7wuUmKJ/b
+	 vkYN2ver+Ay3wTxNqwGMH2oLsD4Ejp5HzuNXvDbRj0xEEIqmWGnldtvzBjalDaaXgl/xx
+	 YAAfGUVmL9LwyFnnbp+k4XdqlCCIG+UycjnMaZdpBLATe6fQ7Wy6ZgCzl0bSG9VscXiW9
+	 T28JaGrYs+5Z/TOfFbLbLHxlk+3H+BQWUTIuAAP4f04uyVsD7oK3cYvwk8OfsDLaJZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b="a5Z/pLNW";
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3+j9ogC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC53D606A32E
-	for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 08:52:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC53D606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D90D606A32E;
+	Fri, 18 Dec 2026 09:12:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=a5Z/pLNW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=7v/G
-	gGwtz6jR/3WbEpW8fhPJXaOXVU8t4pUlzq0fqkM=; b=a5Z/pLNWOmaqIOmAKfy9
-	mXPJbN1ig8bJNeLiFz6ygafblebuOpYb1EthPvyRuZmmdgmXtGSORcnn2JuCSUfF
-	r3NwSWdgwyAspKH8JFw6PdNQQqM8tvfGp/CmNbQMPTdDsOOuPf5yfMOO4YKvlWmU
-	S6LTsktThRMWrlyzIOe4CVhah3iLpYnEONhhL7gJphqotelAmqS179EZ1gVBIFhl
-	Z3DUvq2q+QTQdJMOwURTO/tTO5kpRApHOLKmlqYAO3qz8j+AG9osAEhpuXyIWWug
-	/ihTfnHbjTHjXoORYFXFqfsi/idxs1f3850EugZkaO/nTJ9j6TFPvR2Pq2LenhRX
-	/A==
-Received: (qmail 224481 invoked from network); 18 Dec 2026 09:52:51 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 18 Dec 2026 09:52:51 +0100
-X-UD-Smtp-Session: l3s3148p1@HU4KouRiWMYujnuQ
-Date: Fri, 18 Dec 2026 09:52:50 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-watchdog@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] watchdog: renesas_wwdt: add support for R-Car
- Gen5 SoCs
-Message-ID: <ayT0YnX_wzqL6cUj@shikoro>
-References: <20261217114329.21153-4-wsa+renesas@sang-engineering.com>
- <20261217114329.21153-6-wsa+renesas@sang-engineering.com>
- <3811fc86-a7b1-45e9-9dc8-067757cd5318@app.fastmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3+j9ogC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A332D1F000DA;
+	Fri, 18 Dec 2026 09:11:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797585132;
+	bh=zy4gzn5108PKD/QZbZ/wYZ20obQrfXVnshLJYklcPCQ=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=M3+j9ogCTy4fKBF+W1Pe7v7pBOnM+ShR+GKlFy690FBXp5g1UXWPe4AWOA3oqBMeF
+	 cOmwTAwXtlzfD9aI3iru/7HISlB9qLWotzGsipc1CxIW51Pqc9AUSFczW6v9ZHNXjW
+	 efNVeOZdhCnDMHmtvjn3UybiIjwLCssNukHzZ+lU44oG8p4vw8phu2Qk2Y/RZY94g8
+	 c3Huu8mt4qH1uwzYU5P8zxjB6Lh03ycKoF5bAb0u+o7undR2GQx/aNcf0c7gwnKIj2
+	 RaiGXIv+FBkD2ooC2DSj0khiimHJmacpgzg1F8pYkE/zesOVItFQkY+ajH+zhnMqUi
+	 KPglRQs7Qr/Mg==
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -68,52 +49,111 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <3811fc86-a7b1-45e9-9dc8-067757cd5318@app.fastmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 12/15] optee, cpu/hotplug: Update name to match the
+ CPU hotplug state
+From: Sumit Garg <sumit.garg@kernel.org>
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+ Anup Patel <apatel@ventanamicro.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Caleb James DeLisle <cjd@cjdns.fr>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Herve Codina <herve.codina@bootlin.com>, 
+ Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+ Markus Stockhausen <markus.stockhausen@gmx.de>, 
+ Sander Vanheule <sander@svanheule.net>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Christian Loehle <christian.loehle@arm.com>, 
+ Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
+ James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>, 
+ =?utf-8?q?Bj=C3=B6rn_T=C3=B6pel?= <bjorn@rivosinc.com>, 
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>, 
+ Sumit Garg <sumit.garg@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Zqiang <qiang.zhang@windriver.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, 
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>, 
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
+ Alexander Gordeev <agordeev@linux.ibm.com>, 
+ Christian Borntraeger <borntraeger@linux.ibm.com>, 
+ Sven Schnelle <svens@linux.ibm.com>, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, Palmer Dabbelt <palmer@rivosinc.com>, 
+ linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org, 
+ linux-stm32@st-md-mailman.stormreply.com, linux-renesas-soc@vger.kernel.org, 
+ linux-pm@vger.kernel.org, coresight@lists.linaro.org, 
+ linux-leds@vger.kernel.org, op-tee@lists.trustedfirmware.org, 
+ linux-perf-users@vger.kernel.org, linux-csky@vger.kernel.org, 
+ linux-s390@vger.kernel.org, Prasanna Kumar T S M <ptsm@linux.microsoft.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, 
+ Thara Gopinath <tgopinath@linux.microsoft.com>
+In-Reply-To: <20261208-fix-cpuhp-state-names-v2-12-c358f263e6de@csail.mit.edu>
+References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
+ <20261208-fix-cpuhp-state-names-v2-12-c358f263e6de@csail.mit.edu>
+Date: Fri, 18 Dec 2026 14:41:39 +0530
+Message-Id: <179758509915.13118.17419826883399226020.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1320; i=sumit.garg@kernel.org;
+ h=from:subject:message-id; bh=iWR1pPgQcFT+8B6krijl2dXRvjrgkTVbqYQTiGw+R18=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVfpyfu6x9jsoUOVeF41PzL5ScMP4fUvd5+/sTT/s6m
+ GuFSrde6ihlYRDjYpAVU2RJ/fpt2jahf7WhVid4YOawMoEMYeDiFICJzJdmZDhXVjsjXK9TjS+/
+ fP7UO95HU41SboW4ack8m3B6Ddc/hb+MDPcXrl1yt2nDX08n3S2Jp2OmZnA0VVxadfzr/hnrli8
+ +uZYHAA==
+X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
+ fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 
-
-> > Changes since v1:
-> > * handled get_match_data() returning NULL
+> The per-CPU notification IRQ callbacks are registered at
+> CPUHP_AP_ONLINE_DYN, but their state name is
+> "optee/pcpu-notif:starting". This is misleading because the 'starting'
+> suffix denotes the earlier, interrupts-disabled STARTING section, and
+> not the ONLINE section.
 > 
-> Seems you lost mentioning:
-> * use match_data to distinguish not of_irq_count()
-
-Same reason as for patch 1.
-
-> >  	wdev = &priv->wdev;
-> > +	of_data = of_device_get_match_data(dev);
-> > +	if (!of_data) {
-> > +		dev_warn(dev, "Unknown device. Trying minimalistic feature set\n");
-> > +		of_data = &wwdt_wo_err_irq;
+> Rename it to "optee/pcpu-notif:online", following the naming convention
+> documented in Documentation/core-api/cpu_hotplug.rst.
 > 
-> Do you have a use case for this?
-
-Not much more than that returning -ENODEV renders 'driver_override'
-totally useless.
-
-> Nowadays this case is mostly triggered by fuzzers using driver_override
-> and manual binding from sysfs.  Continuing here instead of returning
-> -ENODEV probably means the fuzzers can report a later crash ;-)
-
-They are probably correct then ;)
-
-> > +	/* error_irq is routed to the ECM module instead */
-> > +	{ .compatible = "renesas,rcar-gen5-wwdt", .data = &wwdt_wo_err_irq },
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
 > 
-> I am a big fan of code that doesn't need comments, so I think using
-> "&wwdt_with_err_ecm" may help here.
+> Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+>
+> diff --git a/drivers/tee/optee/smc_abi.c b/drivers/tee/optee/smc_abi.c
+> index 51624443359b..152f51b526e6 100644
+> --- a/drivers/tee/optee/smc_abi.c
+> +++ b/drivers/tee/optee/smc_abi.c
+> @@ -1153,7 +1153,7 @@ static int init_pcpu_irq(struct optee *optee, u_int irq)
+>  	optee->smc.notif_irq = irq;
+>  
+>  	pcpu_irq_num = irq;
+> -	rc = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "optee/pcpu-notif:starting",
 
-I was thinking that the error_irq might be routed somewhere else in a
-future SoC. For the driver here, this doesn't make a difference where it
-is routed to. So, I think this generic approach is more future-proof.
+nit for subject: s/optee, cpu\/hotplug:/tee: optee:/
 
-> >  	{ /* sentinel */ }
-> >  };
-> >  MODULE_DEVICE_TABLE(of, renesas_wwdt_ids);
-> 
-> Regardless:
-> Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+With that fixed, feel free to add:
 
-Thanks!
+Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
 
+-Sumit
+
+-- 
+Sumit Garg <sumit.garg@kernel.org>
