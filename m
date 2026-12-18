@@ -1,52 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797586015;
-	b=gNfJ9IrugGa62TpFmyKdisQUjf+1UFyV1Cw7yAOxNpwUTm+/xAoq2A/iGFCYiI0i72n1
-	 JFIJ26di+m4UUw9/IctxlgxnL8ioBjqHcP7zPFwBQrzSFRUk0JEmc/PFlaXBeSg2/EWMh
-	 Gwu+Vyocg7/FLBfrjwWtMOoSbqye16e0LMquDUCHagB3LvdN8oiFsewMqJlsqDkm2tXg1
-	 b54noE8qqVXKEIadDHA2ctuJhgMybVmO7qpBbxI0bjlYtTz2XOhDYVG+jsQYHpMU+zgHY
-	 9X/P6+ZjF58oLala68f7pa/gcM6m+QZowOePbMUtUoS4tWzRc4ufa6drwxrDch1WISg==
+	t=1797586168;
+	b=thT9Z0CZV0P9GFY6runT/LDSZzoZ4PHlwI0Zz+NLWFqT4K2KtlFehNylM2D1Wu/Ad+DW
+	 HRUGB2BJm8Gq13ydq3gyBA21DZGjiPv3zoWMfyyCmhOWe/8Ci2udohWNIb3slhKXXx4Bb
+	 fnTJ8b/JSxg4p14UQr3YG+RRqmqx5VPW3bcLnZXbcLziVwmpoB6AJg9ZP18m1JStC8tFZ
+	 hq5rtgEfLIJUMHncLXdrETyUDTma1/n1Hvtpu9NHVCJvkBahrC+zNhEsXh15aIMchOHG2
+	 2KuDqzd7ldgtGcPtocB/9q+vCAxJlhiMucoylW6E8I5HfSgNRlicaKlN1r8fLq/ZcMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586015;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=YK55dnrvA+gmVtRM4JZMldNLKXasFV9ndLNv6L8uLRI=;
-	b=usGI5UBSd91ho2wk7cFoRTZHEr47DzPtvXxCP9+CiUQtG+WQ1BALXpDOQXZk12qtdX+w
-	 Kc5bU9UPKKheq0SeK60Ei3DOe8kqYSDgassGl+GIQKcIutADlXCNMpodJc4SaGfnE7Cbf
-	 d5Ayv1J7EdaGenh8OgeofOBaql+/K/c/Al2xlh6p6EJsUox4hR4urkCTqY4+qeij63hMZ
-	 4fHkmqCd1A+7V/n40SqcgexK07E8AsFAYPC8lzZQn7NI25g4EXCu+sF7SJSZTaBqCYyWx
-	 l8sR2ARWW87bMN2ALiNgBUJH+26ELFgtP1NQIxPL6nzmzT3t7wV4uNJt9GFcEOoC0RA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586168;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=7WKvSMBsKE74xWfgbGeCEBDrIymy1iIC4jcJSBGDOdA=;
+	b=u42vOSPh7y2UHjvRvQk4zf08UQKM7Kt7sfqzHmaHAuUO/qFt3pQ+AWa6pzWhTL1rFSeA
+	 pXIOrmc6nveQKXH4+OKhk6p53BlzaYvvvjmDdYBVrk2OasWl9qv89XfajapjKan+GmeYp
+	 96PFfnO7L+98FM54jvLRJdSrYWVD7G/JMZgk6WK3TT0k7vTvHX9RO8aJDZRAsUG28VfWH
+	 1f75gfFpTf/U0Q8TA86KXMySziqKLclfRfAXsCA4bV+zYEcmWq80LYo/j+0Ul5TQIkEE9
+	 jOVUdHYAcvhCaQt2ropL2kyuqylxSY67JAjA4Bdmqjg6t7G1Up9jUQBIzUb7K/UU8mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=CMh3eBeg;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=YzbmF9bR;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E73606A33E;
-	Fri, 18 Dec 2026 09:26:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8E73606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC81B606A32D;
+	Fri, 18 Dec 2026 09:29:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC81B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=CMh3eBeg
-Received: from [127.0.1.1] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E8DA1208C;
-	Fri, 18 Dec 2026 10:23:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797585838;
-	bh=Lv7EY/cKQ2ywNekBEfKX0dsvm3tt3RYbGmtEtjSbfss=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=CMh3eBegLjNF96Co6aUBuwUNHScJGRH0d8qbSDYK/dqiNgYOSGbGAgAszGznqGqfH
-	 vRD1HJ4Bc3yz/GB+9V5mO79Ten1ztVpwKUp9OQM1YwEZqJWHeSthkXDNnzwadbPQa7
-	 tLUslOL2cUyw1HpWj8CyKSfAtxxp2Z8gOCyBr7vY=
-From: Daniel Scally <dan.scally@ideasonboard.com>
-Date: Fri, 18 Dec 2026 09:26:24 +0000
-Subject: [PATCH v2 7/7] media: rkisp1: Re-apply v4l2-isp reset buffer on
- resume
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=YzbmF9bR
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jrMmb34b3zKnhK;
+	Fri, 18 Dec 2026 10:29:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797586159;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7WKvSMBsKE74xWfgbGeCEBDrIymy1iIC4jcJSBGDOdA=;
+	b=YzbmF9bRuEfbdDQNuvaFnlZljo4bR1TfT4nBeOwnqQgcLcJNzAwS/x0+pFMyRffKHU6BKP
+	qUii9JZxvKS2E8QLO6BVE6d2dUSc4Qv5eFMl3R2KrjYsvzImSCfXwqOHvpufbAbigWYIIv
+	2kb7MT+tt/dDWO9imgbT7WvqUo6F4Ia2jpB5NyDyNOfQ8vmQB8Cq1ztb9sq1INEEoZm4SW
+	fIW/TJl/cOn715vaavJNLFIcNeWYGaaU8JPnJi1mndtrQjJwusQrTGr+bh8afOwUKsgoqG
+	uwSTfqv3iBYtJubrgWF5JXJBPPsWrSSnitwzFczCOUczuJlSU005iTie7NC+QA==
+Message-ID: <21e539a4-e6f5-4e25-ae76-a64c8abb5d5a@mailbox.org>
+Date: Fri, 18 Dec 2026 10:29:16 +0100
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -56,119 +62,52 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] usb: dwc3: dwc3-generic-plat: Assure PD enabled during
+ probe
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+ Marek Vasut <marek.vasut+renesas@mailbox.org>
+Cc: "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>
+References: <20261215184617.332050-1-marek.vasut+renesas@mailbox.org>
+ <ayR5X2YQTiL_x8uO@vbox>
+Content-Language: en-US
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <ayR5X2YQTiL_x8uO@vbox>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-v4l2-isp-resume-v2-7-f0b5fb6c22ca@ideasonboard.com>
-References: <20261218-v4l2-isp-resume-v2-0-f0b5fb6c22ca@ideasonboard.com>
-In-Reply-To: <20261218-v4l2-isp-resume-v2-0-f0b5fb6c22ca@ideasonboard.com>
-To: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>, 
- Jai Luthra <jai.luthra+renesas@ideasonboard.com>, 
- =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, 
- Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Keke Li <keke.li@amlogic.com>, 
- Dafna Hirschfeld <dafna@fastmail.com>, 
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Heiko Stuebner <heiko@sntech.de>
-Cc: linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- Daniel Scally <dan.scally@ideasonboard.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2810;
- i=dan.scally@ideasonboard.com; h=from:subject:message-id;
- bh=Lv7EY/cKQ2ywNekBEfKX0dsvm3tt3RYbGmtEtjSbfss=;
- b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJPxSsiF6Nfh394fsiuyn34Ccl3FdCWbHDIdg6
- lQx1rflNX6JAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayT8UgAKCRDISVd6bEV1
- Mr35D/9qt/vP9bV2a/Yse3Oi6RxAmqErzcMuEaAcQYHEmCW1F4/ghhqMlSdY1iX6nwzuK0M0LoB
- arMSC2zqqujHGqAq1kbslhP9LYSOyTsaB78p/VQWyICV3uWctqlZ8NOmclahpAB/w0qU5seXPxb
- gPikXD74kJaoYUSaFIgnKfFjXAXCURDS4ssQ51cIuFWiSREk2mkvuR1RBVbKTrm1zWPqCIEwmK8
- bcZi7LxtZxgKry3jFB/wAFxxIBFiUV+atVxyVV/BweXk56rM4XxFR/oJfysI0SCW27g9XIY5rry
- ypiXzFxdhGCRQ/dwujWeI+YMFnJcUeL4pRgnGVJP8hsYVl26SdUyTcPQicTP9Ny6eCn6XxP4PL9
- wTxuECxAwBPpFQ0mBEeRToUyzFkV09KnbGJ+kSNaQ5MkilJhYcwyPk3NrDlltpLBbnuOZwnZuCC
- 8FnF4v1stO9AkoEBGsviC3oOqsRJAYsqVBqF5lYHg7+ahWU3ZYOJzjRIIOMWMBZQ7AoXCOZ+7h3
- y/fx7KixXTQIEIrPlMKgDvtBp52FhewREqmN8yjhB4MhAEwu+dXjqM5jCFZ1xUyMrB9pHa1nsLo
- cESCaxDiRB6y8FFQ/c7uC10n9y7UMoEUy7IfvN7Dy4qqKwMY3vHvH32U9NpcURzP6RHHeY8Fna6
- 9gPpzCkgfrJYdcw==
-X-Developer-Key: i=dan.scally@ideasonboard.com; a=openpgp;
- fpr=EEC699ACA1B7CB5D31330C0BBD501C2A3546CCF6
+X-MBO-RS-ID: 444c362f8efdc6470e1
+X-MBO-RS-META: 9w43tazo8ueubkbadak39u3aubywtnte
 
-When resuming from suspension or hibernation with an active stream
-the hardware will have lost all settings. The v4l2_isp framework
-defines a configuration buffer format that is extensible, meaning
-userspace does not need to pass in a full set of parameters for each
-frame. As userspace is unaware of suspend / resume it's very unlikely
-to pass a full reconfiguration.
-
-Use the v4l2-isp reset buffer to re-apply configuration blocks marked
-as needing to be reapplied.
-
-Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
----
-Changes in v2:
-
-	- Slightly re-organised rkisp1_params_reapply_config()
----
- .../media/platform/rockchip/rkisp1/rkisp1-params.c | 35 +++++++++++++++-------
- 1 file changed, 24 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c
-index 178da1f648869b7b963f634f29f5653cfb16dd77..d3f767495e0b8b1b9b1e9939c26357d5f8349a33 100644
---- a/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c
-+++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c
-@@ -2326,20 +2326,29 @@ static void rkisp1_ext_params_config(struct rkisp1_params *params,
- 
- void rkisp1_params_reapply_config(struct rkisp1_params *params)
- {
--	guard(spinlock)(&params->buf.lock);
--
--	if (!params->buf.curr)
--		return;
-+	struct v4l2_isp_params_buffer *buffer;
-+	struct rkisp1_ext_params_cfg *cfg;
- 
- 	if (params->metafmt->dataformat == V4L2_META_FMT_RK_ISP1_PARAMS) {
--		rkisp1_isp_isr_other_config(params, params->buf.curr->cfg);
--		rkisp1_isp_isr_lsc_config(params, params->buf.curr->cfg);
--		rkisp1_isp_isr_meas_config(params, params->buf.curr->cfg);
--	} else {
--		rkisp1_ext_params_config(params, params->buf.curr->cfg,
--					 RKISP1_EXT_PARAMS_BLOCK_GROUP_OTHERS |
--					 RKISP1_EXT_PARAMS_BLOCK_GROUP_LSC);
-+		guard(spinlock)(&params->buf.lock);
-+
-+		if (params->buf.curr) {
-+			rkisp1_isp_isr_other_config(params, params->buf.curr->cfg);
-+			rkisp1_isp_isr_lsc_config(params, params->buf.curr->cfg);
-+			rkisp1_isp_isr_meas_config(params, params->buf.curr->cfg);
-+		}
-+
-+		return;
- 	}
-+
-+	buffer = params->v4l2_isp.params.reset_buf;
-+	if (!buffer)
-+		return;
-+
-+	cfg = (struct rkisp1_ext_params_cfg *)buffer;
-+	rkisp1_ext_params_config(params, cfg,
-+				 RKISP1_EXT_PARAMS_BLOCK_GROUP_OTHERS |
-+				 RKISP1_EXT_PARAMS_BLOCK_GROUP_LSC);
- }
- 
- static void rkisp1_params_complete_buffer(struct rkisp1_params *params,
-@@ -2891,6 +2900,10 @@ int rkisp1_params_register(struct rkisp1_device *rkisp1)
- 	if (ret)
- 		return ret;
- 
-+	ret = v4l2_isp_params_init_reset_buf(&params->v4l2_isp);
-+	if (ret)
-+		return ret;
-+
- 	mutex_init(&node->vlock);
- 	INIT_LIST_HEAD(&params->buf.queue);
- 	spin_lock_init(&params->buf.lock);
-
--- 
-2.43.0
-
+On 12/18/26 1:11 AM, Thinh Nguyen wrote:
+> On Tue, Dec 15, 2026, Marek Vasut wrote:
+>> The dwc3_generic_probe() currently toggles reset with controller power
+>> domain and clock disabled, which means the reset has no effect on some
+>> SoCs. Change the dwc3_generic_probe() function in such a way, that the
+>> power domain in which the controller is located is powered on first, the
+>> clock are enabled second, and finally the reset is toggled third. Since
+>> the dwc3_core_probe() does its own power domain handling, disable the
+>> power domain again before calling dwc3_core_probe(). Since the driver
+>> is not fully initialized when the first pm_runtime_resume_and_get() is
+>> called, make sure the runtime pm .suspend/.resume/.idle callbacks handle
+>> this partly initialized state simply by doing nothing. A proper runtime
+>> pm behavior is invoked only when the dwc3_core_probe() ran.
+>>
+>> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+>> ---
+>> Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+>> Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+>> Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+>> Cc: linux-kernel@vger.kernel.org
+>> Cc: linux-renesas-soc@vger.kernel.org
+>> Cc: linux-usb@vger.kernel.org
+>> ---
+>> V2: - Disable runtime PM if pm_runtime_resume_and_get() fails
+>>      - Move dwc3g->num_clocks = ret below devm_clk_bulk_get_all_enabled()
+>> ---
+> 
+> Can you address Sashiko's review? They seem valid.
+It is in the pipeline, and I'll also do a V2 a bit differently.
