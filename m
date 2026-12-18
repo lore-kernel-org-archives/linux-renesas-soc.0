@@ -1,58 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797586168;
-	b=thT9Z0CZV0P9GFY6runT/LDSZzoZ4PHlwI0Zz+NLWFqT4K2KtlFehNylM2D1Wu/Ad+DW
-	 HRUGB2BJm8Gq13ydq3gyBA21DZGjiPv3zoWMfyyCmhOWe/8Ci2udohWNIb3slhKXXx4Bb
-	 fnTJ8b/JSxg4p14UQr3YG+RRqmqx5VPW3bcLnZXbcLziVwmpoB6AJg9ZP18m1JStC8tFZ
-	 hq5rtgEfLIJUMHncLXdrETyUDTma1/n1Hvtpu9NHVCJvkBahrC+zNhEsXh15aIMchOHG2
-	 2KuDqzd7ldgtGcPtocB/9q+vCAxJlhiMucoylW6E8I5HfSgNRlicaKlN1r8fLq/ZcMg==
+	t=1797586520;
+	b=z4G1ZuKOugPxGpiGyMPvZvn2zZ5zc3QnE+EZg1nheZ+8BE7UOTyyt+heWJ2Jam4Sw8hh
+	 D5urxIQFycn4scTrlcVUKcQuHSw+Za4vdrKvMqCh5egZrJQoDASOXtlfKHlTTMmVaOUbI
+	 mTL7V9OtrHpoB8gE8HTkHDtf2+gror3yQYceF9p6+HHtTI4Q+ff2WBozrL/mvRJCJsNZ2
+	 /y5CsXBeT2tEPEqcEEqNjVUtBxnxCNmQPFTwxDOM0l/h3GUsjrumXEJm33pqSA7REoGg6
+	 O6eWKlG0Zvknp/JYKw6Fm4N+zo9MMT6l6K3+39hY3mXhqNoWTVEvHtfq7fy8Sd1sBkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586168;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=7WKvSMBsKE74xWfgbGeCEBDrIymy1iIC4jcJSBGDOdA=;
-	b=u42vOSPh7y2UHjvRvQk4zf08UQKM7Kt7sfqzHmaHAuUO/qFt3pQ+AWa6pzWhTL1rFSeA
-	 pXIOrmc6nveQKXH4+OKhk6p53BlzaYvvvjmDdYBVrk2OasWl9qv89XfajapjKan+GmeYp
-	 96PFfnO7L+98FM54jvLRJdSrYWVD7G/JMZgk6WK3TT0k7vTvHX9RO8aJDZRAsUG28VfWH
-	 1f75gfFpTf/U0Q8TA86KXMySziqKLclfRfAXsCA4bV+zYEcmWq80LYo/j+0Ul5TQIkEE9
-	 jOVUdHYAcvhCaQt2ropL2kyuqylxSY67JAjA4Bdmqjg6t7G1Up9jUQBIzUb7K/UU8mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586520;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=RybZlGxtR6Jf/3FcFlNxCrDGRexJNeCMCQ8UMwDIFuA=;
+	b=O85ijXT3bsHoZPV3i8ER79eUh/C1d9mF7FyWLvi7x1FsDI6lWunLL34pyqrLzoPAexI9
+	 DTj4XXv7XKC37RSkRPA/5i46fNy5wJX2QQ29n/jqGbE4csYCPXk8UyNCIV+xtd0Kvcctd
+	 bmrcbrJzIXGqLExobHuX9BSAcqp/wR06Woj9qdGdAdKXihDqswqxStigKMqWgLFKJ0FmP
+	 nOlH9D0r2bMFOR0MIT4H6Cy7DRFMWSBeZ00GptZPHaZ3P7PBfSd8CQVBQrRJlNAG8qbzJ
+	 PJwMk4UFxhcaotyaisFliAY0I8LaLVoExjv3YwXt2fdzGLoAgde1EkSfcKFlH7y4DjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=YzbmF9bR;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=mEpoFRp0;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=U6NslZXz;
+	arc=none smtp.remote-ip=202.12.124.139
+Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC81B606A32D;
-	Fri, 18 Dec 2026 09:29:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC81B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE44D606A32E
+	for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 09:35:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE44D606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=YzbmF9bR
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jrMmb34b3zKnhK;
-	Fri, 18 Dec 2026 10:29:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797586159;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7WKvSMBsKE74xWfgbGeCEBDrIymy1iIC4jcJSBGDOdA=;
-	b=YzbmF9bRuEfbdDQNuvaFnlZljo4bR1TfT4nBeOwnqQgcLcJNzAwS/x0+pFMyRffKHU6BKP
-	qUii9JZxvKS2E8QLO6BVE6d2dUSc4Qv5eFMl3R2KrjYsvzImSCfXwqOHvpufbAbigWYIIv
-	2kb7MT+tt/dDWO9imgbT7WvqUo6F4Ia2jpB5NyDyNOfQ8vmQB8Cq1ztb9sq1INEEoZm4SW
-	fIW/TJl/cOn715vaavJNLFIcNeWYGaaU8JPnJi1mndtrQjJwusQrTGr+bh8afOwUKsgoqG
-	uwSTfqv3iBYtJubrgWF5JXJBPPsWrSSnitwzFczCOUczuJlSU005iTie7NC+QA==
-Message-ID: <21e539a4-e6f5-4e25-ae76-a64c8abb5d5a@mailbox.org>
-Date: Fri, 18 Dec 2026 10:29:16 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=mEpoFRp0;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=U6NslZXz
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id 24DC41300806
+	for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 04:35:19 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 04:35:19 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797586509;
+	 x=1797590109; bh=RybZlGxtR6Jf/3FcFlNxCrDGRexJNeCMCQ8UMwDIFuA=; b=
+	mEpoFRp03TgHzmiB2L2D6UmAHExw277JlxO4DaB4ce9Uu6AFYsEUWKeyZSznlghP
+	rm/+xD76TFyrvj+NPIlZbADlXLxvXTMUE0yfatkg3pqpxkarILWDu+T6BGFZFwC6
+	fWC28lhLIhNv4qQUb1wxL8K2AID2ri1nhK1ynIP5ficeIoUPUdCGiWkYk7jHJ51Z
+	xacs7S4j1yW5+f3kdZTj2DVEEdIYza2pAz+KIQ1I5OcxBSrXZ0Fz3+0n2QPIYFfF
+	MEKT3EYbupyYdieM0kB6egU84SAXbOshYGxEiz8wdq0qBN7UWbWxs+l9OfurFGL1
+	a+6yvKgXrW3M1VK26KXqHw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797586509; x=
+	1797590109; bh=RybZlGxtR6Jf/3FcFlNxCrDGRexJNeCMCQ8UMwDIFuA=; b=U
+	6NslZXz9lvqG9PzO+ni2Yb5h+FLTwHaGuQMRFZiLIvkHA/vdLWOvnLOOGuZU8NaH
+	cFffPqykTsfEH+DZ8BQvlXRVEoCeS97jQyUaUaw5X3Sr8qsfDGtD2yiahfyQK1SY
+	t/Y8ICGb2MCX59Yxui7ozRjDQ7BGv4PMG9mh8F4jvWaKvSWby0E9waaVBObGK81W
+	TTtOfCpVZjl9+TUVEB01XPpMZ8rgeg0s59Qamf8nb1+lfxEQea4m5p9wasgbQcIg
+	wd1DZ8HUMuezvbCiaTzPMrY15+lMab1/SQ3O65iN0aVnJaLe0a4Z9cUSwTnJFfwv
+	D/aw9m5jvW5yO4HOh57Jw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797586509; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:CMKdYUbfaRxqftOOoVcGDl2Qcj5nvqkDSIxnujOh8nJpIjY
+	ba2uMzkJBClR8VA9h996IUFGNA4/8H3Fz4MJ5aY4UwaSaclQO+/9VP8Ray/7j//y
+	zbSrRyWqaYCDIwFq90T8vnlkcU4K2No4nj7qRw/LvTP61fSeW7kmESZExd2rA6pD
+	TdrmtrwirrACyQXPk6FUrm/WMnWlurN1LFG//n7/EMKkvKmZ1/+hbdSLjZ10Mh1P
+	+2d3EjGWtAMyQB8kMtc52SYETC7lABdjwBGA1uQlFkQ2kNtSqWYKIRYdrlX+L98l
+	hZLddPWCyCC2AlWzZsoycY6Z7tkQV5E+MeTOidA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:P/EQWxUjf2I9rUTqlA2jh0QPwB3N39TXPvkYirqEKx4=:+qTlQMp6zGNoTprziJtaANQc4ll5o2mue1zLoAWP6Z8=;
+X-ME-Sender: <xms:Sf4ka39ES7xa5CAVWnb_PutGjJlQY4WTSKmTgxtEjMIe6pantDqNsQ>
+    <xme:Sf4ka-gXOe5TRXQu_pNvb1xgWRJr3ooTLTzl1y2ak-o_AvlmdWfYSRpfKDEGIFpXL
+    DnwaA_gZ9kciRzsfY23cDoIQScqbvhDdaeTCmQ_dx14u2DWqinGk43D>
+X-ME-Proxy-Cause: dmFkZTEEVrgD5mrdGnIcd0gyC2OdK0y3bBvxqUU6dXq579NnhkIVgW+ZTtZpRaCv5rFlRo
+    NkEif1LQkyKKBGOBh7RRyTvWN9UGljnTvWZalF09SPUtMDlBFNz/CdbmldQFtAPAwb0b2f
+    QXE9oIdzMMukTauDmgS1Y6RNVPgEUbrwaTGP1N2CbWVFaNXFV3T+H6fNV7uO2V+/6AmWJq
+    wfeNcd40PCpNe8m12BkoPBJSnLqn/TV6M1yMU9myY/RbFALrnw8ZwQjwWKlzxmekS5vvtx
+    Nolhqa8Cc47ma0dLWcWTBUYkfy1ZqF2oRilopSqt/d1a12Dz3751rV1VxYW6Dh5d+0Shm5
+    CsnwxrNNxH7memVZr3UA5hlllto9+9btOiJHkgKinBwbXITd5DtMsrU3Lqnm2kWAtLEviP
+    XXFQRqX+Hvg8/4nbVg5STHK4KRTJoo9vAsFbGkWokFZGe6HS3TuHS6xKZCxqUZPui38h3I
+    PUxzxeeol6IPkzVDZjMZpEvVMibWgpUnyyiZmGioRXESf/uAzYWkJJhERPwQsovR0Zx5zW
+    nEPcENf2oq4ztuBjqiO8GUUpusD51BGDP1OEgpAFn9B6Knp5W/mKrufDXchysGOoVtfj+5
+    FeYO4YimIvhNCY2+KqtZ/VnQV6dw+Zw1ap9zAoWrD4EYewSFdOwUt3LhQAUA
+X-ME-Proxy: <xmx:S_4ka1eeA2ekyqFp2jcyv9e5Us7Ee3IHPoOJWfSX9Mh4B5UBWLHkxQ>
+    <xmx:S_4ka_hegjQjERcJ-FPtThtKTdrLS4DOOgZkE_Gy9OMyPRTu_W6Krw>
+    <xmx:S_4kawLiatPGlRQd580MJN6SbN6TlEZxEVIzs0gNvdmZ9hOvMFZ0FQ>
+    <xmx:S_4ka8HFrGoMHkkrC4Lwea-dkJ5tQK2UlegRZcRJBDFiF3DBOTQnIA>
+    <xmx:Tf4ka1_skqfQlkSCnKClRatjG4v-oVCteJ5KXRuHRoFax6FMqjBfoq_2>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 3F3C3F8009E; Fri, 18 Dec 2026 04:35:05 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -62,52 +115,73 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] usb: dwc3: dwc3-generic-plat: Assure PD enabled during
- probe
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
- Marek Vasut <marek.vasut+renesas@mailbox.org>
-Cc: "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+X-ThreadId: AePQ7Ci0Wp-Z
+Date: Fri, 18 Dec 2026 10:34:44 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Biju Das" <biju.das.jz@bp.renesas.com>,
+ "Biju Das" <biju.das.au@gmail.com>
+Cc: "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+ "linux-clk@vger.kernel.org" <linux-clk@vger.kernel.org>,
  "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>
-References: <20261215184617.332050-1-marek.vasut+renesas@mailbox.org>
- <ayR5X2YQTiL_x8uO@vbox>
-Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <ayR5X2YQTiL_x8uO@vbox>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+ "linux-serial@vger.kernel.org" <linux-serial@vger.kernel.org>,
+ "Magnus Damm" <magnus.damm@gmail.com>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>,
+ "Brian Masney" <bmasney+clk@redhat.com>,
+ "Jerome Brunet" <jbrunet+clk@baylibre.com>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby (SUSE)" <jirislaby@kernel.org>
+Message-Id: <a0bd059d-a1e9-410a-8669-71f76847be8a@app.fastmail.com>
+In-Reply-To: 
+ <TYYPR01MB660344772E358610296BDB2C865C2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <20261207-t2n_bringup-v1-0-16d01baa330a@bp.renesas.com>
+ <20261207-t2n_bringup-v1-4-16d01baa330a@bp.renesas.com>
+ <5f28a4e5-13d6-4c3e-a354-2e2152e43a73@app.fastmail.com>
+ <TYYPR01MB660344772E358610296BDB2C865C2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+Subject: Re: [PATCH 4/8] clk: renesas: rzt2h: Add helper to check for RZ/T-family MSTP
+ layout
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-MBO-RS-ID: 444c362f8efdc6470e1
-X-MBO-RS-META: 9w43tazo8ueubkbadak39u3aubywtnte
 
-On 12/18/26 1:11 AM, Thinh Nguyen wrote:
-> On Tue, Dec 15, 2026, Marek Vasut wrote:
->> The dwc3_generic_probe() currently toggles reset with controller power
->> domain and clock disabled, which means the reset has no effect on some
->> SoCs. Change the dwc3_generic_probe() function in such a way, that the
->> power domain in which the controller is located is powered on first, the
->> clock are enabled second, and finally the reset is toggled third. Since
->> the dwc3_core_probe() does its own power domain handling, disable the
->> power domain again before calling dwc3_core_probe(). Since the driver
->> is not fully initialized when the first pm_runtime_resume_and_get() is
->> called, make sure the runtime pm .suspend/.resume/.idle callbacks handle
->> this partly initialized state simply by doing nothing. A proper runtime
->> pm behavior is invoked only when the dwc3_core_probe() ran.
->>
->> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
->> ---
->> Cc: Geert Uytterhoeven <geert+renesas@glider.be>
->> Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
->> Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
->> Cc: linux-kernel@vger.kernel.org
->> Cc: linux-renesas-soc@vger.kernel.org
->> Cc: linux-usb@vger.kernel.org
->> ---
->> V2: - Disable runtime PM if pm_runtime_resume_and_get() fails
->>      - Move dwc3g->num_clocks = ret below devm_clk_bulk_get_all_enabled()
->> ---
-> 
-> Can you address Sashiko's review? They seem valid.
-It is in the pipeline, and I'll also do a V2 a bit differently.
+Hi Biju,
+
+On Fri, Dec 18, 2026, at 10:24, Biju Das wrote:
+>> From: Geert Uytterhoeven <geert+renesas@glider.be>
+>> On Mon, Dec 7, 2026, at 19:31, Biju Das wrote:
+>> > From: Biju Das <biju.das.jz@bp.renesas.com>
+>> >
+>> > The RZ/T2H register layout is checked in several places to select the
+>> > MSTPCR access method (cpg_rzt2h_mstp_read()/write() with the
+>> > dummy-read delay). RZ/T2N uses the same MSTPCR access scheme, so these
+>> > checks need to cover more than one layout.
+>> >
+>> > Add cpg_is_rzt_layout() and use it instead of open-coding "reg_layout
+>> > == CLK_REG_LAYOUT_RZ_T2H". This is a preparatory change for RZ/T2N
+>> > support, with no functional change.
+>> >
+>> > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+>> 
+>> Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+>> 
+>> But I doubt you really need this, as mstpcr_for_rzt2h[] and mstpcr_for_rzt2n[] are basically the
+>> same, with different unused gaps.
+>
+> There is a difference in number of mod clock[1] and also there are 
+> difference in entries between [2] and [3].
+
+I know, but does it matter?
+All of SH/R-Mobile, R-Car [23], and RZ/G[12] share the same register
+layout arrays, although they don't implement the same number of
+module clocks.
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
