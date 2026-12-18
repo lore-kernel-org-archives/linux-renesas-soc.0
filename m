@@ -1,126 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582962;
-	b=AFx0LO0TYW83goFwSmdBnoCIkDLXYj/dpDJrhVikyREGU6Hc6g8L579E60LR4J77cO+4
-	 to89kb7cKjvdz+P9TCaQxi5Bub5DjKlCODedAKEORkk7gaFmHSidas36x0/Qowb9ewkgj
-	 XDqprQYbSsJb4j5dy89px5+dd76bZ3U1pixwhcVt8v+GrLkExwWdUnHLlBK2diPITPJCZ
-	 MPoSvYHAQrx+9jU38KddWiyIxIqnHR52vwd3AdnCd6G1wEIIU6GYn5uhjI8csNpOqf2Lx
-	 Ir953uEypZtYJICsPAJzCXKziDvloz06zE5QsK+8/IduRq7hQn5tDCUBXFW5XWmcpGg==
+	t=1797583656;
+	b=d6e/zTtVF3OXFQ726gpAim/3Uugf0z82OvNvcBGKsVlBtyvUZfkI0fVR7nDLZhl7qOnq
+	 pZh/SYYts+K/QRan0aGV5zSs/tWZxy504Ss9l1/pNYgz8bh4iWOACXS9XiuipMTlku6tI
+	 1P6/aYkPAgC+ZX5XnjYxjsbUKzU1yxXn9OSyUq5rGVnPvJwuJfiQbA7t+koklZL8fy4Y4
+	 8t1nrXvMkAJ874F/pi8RXSEsawIiL2pboc1veaIgrRw5XiqoNcyONsuPfcWZ2XyoQB7Kc
+	 40jHOId39w9JNQL0YVsutVxvXLAdUkyKT4nmOddZticqSWZuFf85a0ackcMzl8Yy8FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582962;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=RRM1myuywPwKpOKX2rUe3yx9CucMAQFyATTdtfWvHSs=;
-	b=m1LxZeEYY3x4Bm1JPJ6nGhGWcXN0yTEwOPhzJSZTFJ+m+3TtvnXuXlev9Hk3N1Gs3VXL
-	 fzs3BQxQ0WR95plQGt6clluZQ6CO0zv4Lapl3xbJzQBZh7b2j9MeASGJab9uic380r1JQ
-	 RlfBjZ8hE+arC/x0B+/ojF8TIvHFFCOiu+bwczkeTR6ZZF+ANIvcKOwoye/chM4oc0oMt
-	 0CRShg69S2XpQMjCdP7sDoWsktahf0uyWKoHjTCh5pylU1HW7YKGi4xbvxSX3yuEAF0kP
-	 QRz2iTuaIfv0US4vDMkYrFrvoE1pMcuRikv+uaEnkSViaieqfLYea1hxUdeUgP7NYbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583656;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=aBolIUOgYhGbwms81VG1MzDjkc8r3bjERW+YjHD53dE=;
+	b=mIM6woPP2B9476nEiHbl6fYh1PK7BFTX6MhAGPMWWsO3lb8UveO3iLdY2E2HaZ6jfuIj
+	 qt7zilzNDoQZbabFzdYZKMG7iB7WCAxPMHtNYBF07dtYP9PTV8jgRjqCSn2V8p0S2Of0L
+	 UFt8NggeQbbNt54bXq+yqi+rZcxZJN/SHPy1tPLsRuLyiiMjGY/EuJ2OfEosz2HXQxQCS
+	 3Ngjb9uWPTlrW6vBqgvAZvINdh3pFV0iYOrN3LflJ7K6NJ1xU30MVOW6fVTo8HLoW4/Mh
+	 b4Gl+hYUbEZnXGtHCW3dFojz/caWMSm5Cevp4GLOOeD7IB9F/C2vfLHLhVR73gn01vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=ELHdTKnC;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qgovbKNo;
-	arc=none smtp.remote-ip=103.168.172.149
-Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=B2CP5xMB;
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB967606A33B
-	for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 08:36:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB967606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F109606A333
+	for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 08:47:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F109606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=ELHdTKnC;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qgovbKNo
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfout.phl.internal (Postfix) with ESMTP id 3E6B7EC0282
-	for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 03:36:01 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-09.internal (MEProxy); Fri, 18 Dec 2026 03:36:01 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797582961;
-	 x=1797669361; bh=RRM1myuywPwKpOKX2rUe3yx9CucMAQFyATTdtfWvHSs=; b=
-	ELHdTKnCFg2hqYgodrmsZH/afR7xZQoVJuyjnzgzgqXZ2NTNZjHy1kJp9rsTEvt6
-	nr4Dr+ewD+T/INItJL2EPDLoemOeW+txNshIntmal31jTXYtplDefpyOZLNrQKXP
-	UwO/qnZI7CkLOYoL5mQEa7OzTmPASHB+Iu3TTV7Exsl1X8agaWig2c1I6YwwjPKW
-	yusF9Gx/OcXgGAiV9aZLMbH/y89D+Mky/2gAcQpDo/ObaisM/OucM3kuuRB08GQv
-	LXitsvYVZyGF76ig+peB8Azcnu7+69wgIK1Iktd6QaiBgDrHzYmt7CqIUpVIQhmT
-	WnPZeLhlYZ0ttxMKuQ98wg==
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=B2CP5xMB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797582961; x=
-	1797669361; bh=RRM1myuywPwKpOKX2rUe3yx9CucMAQFyATTdtfWvHSs=; b=q
-	govbKNozfWr+hcac+VlTb29+OTLe49DcPpHan8x1qoT91tkbXAKipLaOwppf46GP
-	/TviXfYMGtnNrgM0Kj95629jkBcf9aZITRnxTYH272zNSr6LCKhFs+G0QYexdlhx
-	FW8UAIDCRnVIrYtzqqm52ST1u/VdMqSM0/RFUaYSWl8BX2/yvJNjTwdSXg4t9dGH
-	4Sziu2DVYrwvJESTVlVMQNXN+ocQvIJVTLXZEWS2CUnSoJHzHsayRGeDY7yABim1
-	bD0RKvQqxgs2qJAlM8C+xN56TA2QetljNgSIXVFawagwRpFsp6bW64GHpxI4WNb3
-	ytEaP8zzrK562j4mkNw6A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797582961; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:YIioPM8LdG6b+qHWFpQGj81jVa0G6dreYdqnrOkNuYDJBsr
-	E22BJdqXkiziGGWjGZBh1ysJ1+HNRD/Lt7cgdxPx0CWIspNme5FOwyvPn5Ml5mqY
-	YHAM3IJDlA2V4YIDuJ2JMWUZjCIF6RaxTR4CmQlzUJdhngqa3BdFwrT5KdbOi9/y
-	KfaiHZi9ATz8rTXTIKJuSZtnegWHHLpkZFK/6q2Jud5lJIbDYmFwaCKSQlhPogYg
-	HlnOeOX7PL158Rzf7cYCwW6tkLju94K/AB6Hx0d87AdtKV+dKYXC1FORWBtTL7ki
-	efwtpH4GfSN8cvY5rWi8sf9HXmeyhlt3nzI7Wpg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:PoSLN6SkOH8ATZ6rID2FMSKLgGcVL7MHuC+dgd1uWuk=:g04L83AAjlZOIL3SL3Ptk3YQLeA659GnR7lojCjskY0=;
-X-ME-Sender: <xms:cfAka_U-2b8aumrsYsrLhGnNEGMAc9ypmO8MeZhOKDCJWAFlFBkxfA>
-    <xme:cfAka6LMn5CtVM3AD-86k5Ta-mONpeA0wFziElNY-DHMhPboIDozcuWLVBfHe9QyN
-    VpzFVXSlKQFXQ1BQ7Ls5pOXsuH-C-CpM_2mzYj8CigszLrEYHyJrpdC>
-X-ME-Received: <xmr:cfAka_CBWc5srxJe4_96guUdUSnEicAR6uAGB3MZ_JZcnuu5GyNGPWAtD5_dEN8elWdMNg5kDzEDubxJkj5QRAKYbn1uFG8>
-X-ME-Proxy-Cause: dmFkZTF+owhYbsGrXBUwjQSGV7lEBd18Ya59UKENpv9wwK96IseE0UNsZ1phzV3X9azeEW
-    A7WNgYW7moCPT2bJKRNvEHLrCxv3/oW1b8z9yvcaCqqB3Vykio6ObRE7Bu+7yMjSGQ3TAT
-    9B+bm7fT2MDDtu5hhdW2HrhAXjhmdFQV3Jl7cPW9R/NewK422Yw7ZBJkOF9u56PrS5Mtlx
-    XnO5vax9wxTv7EzV1SbSAwb0IeUrlx0h8FImisaGbJ149daKNZ+/xNvzrCqrXrxzzATjgv
-    udcNJYKB3UC1c3d2fdEzR1IQa5hd5t6ChI3VKR6f+sBmLYypSG/++XKHLh9ZRLaii3uJHp
-    twGBWwGSJ5axk0y3h8Vjdq+6HYvRKC1FGdrQIAV3+MBkwbhY+hOvrT/DbpAOUuNzbPtxpc
-    6Dd62moVHstd1NGafpba24UJeeLNlttZ3myONZw324dR2k2hrq56vyeAdJWN+qBJm8ioLm
-    VNJtTC/kXoSoqkvHewiTt5Qj1MgmZ0CYDqE3qLMlPhEg9xswI2Ci9I7pj5xTmCAHMhsnny
-    BQQ0Lf2RkOTA0lwwWvSTzuRe4LeCCJTKHfwr+OumaS4CKApexESbg3hHyAzsvSz2GIKMWE
-    748QNwCX2Zv19FQHz+VxsBvcRa03RIiZNg7rPachHqhlqGcMGjSb6Y6t6Nxg
-X-ME-Proxy: <xmx:cfAka6eopj3jTguo2oG7Gk-ResypgP1MDgW5Ab65moFqNOlRDPqt4w>
-    <xmx:cfAka-0I8MgL0iibcGQf9ZzJR3h0Yp3mva6h7peROMSwdD6x1s7_zg>
-    <xmx:cfAkaxhxVgjYhvi9CsFUGDDxHQBasj7XOkEfmnyq4MJIk2QfTrR_Hw>
-    <xmx:cfAka3mzkBGvfJ90SJzcOPEwZDPJMClCBv4Ig2AoPIFFzWwap_6joQ>
-    <xmx:cfAkaxU0ir0n0zCbREWyNL13YT5TDUAmQHYbyRXjlwTL8xA1PaNxvBha>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 18 Dec 2026 03:36:00 -0500 (EST)
-Date: Fri, 18 Dec 2026 09:35:58 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-To: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] media: rcar-isp: Fail buffer preparation if the
- ConfigDMA buffer is full
-Message-ID: <20261218083558.GH1104229@ragnatech.se>
-References: <20261218004914.72493-1-hyeonjunhong330@gmail.com>
- <20261218004914.72493-4-hyeonjunhong330@gmail.com>
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=aBol
+	IUOgYhGbwms81VG1MzDjkc8r3bjERW+YjHD53dE=; b=B2CP5xMBWDWZD+6kdTkg
+	0v0wGsHjbDGCg57WM3DA3zJy2/xWZ2SbeWwNPloVnu/OT1vAqLOS0Kac2KD76uSy
+	QJVwVGdiCcp9dDIZP3hcovfmzXZQdnTOOZQhUKS5XHh30hwpyTmsgK0oAvi9Ecg8
+	0Bq4ZkHWaW8V9aWMnXL0IIiY88zvmE1VA7Ccz1pnICOtMGQvrupk6Ddv32JULCil
+	DCHgcT3pkwGf+vUmLYN5fZfmWhQL/zIeJuN/WBkmH5AQPXeytdh+xsDDUGLRMRcc
+	qTBgyg9xduyPdnaQwd7pVOX3dReiDuuWPUljQ7O4xNVSfcSVa7O21D8oTMxuB4Tj
+	Ng==
+Received: (qmail 222554 invoked from network); 18 Dec 2026 09:47:33 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 18 Dec 2026 09:47:33 +0100
+X-UD-Smtp-Session: l3s3148p1@3UQhj+RiZrwujnuQ
+Date: Fri, 18 Dec 2026 09:47:33 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: linux-renesas-soc@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>, linux-watchdog@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: watchdog: rcar-gen3-wwdt: Add R-Car
+ X5H support
+Message-ID: <ayTzJTmTDQTcIoQw@shikoro>
+References: <20261217114329.21153-4-wsa+renesas@sang-engineering.com>
+ <20261217114329.21153-5-wsa+renesas@sang-engineering.com>
+ <ea8122cb-f094-485d-a3fd-bc1f23baf626@app.fastmail.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -130,117 +72,17 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261218004914.72493-4-hyeonjunhong330@gmail.com>
+In-Reply-To: <ea8122cb-f094-485d-a3fd-bc1f23baf626@app.fastmail.com>
 
-Hi Hyeonjun,
 
-Thanks for your efforts.
-
-On 2026-12-18 09:49:14 +0900, Hyeonjun Hong wrote:
-> risp_conf_dma_prepare() returns -ENOMEM when the ConfigDMA buffer is
-> full, but none of the rppx1 block handlers that call it checks the
-> result of the write callback. rppx1_params() then returns 0, the
-> remaining register writes are dropped without notice and the truncated
-> configuration is queued.
+> > Changes since v1:
+> > * added tag (Thanks Krzysztof)
 > 
-> Keep counting the pairs in the writer once the buffer is full, without
-> storing them, and fail risp_io_params_buffer_prepare() with -ENOMEM if
-> the count is above the number of pairs that fit.
-> 
-> As the result of the write callback is not used by any caller, change
-> rppx1_reg_write to return void to make that clear. The rcar-isp writer
-> is its only implementation.
-> 
-> Not tested on hardware. Build tested for arm64 with W=1, and the writer
-> and the prepare path were checked in a userspace model built with
-> AddressSanitizer.
-> 
-> Fixes: 2151350f60d1 ("media: rcar-isp: Add support for ISPCORE")
-> Suggested-by: Niklas Söderlund <niklas.soderlund@ragnatech.se>
-> Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-> ---
->  .../media/platform/renesas/rcar-isp/core-io.c | 19 +++++++++++--------
->  include/media/rppx1.h                         |  2 +-
->  2 files changed, 12 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
-> index db741d27b844..d5a5790ca1c1 100644
-> --- a/drivers/media/platform/renesas/rcar-isp/core-io.c
-> +++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
-> @@ -503,20 +503,19 @@ struct risp_conf_dma_write_desc {
->  	unsigned int count;
->  };
->  
-> -static int risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
-> +static void risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
->  {
->  	struct risp_conf_dma_write_desc *desc = priv;
->  
-> -	/* Bounds check, the pairs follow the header in the buffer. */
-> -	if (desc->count >= RISP_IO_PARAMS_MAX_PAIRS)
-> -		return -ENOMEM;
-> +	/*
-> +	 * Bounds check, the pairs follow the header in the buffer. Pairs that
-> +	 * do not fit are counted but not stored, the caller checks the count.
-> +	 */
-> +	if (desc->count++ >= RISP_IO_PARAMS_MAX_PAIRS)
+> Seems you lost mentioning:
+> * add else-branch to enforce old settings for Gen3/4
 
-Please don't increment count here, it will become very confusing. Move 
-the count before the if.
+This is my numbering fu**up. The change you mentioned was from v1 to v2.
+But this is v3, and its only update here from v2 is the additional tag.
 
-    /* Increment the number of data pairs in the buffer but ignore the 
-     * write if it would overflow the buffer. The count will be used 
-     * before consuming the buffer to check if it have overflowed.
-     */
-
-    desc->count++;
-
-    if (desc->count++ >= RISP_IO_PARAMS_MAX_PAIRS)
-        return;
-
-> +		return;
->  
->  	(*desc->buf++) = desc->base | offset;
->  	(*desc->buf++) = value;
-> -
-> -	desc->count++;
-> -
-> -	return 0;
->  }
->  
->  static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
-> @@ -541,6 +540,10 @@ static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
->  	if (ret)
->  		return ret;
->  
-> +	/* The writer can not fail, check that all pairs fit in the buffer. */
-> +	if (desc.count > RISP_IO_PARAMS_MAX_PAIRS)
-> +		return -ENOMEM;
-> +
->  	/* Fill params header. */
->  	cpu_addr[0] = desc.count;
->  	cpu_addr[1] = 0x0;
-> diff --git a/include/media/rppx1.h b/include/media/rppx1.h
-> index 2e761046db38..0ea4c7e41265 100644
-> --- a/include/media/rppx1.h
-> +++ b/include/media/rppx1.h
-> @@ -27,7 +27,7 @@ int rppx1_stop(struct rppx1 *rpp);
->  
->  bool rppx1_interrupt(struct rppx1 *rpp, u32 *isc);
->  
-> -typedef int (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
-> +typedef void (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
->  int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
->  		 rppx1_reg_write write, void *priv);
->  
-> -- 
-> 2.34.1
-> 
-> 
-
--- 
-Kind Regards,
-Niklas Söderlund
