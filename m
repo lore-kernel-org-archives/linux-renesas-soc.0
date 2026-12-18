@@ -1,111 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797585184;
-	b=tbMTt9yyrK+FndwUU5COz78HCMSCBRAOJvzdakA8pcHtxRi76dDoLZGnP1RvxQ+yIb6L
-	 WDfBSr8o2ZivxH2iIymqUa4LmvZdpEoZ38PhlgA7CvsQNJvIzYxIhD2TJLsH2BM//7bP6
-	 3DxJiDPmxqJfYodPEKF8ITMUYTUejFQ2EmA9U9yvXvDuooJe6MumWkAZp4Xdx7J3gCJf2
-	 7ShGD52AB6IT66HFuMLoinE1wEJ8VEkboCCqUWDsQqxuie5GGMrLiEN3ekPQZu9S1EE6A
-	 ktT/ARtn9gbDL8ikbD8Kk2MdSCaU035wo0jntVr1AhQWdjtO4430YsDPCIQJhShPKKg==
+	t=1797585234;
+	b=yVAdiOtjhqLETmpcLmpXvMZL6lACuXzI+Tx11rS6hrRL2EKyiZJLXzgWuEKI1nv70cTg
+	 1N4Ng82JI4kihwc+DtjjV0HOkp4cabFtRpc5qjj26SBu09okq3efyPa+VA1bp7I9Q5BqV
+	 onuRrIqVyii5tlU+bWjZFtymYM4oNOIcPA7HEta6/zx6YWSpGWCEE5HrMYUfxus3pjoh9
+	 E78BzmCgRE3T+DYGEBy3DauasSjLrtF7h0jlM0Wf1mgSqRfANe4TdeHbAGrAvMCEFlDdj
+	 4AwBvXBHleVwxu1eaBzCjBeMifQ5k3DL70u7/ERt7J/WpBWqIbsRlxjLNCB+Ru+aflw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797585184;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=COThzhAyb1CmaX1reI2tFz96GY+qbvepUHcmS2EscfQ=;
-	b=gCtsy9/nAL+wdADuRdwvQ2HIW55iTQa4Cn/d24TAB90GEIG53EVFgKFVN6QJw3ITXqEg
-	 OKYLw6pL8qWGLTNlQ13HdpvSKLy+2yqw50obN/hG/fVPdWGy2Gktg4ulVpdwgye4tL70n
-	 nOCp4tPg7Del/Ft0pY/gJKMX0zzTY1lp3eLdg6/v8avy8oRS6NMyps8jXgFdRcueGtwXg
-	 ZpGQCmHHRX0uZKaY1Ulr1kln1auW6ySQ9bOWhwmj2oeYq/Dw9UwH6Am8PmCcM4ut6pleE
-	 xpIYOlkSp1mB1V9/VhGAVoqQF78IUJDmZ60dlZIiJyLPfuonFsTVXQcxBikVPwWi+3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585234;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=az+5g9rslgjI8Z5o0pDxNdlBAMFYdQy/Au+7gBieWT4=;
+	b=E7tIPJdoFR/hazZsG+xuUzYp9Jb9Ed3XGkC7NFvm8ZEC87Moyxh1PNNNZg3svzoieEi6
+	 2AGQuVs3Kx3zJz8nCGhApu/rnwpRlkYFFRuIE5xcR45Fd6EeRIO+8mjnlLuc6H+UY8soT
+	 F5i1dl8qZZMQOzHzZyWe0PLtE99/Dtta82duFDcRnYMb+K6ejI2tvQ63hl89WJ8bcETeP
+	 X23TLwfSrRfdNx7tZ9ZpmaqBPIRbyPKPk7Vgn35jKZ8Y1xbosB0sluX3XK+5Aevf2NDgH
+	 Fq2liuD4C9dlrgvGaZQ+z/ag3F9U5T6qaWj05mW5857y4u+UkeKVr/WhDQ65gKYe+sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=TIZ+Vu+L;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=I3iFUFgE;
-	arc=none smtp.remote-ip=202.12.124.139
-Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RKy6zAFk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB2DF606A6BE
-	for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 09:13:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB2DF606A6BE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6A3606A684;
+	Fri, 18 Dec 2026 09:13:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=TIZ+Vu+L;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=I3iFUFgE
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 6D2BA130034F
-	for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 04:12:21 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Fri, 18 Dec 2026 04:12:21 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797585137;
-	 x=1797588737; bh=COThzhAyb1CmaX1reI2tFz96GY+qbvepUHcmS2EscfQ=; b=
-	TIZ+Vu+LGhi/98I0Ubhm9M9oxShZd/7EGJyPstExWF8b9TJ1jP/qjiDZkxbngihW
-	VXWx9nG4R4N8JbiF7KCjPkL0OunACBw97JyuQVDLt5eLJcCmshgwDsJaoSxN3vlH
-	tvh1oeOm9nz/jGLwnLmEhwMDtB/lt8hiortUkwhSr0C3+DNKCvjEbcC0p2adRswI
-	dWCJFP1/VcQDo6ICk8wB899IOI6FIZ2GrXy2beAeGLtdSG8rkrbd+EFdNKcgipoq
-	xaD5QtY9eAi8msSFx4QaLjoLdnwq3E8JskEBF23kpvi8FWuSfM1UKNsoF7nDa3U7
-	vo0RiL1puHaadVAnALi4cw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797585137; x=
-	1797588737; bh=COThzhAyb1CmaX1reI2tFz96GY+qbvepUHcmS2EscfQ=; b=I
-	3iFUFgEtl7H7O4uaIh/Nznqpv3+zbTlVSWj94o72m6UidPPB7eoPjK3in3XFrn6+
-	AtBaMJZvfhfkNz18Dhc8NlGBF6DnD08FDzVc9dSMjuJd1jdu63AvsLWiWLz9yxDR
-	gTcwa5hPt/UzMBTJ7vagG4eaAub9k3t3rNncui8rSYnNQ4wrPC4DdLwRxEbeqMaz
-	NUaJIMbr+NKwIZpxy949tJZAW/X9dHgY7nEY52mDxoiYlm002UnHlx+aEIabALk3
-	xq+Z2HyCgRFGGNpwyNiHBbrxg0jaNVTk8RUshLqH/xd8F+/n+OuA8IL8q/gfSjwT
-	PyFB+pgxjMzuy+eNN324g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797585137; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:j9fIRGEFD9kXEMG+7l4Mg2ZZ5NFx4NOsYZrODf9s++g/8MR
-	IQvYt4ZX/VwjG1+gpSWseOAIFSR9yyVsSEqkTMZ+W5QPLMRB5XCjA22z7932eRC3
-	WjEoBT7htW8dsn7ZiAXR63k9EL1UMyxQKh5x+9UyWuEqUgoR5NkiKrdJBdyBxSHl
-	tXfskaOqjfYXuNaTySiKFRvKB0zSdzSh9p7+ybq9oNLUSfkLr9c29pYU3qLs9OYv
-	sb+/JkkNoavafCkygeu6O7c9iwPb7kwOFCQW9GVQtdf6Zc35r4efE7MbLRMgQsGD
-	Qe8mwQ7VW127UVLXYQi9wl8j60Qj9Tb0wg0r//g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Uxy5k3UIgpQtM4YCE9Rixqq44qhSxgNNP1DdtR650qU=:6wZwq4KEDQ2vVzF58dfsl4/zWpYycqIIVveVU6VAZsM=;
-X-ME-Sender: <xms:7vgka5d4FWp7lDW3gy9xS9s7MrK4Jd_DbJiliVk7yB1q8Pq7ebDgng>
-    <xme:7vgkayDWPm4Vd94c16U2yFCm0UySh8f2QN3zWcNplL9E1RaMw80ZvaR7btMxmW_re
-    8IMOeNLS3S9Aw9KWnAvYEQnvop_fRGZompki9df7A2wj-YMXmjxbB7nHw>
-X-ME-Proxy-Cause: dmFkZTEqcr3HvWrewv2PVa6k1N9hyJ/JopdeIGarSdrZWQ2mMm0/JEUPPyEijXdwHfDHFF
-    wi+Z462Cv749p22UspzOkURyAw1aPNAEqoq2yJ8H7K5FrHgJNL8HT67sHfo7M79ksFBIMS
-    ohAUmxvhfxHZNtlU5LQ8aaLOPCH0e0D0IIPrKL1peuyxBGroaC4ECBamKhaUIAX8WHp8n/
-    8uXzXvkyNeRVvhrsoVfbU0CNd8Qw3AzUsqI6zi6ganfcR6LmBJq+H9kN5dKOQPkZwF2Ws9
-    5XTYWIG8Rf5pZ4/AxVzb7U8EZWOd47lLIFa5ogkOUPczcbEU0BwUfdZ8726iX77mfYqfi1
-    4hWrobpwCpJUrwNHrm5FTRrVU1b5MaPbQ6x/UNDXbAMv8mj2LRfRcl2i2ydpx0DR3jjue5
-    qhel7ZfMAkx+TopEUrvFlV6TQZMIurvr7LzaUtngRNK0dFfiAomOHgg6J9vs3kz3zYl3+W
-    9kLJKB6acKM38Xkzt0Vd+CHL6KE17mdZPS6azJidmVfh0Wrr1P7DjNci/UMbk+W9dZ9BKF
-    s5yXQHABbtrhWEFSomSIVhjTU3M8gyT/qW69gmGHSWZIUujfZjgThMcZwWhNzG0Zgtl8Fb
-    pRtkZnArEJNueR2/ahhQPFta/bOamx0aHBNovvOMYufHoivKmWM/re1uckyg
-X-ME-Proxy: <xmx:8Pgka3xJf_Pr_DuaES0GnHL-MME9PFxj4ok4XvHL7_N5M2p2ZXE4Lw>
-    <xmx:8PgkazGGPJfA7BDo4UnoMTzp7FjG5JtePY4egiWnQyW79PsYL6i5EA>
-    <xmx:8Pgka6aIzkqKHff5os5_6mmKYDRKA4QVjuQXOakrzclB-LqIkmI_Hg>
-    <xmx:8Pgka1Cul8mzATQSosAY5wRQd1DmyHkwRmjMq0nU-Z9n5_0yUWI7pQ>
-    <xmx:8fgka0qCQKx9ISbHKORZH93C_G3_yeb35waTxJHpkUb7fy8y51Cgz6YN>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id BDD69F8009C; Fri, 18 Dec 2026 04:12:14 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RKy6zAFk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 989D21F000DA;
+	Fri, 18 Dec 2026 09:13:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797585234;
+	bh=az+5g9rslgjI8Z5o0pDxNdlBAMFYdQy/Au+7gBieWT4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RKy6zAFkESypmIndAImVRwgGfx//OY2Vvq5vaq2iyNNBrTnbQ4i2Vkfn+4SI9bPTS
+	 g/3mOiIkKb28hAZMqR0q5TD5Ed/T/0pc1chM4wWvbIwc6IjyL3t6EvqaQw57vzMUHi
+	 gcDQD31UbpMOctrVPNngY0ntOiYe5ycAqPXmqGk3cLpxOzCi8z3r2hCkxQDvAovQhU
+	 8Pr7hhDza+x4bISCaj/A2ATPniENN67ySYZlml/Kge/+Lx1MObWacONGUXaMglOF0D
+	 ev+f7J7f6XyYGOJjI8lGt1laLTX7sQ2Vp+Qy5R+s5YASlSRKG7CHEq9e+ica2ku211
+	 jTMsfg6axyCHg==
+Date: Fri, 18 Dec 2026 09:13:48 +0000
+From: Lee Jones <lee@kernel.org>
+To: Niklas =?iso-8859-1?Q?S=F6derlund?= <niklas.soderlund@ragnatech.se>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 4/5] thermal/drivers/rcar: Disable delayed work and
+ free IRQs on remove
+Message-ID: <20261218091348.GB13269@kernel.org>
+References: <20261217162622.3203486-1-lee@kernel.org>
+ <20261217162622.3203486-5-lee@kernel.org>
+ <20261217171447.GC1104229@ragnatech.se>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -115,89 +66,119 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AMCgp8ttXXCJ
-Date: Fri, 18 Dec 2026 10:11:48 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Tommaso Merciai" <tommaso.merciai.xr@bp.renesas.com>
-Cc: linux-renesas-soc@vger.kernel.org, linux-gpio@vger.kernel.org,
- "Biju Das" <biju.das.jz@bp.renesas.com>, tomm.merciai@gmail.com,
- "Linus Walleij" <linusw@kernel.org>
-Message-Id: <3853f9be-0fc9-4c64-950d-c172e58fdcbb@app.fastmail.com>
-In-Reply-To: <axbpkJVlDKU0bUmb@tom-desktop>
-References: <20261126-tm-oscbyps-v1-1-c9eb905c83a7@bp.renesas.com>
- <d0a2e244-1eb5-4d7a-8b7d-fc5ea4ccad5f@app.fastmail.com>
- <axbpkJVlDKU0bUmb@tom-desktop>
-Subject: Re: [PATCH] pinctrl: renesas: rzg2l: Add suspend/resume support for OSCBYPS
- registers
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261217171447.GC1104229@ragnatech.se>
 
-Hi Tommaso,
+On Thu, 17 Dec 2026, Niklas Söderlund wrote:
 
-On Mon, Dec 7, 2026, at 18:14, Tommaso Merciai wrote:
-> On Thu, Dec 03, 2026 at 11:50:12AM +0100, Geert Uytterhoeven wrote:
->> On Thu, Nov 26, 2026, at 17:10, Tommaso Merciai wrote:
->> > Renesas RZ/G3E supports a power-saving mode where power to most of the
->> > SoC components is lost, including the PIN controller. Save and restore
->> > the OSC Bypass Mode Switching Register contents to ensure the
->> > functionality is preserved after a suspend/resume cycle.
->> >
->> > Signed-off-by: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
->> 
->> Thanks for your patch!
+> Hi Lee,
+> 
+> Thanks for your work.
 
->> > --- a/drivers/pinctrl/renesas/pinctrl-rzg2l.c
->> > +++ b/drivers/pinctrl/renesas/pinctrl-rzg2l.c
+Welcome.
 
->> > @@ -4009,6 +4017,7 @@ static const struct rzg2l_hwcfg rzg3s_hwcfg = {
->> > 
->> >  static const struct rzg2l_hwcfg rzv2h_hwcfg = {
->> >  	.regs = {
->> > +		.oscbyps = 0x3c00,
->> >  		.pwpr = 0x3c04,
->> >  		.oen = 0x3c40,
->> >  	},
->> 
->> I have mixed feelings about this: Linux never wrote to this register
->> before. Hence if the value differs between boot-time and resume-time,
->> that means the firmware treats it different for boot and resume?
->> Shouldn't the firmware be fixed instead?
->
-> bit 9        OSCPW1    1h		Controls the power down mode of the Audio OSC.
+> On 2026-12-17 16:25:33 +0000, Lee Jones wrote:
+> > rcar_thermal_probe() requests shared IRQs via devm_request_irq() before
+> > allocating per-sensor driver data, so devres frees those IRQs only after
+> > rcar_thermal_remove() has already torn down thermal zones, runtime PM,
+> > and per-sensor state.  Furthermore, calling cancel_delayed_work_sync()
+> > while the IRQ handler is still registered allows a racing interrupt to
+> > re-queue priv->work, and an in-flight rcar_thermal_work() can re-enable
+> > hardware interrupts after an earlier rcar_thermal_irq_disable().
+> > 
+> > Record the requested IRQ numbers in struct rcar_thermal_common.  In
+> > rcar_thermal_remove(), first call disable_delayed_work_sync() on every
+> > sensor's delayed work (draining any running worker and preventing the
+> > IRQ handler from re-queueing it), then permanently disable each
+> > sensor's hardware interrupts with rcar_thermal_irq_disable(), and then
+> > free the shared IRQs via devm_free_irq() before unregistering the
+> > thermal zones and tearing down runtime PM.
+> > 
+> > Fixes: e0a5172e9eec ("thermal: rcar: add interrupt support")
+> > Closes: https://sashiko.dev/#/bug/linux-45588606-8892-47eb-8398-6b410ae17278
+> > Cc: stable@vger.kernel.org
+> > Suggested-by: Niklas Söderlund <niklas.soderlund@ragnatech.se>
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> > ---
+> > 
+> > v2 => v3:
+> >  - Call disable_delayed_work_sync() first, then disable hardware
+> >    interrupts and free shared IRQs via devm_free_irq() per Niklas
+> >    Soderlund; add Suggested-by
+> >  - Rebase onto latest linux-next
+> > 
+> > v1 => v2:
+> >  - Rebase onto thermal/linux-next (no functional change)
+> > 
+> >  drivers/thermal/renesas/rcar_thermal.c | 18 +++++++++++++++++-
+> >  1 file changed, 17 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/thermal/renesas/rcar_thermal.c b/drivers/thermal/renesas/rcar_thermal.c
+> > index af6d09a75bb6..f4e93052d81a 100644
+> > --- a/drivers/thermal/renesas/rcar_thermal.c
+> > +++ b/drivers/thermal/renesas/rcar_thermal.c
+> > @@ -39,11 +39,15 @@
+> >  /* THSSR */
+> >  #define CTEMP	0x3f
+> >  
+> > +#define RCAR_THERMAL_MAX_IRQS	2
+> > +
+> >  struct rcar_thermal_common {
+> >  	void __iomem *base;
+> >  	struct device *dev;
+> >  	struct list_head head;
+> >  	spinlock_t lock;
+> > +	int irqs[RCAR_THERMAL_MAX_IRQS];
+> > +	unsigned int nirqs;
+> >  };
+> >  
+> >  struct rcar_thermal_chip {
+> > @@ -378,8 +382,14 @@ static void rcar_thermal_remove(struct platform_device *pdev)
+> >  	struct rcar_thermal_priv *priv;
+> >  
+> >  	rcar_thermal_for_each_priv(priv, common) {
+> > +		disable_delayed_work_sync(&priv->work);
+> >  		rcar_thermal_irq_disable(priv);
+> > -		cancel_delayed_work_sync(&priv->work);
+> > +	}
+> > +
+> > +	for (unsigned int i = 0; i < common->nirqs; i++)
+> > +		devm_free_irq(dev, common->irqs[i], common);
+> 
+> Since the interrupts can not re-arm itself with the delayed work being 
+> drained and disabled, do we really need to free the interrupts managed 
+> by devm here? If so shall we not just remove all devm from managing the 
+> interrupts altogether?
+> 
+> > +
+> > +	rcar_thermal_for_each_priv(priv, common) {
+> >  		if (priv->chip->use_of_thermal)
+> >  			thermal_remove_hwmon_sysfs(priv->zone);
+> >  		else
+> > @@ -444,10 +454,16 @@ static int rcar_thermal_probe(struct platform_device *pdev)
+> >  			idle = 0; /* polling delay is not needed */
+> >  		}
+> >  
+> > +		if (common->nirqs >= RCAR_THERMAL_MAX_IRQS) {
+> > +			ret = -EINVAL;
+> > +			goto error_unregister;
+> > +		}
+> 
+> This feels like it was added to satisfy the tool. The for loop this is 
+> part of
+> 
+>     for (i = 0; i < chip->nirqs; i++)
+> 
+> Takes the bound chip->nirqs from const per-platform data. If you really 
+> really want to add a guard here can't we do
+> 
+>     for (i = 0; i < min(chip->nirqs, RCAR_THERMAL_MAX_IRQS); i++)
+> 
+> ?
 
-You dropped an important sentence:
+Let me have a think about it and get back to you.
 
-    When using AUDIO_EXTAL pin, set this bit to 0b.
-
-> 					0b: Power down mode OFF (either the crystal oscillator
-> 					    mode or the external clock receive mode
-> 					    is selected depending on the OSCBYPS1 bit).
-> 					1b: Power down mode ON (the power down mode is selected
-> 					    regardless of the OSCBYPS1 bit)
-
-And of course there are a few other bits.
-
-> It is currently configured by U-boot. Different board designs have choice
-> of either Bypass mode or crystal. So can you please recommend where this
-> needs to be handled Linux or TF-A?
-
-The AUDIO_EXTAL pin is a fixed-function pin, so it cannot be specified
-using pincfg in DT.  The Linux CPG driver could check if the audio_extal
-clock has a non-zero clock rate, but that still leaves out the other
-bits (e.g. OSCBYPS1, to select between crystal oscillator or external
-clock, and the same handling for RTXIN) that must be set by the boot
-loader/firmware anyway.
-
-So handling it in firmware for both booting and resuming looks like
-the best solution to me.
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+-- 
+Lee Jones
