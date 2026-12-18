@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624499;
-	b=WtzClyKeL5YPxhD9W0dDPISw7nmM1hhE0x5/HyQWbq+YK407aWSBwAYlZge3AkCv5h2g
-	 jx5r2orcLwkkILkT/4HsWRZB37T71e0i8BHD/slqT0UtG+yo6Bs726zdmBngJ2eflFEnv
-	 /CUT+Aac/jYwWfJEaBW0F+q6s3VtvrvKqNR/BHlPoSemvSzOEBvGmoNMU/EuGHuEi/ANL
-	 ozNym8Nw/CPmV0EgfuCGNH/NDOVw8c6KfSN2k7gmbhfdgAIoZZHT9obFU5+SpecPnPFtq
-	 0b8T25Jcq/BUwZ0JuYCqnYgMIxUP2igTEeYBEriuPo2I+X2jI5vkNGzJeLWl3rJcRzA==
+	t=1797624501;
+	b=q7DkiWmrspgkeEYguhQd+ZZk53BELyIcgB+z3p772WVmOcK55hrDAgOs2hx+U+uY7rRL
+	 VDEO+TYGunNSCHfmTF/+1ECqr+Z3o7XUCDask5imX+PqI9hN3BCpWD6Sc8xWcp2lKNlQB
+	 5FlfCC+LfcrbqQk/C1OnQstD/ilrT5EkWACiui7kljJavtLjr/ETLrXJQiXgnv3ocqmj+
+	 x38W8+y/Pb0MO3AdSJy4A2nXNp/LWpjFi3BDLJj21pj8/Hdn9zk7yKac27onR1kKQUygl
+	 hrDj3jvHBPKRy4GSmVQELHL/1TQbcmnJyaSwurOnaHWBrsgG4qy/V/XFJ4T0b0C31ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797624501;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=qP731NtQYEQ7V76rN8JTp6aNGNz0plUxVY7hvTDYeSI=;
-	b=laZHvtoKjioUvshodDiH52M8azqeNPz+URh33+hCxpnvIWYqj0DGET/FVkghpFXu19vj
-	 A3HBWAoufDYV2vny7qMcAPsdA75I7fp0WlTC3FflxZqGNHUmT/K5qXqmW7JqkQIeP7spr
-	 rw0sCveOLvA8k6Z1K6j0GFnWXiPLfMIMWYfunnJNkOv4TKjTC9QMreNOLywt9DK+RlODV
-	 NdfJ5eYd7Lzf4ctZtC3fIS68Sd/UMQKlOiBJQSUlkw5apHpRJpSXKk45JYsMYojQ21a9+
-	 TzzWJrb2q66IBWd7IbntdlBLEi0bRfXWDYvuEDEPjl88aYvGu7mCXi43bUz6hKmczng==
+	bh=Oi0jiLQGxR0Dplq15YNmJOILyPD3y1ynnRPTpEr914A=;
+	b=onYRn49CV+cROegtXdqHj/lzU/3tHNZsCfH+oYrbhBfyz1VMjG4H99RC9a9yl1s8vUAO
+	 hGK5SwjvPLaoAbbt6l61xrYs+bOP+doyVsYBfP5sjk1Czo6RQbUVY8A/pNkMMXSdIBUd+
+	 8TRBYkMvT4sa2/eD9IIzdtutm2OB/w5TVRuiLQWNGQT/uT8ENfFueoU+V4X5DQQ/9kc7D
+	 X3WsgnaNqNZV6YhTGNM4zprXacbTdxsJnRWMjGGJvLrXkiE7q9YRBPNjrw3wVxNXaCsw1
+	 L8Dyv7eJw1zaV1FNcN4hsBfe8hGb7KTy86ILZRDaJFDDxkyH2xWu382Ox759lKhmJLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mFhey635;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cqpwXWVw;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D4B606A33E
-	for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 20:08:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55D4B606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9566C60A2604
+	for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 20:08:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9566C60A2604
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mFhey635
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-49412eb1474so1539732f8f.3
-        for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 12:08:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cqpwXWVw
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so16954445e9.3
+        for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 12:08:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797624498; x=1798229298; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797624499; x=1798229299; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qP731NtQYEQ7V76rN8JTp6aNGNz0plUxVY7hvTDYeSI=;
-        b=mFhey635GG8B+NezDjB3Kzp+KvHYwWpxuHg2lqprOOFeqqI5mUuXToswve5RO8/+7w
-         oPIPkpMU6203MVDNPhR8wsU7TMr/T4WxaF6q85QWpcxxfhZSvI+IFytzaPQx6JwgR94u
-         GH3nO8q/NyUR/ts07NWhzVzuo/VHxd1po00qkCs8UQmQd/fGRaoYDXl74msygJMZ/xv+
-         Gb427rOfnMgByOBAF3lxDDVESEnYvVupyNkuKt8BdPisExrXd0j1+4LvbKzZ4z9/A7Td
-         AemLQBvHkpjR4+NIvn0FveBVnySOXVD1Pg16RVV1vhweOXUGCNWDEmK5mAdUJuAgqx5n
-         3/tQ==
+        bh=Oi0jiLQGxR0Dplq15YNmJOILyPD3y1ynnRPTpEr914A=;
+        b=cqpwXWVww3ksYPLDsZLsTI2C14Ky+xQhmsxa4/Jo197xXzkokRfMV2Qmv8blqZ00S+
+         e9Su/lejjlHurr0yWPdCo7u32Zn01Og2N+AhswNx1Y3CJ9KoosMAmqhen64PlwnvGNhI
+         9L9KRp1HXzRHZwtPnhUyg+77HICTXIREI0pPetb56dbIo+Wm6/mp8mTrTiFvJUO8nxYs
+         jwKrMrt/mozgRKAo1jXBhmv98wUTqK44/QTK9MGq7cnXYlVMrysMGa+tTnVjsc244QuJ
+         XRiWuVe7WRsg/5jWzx0j/wqci7pYIEIgCBR07s781qm4lbsv8ZhdmTKU28mB6adbjo54
+         CZYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797624498; x=1798229298;
+        d=1e100.net; s=20260707; t=1797624499; x=1798229299;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qP731NtQYEQ7V76rN8JTp6aNGNz0plUxVY7hvTDYeSI=;
-        b=Sttl21rMiZNI8J69vUPP6CAvuRXiix/Fd1YCvUQMSWr657JAkGwY39ew9ryE32HXtY
-         hxc4WHaVjr6B8pSgnc1lKEDjVDsbpt+soJJYWFzVULBk8O8Xf0xyaCeGW46Ay2lCvWvq
-         zF+UUsdsE3zZPxN8KoeBrFX6+gQY93PFgNSE6EvjjpDpU2SPOxHfWpboYaJOE3ihtfrA
-         TPr9pYwOlKOfIifMSaQ0hVRMWzM0KPK8IGHa7tD4I/p+2eH5QkPEtbRBqDVlHmEtIkGd
-         X4jkUwMiS45yGtM2EAyRROOJVOzPrERxN3juH7KFcqpc/JXkJ3HaYaiOXyIM+77xPoab
-         uC0g==
-X-Gm-Message-State: AB4q+uH6Y+ewvcaZNzDmdeAf8+if4CLDs+VcAcX9ZshnNQJI18oqOqKB
-	EGMZITgWil5ln/hg+bq4xpeVvH+LZ1RMf+PnFZ8ZiSp71mc1MJuNlp6l
-X-Gm-Gg: AZFdTZfyx/0wkGIo12TXvvi8NB9JBMFv2U0GhDRl/U76Ls6IeS5SRAWje/zYeJK8DLS
-	lZMjHNTcoFkKFc28tbAZ5k4GgXJlY92GmJTI1VNesSjjPX9De68ZANj0F4SQjuOhajh5lLX7S5G
-	PzsWoQcgdhVAQDdDrYmHRBSZGA0UITaJkQiHS7K49nlNJ7fP//RMX+80UxU2WSIJsPXLL5oAWb4
-	qHGvmMs9dtIOO73njyoEGXkkoSpQdSn+X7t/q4PvahPp+D5d+JM9Mty+7p9sal14gml70tB6rWC
-	0E90yxQAXB9owzP7wOlZ59veZU4jbKB8DC6XbC5gNK7tpltylB6kiQK0FRS9rtU19fAwVsG0pBK
-	HwtCfAkaI776WfPwaGIcU+Symf7xNS0NNOPxz17BcfySz4zuc+KuO6zs+0YF1ml8UNq8nL/kf3V
-	xHxztXdtVWRjpGYyaZA96u/DeRPkj84884WWGCJ1qonG/unFYks6s7HS9eym69854OJcdZpo+vQ
-	Fw+MuS73KBhM4tjYp3HD6vFQ0GUC91YVqlgJDJPDpluS8AQWwNSsvJMpCGmaDmCyVQStiGkdaba
-	ROVJceNHEpxXkbQgyCdbVghsuiO0icJH/32aT9uy5vHHXATpfqK0aEkwqucR+TmQRH0ZI4a1gcj
-	48aF+jTCjoZ8=
-X-Received: by 2002:a05:6000:2008:b0:4bf:2f54:8389 with SMTP id ffacd0b85a97d-4ed70addcdbmr6320160f8f.9.1797624497772;
-        Fri, 18 Dec 2026 12:08:17 -0800 (PST)
+        bh=Oi0jiLQGxR0Dplq15YNmJOILyPD3y1ynnRPTpEr914A=;
+        b=BDdziE0t4A1L9Zv4djeETMeMj+ZhgW0F+kG79mWtQE43LhJldCYjj/I6GgZGfqaOAi
+         n7CIjlvOEujg/+Kd+dn9MTwomXxh1x12DZYYBypxFUCrZC4v79pCklGLuXiUkuLUoouJ
+         39cfg0LFrN3qtT3AZrGemUPyWxH8EhrrT+bH838EDnBGyLNYbms1WMC4SjzjNdO7o9GX
+         nzx/Pz4QRgxTI26CkKn3vQgyBQw49YEkDHvK61Mg/dkEU67t0ADo1VURJAMhJEsvM5tO
+         +lFdWUbwX9AWYsNvwNW0HOklchNX3wcjOcuFxYAXz/H08XfkqOJL5mmoSUoQLCT9Mh3G
+         BFwQ==
+X-Gm-Message-State: AB4q+uFXZifp6EBI8Wcug2S58ifY1FwH4wCwvllgVcoDX7Ie5N/+TW5n
+	/dEYzE6KuPwWHSJfPHUWD6+jGw690nrMmDtHYT+Aq90GnI309AWwAuKO
+X-Gm-Gg: AZFdTZfcnG/4VhDUzaBabzuY5CWDmzLIvlFa6ZjgVp/+W6a2/TGghExAmLpSbfL4acu
+	r5LOcSblIVtLlrVS+F73CInH3/goc2eucK8LBoXnKkzV8ZVx87YhdAJHcmtX2ZHWw6d7VikWo10
+	3J6LxxP9vWRxcw0LLh6V5SlQrhKJ0oyhl+Ek2QXPw1nHg8SCd3MduEtkI4QBBD+06Pk1lZRZOiG
+	bKKEqblUtChi6i7B6RYQ1ZQOeb4u0qjOvTZTygG/24v1ORwk6Dg23/rhf8+6/CFnOChEgTwfWdz
+	jOg3vLhUKcQ7MBPageWw0t1e5D15kHVdpdjJH6XdhHZjCmzcRejfDVQ6JaE0EDAZTM3D8tZj7+B
+	o8EjTWwnoaczgbHhULKtvypIvpiJ5d4eugnSsLMTbhgf9CV7eqbHtew/w49prj2GQ2b6xZ4l4B0
+	5om1F/hoCx5I1IFk9+YWhY/TlvAPWxWheM9xGW3eHO+mURzsdeK+QDPezGf4uR70BppwV9o6FyS
+	Ec1cgEtEFDFuMTnEvHCS0crIsB/DP7p1KPR0RqyqcU+IOXkt0sVD/YBcxJVUHtTHCjwWNmCCKYk
+	ikUPZPDsWQqq9cEWLRfDA9smCZfhJXY7lTvckQiKjrky2Zws9BUXwi8H5fwoxpwvKSOT6MXHArE
+	3JYNH1eP4eSs=
+X-Received: by 2002:a05:600c:3b97:b0:4bd:99cb:5dbc with SMTP id 5b1f17b1804b1-4bd9df4b3f1mr116132175e9.4.1797624498881;
+        Fri, 18 Dec 2026 12:08:18 -0800 (PST)
 Received: from [127.0.1.1] ([2a00:23c4:a702:d301:ccf6:690b:d30c:896b])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea58396485sm21946571f8f.8.2026.12.18.12.08.16
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea58396485sm21946571f8f.8.2026.12.18.12.08.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 12:08:17 -0800 (PST)
+        Fri, 18 Dec 2026 12:08:18 -0800 (PST)
 From: Biju Das <biju.das.au@gmail.com>
-Date: Fri, 18 Dec 2026 20:08:14 +0000
-Subject: [PATCH v2 5/9] clk: renesas: cpg-mssr: Handle RZ/T2H reset
- registers in second bank
+Date: Fri, 18 Dec 2026 20:08:15 +0000
+Subject: [PATCH v2 6/9] clk: renesas: rzt2h: Move common CGC/CLMA code to a
+ shared file
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-t2n_bringup-v2-5-ffed55f99d27@bp.renesas.com>
+Message-Id: <20261218-t2n_bringup-v2-6-ffed55f99d27@bp.renesas.com>
 References: <20261218-t2n_bringup-v2-0-ffed55f99d27@bp.renesas.com>
 In-Reply-To: <20261218-t2n_bringup-v2-0-ffed55f99d27@bp.renesas.com>
 To: Geert Uytterhoeven <geert+renesas@glider.be>, 
@@ -110,137 +110,383 @@ Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
  linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-serial@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797624491; l=4072;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797624491; l=12654;
  i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
- bh=wvceC3GIAs3cDbqeyPL/+huRystJ9Vp/4q8WNsbKlGQ=;
- b=5OXxLNxejCG2GnJdTxU7FPrmn865dl1AUU/dzTw1e8227PRPMMR/EUySSTznN/oNzC/FlRTMd
- AhIaw/H64tXAc6zEm3brhv5PcOjPbe1H90t2FQhJQMRgsczlbYybDU9
+ bh=QpPSr5d9HNogPpvNS0CsfEgivY2aruJDxzbp9zl00UA=;
+ b=fSbDkTjeE/idizPfS5v9dk/Wf9W3ZfDXvwnLOgik4wVLTdq4QMZaCbSqhXCQFisOU2lPFwTcn
+ BNicxlcE3RRCHmEbsJKXdwz7IRFzb67mlD0niut5EQ3bb/5aipJaYRq
 X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
  pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
 
 From: Biju Das <biju.das.jz@bp.renesas.com>
 
-On RZ/T2H, MRCTLI is located in the second register bank, like some of
-the MSTPCR registers. The reset code always accesses the reset
-registers through the first bank, so asserting, deasserting or reading
-the status of resets controlled by MRCTLI touches the wrong address.
+The RZ/T2H CPG driver (r9a09g077-cpg.c) contains the register
+configuration encoding macros (RZT2H_REG_CONF(), CONF_PACK(), etc.) and
+the divider/mux clock registration helpers. The same code is needed by
+the RZ/T2N clock driver, which uses the same CGC/CLMA register scheme.
 
-Add a helper that selects the register bank from the block encoding
-used by RZT2H_MSTPCR(), and use it for both the module stop and the
-reset registers. Encode the register block in the mrcr_for_rzt2h[]
-entries, and add a dedicated status callback for the MRCR reset ops.
+Move these into a new rzt2h-cgc-clma.{c,h}, built under the new
+CLK_RZT2H family symbol, and rename the helpers to
+rzt2h_div_clk_register() and rzt2h_mux_clk_register(). Select CLK_RZT2H
+from the RZ/T2H and RZ/N2H clock configs.
 
-Fixes: 3b37979dcbef ("clk: renesas: cpg-mssr: Add module reset support for RZ/T2H")
+This is a preparatory change for RZ/T2N support, with no functional
+change.
+
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
 ---
 v2
-- New patch
+- Collected tag
 ---
- drivers/clk/renesas/renesas-cpg-mssr.c | 55 +++++++++++++++++++++-------------
- 1 file changed, 34 insertions(+), 21 deletions(-)
+ drivers/clk/renesas/Kconfig          |   5 ++
+ drivers/clk/renesas/Makefile         |   1 +
+ drivers/clk/renesas/r9a09g077-cpg.c  | 105 +----------------------------------
+ drivers/clk/renesas/rzt2h-cgc-clma.c |  78 ++++++++++++++++++++++++++
+ drivers/clk/renesas/rzt2h-cgc-clma.h |  69 +++++++++++++++++++++++
+ 5 files changed, 156 insertions(+), 102 deletions(-)
 
-diff --git a/drivers/clk/renesas/renesas-cpg-mssr.c b/drivers/clk/renesas/renesas-cpg-mssr.c
-index 847e2b586f57..0946bdac6299 100644
---- a/drivers/clk/renesas/renesas-cpg-mssr.c
-+++ b/drivers/clk/renesas/renesas-cpg-mssr.c
-@@ -139,19 +139,19 @@ static const u16 srcr_for_gen4[] = {
- };
+diff --git a/drivers/clk/renesas/Kconfig b/drivers/clk/renesas/Kconfig
+index a02ca6b096c0..5004bfb07e6c 100644
+--- a/drivers/clk/renesas/Kconfig
++++ b/drivers/clk/renesas/Kconfig
+@@ -227,12 +227,14 @@ config CLK_R9A09G057
+ config CLK_R9A09G077
+ 	bool "RZ/T2H clock support" if COMPILE_TEST
+ 	select CLK_RENESAS_CPG_MSSR
++	select CLK_RZT2H
+ 	select CLK_RZV2H_CPG_LIB
+ 	select MFD_SYSCON
  
- static const u16 mrcr_for_rzt2h[] = {
--	0x240,	/* MRCTLA */
--	0x244,	/* Reserved */
--	0x248,	/* Reserved */
--	0x24C,	/* Reserved */
--	0x250,	/* MRCTLE */
--	0x254,	/* Reserved */
--	0x258,	/* Reserved */
--	0x25C,	/* Reserved */
--	0x260,	/* MRCTLI */
--	0x264,	/* Reserved */
--	0x268,	/* Reserved */
--	0x26C,	/* Reserved */
--	0x270,	/* MRCTLM */
-+	RZT2H_MSTPCR(0, 0x240),	/* MRCTLA */
-+	0,
-+	0,
-+	0,
-+	RZT2H_MSTPCR(0, 0x250),	/* MRCTLE */
-+	0,
-+	0,
-+	0,
-+	RZT2H_MSTPCR(1, 0x260),	/* MRCTLI */
-+	0,
-+	0,
-+	0,
-+	RZT2H_MSTPCR(0, 0x270),	/* MRCTLM */
- };
+ config CLK_R9A09G087
+ 	bool "RZ/N2H clock support" if COMPILE_TEST
+ 	select CLK_RENESAS_CPG_MSSR
++	select CLK_RZT2H
+ 	select CLK_RZV2H_CPG_LIB
+ 	select MFD_SYSCON
  
- /*
-@@ -236,20 +236,22 @@ struct mstp_clock {
+@@ -271,6 +273,9 @@ config CLK_RZG2L
+ 	bool "RZ/{G2{L,UL},G3{S,L},V2L} family clock support" if COMPILE_TEST
+ 	select RESET_CONTROLLER
  
- #define to_mstp_clock(_hw) container_of(_hw, struct mstp_clock, hw)
- 
--static u32 cpg_rzt2h_mstp_read(struct cpg_mssr_priv *priv, u16 offset)
-+static void __iomem *cpg_rzt2h_reg_addr(struct cpg_mssr_priv *priv, u16 offset)
- {
- 	void __iomem *base =
- 		RZT2H_MSTPCR_BLOCK(offset) ? priv->pub.base1 : priv->pub.base0;
- 
--	return readl(base + RZT2H_MSTPCR_OFFSET(offset));
-+	return base + RZT2H_MSTPCR_OFFSET(offset);
- }
- 
--static void cpg_rzt2h_mstp_write(struct cpg_mssr_priv *priv, u16 offset, u32 value)
-+static u32 cpg_rzt2h_mstp_read(struct cpg_mssr_priv *priv, u16 offset)
- {
--	void __iomem *base =
--		RZT2H_MSTPCR_BLOCK(offset) ? priv->pub.base1 : priv->pub.base0;
-+	return readl(cpg_rzt2h_reg_addr(priv, offset));
-+}
- 
--	writel(value, base + RZT2H_MSTPCR_OFFSET(offset));
-+static void cpg_rzt2h_mstp_write(struct cpg_mssr_priv *priv, u16 offset, u32 value)
-+{
-+	writel(value, cpg_rzt2h_reg_addr(priv, offset));
- }
- 
- static void cpg_rzt2h_mstp_delay(u32 idx, bool bit_valid)
-@@ -779,6 +781,17 @@ static int cpg_mssr_status(struct reset_controller_dev *rcdev,
- 	return !!(readl(priv->pub.base0 + priv->reset_regs[reg]) & bitmask);
- }
- 
-+static int cpg_mrcr_status(struct reset_controller_dev *rcdev,
-+			   unsigned long id)
-+{
-+	struct cpg_mssr_priv *priv = rcdev_to_priv(rcdev);
-+	unsigned int reg = id / 32;
-+	unsigned int bit = id % 32;
-+	u32 bitmask = BIT(bit);
++config CLK_RZT2H
++	bool "RZ/T2H family clock support" if COMPILE_TEST
 +
-+	return !!(readl(cpg_rzt2h_reg_addr(priv, priv->reset_regs[reg])) & bitmask);
-+}
-+
- static int cpg_mrcr_set_reset_state(struct reset_controller_dev *rcdev,
- 				    unsigned long id, bool set)
- {
-@@ -795,7 +808,7 @@ static int cpg_mrcr_set_reset_state(struct reset_controller_dev *rcdev,
+ config CLK_RZV2H
+ 	bool "RZ/{G3E,V2H(P)} family clock support" if COMPILE_TEST
+ 	select CLK_RZV2H_CPG_LIB
+diff --git a/drivers/clk/renesas/Makefile b/drivers/clk/renesas/Makefile
+index 5c1b798118db..f76ae538d712 100644
+--- a/drivers/clk/renesas/Makefile
++++ b/drivers/clk/renesas/Makefile
+@@ -54,6 +54,7 @@ obj-$(CONFIG_CLK_RCAR_GEN3_CPG)		+= rcar-gen3-cpg.o
+ obj-$(CONFIG_CLK_RCAR_GEN4_CPG)		+= rcar-gen4-cpg.o
+ obj-$(CONFIG_CLK_RCAR_USB2_CLOCK_SEL)	+= rcar-usb2-clock-sel.o
+ obj-$(CONFIG_CLK_RZG2L)			+= rzg2l-cpg.o
++obj-$(CONFIG_CLK_RZT2H)			+= rzt2h-cgc-clma.o
+ obj-$(CONFIG_CLK_RZV2H_CPG_LIB)		+= rzv2h-cpg-lib.o
+ obj-$(CONFIG_CLK_RZV2H)			+= rzv2h-cpg.o
  
- 	spin_lock_irqsave(&priv->pub.rmw_lock, flags);
+diff --git a/drivers/clk/renesas/r9a09g077-cpg.c b/drivers/clk/renesas/r9a09g077-cpg.c
+index 7dd1f44b26e3..394c7cd5e96a 100644
+--- a/drivers/clk/renesas/r9a09g077-cpg.c
++++ b/drivers/clk/renesas/r9a09g077-cpg.c
+@@ -28,34 +28,10 @@
+ #include <dt-bindings/clock/renesas,r9a09g077-cpg-mssr.h>
+ #include <dt-bindings/clock/renesas,r9a09g087-cpg-mssr.h>
+ #include "renesas-cpg-mssr.h"
++#include "rzt2h-cgc-clma.h"
  
--	reg_addr = priv->pub.base0 + priv->reset_regs[reg];
-+	reg_addr = cpg_rzt2h_reg_addr(priv, priv->reset_regs[reg]);
- 	/* Read current value and modify */
- 	val = readl(reg_addr);
- 	if (set)
-@@ -856,7 +869,7 @@ static const struct reset_control_ops cpg_mrcr_reset_ops = {
- 	.reset = cpg_mrcr_reset,
- 	.assert = cpg_mrcr_assert,
- 	.deassert = cpg_mrcr_deassert,
--	.status = cpg_mssr_status,
-+	.status = cpg_mrcr_status,
+ MODULE_IMPORT_NS("RZV2H_CPG");
+ 
+-#define RZT2H_REG_BLOCK_SHIFT	11
+-#define RZT2H_REG_OFFSET_MASK	GENMASK(10, 0)
+-#define RZT2H_REG_CONF(block, offset)	(((block) << RZT2H_REG_BLOCK_SHIFT) | \
+-					((offset) & RZT2H_REG_OFFSET_MASK))
+-
+-#define RZT2H_REG_BLOCK(x)		((x) >> RZT2H_REG_BLOCK_SHIFT)
+-#define RZT2H_REG_OFFSET(x)		((x) & RZT2H_REG_OFFSET_MASK)
+-
+-#define SCKCR		RZT2H_REG_CONF(0, 0x00)
+-#define SCKCR2		RZT2H_REG_CONF(1, 0x04)
+-#define SCKCR3		RZT2H_REG_CONF(0, 0x08)
+-
+-#define OFFSET_MASK	GENMASK(31, 20)
+-#define SHIFT_MASK	GENMASK(19, 12)
+-#define WIDTH_MASK	GENMASK(11, 8)
+-
+-#define CONF_PACK(offset, shift, width)  \
+-	(FIELD_PREP_CONST(OFFSET_MASK, (offset)) | \
+-	FIELD_PREP_CONST(SHIFT_MASK, (shift)) | \
+-	FIELD_PREP_CONST(WIDTH_MASK, (width)))
+-
+-#define GET_SHIFT(val)         FIELD_GET(SHIFT_MASK, val)
+-#define GET_WIDTH(val)         FIELD_GET(WIDTH_MASK, val)
+-#define GET_REG_OFFSET(val)    FIELD_GET(OFFSET_MASK, val)
+-
+ #define FSELXSPI0	CONF_PACK(SCKCR, 0, 3)
+ #define FSELXSPI1	CONF_PACK(SCKCR, 8, 3)
+ #define DIVSEL_XSPI0	CONF_PACK(SCKCR, 6, 1)
+@@ -107,21 +83,6 @@ struct r9a09g077_sysc_reg {
+ 	void __iomem *base[2];
  };
  
- static int cpg_mssr_reset_xlate(struct reset_controller_dev *rcdev,
+-enum rzt2h_clk_types {
+-	CLK_TYPE_RZT2H_DIV = CLK_TYPE_CUSTOM,	/* Clock with divider */
+-	CLK_TYPE_RZT2H_MUX,			/* Clock with clock source selector */
+-	CLK_TYPE_RZT2H_FSELXSPI,		/* Clock with FSELXSPIn source selector */
+-	CLK_TYPE_RZT2H_PLL3,			/* PLL3 Clock */
+-	CLK_TYPE_RZT2H_LCDCDIV,			/* LCDC divider clock */
+-};
+-
+-#define DEF_DIV(_name, _id, _parent, _conf, _dtable) \
+-	DEF_TYPE(_name, _id, CLK_TYPE_RZT2H_DIV, .conf = _conf, \
+-		 .parent = _parent, .dtable = _dtable, .flag = 0)
+-#define DEF_MUX(_name, _id, _conf, _parent_names, _num_parents, _mux_flags) \
+-	DEF_TYPE(_name, _id, CLK_TYPE_RZT2H_MUX, .conf = _conf, \
+-		 .parent_names = _parent_names, .num_parents = _num_parents, \
+-		 .flag = CLK_SET_RATE_PARENT, .mux_flags = _mux_flags)
+ #define DEF_DIV_FSELXSPI(_name, _id, _parent, _conf, _dtable) \
+ 	DEF_TYPE(_name, _id, CLK_TYPE_RZT2H_FSELXSPI, .conf = _conf, \
+ 		 .parent = _parent, .dtable = _dtable, .flag = 0)
+@@ -394,66 +355,6 @@ static const struct mssr_mod_clk r9a09g077_mod_clks[] __initconst = {
+ 	DEF_MOD("sdhi1", 1213, R9A09G077_CLK_PCLKAM),
+ };
+ 
+-static struct clk * __init
+-r9a09g077_cpg_div_clk_register(struct device *dev,
+-			       const struct cpg_core_clk *core,
+-			       void __iomem *addr, struct cpg_mssr_pub *pub)
+-{
+-	const struct clk *parent;
+-	const char *parent_name;
+-	struct clk_hw *clk_hw;
+-
+-	parent = pub->clks[core->parent];
+-	if (IS_ERR(parent))
+-		return ERR_CAST(parent);
+-
+-	parent_name = __clk_get_name(parent);
+-
+-	if (core->dtable)
+-		clk_hw = devm_clk_hw_register_divider_table(dev, core->name,
+-							    parent_name,
+-							    CLK_SET_RATE_PARENT,
+-							    addr,
+-							    GET_SHIFT(core->conf),
+-							    GET_WIDTH(core->conf),
+-							    core->flag,
+-							    core->dtable,
+-							    &pub->rmw_lock);
+-	else
+-		clk_hw = devm_clk_hw_register_divider(dev, core->name,
+-						      parent_name,
+-						      CLK_SET_RATE_PARENT,
+-						      addr,
+-						      GET_SHIFT(core->conf),
+-						      GET_WIDTH(core->conf),
+-						      core->flag, &pub->rmw_lock);
+-
+-	if (IS_ERR(clk_hw))
+-		return ERR_CAST(clk_hw);
+-
+-	return clk_hw->clk;
+-}
+-
+-static struct clk * __init
+-r9a09g077_cpg_mux_clk_register(struct device *dev,
+-			       const struct cpg_core_clk *core,
+-			       void __iomem *addr, struct cpg_mssr_pub *pub)
+-{
+-	struct clk_hw *clk_hw;
+-
+-	clk_hw = devm_clk_hw_register_mux(dev, core->name,
+-					  core->parent_names, core->num_parents,
+-					  core->flag,
+-					  addr,
+-					  GET_SHIFT(core->conf),
+-					  GET_WIDTH(core->conf),
+-					  core->mux_flags, &pub->rmw_lock);
+-	if (IS_ERR(clk_hw))
+-		return ERR_CAST(clk_hw);
+-
+-	return clk_hw->clk;
+-}
+-
+ static unsigned int r9a09g077_cpg_fselxspi_get_divider(struct clk_hw *hw, unsigned long rate,
+ 						       unsigned int num_parents)
+ {
+@@ -880,9 +781,9 @@ r9a09g077_cpg_clk_register(struct device *dev, const struct cpg_core_clk *core,
+ 
+ 	switch (core->type) {
+ 	case CLK_TYPE_RZT2H_DIV:
+-		return r9a09g077_cpg_div_clk_register(dev, core, addr, pub);
++		return rzt2h_div_clk_register(dev, core, addr, pub);
+ 	case CLK_TYPE_RZT2H_MUX:
+-		return r9a09g077_cpg_mux_clk_register(dev, core, addr, pub);
++		return rzt2h_mux_clk_register(dev, core, addr, pub);
+ 	case CLK_TYPE_RZT2H_FSELXSPI:
+ 		return r9a09g077_cpg_fselxspi_div_clk_register(dev, core, addr, pub);
+ 	case CLK_TYPE_RZT2H_PLL3:
+diff --git a/drivers/clk/renesas/rzt2h-cgc-clma.c b/drivers/clk/renesas/rzt2h-cgc-clma.c
+new file mode 100644
+index 000000000000..fffad31f9fed
+--- /dev/null
++++ b/drivers/clk/renesas/rzt2h-cgc-clma.c
+@@ -0,0 +1,78 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Renesas RZ/T2H Clock Generation Circuit / Monitor Circuit
++ *
++ * Copyright (C) 2026 Renesas Electronics Corp.
++ *
++ * Based on rzg2l-cpg.c
++ *
++ * Copyright (C) 2015 Glider bvba
++ * Copyright (C) 2013 Ideas On Board SPRL
++ * Copyright (C) 2015 Renesas Electronics Corp.
++ */
++
++#include <linux/clk-provider.h>
++#include <linux/device.h>
++#include <linux/err.h>
++#include <linux/init.h>
++
++#include "renesas-cpg-mssr.h"
++#include "rzt2h-cgc-clma.h"
++
++struct clk * __init
++rzt2h_div_clk_register(struct device *dev, const struct cpg_core_clk *core,
++		       void __iomem *addr, struct cpg_mssr_pub *pub)
++{
++	const struct clk *parent;
++	const char *parent_name;
++	struct clk_hw *clk_hw;
++
++	parent = pub->clks[core->parent];
++	if (IS_ERR(parent))
++		return ERR_CAST(parent);
++
++	parent_name = __clk_get_name(parent);
++
++	if (core->dtable)
++		clk_hw = devm_clk_hw_register_divider_table(dev, core->name,
++							    parent_name,
++							    CLK_SET_RATE_PARENT,
++							    addr,
++							    GET_SHIFT(core->conf),
++							    GET_WIDTH(core->conf),
++							    core->flag,
++							    core->dtable,
++							    &pub->rmw_lock);
++	else
++		clk_hw = devm_clk_hw_register_divider(dev, core->name,
++						      parent_name,
++						      CLK_SET_RATE_PARENT,
++						      addr,
++						      GET_SHIFT(core->conf),
++						      GET_WIDTH(core->conf),
++						      core->flag, &pub->rmw_lock);
++
++	if (IS_ERR(clk_hw))
++		return ERR_CAST(clk_hw);
++
++	return clk_hw->clk;
++}
++
++struct clk * __init
++rzt2h_mux_clk_register(struct device *dev, const struct cpg_core_clk *core,
++		       void __iomem *addr, struct cpg_mssr_pub *pub)
++{
++	struct clk_hw *clk_hw;
++
++	clk_hw = devm_clk_hw_register_mux(dev, core->name,
++					  core->parent_names, core->num_parents,
++					  core->flag,
++					  addr,
++					  GET_SHIFT(core->conf),
++					  GET_WIDTH(core->conf),
++					  core->mux_flags, &pub->rmw_lock);
++	if (IS_ERR(clk_hw))
++		return ERR_CAST(clk_hw);
++
++	return clk_hw->clk;
++}
+diff --git a/drivers/clk/renesas/rzt2h-cgc-clma.h b/drivers/clk/renesas/rzt2h-cgc-clma.h
+new file mode 100644
+index 000000000000..5c3c9d3f7a48
+--- /dev/null
++++ b/drivers/clk/renesas/rzt2h-cgc-clma.h
+@@ -0,0 +1,69 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Renesas RZ/T2H Clock Generation Circuit / Monitor Circuit
++ *
++ * Copyright (C) 2026 Renesas Electronics Corp.
++ *
++ */
++
++#ifndef __RENESAS_RZT2H_CGC_CLMA_H__
++#define __RENESAS_RZT2H_CGC_CLMA_H__
++
++#include <linux/bitfield.h>
++#include <linux/types.h>
++
++struct cpg_mssr_pub;
++struct cpg_core_clk;
++
++#define RZT2H_REG_BLOCK_SHIFT	11
++#define RZT2H_REG_OFFSET_MASK	GENMASK(10, 0)
++#define RZT2H_REG_CONF(block, offset)	(((block) << RZT2H_REG_BLOCK_SHIFT) | \
++					((offset) & RZT2H_REG_OFFSET_MASK))
++
++#define RZT2H_REG_BLOCK(x)		((x) >> RZT2H_REG_BLOCK_SHIFT)
++#define RZT2H_REG_OFFSET(x)		((x) & RZT2H_REG_OFFSET_MASK)
++
++#define SCKCR		RZT2H_REG_CONF(0, 0x00)
++#define SCKCR2		RZT2H_REG_CONF(1, 0x04)
++#define SCKCR3		RZT2H_REG_CONF(0, 0x08)
++
++#define OFFSET_MASK	GENMASK(31, 20)
++#define SHIFT_MASK	GENMASK(19, 12)
++#define WIDTH_MASK	GENMASK(11, 8)
++
++#define CONF_PACK(offset, shift, width)  \
++	(FIELD_PREP_CONST(OFFSET_MASK, (offset)) | \
++	FIELD_PREP_CONST(SHIFT_MASK, (shift)) | \
++	FIELD_PREP_CONST(WIDTH_MASK, (width)))
++
++#define GET_SHIFT(val)         FIELD_GET(SHIFT_MASK, val)
++#define GET_WIDTH(val)         FIELD_GET(WIDTH_MASK, val)
++#define GET_REG_OFFSET(val)    FIELD_GET(OFFSET_MASK, val)
++
++enum rzt2h_clk_types {
++	CLK_TYPE_RZT2H_DIV = CLK_TYPE_CUSTOM,	/* Clock with divider */
++	CLK_TYPE_RZT2H_MUX,			/* Clock with clock source selector */
++	CLK_TYPE_RZT2H_FSELXSPI,		/* Clock with FSELXSPIn source selector */
++	CLK_TYPE_RZT2H_PLL3,			/* PLL3 Clock */
++	CLK_TYPE_RZT2H_LCDCDIV,			/* LCDC divider clock */
++};
++
++#define DEF_DIV(_name, _id, _parent, _conf, _dtable) \
++	DEF_TYPE(_name, _id, CLK_TYPE_RZT2H_DIV, .conf = _conf, \
++		 .parent = _parent, .dtable = _dtable, .flag = 0)
++#define DEF_MUX(_name, _id, _conf, _parent_names, _num_parents, _mux_flags) \
++	DEF_TYPE(_name, _id, CLK_TYPE_RZT2H_MUX, .conf = _conf, \
++		 .parent_names = _parent_names, .num_parents = _num_parents, \
++		 .flag = CLK_SET_RATE_PARENT, .mux_flags = _mux_flags)
++
++struct clk *rzt2h_div_clk_register(struct device *dev,
++				   const struct cpg_core_clk *core,
++				   void __iomem *addr,
++				   struct cpg_mssr_pub *pub);
++
++struct clk *rzt2h_mux_clk_register(struct device *dev,
++				   const struct cpg_core_clk *core,
++				   void __iomem *addr,
++				   struct cpg_mssr_pub *pub);
++
++#endif	/* __RENESAS_RZT2H_CGC_CLMA_H__ */
 
 -- 
 2.43.0
