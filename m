@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797631431;
-	b=41n0911pmFoKnEWjZtxL0o57iT6pw9eEB8hukBKLj4SqLoHKQ9PmFJ1fao8fi55dG8mu
-	 awAOIMwGpcyUFpAGnVxmT7Q+eEIfZOX0cAqH8wR6smKDCg3oDZ0kcZ4QOfjcBX2ULm7Kf
-	 qIJEK/qIiUugmiXiOXHBj8Yvncp1tIgWy67A50k2fBTPV1CBIB7aDSMQFkt2ukax0Ebu+
-	 De4Zc8JhWqYSt3ZXfrbzQqQ1IioynewNodkNZWCaOYvD3f/OGr0mZCrIwOoV8+9AqLoRb
-	 lbxUiGaGLCddi0GfPIV8wmlxBJtIVZBusaiYt6yqX4XY5ajJsj0vZCn6U2SANoBZB/A==
+	t=1797631432;
+	b=j4KzoZ6cn9K9twhLP9VxcqvyfuO8X+sXFQgNJByIp+EkOfsNKQtS6GK8/1UrXz81zGqp
+	 QZ/zqHnXRMZ8xBEiOQc+aVVRYmT2vkKdlC1tyr+Xo1CffZJ0TvoXARIHbvt9NJVcmnLjM
+	 9jn2KB0/e2NzLmSFwsGOOf9smvHDZIPw5/2XNHSSN5tbRZrGTN8+PNFWINr6iIqqCfc1Z
+	 B+F9hXp78UvR6FXEX3/bfi++Hb1Zx3+Ev8zPPl8un7QySZawHVGHQWV6bG8/zcaJwWtaR
+	 KKfkl8/SZdEUsb2y4ITBQIVpwv2GZUxGRJsH1iSer3laHNerladzAY15Fsn8YlKwkbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797631431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797631432;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=TzPLHxVtMIwQFv3EW9MGCUAO4Ovm9xQvPTArpm6KqIw=;
-	b=dzyBuZTQfrFfEi7cAr2/XmmJp0o8TxjzmF6S7zeOnPZPpBtXFGXL6akJu/gegnlO5dNR
-	 rbxScRi44/vlwvQhIoTkmLYkHYfoDlgij6y5xajQeHZRpTfm0R2T2DZB7L6URns5S+Mi4
-	 B+cJqHe7BXYgWKVG1urdA4ZXFv3bYZFn1Lh7mQiTDyjV3qtFz0kGE/kzyVuwpdhbD83aX
-	 QZ3CCpF0g+XSCPEmP2QaV6W5IY7X5Pp6X6O4J/YjfyMRxpKzm9oPOUqX7bHISeZ6PEFUA
-	 wjk5Jx3+QMI9qhtPDqNg7t2JbeTh9WWLoGQxLH7Iykrl9wgeykZXwNAnrpWQoCH0siw==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-MBO-RS-ID:X-MBO-RS-META;
+	bh=Jvk/EWBxNY3Z8u61Nyv2js8825ur2MQOe16JWGsGfO0=;
+	b=Gl7R3PWFwfMGyjDhIDUCGYv45qlLrDBqhQP7u2Fe6cWxJ+tbPTGdJmTruoTghYsrAvrx
+	 kWsRPLFnRoIAxZlRog8wktWaIFbQSPl2OUmy1s8XNGN6eksCztIIKRF1Eaa8lltdEFoKb
+	 jiFM+2DY9rz8zz7gYLyGFiAkJndr0hr7YmU+L3xvdboAPpZBLkMLr1VXTIDrM9zXgDuFh
+	 Fg2Eg/6du04z8DeLd+XENpmMjIlUB9xWdk5vsZrYa39iYG6fU2bPRGSDOuqJScdvKddw6
+	 NXU9B9M+dkK3PaE7n9HSz+I87HQySr6OCzXZxPc/71lu1+8chPwsDAUiiCRKneyttXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=TK3ilHxy;
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=UOxYh0iq;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E17606A32F;
-	Fri, 18 Dec 2026 22:03:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0E17606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7186E606A334;
+	Fri, 18 Dec 2026 22:03:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7186E606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=TK3ilHxy
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=UOxYh0iq
 Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jrhW728VGzMlkw;
-	Fri, 18 Dec 2026 23:03:47 +0100 (CET)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jrhW24mK2zKnBK;
+	Fri, 18 Dec 2026 23:03:42 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797631427;
+	t=1797631422;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TzPLHxVtMIwQFv3EW9MGCUAO4Ovm9xQvPTArpm6KqIw=;
-	b=TK3ilHxy5TjL13AsaDzeqD6QJq2LE4/9n8rGKPYythzi08iMA6CD8R6EWHB9RMbWMniqJr
-	ZKeSji/D9zLLER42pzLmMkmDQyz7/zmmRKhjNYITzzUJpfCzIFRli03tTF7yvP/GnNQBhK
-	Ff00ANHbpxGnFxRzzpc+vg5xLW7QCD5b6CoGEUZ6CShhonXw1yx4n2quad/N9SEoHvrsjk
-	t4ezU2DGKPPQlajr0SNKBicJn0GKQM03toUsty7wnVWFYJtmcvP4frXg8ufd8luvLUitlA
-	zzFX1ASoVhiXR6pswmDryEotEfsBydCNyA8L7D/LlzO+RFLbICdrE+pQ1FdqiQ==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=Jvk/EWBxNY3Z8u61Nyv2js8825ur2MQOe16JWGsGfO0=;
+	b=UOxYh0iqPo/eNaI1IeX0u8TeSVgtUWuT1QyVHJksSGdReLWnSGGBarQcXrZtJSjdIQVpsM
+	n6KdxA+fJb7YChkpzTvaCRs9VtrmYc9OMyYeWGRXipXwIDvOKLYIwoXMGd0a4ZBqWCf0Et
+	Ly1RQTZc+1WqcS0evOkzEUXf5TdTuuwkB4qEDsVt/bcy6GgYCJD2bsBx9jvemHl7CAFiMw
+	c/Ocuux0euY4isBNeW1I39MigTzVPHVa2tVgzu1tBcApNUaXqwjs8dqal2G+HxRwDMwI2E
+	adF3qOMnBjeA2s8fOfSSF61H4KWh1VoGGkLMynKB+uF58Ry9rYTrO+Mu1+novQ==
 From: Marek Vasut <marek.vasut+renesas@mailbox.org>
 To: linux-phy@lists.infradead.org
 Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
@@ -74,12 +73,10 @@ Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-renesas-soc@vger.kernel.org
-Subject: [PATCH v5 3/3] phy: renesas: rcar-gen5-mpphy: Document how to obtain firmware
-Date: Fri, 18 Dec 2026 23:00:58 +0100
-Message-ID: <20261218220333.547237-4-marek.vasut+renesas@mailbox.org>
+Subject: [PATCH v5 0/3] phy: renesas: Add Renesas Multi-Protocol PHY driver for R-Car X5H
+Date: Fri, 18 Dec 2026 23:00:55 +0100
+Message-ID: <20261218220333.547237-1-marek.vasut+renesas@mailbox.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218220333.547237-1-marek.vasut+renesas@mailbox.org>
-References: <20261218220333.547237-1-marek.vasut+renesas@mailbox.org>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -90,14 +87,30 @@ List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-MBO-RS-META: 8bmzh46foiwnq4db1zn8u6jg554pw8as
-X-MBO-RS-ID: aff2997a55977768d3a
+X-MBO-RS-ID: cdcb717b351b89d170b
+X-MBO-RS-META: bgqs3cayaqdbsfsb1rssis7axc65kz5r
 
-Renesas R-Car X5H (r8a78000) contains a Multi-Protocol PHY, which requires
-firmware to be downloaded into it. Add documentation on how to obtain the
-firmware in correct format.
+Add Renesas Multi-Protocol PHY driver for R-Car X5H (R8A78000) SoC.
 
-Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+Marek Vasut (2):
+  dt-bindings: phy: Document Renesas Multi-Protocol PHY driver for R-Car
+    X5H
+  phy: renesas: rcar-gen5-mpphy: Document how to obtain firmware
+
+Thanh Quan (1):
+  phy: renesas: Add Renesas Multi-Protocol PHY driver for R-Car X5H
+
+ .../bindings/phy/renesas,rcar-gen5-mpphy.yaml |  150 +++
+ Documentation/driver-api/phy/index.rst        |    1 +
+ .../phy/renesas-rcar-gen5-mpphy-firmware.rst  |   33 +
+ drivers/phy/renesas/Kconfig                   |    9 +
+ drivers/phy/renesas/Makefile                  |    1 +
+ drivers/phy/renesas/phy-rcar-gen5-mpphy.c     | 1070 +++++++++++++++++
+ 6 files changed, 1264 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
+ create mode 100644 Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
+ create mode 100644 drivers/phy/renesas/phy-rcar-gen5-mpphy.c
+
 ---
 Cc: Arnd Bergmann <arnd@arndb.de>
 Cc: Biju Das <biju.das.jz@bp.renesas.com>
@@ -120,66 +133,7 @@ Cc: devicetree@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org
 Cc: linux-phy@lists.infradead.org
 Cc: linux-renesas-soc@vger.kernel.org
----
-V2: New patch
-V3: Move documentation from Documentation/phy/ to Documentation/driver-api/phy/
-V4: No change
-V5: No change
----
- Documentation/driver-api/phy/index.rst        |  1 +
- .../phy/renesas-rcar-gen5-mpphy-firmware.rst  | 33 +++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
 
-diff --git a/Documentation/driver-api/phy/index.rst b/Documentation/driver-api/phy/index.rst
-index 579cfe3b7b82f..c53e7eee3bbc5 100644
---- a/Documentation/driver-api/phy/index.rst
-+++ b/Documentation/driver-api/phy/index.rst
-@@ -7,4 +7,5 @@ Generic PHY Framework
- .. toctree::
- 
-    phy
-+   renesas-rcar-gen5-mpphy-firmware
-    samsung-usb2
-diff --git a/Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst b/Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
-new file mode 100644
-index 0000000000000..ce2fba03de0da
---- /dev/null
-+++ b/Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
-@@ -0,0 +1,33 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+====================================================
-+Firmware of Multi-Protocol PHY for Renesas R-Car X5H
-+====================================================
-+
-+Renesas R-Car X5H (r8a78000) has a Multi-Protocol PHY, requiring a specific
-+firmware download during startup.
-+
-+However, Renesas currently cannot distribute the firmware free of charge.
-+
-+The firmware file "MPPHY_fw_offsetaddr_data_ver4p01a_patch0a.xlsx" (note that
-+the file name might be different between different datasheet revisions) can be
-+found in the datasheet encoded as spreadsheet, and as such, the file's content
-+must be converted back to binary form. This can be achieved using the following
-+example script:
-+
-+.. code-block:: sh
-+
-+	$ libreoffice --headless --convert-to csv MPPHY_fw_offsetaddr_data_ver4p01a_patch0a.xlsx
-+	$ tail -n +3 MPPHY_fw_offsetaddr_data_ver4p01a_patch0a.csv | cut -d "," -f 3 | \
-+		sed 's@0x\(..\)\(..\)@0x\2\1@' | xxd -r -p > rcar_gen5_mp_phy.bin
-+
-+Once the text content has been converted into a binary firmware file, verify
-+its checksum as follows:
-+
-+.. code-block:: sh
-+
-+	$ sha256sum rcar_gen5_mp_phy.bin
-+	d9352ba55f095b7f5adaa3f2bce93f5c58eee310b0faf39c290cb5885e1aa7b8  rcar_gen5_mp_phy.bin
-+
-+The resulting binary file called "rcar_gen5_mp_phy.bin" should be placed in
-+the "/lib/firmware" directory before the driver runs.
 -- 
 2.53.0
 
