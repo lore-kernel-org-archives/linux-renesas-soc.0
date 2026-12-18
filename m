@@ -1,89 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624504;
-	b=Zpv+mxVo6ZyeqNfiPlhH/YgGgIvXZa3qetlk2MavN4bDRXue5WaIrU8KdKxS0p2suQJg
-	 vIZB+915WVkyBJLJRY8MNtX5wgjsmdg62C8DDUvVUs5ik0CBiTLrnwD2Ve5hQHuDkc5V/
-	 X+D3hNJpdWi2DhxpqNR4NAKH1/1VXPRgj6lN/U1vPDg9bi3IpZSXXjDGhhxosnk2ZtUni
-	 ioybHvtzDA/k8Q2DPLaRFQkxc97c5FHi5AnCbX9bEnK8lKrGLTQCBN1yN2RL5XEfYVO+u
-	 0SW4oAdDOc+4a7/RsQQslktxGIN5gYT/2b0S6WZxkwn65zn0IdKL38g5BAgmMI+gGwA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624504;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=VrzE8FSPJZX/4zySMm+9HMMzldneEN3BZXgP4cd0cEw=;
-	b=co6Ud5idr0VeM8DjrDZ/UVaKcRQixWHXGUt83Y8tjbWgk8+LGPNZVDognLJgiMOzFoGK
-	 vNlbMOaXWdUIGP0yq8BuRrNSKmJm4bu9nS42FMuX62HhNSQt1MO0dfReqOPCKIP45K1TX
-	 pjp2vBL9yFjxTEFuk/9t2gAFQORXAji+yw4NLj/5zP0Px8lCh/yKf7EK5WKWJm8ZjkZyG
-	 uMthLGAqOWFQE34P5DSptKV4bBLoZ5o6wmBWXcnvFtABplnavzKDtzCClh7O9t6MKX3MM
-	 3keQMauYWeo+HOJjwbQTcFeAb8MsmV9LRHlPGaZaKCC8J+xAxT416pTEylNYawn8i7g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yEfWPB3p;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797628443;
+	b=032nJqqfiOEKejh6lVZ0DuJWwV0hHWHBYpbjt5/v5INcGR+DH2u1//qbDBw5tkKuqRMP
+	 9Oa4/T3EFGlusdGntCPbJe7XBlJFGvLuPkY+aj+FbKI/W5p8HQ59kuGhigvQxg+kW4z5w
+	 gj93FZXauiQ6bSlkZSG1slwqSYKMAFKpr20NbV6egmkq37X5VXUk35FSCgBudI1InzaRM
+	 3DaQTyDQl5I4uvWRDvo8sME2VDkq2EuMqclf19OIx5VQom2NbWt3fJKNIhUNHspy9cxHB
+	 lm9MBBQ5NCP9MO3lppzKcBSVe2Tiov3Jjg/jx+MN1Fj/18tcPDTWC1gRTgnuZNwUg2w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797628443;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TE7+qAhF6TkuSdGiR2FM5AZQcBVUu7qy1eNEdCXefW8=;
+	b=UXDd36Yu/yvpGoFTpp+irsvsgBzKg9YKUcxlc3vNbLOYlGF2CAejBa5Ivo2U555A49sm
+	 eS1prEFHkkq+IYIuy3I/E/XoE8un/v+igIxhPms+s+bZZclXf/8ufw0y3rmji8QVy4DwR
+	 Sy95Qd9L0OV6A6pJyAWYYGqTKf2vK9gedYjYPPT8i/oCLsa2oo89P6kc0ZN4TatrgIAiD
+	 /N6kqHFx/paC2JO0XUMJlhs0t1REPoHsboqFgMBO7QeIeOXjMSjlLK1B9MkihCoyt9t7M
+	 mLBiTzRfoSJblCEv9WkvKd3FeoCVT5gAcE804maVpe9F3IYvq3bjKeEnOqcK8nGbWMw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iav.lv;
+	spf=pass smtp.mailfrom=iav.lv;
+	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=FqGOKqOU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.14
+Received: from sender-op-o14.zoho.eu (sender-op-o14.zoho.eu [136.143.169.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C066060A2620
-	for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 20:08:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C066060A2620
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ACCD606A32E
+	for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 21:14:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ACCD606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yEfWPB3p
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so21436555e9.0
-        for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 12:08:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797624502; x=1798229302; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VrzE8FSPJZX/4zySMm+9HMMzldneEN3BZXgP4cd0cEw=;
-        b=yEfWPB3pN3WfWaE+fnlYECI0AVOniM4ZEG8XbuJ45mAxA7IIT3XgrMD4/3aVFDyB+t
-         m/s6GU9ZEFw0ZM/8SHZJNqt4F0laiAWOsh9ziTTfFMRsW2q2f46G6+U9pC1iD8kqECc3
-         UoB1H+kRvBMwFGeIG1oFiSBzz8w2EzqA5sRKG8chJkysdzF8Nj9uGnhs6cSSOws5K/41
-         hNWBecj/PIjDP+kmvP2MOCOCNmeaxE2d9goyP4Ipm7RbbjMDkIu1DpWnkDcuo5mTL3/6
-         2TMYSYbvvHihoz637Rf/XS6DUZvCWLqZMSb/a4rS7t3iEzIRVs2sJszsGEyuEADiSRlQ
-         STMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797624502; x=1798229302;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VrzE8FSPJZX/4zySMm+9HMMzldneEN3BZXgP4cd0cEw=;
-        b=VLuLDnhsLo1zRH+x3EBnvwOMpVzZjtqLXsXYttOj8jnD2NisDrwEoTYWQqIxSRNPRo
-         q+PQtNzBgD5JbjeXvENUxv5cBIn8tFTJbVyEXs1jCNH+ujagDhafNYYh/EtZMum2xGNQ
-         3/rngOA5AC+Sb5hSB24fD8AYfnkCKNMfoym8aINxsYV6e0uQgVAJ9Ys6qiQp7CQbunLc
-         KGD7I+GNGWdVPFmvLegSrAL2fhnZLD8OvshVFDrmq788rrHtPe6f8LeOtj2fwjIAdmsZ
-         1FCtnIDJdQthregtikOPkCR5QDP4oFXdY3pos53ipsosV3HJXr0wxUToxD23lbIJbaHh
-         RN+w==
-X-Gm-Message-State: AB4q+uF64/SzGDfulGQuhncazctPnhmO0G3cYQL8X2zvKIgaDzjyX6DL
-	lLaQXQMpqt8nlMjRWZEh/G9bt1N5T3di8Q3sjxGlk93pIQKULWX58KL5
-X-Gm-Gg: AZFdTZfuQ940FIY3DO9KUXFv/wTI292blPVQpJRYsyFiUDgWD6ZSwiHM/xhDhvB49N9
-	9BCwRjtgmXU4fDmvBfO/9kNne5eUH3dVYT6VQmJOS4ossLoTPPAO5Atc6cDSpjHqbQ9SjwHVKzz
-	c0+6qyy/xvwSUhwzWqUCo3H2X0rkbr/bkBkbGEk9MVquR/+w559FzpwAdr+hSJuhjbnvuLAdb0p
-	6pXMgDCm+BdASfEyaquNN21EfKp8ZIXOzp1wyY22ZzPFidfFv6DGjrzh+pvb4ff7JR8ijTGekHN
-	XSMVk0qjnnp/7Ol/Urh7oglQ91uLJD8V/zZt2yV4glM8iL7y0+VnFwSNJDhggtZsFdlIf+sWT4D
-	gOp8NrkjPARsNMtusbgE+EpFFm5UJkhniFT2rFD4jcVwIz/yDmKBPxDxNM4TrLSp0Nv3i247V7Z
-	99jPhSjbXlQW7LneWebubrh2Is/c3nBnAr+awkbuQGocbJwD+xCKuk/WsW7ykeYirUkJQbfwFlb
-	HTdSHe7nBfy94TCVN5/0P1wHdcr0N9DJmsXg8TwUyZIpEYlhJ3TrzL3ajKMd3kHgzkIEtJAm1Lc
-	FtNuGLNdGy/y4iIgpJprLx4pHeknrdZC44DTfzAK6WtLXdiaF0GSRbiiIwNtmTqAzT+uaDxWdRi
-	tWePKK1tnH+M=
-X-Received: by 2002:a05:600c:630f:b0:4bd:993d:39e7 with SMTP id 5b1f17b1804b1-4bd9e0aea58mr128842815e9.9.1797624502063;
-        Fri, 18 Dec 2026 12:08:22 -0800 (PST)
-Received: from [127.0.1.1] ([2a00:23c4:a702:d301:ccf6:690b:d30c:896b])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea58396485sm21946571f8f.8.2026.12.18.12.08.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 12:08:21 -0800 (PST)
-From: Biju Das <biju.das.au@gmail.com>
-Date: Fri, 18 Dec 2026 20:08:18 +0000
-Subject: [PATCH v2 9/9] arm64: dts: renesas: Add initial support for the
- Renesas RZ/T2N eval board
+	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=FqGOKqOU
+ARC-Seal: i=1; a=rsa-sha256; t=1797628390; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=GgURm1gWCOY2G8HypAW4gMcl1eQ6831GAKUVfvNSRaVPGj78VhprctspAAP9n5IYQ2J7MJMgXWoPNxQ1X9sW86kFnO+7dZp3qa1sks03H6ONdmiUWa84FAigZvGOau7q/4f0lRT2zx8R8ZJy7pX2cA20/1j17LCwQH9QilY0GIs=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1797628390; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=TE7+qAhF6TkuSdGiR2FM5AZQcBVUu7qy1eNEdCXefW8=; 
+	b=EEVdG13n2PhfliGGozb6LD7GrHej7iu2ma/ae0lZiKBqhQfPctNVouPYXiXwrFIRFeQh5jScoXMk9CbCunGNRd1tEx0Tu/OOR40cyYRgcC7w09S+TyXGLsZxz2SQoUldl1EtkEKl1oSp3iLM089elvWNsKt9N7jZG3mVqP7rqj4=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=FqGOKqOUmFbyodER3I+epiXgotuoCxaHwQ5oNWAWZwJqEfQN/enByL3fA9FDzpo9bln5c+HPnZlV74oqxgW9FJdkdOdQSBYV63hW8dqKnPvwN272Js4QznhjSeE6Jg6cII+XukzZwJ2oAzL/W+EQ5bbHPISSeDB9FfR3Bl+KM+Q=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=TE7+qAhF6TkuSdGiR2FM5AZQcBVUu7qy1eNEdCXefW8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1797628388525575.237500801363;
+	Fri, 18 Dec 2026 22:13:08 +0100 (CET)
+Date: Fri, 18 Dec 2026 23:13:06 +0200
+From: Igor Velkov <iav@iav.lv>
+To: Biju Das <biju.das.jz@bp.renesas.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Russell King <linux@armlinux.org.uk>, Heiner Kallweit <hkallweit1@gmail.com>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Geert Uytterhoeven <geert+renesas@glider.be>, Prabhakar Mahadev Lad <prabhakar.mahadev-lad.rj@bp.renesas.com>, "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>, Chris Paterson <Chris.Paterson2@renesas.com>
+Subject: Re: [PATCH net-next v3 5/5] net: phy: Move phy_init_hw() from phy_resume() to __phy_resume()
+Message-ID: <20261218-230435-re-607e91e0@iav.lv>
+In-Reply-To: <TY3PR01MB113463FB20FC50C03F10A6FD186222@TY3PR01MB11346.jpnprd01.prod.outlook.com>
+References: <20260412140032.122841-1-biju.das.jz@bp.renesas.com> <20260412140032.122841-6-biju.das.jz@bp.renesas.com> <b3521be0-c5da-45ef-b6bd-64e4a7b97966@lunn.ch> <TY3PR01MB113462DBCD0E25184E2B1630186252@TY3PR01MB11346.jpnprd01.prod.outlook.com> <TY3PR01MB113463FB20FC50C03F10A6FD186222@TY3PR01MB11346.jpnprd01.prod.outlook.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -93,108 +64,14 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-t2n_bringup-v2-9-ffed55f99d27@bp.renesas.com>
-References: <20261218-t2n_bringup-v2-0-ffed55f99d27@bp.renesas.com>
-In-Reply-To: <20261218-t2n_bringup-v2-0-ffed55f99d27@bp.renesas.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-serial@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797624491; l=2323;
- i=biju.das.jz@bp.renesas.com; s=20261205; h=from:subject:message-id;
- bh=+xR4+Imo6w2Mxl70uU5OTyQ6Cs4r4pVBPLxh5bfIzto=;
- b=m61Vm68+TIVBRqAZWRwzfZf6xyql9peu7RPMCpt6mX+vabqZtTJXOZSpc0ksUmDllvIy9Tu+s
- 3BpTwBfTE9lCOp1kRtC8eQqaO+VEqVyv2GfAiYuKO82vV8uFmmEFhQw
-X-Developer-Key: i=biju.das.jz@bp.renesas.com; a=ed25519;
- pk=wpRHOgCByxZTTs+qorVps0x0LsJ7aUCGsJMLE38BkeA=
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Biju Das <biju.das.jz@bp.renesas.com>
+On Wed, Apr 15, 2026 at 10:00 +0000, Biju Das wrote:
+> This kind of cleanup/fixing will be in 7.2 cycle, right?
 
-Add the initial device tree for the RZ/T2N evaluation board.
+Is a v4 planned? stmmac with an RTL8211F loses the PHY interrupt
+enable after hibernation for the same reason (ODROID-HC4); I can test
+a v4 there.
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
----
-v2
-- Collected tag
-- Replaced extal->extal_clk
----
- arch/arm64/boot/dts/renesas/Makefile               |  2 ++
- .../boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts    | 42 ++++++++++++++++++++++
- 2 files changed, 44 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/renesas/Makefile b/arch/arm64/boot/dts/renesas/Makefile
-index 12efd427aa96..844ac8e96022 100644
---- a/arch/arm64/boot/dts/renesas/Makefile
-+++ b/arch/arm64/boot/dts/renesas/Makefile
-@@ -261,6 +261,8 @@ dtb-$(CONFIG_ARCH_R9A07G054) += r9a07g054l2-smarc-cru-csi-ov5645.dtbo
- r9a07g054l2-smarc-cru-csi-ov5645-dtbs := r9a07g054l2-smarc.dtb r9a07g054l2-smarc-cru-csi-ov5645.dtbo
- dtb-$(CONFIG_ARCH_R9A07G054) += r9a07g054l2-smarc-cru-csi-ov5645.dtb
- 
-+dtb-$(CONFIG_ARCH_R9A07G076) += r9a07g076m48-rzt2n-evk.dtb
-+
- dtb-$(CONFIG_ARCH_R9A08G045) += r9a08g045s33-smarc.dtb
- dtb-$(CONFIG_ARCH_R9A08G045) += r9a08g045s33-smarc-pmod1-type-3a.dtbo
- r9a08g045s33-smarc-pmod1-type-3a-dtbs := r9a08g045s33-smarc.dtb r9a08g045s33-smarc-pmod1-type-3a.dtbo
-diff --git a/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts b/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
-new file mode 100644
-index 000000000000..387de5034b4b
---- /dev/null
-+++ b/arch/arm64/boot/dts/renesas/r9a07g076m48-rzt2n-evk.dts
-@@ -0,0 +1,42 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+/*
-+ * Device Tree Source for the RZ/T2N EVK board
-+ *
-+ * Copyright (C) 2026 Renesas Electronics Corp.
-+ */
-+
-+/dts-v1/;
-+
-+#include "r9a07g076.dtsi"
-+
-+/ {
-+	model = "Renesas RZ/T2N EVK Board based on r9a07g076m48";
-+	compatible = "renesas,rzt2n-evk", "renesas,r9a07g076m48", "renesas,r9a07g076";
-+
-+	aliases {
-+		serial0 = &sci1;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	memory@c8000000 {
-+		device_type = "memory";
-+		/* First 128MiB is reserved for secure area. */
-+		reg = <0x0 0xc8000000 0x0 0x38000000>;
-+	};
-+
-+	memory@240000000 {
-+		device_type = "memory";
-+		reg = <0x2 0x40000000 0x0 0x40000000>;
-+	};
-+};
-+
-+&extal_clk {
-+	clock-frequency = <25000000>;
-+};
-+
-+&sci1 {
-+	status = "okay";
-+};
-
--- 
-2.43.0
-
+Igor
