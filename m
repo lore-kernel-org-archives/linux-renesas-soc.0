@@ -1,68 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583656;
-	b=d6e/zTtVF3OXFQ726gpAim/3Uugf0z82OvNvcBGKsVlBtyvUZfkI0fVR7nDLZhl7qOnq
-	 pZh/SYYts+K/QRan0aGV5zSs/tWZxy504Ss9l1/pNYgz8bh4iWOACXS9XiuipMTlku6tI
-	 1P6/aYkPAgC+ZX5XnjYxjsbUKzU1yxXn9OSyUq5rGVnPvJwuJfiQbA7t+koklZL8fy4Y4
-	 8t1nrXvMkAJ874F/pi8RXSEsawIiL2pboc1veaIgrRw5XiqoNcyONsuPfcWZ2XyoQB7Kc
-	 40jHOId39w9JNQL0YVsutVxvXLAdUkyKT4nmOddZticqSWZuFf85a0ackcMzl8Yy8FQ==
+	t=1797583975;
+	b=Np+R0X5VKRu90l7UPLpPTOGKW6R89Jw/rsALTQ8/5FZRSMVzsmi0F8WQyNizB/pkHX4h
+	 PuSZ/U5iPWBLRl5g5hM3oarhlBv0uLU/af5KX+m50ortUKyGmWVdF4LRq82xvlAu3kfyT
+	 KlDr6aoFx1Vpa2JgwmLyunqRRb6EyQ3BxyJc0Ovgj4XEXTjZCcqwKTbrRz7A4sPsJsjDM
+	 4jfYwLRbqxukTT4Es7NFmIOF7mPKKAhMkKPcXyTQHjmjcvgHIfB8lkv/NHGpeiah7HIi6
+	 xKGX41V46xuKdqy4Hi9pzv5Ht92Fx9wBS3KegYniF7S82enX+rJWgHmKnlSbNLO0Ozg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583975;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
 	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=aBolIUOgYhGbwms81VG1MzDjkc8r3bjERW+YjHD53dE=;
-	b=mIM6woPP2B9476nEiHbl6fYh1PK7BFTX6MhAGPMWWsO3lb8UveO3iLdY2E2HaZ6jfuIj
-	 qt7zilzNDoQZbabFzdYZKMG7iB7WCAxPMHtNYBF07dtYP9PTV8jgRjqCSn2V8p0S2Of0L
-	 UFt8NggeQbbNt54bXq+yqi+rZcxZJN/SHPy1tPLsRuLyiiMjGY/EuJ2OfEosz2HXQxQCS
-	 3Ngjb9uWPTlrW6vBqgvAZvINdh3pFV0iYOrN3LflJ7K6NJ1xU30MVOW6fVTo8HLoW4/Mh
-	 b4Gl+hYUbEZnXGtHCW3dFojz/caWMSm5Cevp4GLOOeD7IB9F/C2vfLHLhVR73gn01vw==
+	bh=7v/GgGwtz6jR/3WbEpW8fhPJXaOXVU8t4pUlzq0fqkM=;
+	b=kLYHa5gcWn+EJFqnTGyp05U+NuewMmGN1JNwgPEbv5pE31aBRnqSSO9m8EweJVKx3kdv
+	 iIq4FrI18aMidx4b+NanSptSiBTE0iYS/dXgmat9y7ela3Q1yDz3BhXwYQQY9o/me7StN
+	 T4ZkNrqWE2X+PPfimhzw6TPscFS8g1aJE6CeLX56MaBfQiOtmf1zm6ej2mk6b5H4MJ2ua
+	 ms+pzCHr1Qf9Uzmvl3Twy6dIF+mhE35nSXUBnGa+7BtWE5hsDB/1Q2lqD5TQ5CERtE/FK
+	 u7oDk7XHLFrvjHvevv1aE4/N0KbKZMYffGQ7pTyIUOxSw8rTD1Kfi5iSBjNmeetVvTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=sang-engineering.com;
 	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=B2CP5xMB;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b="a5Z/pLNW";
 	arc=none smtp.remote-ip=194.117.254.33
 Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F109606A333
-	for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 08:47:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F109606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC53D606A32E
+	for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 08:52:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC53D606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=B2CP5xMB
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=a5Z/pLNW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=aBol
-	IUOgYhGbwms81VG1MzDjkc8r3bjERW+YjHD53dE=; b=B2CP5xMBWDWZD+6kdTkg
-	0v0wGsHjbDGCg57WM3DA3zJy2/xWZ2SbeWwNPloVnu/OT1vAqLOS0Kac2KD76uSy
-	QJVwVGdiCcp9dDIZP3hcovfmzXZQdnTOOZQhUKS5XHh30hwpyTmsgK0oAvi9Ecg8
-	0Bq4ZkHWaW8V9aWMnXL0IIiY88zvmE1VA7Ccz1pnICOtMGQvrupk6Ddv32JULCil
-	DCHgcT3pkwGf+vUmLYN5fZfmWhQL/zIeJuN/WBkmH5AQPXeytdh+xsDDUGLRMRcc
-	qTBgyg9xduyPdnaQwd7pVOX3dReiDuuWPUljQ7O4xNVSfcSVa7O21D8oTMxuB4Tj
-	Ng==
-Received: (qmail 222554 invoked from network); 18 Dec 2026 09:47:33 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 18 Dec 2026 09:47:33 +0100
-X-UD-Smtp-Session: l3s3148p1@3UQhj+RiZrwujnuQ
-Date: Fri, 18 Dec 2026 09:47:33 +0100
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=7v/G
+	gGwtz6jR/3WbEpW8fhPJXaOXVU8t4pUlzq0fqkM=; b=a5Z/pLNWOmaqIOmAKfy9
+	mXPJbN1ig8bJNeLiFz6ygafblebuOpYb1EthPvyRuZmmdgmXtGSORcnn2JuCSUfF
+	r3NwSWdgwyAspKH8JFw6PdNQQqM8tvfGp/CmNbQMPTdDsOOuPf5yfMOO4YKvlWmU
+	S6LTsktThRMWrlyzIOe4CVhah3iLpYnEONhhL7gJphqotelAmqS179EZ1gVBIFhl
+	Z3DUvq2q+QTQdJMOwURTO/tTO5kpRApHOLKmlqYAO3qz8j+AG9osAEhpuXyIWWug
+	/ihTfnHbjTHjXoORYFXFqfsi/idxs1f3850EugZkaO/nTJ9j6TFPvR2Pq2LenhRX
+	/A==
+Received: (qmail 224481 invoked from network); 18 Dec 2026 09:52:51 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 18 Dec 2026 09:52:51 +0100
+X-UD-Smtp-Session: l3s3148p1@HU4KouRiWMYujnuQ
+Date: Fri, 18 Dec 2026 09:52:50 +0100
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
 To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: linux-renesas-soc@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
 	Magnus Damm <magnus.damm@gmail.com>, linux-watchdog@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: watchdog: rcar-gen3-wwdt: Add R-Car
- X5H support
-Message-ID: <ayTzJTmTDQTcIoQw@shikoro>
+	linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] watchdog: renesas_wwdt: add support for R-Car
+ Gen5 SoCs
+Message-ID: <ayT0YnX_wzqL6cUj@shikoro>
 References: <20261217114329.21153-4-wsa+renesas@sang-engineering.com>
- <20261217114329.21153-5-wsa+renesas@sang-engineering.com>
- <ea8122cb-f094-485d-a3fd-bc1f23baf626@app.fastmail.com>
+ <20261217114329.21153-6-wsa+renesas@sang-engineering.com>
+ <3811fc86-a7b1-45e9-9dc8-067757cd5318@app.fastmail.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -74,15 +70,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ea8122cb-f094-485d-a3fd-bc1f23baf626@app.fastmail.com>
+In-Reply-To: <3811fc86-a7b1-45e9-9dc8-067757cd5318@app.fastmail.com>
 
 
 > > Changes since v1:
-> > * added tag (Thanks Krzysztof)
+> > * handled get_match_data() returning NULL
 > 
 > Seems you lost mentioning:
-> * add else-branch to enforce old settings for Gen3/4
+> * use match_data to distinguish not of_irq_count()
 
-This is my numbering fu**up. The change you mentioned was from v1 to v2.
-But this is v3, and its only update here from v2 is the additional tag.
+Same reason as for patch 1.
+
+> >  	wdev = &priv->wdev;
+> > +	of_data = of_device_get_match_data(dev);
+> > +	if (!of_data) {
+> > +		dev_warn(dev, "Unknown device. Trying minimalistic feature set\n");
+> > +		of_data = &wwdt_wo_err_irq;
+> 
+> Do you have a use case for this?
+
+Not much more than that returning -ENODEV renders 'driver_override'
+totally useless.
+
+> Nowadays this case is mostly triggered by fuzzers using driver_override
+> and manual binding from sysfs.  Continuing here instead of returning
+> -ENODEV probably means the fuzzers can report a later crash ;-)
+
+They are probably correct then ;)
+
+> > +	/* error_irq is routed to the ECM module instead */
+> > +	{ .compatible = "renesas,rcar-gen5-wwdt", .data = &wwdt_wo_err_irq },
+> 
+> I am a big fan of code that doesn't need comments, so I think using
+> "&wwdt_with_err_ecm" may help here.
+
+I was thinking that the error_irq might be routed somewhere else in a
+future SoC. For the driver here, this doesn't make a difference where it
+is routed to. So, I think this generic approach is more future-proof.
+
+> >  	{ /* sentinel */ }
+> >  };
+> >  MODULE_DEVICE_TABLE(of, renesas_wwdt_ids);
+> 
+> Regardless:
+> Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+
+Thanks!
 
