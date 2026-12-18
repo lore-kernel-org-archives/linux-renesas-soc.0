@@ -1,113 +1,187 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606104;
-	b=Bx00pFIXyVcB8eLisBD43L+aEG28GdxEuW/0lS32sYUWyKEGg1XEiUGWRZEJ5uYXqqjk
-	 3UqobYdll2E5p3xQF+ZI8FNMjcnIDoruIbJfYhLK4UHdDJOIK6+WlIR5qsLfNQgb71rOI
-	 5X5BbOd517UZ3LrFzUqG52eMxSVhRomjhdUhYgx7xVJq53EkT5Xbrg+WdYXhIF4QZrfz5
-	 ZeU1BY84lLG/6Lp8e/bzZoauOq4Q2dzs5YWcJIMrZTdvzbSfN4VqWhJ0D4XpWCBkWGAn3
-	 soVjSnWFThJ5ZrccJ4TasOJBKqwGsaA7YwlSUCTzSiFlD9oS0++dsduLeXArp+rGa8Q==
+	t=1797607756;
+	b=v7Zin9y8YBZ9K0GjT/QyXhOAFmWHIlZKYVtlEVdmyyuzO0qaWZWlSNF7BSkor6jQ7q89
+	 PMbkvzDizyFwOah9V0OsPn+ncQjgyDOMYOKNhqItGdK/wO5ut5zF0FbAzsLSYnW2x3pE+
+	 920YP5Wk8/z9BxnlQlFok5MG5mku0IdN8Hy+aDSMU9J3IHfWDiasrOSJ49CTGBhqvqH7f
+	 9klhh6YKm4YR5byX8rfAOVr/vjbOmbW1RvxvTcScVxGhUZgRthi0SnhhfQcK24SgjysMo
+	 d24q81TGh+5kGpbn/3mfy8Wu3FNDzTkumGBGEWC7Xzsy2QiVPFbXl8U1uOSII4qmfow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606104;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=m0pkedDtRgRGS9s0gZYhOliBqrBYdKKBPw6BQm5vFFU=;
-	b=NozyP/YAbvofeAw8E87OrHO525DctnA7h48xCKvKut62vhtOqL9UUZXKbQsqQuSfAfI/
-	 2UvRv6e12zRIVyjRKO8fCDphfOZrkMD6EvtwwHqvX09Mf2iNs6vUJpnjzE3OzKZzBfXhX
-	 CEoXYe9m/L7NCWtiV1YBtieeW78Xa4UrEMvBmFTBmUOB4MmcSJH8Nu8pavsTuSbvE9O+b
-	 zwsgB1WZhOnvW+jSBl9rP9fzu3wnbstUIDploq4Yfkeq7XuSdZbWiFJMf15qcLWpTtjHW
-	 2LCbumoR7jWLqvzhMFrYL1zWnYh7ss7bTJs7DwJamLNUCWFcHIowh53gjjr3qGlmCag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607756;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
+	bh=gUeXQwHplkNiia5NPszzwrfxwRK3n1XDYT5sJpVe+9o=;
+	b=o82Kv8QJPeLdRXMVjab3vxVkphN+y2ceRatgDjOes3dGdb/IEENyfb3kdyWf5NH9cqos
+	 o8s+JWAXfz+E1T5CPkkK4Ht1F8kPqFAYR+hrREhzECufPWv3qfzrKBzUB8SkjTLB4jrWp
+	 6gDbwKbzSUOGbmr99gzYmKc4Il85m1BJBuKOtVB5XcerFG7gymTD2kQtZIsCguRAnmHBo
+	 Tg43O5LugKy4lgCz9n7D5+FoRkg3XqWqSN0zxnjUjb13FHqZoBYDdCvE1GF0mHwE67N54
+	 B48Mz8D5+OrzF7Y9lZ0qk8vMRgRuuImjNMYsip6P7wJrex0a0CjhMf9++juV8GvbN4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OUpmrxqW;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NqlEjMsK;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=EL9EV1N6;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 908E2606A32F
-	for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 15:01:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 908E2606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B2E606A684
+	for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 15:29:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74B2E606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OUpmrxqW;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NqlEjMsK
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIEcLp73637415
-	for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 15:01:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	m0pkedDtRgRGS9s0gZYhOliBqrBYdKKBPw6BQm5vFFU=; b=OUpmrxqWNTxhuW6r
-	K2W8twy67zoE0A/M++gy6SnY11RdyOrF34RGGDfAuOhaKLQBi65bCrx9NayMrXq+
-	t/DuW6UQ36MINRxnyyBcgw+6exgzwkp/fVlK5FVAM4+GyJieVWN714WwxNS2moj4
-	TaGo5o/wn9pTa6Hx4dnG30/I1OUr99dB2/unoM4BRRom0Hur0ng8kCeAVLUENb9i
-	z2tUOy/Ja18KnEp2g5si1LSujrGplIuIFpGS0yhaqX1vAz6PLDGiPoHy+HlRjTaK
-	1ZfmdP8HfXoT/10XCLD4zulxK6pfsZzdN/H+25EJoToNZT6HP/rwoZhHoKCh0luL
-	AQtU9A==
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn2ryh5ft-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 15:01:42 +0000 (GMT)
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f1c686e60dso97034e0c.1
-        for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 07:01:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=EL9EV1N6
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ee4098b973so121621f8f.2
+        for <linux-renesas-soc@vger.kernel.org>; Fri, 18 Dec 2026 07:29:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797606101; x=1798210901; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=baylibre.com; s=google; t=1797607753; x=1798212553; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=m0pkedDtRgRGS9s0gZYhOliBqrBYdKKBPw6BQm5vFFU=;
-        b=NqlEjMsKw0GzR0RmMwz/WluELglVIRl3VR9b7crVS/jG+GsI34O5BMM7kGzjMen0MN
-         rZ/Jel25l24HPDOyEh5sCIjwm6H2hW7QTiR8ScD+zdHY5QIFZg1KV+4jqCWMWdDoklS6
-         bEX9sXphPg6q5L5Mg7vj+nW57gHY4pX2VbVvcuy5LYL1B+9e8Aje3KuhOoQn/v/p1+qr
-         X8kU+QLtrNhJwu0xdjOCU8oH/QqJvHy7HBVOldTUVSzPIzx+nJvO39+E3ZcWvJIAEwKr
-         kh4pWIuf8g2duKfpSxnYri66eJUI9k96QTLn9zhU7ULDvGR1MnZ9vQSSXHnDyLUjO8Fd
-         zUww==
+        bh=gUeXQwHplkNiia5NPszzwrfxwRK3n1XDYT5sJpVe+9o=;
+        b=EL9EV1N6Z1VZbnxj4Jvjt8kgBONBTZxG86wL3EFBNrQgnPKEhAXvpjKpKYBQ/WtdUG
+         Lb0K+sV1SppCd7EE/K5RrbZCqb20Auy4Lon9GbSvVvorWRG9sEXXSsz3l0wtrlLGiYyP
+         gNrfckRyr5EPSp/80H4ycyncRJyqaonRFFRTKhPrUgdt5xJZimIdJ1pZ4Ta/xv7M/PlC
+         i0noAfV4B2Mq6BeO3PWlxC+oHpGYayGiexZxKl0DqAWXRxQw35PEurmCVIjCSGnqVHqh
+         /DCi6gCl5/QCNEqPIJ3KTKnB/GBs1oN4UQZA8FrB/p8iTXFEvVxuExbBlYIYqjUEeDhO
+         uydw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797606101; x=1798210901;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m0pkedDtRgRGS9s0gZYhOliBqrBYdKKBPw6BQm5vFFU=;
-        b=uu8cgYbu8IDQDdD7UC2kK/YrL9PXe2OHWMLHnSuT5ULW/5nijID8iFRn2m6w6mqaGN
-         IjHErjZ3RtjsHOlFjg96cOBBpAxaamwL1PRVM2yko5oqRj5n86xiQWh9phBObYm/e2J3
-         YZeiA6OukbQXcPqEwkc/PMO2t7NClToQDLVcYBf3LLNr9z19KzpgShArfmda3k0L6ven
-         58A/3LGKNxB5/xS4L/hZ2ONWJdh5FVTbh4GUs1aEl4rYrBSVJgyIh312FJ8hwtS9NbPS
-         7iDVY6G8fQ2y0rlxnNdvJHD5nYcBT8Xrp0gHCzCk4DmfOKT5Pw4gjdQp2giK0S1ctMNM
-         pXpA==
-X-Forwarded-Encrypted: i=1; AL+hErFth+EoN6SJ5Veuu/oFacXLqq8IyQdAaduYqDh58JUSnNZLgeDyU04CcTd277RXjIDfrf+dus1UF1pV6JxrZXr0fQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEW5gB3/BMgT2xLFUjQMpWzGnx8VQgT2FA9gKPF2Tb02lG0l2ZO
-	CimaELeMHCjSavJvLNTrjLJdkKqxQpmZ24yv60YkXRmOBpT88WMXRP9lST3OUgB1+VfNrNJxojT
-	PbHkZOpp3jieA6nBQ5f3fDQEWkCb7a7a4wr8BzQJPSVbEwL9O/Y2pS1di2uhV02dYbM9WQGSY5w
-	==
-X-Gm-Gg: AZFdTZfVLJO+POWdQbPAiM/xKpUUfVCecJkXANbf7jMSe1sKV1Eun47SySnmooJezf4
-	r38JFpV7kVzQb8yUzNe0BDASTGdDKQTK8I795PGpj+GXkkSh8zfhWT0od9PBur+bEW7A7uJs9uS
-	gHgCMsaJuL3j6am+niUUktIrjsCe/rLaUuVBruNqv3x570uhf47eR98Id04Roeu1EgaHKW9kH7w
-	YAPm12o1yovW0q2UBC5oTT9mctyRoxgd/1DsEh0AZymK78lf92pcSYZrnZUKpURDK7g7kuJiVMk
-	nViMmWr1DECovuaAP4XxM0OilQl5gw1n4T0I3L+zPTIFkaP3wkCfV9Y5vjms2SkBP1WbntXrmiD
-	pMfkcwnd0c9MhJXJHMkbqE4QLAMXoanAeJ/LqB4BivZ/IoB4LTb6RtymhkwFy5IoAGTvsK9DLrm
-	BKrlehlA==
-X-Received: by 2002:a67:f610:0:b0:7dd:7d86:d9 with SMTP id ada2fe7eead31-7dd7d860253mr988236137.1.1797606101271;
-        Fri, 18 Dec 2026 07:01:41 -0800 (PST)
-X-Received: by 2002:a67:f610:0:b0:7dd:7d86:d9 with SMTP id ada2fe7eead31-7dd7d860253mr988101137.1.1797606100494;
-        Fri, 18 Dec 2026 07:01:40 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54040c243sm2507904e87.49.2026.12.18.07.01.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 07:01:39 -0800 (PST)
-Message-ID: <084d6fb1-a671-4e59-abf6-7e1cde2c195b@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 16:01:31 +0100
+        d=1e100.net; s=20260707; t=1797607753; x=1798212553;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gUeXQwHplkNiia5NPszzwrfxwRK3n1XDYT5sJpVe+9o=;
+        b=bYHJya74ShkA6YNTX/OdsMU127MJu4S0J/Y2H52lXwBgtrdBGqEAoRZcM9fN8rxd+N
+         jzWqdwJt1IxxT9qZ6eSteMWduE6eo8fIAkSwdH8cy7j1HfDDkS1uFpqv+vxHIH92o4u3
+         shBPJi5Qg0x14IpedLGk015w+f937jsrJpBGHUxCSdR39WXW+6+DH5puwRYttoDvcPif
+         C4VQecQxAj2tEZT2EN6Y1nW9p9MIyy/w0gZ3GgvNVjryLa0ZyebiGRj77OF1qDnIkrik
+         +bZqmVk5qmlRe5tmZl3jMF2A1VDmm3QbxP45owfwNW5GDGqsWTYc2+tgs66gKf7Vg9Qg
+         kPLA==
+X-Forwarded-Encrypted: i=1; AL+hErGfmrD+8TwZ0P9q/CQeB2MPGT8OKYIm7a58lULrrMeOT6ZdLhniv4jdvMvghelX6wk65bJxGVcmTff4aCluGZSWEg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNepubijIbIOv4mEbNPGoqcPwfaC5+7OnQJzdWl5JyXJEWw/nn
+	DJdWKDdmFOVPG4pdaUKc0rDcT/xk51gTA3bpiNxHgKO4bV4rfCBpOGJMcnprdBU7Fzw=
+X-Gm-Gg: AZFdTZe22aQiu2soYFcfuEoGaakiUGnI2j+VMrHNBF9gvgAsPcJ42M0PLbFv/yfq9Oz
+	coIOd4T0wQ91tBoGwsuj3QUOfUm/8buVOrkiEpkAKvPuQuOkiIWfWViNpuXFz0JJLpAseX3OVSn
+	qMLAJ1etBBMzFGGJvuelYeVoSsxhH6oHFsXbeXCZejIqEkcZwZUFSd7ib/VpGUyticSUXNPqW/U
+	zTEP6e+IKtUJLoORiMT7/djuv0IcmrIC85zJRLNrYxg+0S/rHjvIWyhdMH2AqWpP34OmxEXfjPd
+	L8HQJaNsCUlSe/1uWcVEvA69QD6TCD1jnPb9EHpyg4k6VbRXmC6L1GqIfvnCQjqqoyyWLVJ/onI
+	CXruWzuldsKCvMzCXfqKVibzE/Q/roEFYUPhHdt9vsVPcsTOoZ6qeSuIkZ7ArRzwzrDYcteSUo1
+	ljdlEsLQ6s8SpxqW3W81uC52Cw0Q9eW8NNZtInOLwwx2HKYEE7IFHupZMWZq8dr4I1UBCI61IaJ
+	yGjEGMmvnMtLRGuiF1RE/YKrKNifd2CixcEPhv6xdj+0oHp/Uswzb3fbwnyiblnaECJWPRW2Szn
+	u3TxPpzDqlz13rRglqsOjNmWExxmXVz4Uk+uYYhbDv+fxGGze/ZBCZmeObwWViSN2HiNCzAoGPa
+	zy/vFJNx2Nl478lBEM8XhdUSpOyuzOz6zW3FUsw==
+X-Received: by 2002:a05:6000:2301:b0:4ec:d913:46be with SMTP id ffacd0b85a97d-4ecd9134864mr7464436f8f.53.1797607752467;
+        Fri, 18 Dec 2026 07:29:12 -0800 (PST)
+Received: from localhost (p200300f65f125a0810b4c1c0c6828348.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:10b4:c1c0:c682:8348])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea554761dbsm19351641f8f.0.2026.12.18.07.29.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 07:29:11 -0800 (PST)
+From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Charles Hsu <hsu.yungteng@gmail.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-hwmon@vger.kernel.org,
+	=?utf-8?q?Carsten_Spie=C3=9F?= <mail@carsten-spiess.de>,
+	Zev Weiss <zev@bewilderbeest.net>,
+	Robert Marko <robert.marko@sartura.hr>,
+	Leo Yang <leo.yang.sy0@gmail.com>,
+	Cedric Encarnacion <cedricjustine.encarnacion@analog.com>,
+	Noah Wang <noahwang.wang@outlook.com>,
+	Wensheng Wang <wenswang@yeah.net>,
+	Cosmo Chou <chou.cosmo@gmail.com>,
+	Vincent Jardin <vjardin@free.fr>,
+	Duke Du <dukedu83@gmail.com>,
+	Luka Perkov <luka.perkov@sartura.hr>,
+	Igor Reznichenko <igor@reznichenko.net>,
+	Debjit Ghosh <debjit.ghosh@hpe.com>,
+	Georgi Vlaev <gvlaev@juniper.net>,
+	=?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Colin Huang <u8813345@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Yuxi Wang <Yuxi.Wang@monolithicpower.com>,
+	Benedikt Niedermayr <benedikt.niedermayr@siemens.com>,
+	Abdurrahman Hussain <abdurrahman@nexthop.ai>,
+	Delphine CC Chiu <Delphine_CC_Chiu@Wiwynn.com>,
+	Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
+	Sanman Pradhan <psanman@juniper.net>,
+	linux-gpio@vger.kernel.org,
+	Henrik Rydberg <rydberg@bitmath.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	arm-scmi@vger.kernel.org,
+	James Seo <james@equiv.tech>,
+	Ethan Jimmy <duhxu0@gmail.com>,
+	Jean Delvare <jdelvare@suse.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Aleksa Savic <savicaleksa83@gmail.com>,
+	Jack Doan <me@jackdoan.com>,
+	George Joseph <george.joseph@fairview5.com>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Tan Siewert <tan.siewert@9elements.com>,
+	Eugene Shalygin <eugene.shalygin@gmail.com>,
+	Luca Tettamanti <kronos.it@gmail.com>,
+	Ed Brindley <kernel@maidavale.org>,
+	Denis Pauk <pauk.denis@gmail.com>,
+	Javier Carrasco <javier.carrasco.cruz@gmail.com>,
+	Marius Zachmann <mail@mariuszachmann.de>,
+	Wilken Gottwalt <wilken.gottwalt@posteo.net>,
+	=?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>,
+	Juerg Haefliger <juergh@proton.me>,
+	Marius Cristea <marius.cristea@microchip.com>,
+	Kevin Jia <kjia@nexthop.ai>,
+	Cryolitia PukNgae <cryolitia@uniontech.com>,
+	Tim Harvey <tharvey@gateworks.com>,
+	Jean-Marie Verdun <verdun@hpe.com>,
+	Nick Hawkins <nick.hawkins@hpe.com>,
+	Nikita Dubrovskih <testname142@gmail.com>,
+	Andre Werner <andre.werner@systec-electronic.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Brett Creeley <brett.creeley@amd.com>,
+	Guillaume Ligneul <guillaume.ligneul@gmail.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	Jonas Malaco <jonas@protocubo.io>,
+	Ninad Palsule <ninad@linux.ibm.com>,
+	Vasileios Amoiridis <vasileios.amoiridis@cern.ch>,
+	Saravanan Sekar <sravanhome@gmail.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	=?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	Michael Walle <mwalle@kernel.org>,
+	Steen Hegelund <Steen.Hegelund@microchip.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	UNGLinuxDriver@microchip.com,
+	Changhuang Liang <changhuang.liang@starfivetech.com>,
+	Maximilian Luz <luzmaximilian@gmail.com>,
+	Ivor Wanders <ivor@iwanders.net>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	linux-input@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org,
+	linuxppc-dev@lists.ozlabs.org,
+	patches@opensource.cirrus.com,
+	asahi@lists.linux.dev,
+	openbmc@lists.ozlabs.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: [PATCH 00/20] hwmon: Various improvements around *_device_id arrays
+Date: Fri, 18 Dec 2026 16:27:56 +0100
+Message-ID: <cover.1797606280.git.u.kleine-koenig@baylibre.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -117,128 +191,309 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFT 11/19] clk: imx: Pass struct device * in clock
- registration
-To: Peng Fan <peng.fan@oss.nxp.com>, Konrad Dybcio <konradybcio@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
-        Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
-        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Andrew Jeffery <andrew@codeconstruct.com.au>,
-        Billy Tsai <billy_tsai@aspeedtech.com>,
-        Tan Siewert <tan.siewert@9elements.com>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-        Matthias Brugger <matthias.bgg@gmail.com>,
-        Taichi Sugaya <sugaya.taichi@socionext.com>,
-        Takao Orito <orito.takao@socionext.com>,
-        =?UTF-8?Q?Duje_Mihanovi=C4=87?= <duje@dujemihanovic.xyz>,
-        Andrew Lunn <andrew@lunn.ch>,
-        Gregory Clement <gregory.clement@bootlin.com>,
-        Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-        Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>,
-        Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>,
-        Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-        Pengutronix Kernel Team <kernel@pengutronix.de>,
-        Fabio Estevam <festevam@gmail.com>,
-        Santosh Shilimkar <ssantosh@kernel.org>,
-        Martin Tuma <martin.tuma@digiteqautomotive.com>,
-        Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-        Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>,
-        Mengyuan Lou <mengyuanlou@net-swift.com>,
-        Andrew Lunn
- <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Linus Walleij <linusw@kernel.org>,
-        Thierry Reding <thierry.reding@kernel.org>,
-        Jonathan Hunter <jonathanh@nvidia.com>,
-        Geert Uytterhoeven <geert+renesas@glider.be>,
-        Magnus Damm <magnus.damm@gmail.com>,
-        Krzysztof Kozlowski <krzk@kernel.org>,
-        Sylwester Nawrocki <s.nawrocki@samsung.com>,
-        Chanwoo Choi <cw00.choi@samsung.com>,
-        Peter Griffin <peter.griffin@linaro.org>,
-        Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>,
-        linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
-        linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org,
-        linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
-        imx@lists.linux.dev, linux-media@vger.kernel.org, mfd@lists.linux.dev,
-        netdev@vger.kernel.org, linux-gpio@vger.kernel.org,
-        linux-tegra@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-        linux-samsung-soc@vger.kernel.org
-References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
- <20261207-topic-clk_chore_nulldev-v1-11-c6e928b44ea4@oss.qualcomm.com>
- <axdRgpptABbVUdj9@shlinux89>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <axdRgpptABbVUdj9@shlinux89>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: 9hnJs0m0aQiOKOKLFf1uVJZXSGEGf6nm
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1OSBTYWx0ZWRfX7fg/rnqV6X4T
- j8DzzG5hMl6f/Blb4pGJdJTFCetHAI/7wkt6LS1eAzyx7bWslMVtX7vCyUiA5wuuzqHXwJ+9LMO
- K6OD4l5ubYLipeywcXPApr2355+HDCdp2KOYHPNWtxYCvH2G838qP41IBubR8hCMn5SVeaklzVO
- oDgGb6xw5Bahvh04djly2ROQaQu7suj7OZjsjZMqt02pFOesNl9ZaFw3t5v8uVD+ITtcfdb3pFf
- NVPEhWo2wBiiFJfbvAgVg9YFKhbOuK3IBPGGt43m7nmgDlCe559F616XlndfaHu1fzV6vnehs63
- K1XGEpjQBYtH+9ZHNtW2hxDl0xvJRYoRttpdbujgooqSKQPrJ+7mLob7UaePmefc+qyQQTfPNEV
- xtiirS3+/ie3TaNDRHSHB5UeVKYjImZhuUWdk+huN8zAqtBJwlMYcV/vQ2pMM2/PpR9pIGqECGD
- Up6gVjXHdj0/hzuA66A==
-X-Proofpoint-ORIG-GUID: 9hnJs0m0aQiOKOKLFf1uVJZXSGEGf6nm
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1OSBTYWx0ZWRfX5hiG8MCiOow1
- 3uvSWZxxwoW4zmZVfWcfVxIENnPxvWNbuv2WMDvFskHpkF1LuCjWCRKSkeKxg9dP1ZY6fbHzly5
- 8Hb8/9Ljlf0jNKavVY+DurW6clpvMRo=
-X-Authority-Analysis: v=2.4 cv=B+EsQ+tM c=1 sm=1 tr=0 ts=6b254ad6 cx=c_pps
- a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=6Ci8Ao-O2_WJugAtvMEA:9 a=QEXdDO2ut3YA:10
- a=hhpmQAJR8DioWGSBphRh:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 malwarescore=0 phishscore=0 lowpriorityscore=0 impostorscore=0
- spamscore=0 clxscore=1011 priorityscore=1501 adultscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180059
+X-Developer-Signature: v=1; a=openpgp-sha256; l=14786; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=eK86pSPH31NO1WE3YVoH7M1iU55FCT4hA/hVNjk6rdM=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrJVD+CYBkhDmzTt9bhV/AJHKkmfuaWnELABScf VJHW3urvJGJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCayVQ/gAKCRCPgPtYfRL+ TkMNCACoHKo9cqGE7UUi70fj4jAIyEQ9Dcv9i6Vhdms6AYZWMA1qeM7zcSPHNr8cl9bFlR0IOXE jizeWbfLGv48J0/0aap7wu82pFs4S/rZ+KotTAnn8KbOcNCJDO63uC3r452MQLIphkUWKFXGt5M ItAAXWMKBDbtZ74XazYZxgYgrz5LS3TyiWAXD1C/tmeBgW8BExzQCSv/gHa+xuJeDevO1zSILBV XMXn5hWb2sX89RDXEHCTyXvo72GqZF8/c6KKkOLacvHIZ+Ioh9Rbp2VnccrxPD6jO/8C/F0l47e zyRvi1Ue0Go7dTgDHTeOaLLGxmRbQs2OULw8r6b5YuJu/ux7
+X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
+Content-Transfer-Encoding: 8bit
 
-On 12/8/26 1:38 AM, Peng Fan wrote:
-> On Mon, Dec 07, 2026 at 05:40:48PM +0100, Konrad Dybcio wrote:
->> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
->>
->> Clock registration functions allow the clocks to be associated with
->> their provider, e.g. to track their runtime PM state. Pass the nearby
-> 
-> For the SoCs listed below, there is no runtime for clock generator, they
-> are always on when SoC is powered up.
-> 
-> Not sure whether there are other benifits.
+Hello,
 
-One thing I failed to emphasize or even mention was that there's
-added (and perhaps unnecessary) complexity in the clock core stemming
-from device-less clocks.
+I want to make .driver_data for various *_device_id structs an anonymous
+union. See
+https://lore.kernel.org/all/cover.1780048925.git.u.kleine-koenig@baylibre.com/
+for a more verbose description of the quest. The overall goal is to
+improve on type-safety and handle platforms with
+sizeof(void*) > sizeof(long)[1].
 
-My intent was to get rid of the cases that we easily can to shrink the
-number of them, and to squash the remaining ones which require more
-insight later on.
+To be able to do that, all the structs must use designated
+initializers---this is only a small downside because designated
+initializers are generally better readable for humans.
 
->> struct device ptr to enable that.
->>
->> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
->> ---
->> drivers/clk/imx/clk-composite-93.c | 10 +++++-----
->> drivers/clk/imx/clk-frac-pll.c     |  7 +++----
->> drivers/clk/imx/clk-fracn-gppll.c  | 18 +++++++++---------
->> drivers/clk/imx/clk-imx8mm.c       | 24 ++++++++++++++++--------
->> drivers/clk/imx/clk-imx8mn.c       | 24 ++++++++++++++++--------
->> drivers/clk/imx/clk-imx8mp.c       | 30 ++++++++++++++++++++----------
->> drivers/clk/imx/clk-imx8mq.c       | 28 +++++++++++++++++++---------
-> 
-> For i.MX8M, seems composite clks are not handled in your changes.
+This series converts the drivers below drivers/hwmon to these designated
+with a few changes left and right of that.
 
-Right, I asked an LLM to start with the trivial cases first.
+Apart from the first 5 patches the modifications don't introduce changes
+to the compiled drivers, which I verified for x86_64 and arm64.
 
-Konrad
+The last patch is only about unifying how the various *_device_id are
+written. If you consider that churn, just drop it. It's not important
+for my quest.
+
+Best regards
+Uwe
+
+[1] This is about CHERI[2]. These machines are not yet supported by Linux
+    but this is being worked on. This series is nice because it has
+    benefit for mainline and paves the way for CHERI at the same time.
+[2] https://lwn.net/Articles/1037974/
+
+Uwe Kleine-König (20):
+  hwmon: Enable device-tree autoloading for various drivers
+  hwmon: Drop __maybe_unused for various *_device_id
+  hwmon: (pmbus/max20751) Unconditionally reference of_device_id array
+  hwmon: (isl28022) Reference of device table in driver struct
+  hwmon: (axi-fan-control) Simplify device matching
+  hwmon: (pmbus/e50sn12051) Drop unused assignment of i2c_device_id
+    driver data
+  hwmon: (pmbus/mp2985) Drop unused assignment of i2c_device_id driver
+    data
+  hwmon: (pmbus/mp5926) Drop unused assignment of i2c_device_id driver
+    data
+  hwmon: (pmbus/mp29502) Drop unused assignment of i2c_device_id driver
+    data
+  hwmon: (adt7310) Drop unused assignment of spi_device_id driver data
+  hwmon: (ltc2947) Drop unused assignment of spi_device_id driver data
+  hwmon: (max31722) Drop unused assignment of spi_device_id driver data
+  hwmon: (simatic-ipc-ec-sensors) Use designated initializer for
+    acpi_device_id array
+  hwmon: Use designated initializers for i2c_device_id arrays
+  hwmon: Use designated initializer for dmi_system_id arrays
+  hwmon: (raspberrypi-pmic) Use designated initializer for
+    platform_device_id array
+  hwmon: (scmi-hwmon) Use designated initializer for scmi_device_id
+    array
+  hwmon: Use designated initializers for spi_device_id arrays
+  hwmon: (hp-wmi-sensors) Use designated initializer for wmi_device_id
+    array
+  hwmon: Unify style of various *_device_id arrays
+
+ drivers/hwmon/acer-aspire14-ec.c        |   2 +-
+ drivers/hwmon/acpi_power_meter.c        |   7 +-
+ drivers/hwmon/ad7314.c                  |  13 +-
+ drivers/hwmon/ad7414.c                  |   6 +-
+ drivers/hwmon/ad7418.c                  |  26 +-
+ drivers/hwmon/adc128d818.c              |   6 +-
+ drivers/hwmon/adcxx.c                   |  19 +-
+ drivers/hwmon/adm1025.c                 |   9 +-
+ drivers/hwmon/adm1031.c                 |   9 +-
+ drivers/hwmon/adm1177.c                 |   2 +-
+ drivers/hwmon/adm9240.c                 |  13 +-
+ drivers/hwmon/ads7828.c                 |  17 +-
+ drivers/hwmon/adt7310.c                 |   6 +-
+ drivers/hwmon/adt7462.c                 |   2 +-
+ drivers/hwmon/adt7475.c                 |  27 +-
+ drivers/hwmon/aht10.c                   |  29 +-
+ drivers/hwmon/amc6821.c                 |   5 +-
+ drivers/hwmon/applesmc.c                |  78 +++--
+ drivers/hwmon/aquacomputer_d5next.c     |   1 -
+ drivers/hwmon/as370-hwmon.c             |   2 +-
+ drivers/hwmon/asc7621.c                 |  10 +-
+ drivers/hwmon/aspeed-g6-pwm-tach.c      |   2 +-
+ drivers/hwmon/aspeed-pwm-tacho.c        |   6 +-
+ drivers/hwmon/asus-ec-sensors.c         |   5 +-
+ drivers/hwmon/asus_atk0110.c            |   4 +-
+ drivers/hwmon/asus_rog_ryujin.c         |  27 +-
+ drivers/hwmon/asus_wmi_sensors.c        |   2 +-
+ drivers/hwmon/axi-fan-control.c         |  22 +-
+ drivers/hwmon/chipcap2.c                |   2 +-
+ drivers/hwmon/corsair-cpro.c            |   2 +-
+ drivers/hwmon/corsair-psu.c             |   2 +-
+ drivers/hwmon/dell-smm-hwmon.c          |   1 -
+ drivers/hwmon/dme1737.c                 |   9 +-
+ drivers/hwmon/ds1621.c                  |  21 +-
+ drivers/hwmon/eic7700-pvt.c             |   2 +-
+ drivers/hwmon/emc1403.c                 |  66 ++++-
+ drivers/hwmon/emc1812.c                 |  31 +-
+ drivers/hwmon/emc2305.c                 |   4 +-
+ drivers/hwmon/fs1603.c                  |  54 ++--
+ drivers/hwmon/fschmd.c                  |  29 +-
+ drivers/hwmon/g762.c                    |   2 +-
+ drivers/hwmon/gigabyte_waterforce.c     |   1 -
+ drivers/hwmon/gpd-fan.c                 |  11 +-
+ drivers/hwmon/gpio-fan.c                |   4 +-
+ drivers/hwmon/gsc-hwmon.c               |   4 +-
+ drivers/hwmon/gxp-fan-ctrl.c            |   4 +-
+ drivers/hwmon/hih6130.c                 |   6 +-
+ drivers/hwmon/honor-fmi.c               |   2 +-
+ drivers/hwmon/hp-wmi-sensors.c          |   4 +-
+ drivers/hwmon/hs3001.c                  |   5 +-
+ drivers/hwmon/i5500_temp.c              |   1 -
+ drivers/hwmon/ibmpowernv.c              |   4 +-
+ drivers/hwmon/iio_hwmon.c               |   2 +-
+ drivers/hwmon/ina209.c                  |   6 +-
+ drivers/hwmon/ina238.c                  |  41 ++-
+ drivers/hwmon/ina2xx.c                  |  65 +++--
+ drivers/hwmon/ina3221.c                 |   2 +-
+ drivers/hwmon/ionic-hwmon.c             |   4 +-
+ drivers/hwmon/isl28022.c                |   5 +-
+ drivers/hwmon/jc42.c                    |   2 +-
+ drivers/hwmon/kbatt.c                   |   2 +-
+ drivers/hwmon/kfan.c                    |   2 +-
+ drivers/hwmon/lan966x-hwmon.c           |   2 +-
+ drivers/hwmon/lan969x-fan.c             |   2 +-
+ drivers/hwmon/lenovo-ec-sensors.c       |   2 +-
+ drivers/hwmon/lm63.c                    |  31 +-
+ drivers/hwmon/lm70.c                    |  29 +-
+ drivers/hwmon/lm73.c                    |   3 +-
+ drivers/hwmon/lm75.c                    | 201 ++++++++-----
+ drivers/hwmon/lm78.c                    |   9 +-
+ drivers/hwmon/lm83.c                    |   9 +-
+ drivers/hwmon/lm85.c                    |  79 +++--
+ drivers/hwmon/lm87.c                    |   2 +-
+ drivers/hwmon/lm90.c                    | 257 +++++++++++-----
+ drivers/hwmon/lm92.c                    |   9 +-
+ drivers/hwmon/lm95234.c                 |   9 +-
+ drivers/hwmon/lm95245.c                 |   6 +-
+ drivers/hwmon/lochnagar-hwmon.c         |   2 +-
+ drivers/hwmon/ltc2945.c                 |   5 +-
+ drivers/hwmon/ltc2947-core.c            |   2 +-
+ drivers/hwmon/ltc2947-spi.c             |   4 +-
+ drivers/hwmon/ltc4151.c                 |   6 +-
+ drivers/hwmon/ltc4222.c                 |   1 -
+ drivers/hwmon/ltc4260.c                 |   1 -
+ drivers/hwmon/ltc4261.c                 |   1 -
+ drivers/hwmon/ltc4282.c                 |   2 +-
+ drivers/hwmon/ltc4283.c                 |   2 +-
+ drivers/hwmon/ltq-cputemp.c             |   2 +-
+ drivers/hwmon/macsmc-hwmon.c            |   2 +-
+ drivers/hwmon/max1111.c                 |  19 +-
+ drivers/hwmon/max16065.c                |  26 +-
+ drivers/hwmon/max1619.c                 |   5 +-
+ drivers/hwmon/max1668.c                 |  13 +-
+ drivers/hwmon/max31722.c                |   6 +-
+ drivers/hwmon/max31730.c                |   6 +-
+ drivers/hwmon/max31760.c                |   2 +-
+ drivers/hwmon/max31827.c                |  19 +-
+ drivers/hwmon/max6621.c                 |   4 +-
+ drivers/hwmon/max6639.c                 |   5 +-
+ drivers/hwmon/max6650.c                 |  19 +-
+ drivers/hwmon/max6697.c                 |  67 +++--
+ drivers/hwmon/mc13783-adc.c             |   5 +-
+ drivers/hwmon/mc34vr500.c               |  10 +-
+ drivers/hwmon/mcp3021.c                 |  18 +-
+ drivers/hwmon/mcp9982.c                 |  41 ++-
+ drivers/hwmon/nct6775-i2c.c             | 112 +++++--
+ drivers/hwmon/nct7363.c                 |   4 +-
+ drivers/hwmon/npcm750-pwm-fan.c         |  11 +-
+ drivers/hwmon/nsa320-hwmon.c            |   4 +-
+ drivers/hwmon/ntc_thermistor.c          |  84 +++---
+ drivers/hwmon/nzxt-kraken2.c            |   1 -
+ drivers/hwmon/nzxt-kraken3.c            |   1 -
+ drivers/hwmon/nzxt-smart2.c             |   5 +-
+ drivers/hwmon/occ/p8_i2c.c              |   2 +-
+ drivers/hwmon/occ/p9_sbe.c              |   2 +-
+ drivers/hwmon/pmbus/acbel-fsg032.c      |   2 +-
+ drivers/hwmon/pmbus/adm1275.c           |  73 +++--
+ drivers/hwmon/pmbus/adp1050.c           |  38 ++-
+ drivers/hwmon/pmbus/aps-379.c           |   6 +-
+ drivers/hwmon/pmbus/bel-pfe.c           |  10 +-
+ drivers/hwmon/pmbus/bpa-rs600.c         |  15 +-
+ drivers/hwmon/pmbus/crps.c              |   2 +-
+ drivers/hwmon/pmbus/d1u74t.c            |   6 +-
+ drivers/hwmon/pmbus/delta-ahe50dc-fan.c |   4 +-
+ drivers/hwmon/pmbus/dps920ab.c          |   9 +-
+ drivers/hwmon/pmbus/e50sn12051.c        |   7 +-
+ drivers/hwmon/pmbus/fs1412.c            |  18 +-
+ drivers/hwmon/pmbus/fsp-3y.c            |   9 +-
+ drivers/hwmon/pmbus/hac300s.c           |   2 +-
+ drivers/hwmon/pmbus/ibm-cffps.c         |  21 +-
+ drivers/hwmon/pmbus/ina233.c            |   6 +-
+ drivers/hwmon/pmbus/inspur-ipsps.c      |   2 +-
+ drivers/hwmon/pmbus/ir35221.c           |   1 -
+ drivers/hwmon/pmbus/ir36021.c           |   6 +-
+ drivers/hwmon/pmbus/ir38064.c           |   7 +-
+ drivers/hwmon/pmbus/irps5401.c          |   1 -
+ drivers/hwmon/pmbus/isl68137.c          | 373 ++++++++++++++++++------
+ drivers/hwmon/pmbus/lm25066.c           |  48 ++-
+ drivers/hwmon/pmbus/lt3074.c            |   6 +-
+ drivers/hwmon/pmbus/lt7182s.c           |   7 +-
+ drivers/hwmon/pmbus/ltc2978.c           | 133 ++++++---
+ drivers/hwmon/pmbus/ltc4286.c           |   8 +-
+ drivers/hwmon/pmbus/lx1308.c            |   3 +-
+ drivers/hwmon/pmbus/max16064.c          |   1 -
+ drivers/hwmon/pmbus/max16601.c          |  17 +-
+ drivers/hwmon/pmbus/max20730.c          |  37 ++-
+ drivers/hwmon/pmbus/max20751.c          |  27 +-
+ drivers/hwmon/pmbus/max20826.c          |  42 ++-
+ drivers/hwmon/pmbus/max20830.c          |   2 +-
+ drivers/hwmon/pmbus/max20860a.c         |   6 +-
+ drivers/hwmon/pmbus/max31785.c          |   3 +-
+ drivers/hwmon/pmbus/max34440.c          |  49 +++-
+ drivers/hwmon/pmbus/max8688.c           |   1 -
+ drivers/hwmon/pmbus/mp2856.c            |  23 +-
+ drivers/hwmon/pmbus/mp2888.c            |   9 +-
+ drivers/hwmon/pmbus/mp2891.c            |   6 +-
+ drivers/hwmon/pmbus/mp2925.c            |   8 +-
+ drivers/hwmon/pmbus/mp29502.c           |   8 +-
+ drivers/hwmon/pmbus/mp2975.c            |  28 +-
+ drivers/hwmon/pmbus/mp2985.c            |  10 +-
+ drivers/hwmon/pmbus/mp2993.c            |   6 +-
+ drivers/hwmon/pmbus/mp5023.c            |   9 +-
+ drivers/hwmon/pmbus/mp5920.c            |   1 -
+ drivers/hwmon/pmbus/mp5926.c            |   4 +-
+ drivers/hwmon/pmbus/mp5990.c            |  20 +-
+ drivers/hwmon/pmbus/mp9941.c            |   6 +-
+ drivers/hwmon/pmbus/mp9945.c            |  10 +-
+ drivers/hwmon/pmbus/mpq7932.c           |  11 +-
+ drivers/hwmon/pmbus/mpq82d00.c          |  10 +-
+ drivers/hwmon/pmbus/mpq8646.c           |   8 +-
+ drivers/hwmon/pmbus/mpq8785.c           |  40 ++-
+ drivers/hwmon/pmbus/pim4328.c           |  33 ++-
+ drivers/hwmon/pmbus/pli1209bc.c         |   3 +-
+ drivers/hwmon/pmbus/pm6764tr.c          |   9 +-
+ drivers/hwmon/pmbus/pmbus.c             | 134 ++++++---
+ drivers/hwmon/pmbus/pxe1610.c           |   1 -
+ drivers/hwmon/pmbus/q54sj108a2.c        |  29 +-
+ drivers/hwmon/pmbus/sq24860.c           |   6 +-
+ drivers/hwmon/pmbus/stef48h28.c         |   9 +-
+ drivers/hwmon/pmbus/tda38640.c          |   8 +-
+ drivers/hwmon/pmbus/tda38740.c          |  12 +-
+ drivers/hwmon/pmbus/tps25990.c          |  22 +-
+ drivers/hwmon/pmbus/tps40422.c          |   1 -
+ drivers/hwmon/pmbus/tps53679.c          |  93 ++++--
+ drivers/hwmon/pmbus/tps546d24.c         |   8 +-
+ drivers/hwmon/pmbus/ucd9000.c           |  49 ++--
+ drivers/hwmon/pmbus/ucd9200.c           |  55 ++--
+ drivers/hwmon/pmbus/vt7505.c            |  26 +-
+ drivers/hwmon/pmbus/xdp710.c            |   2 +-
+ drivers/hwmon/pmbus/xdp720.c            |  20 +-
+ drivers/hwmon/pmbus/xdpe12284.c         |  13 +-
+ drivers/hwmon/pmbus/xdpe152c4.c         |  11 +-
+ drivers/hwmon/pmbus/xdpe1a2g7b.c        |   7 +-
+ drivers/hwmon/pmbus/zl6100.c            |  89 ++++--
+ drivers/hwmon/powerz.c                  |   1 -
+ drivers/hwmon/powr1220.c                |  10 +-
+ drivers/hwmon/prom21-xhci.c             |   2 +-
+ drivers/hwmon/pt5161l.c                 |  10 +-
+ drivers/hwmon/pwm-fan.c                 |   4 +-
+ drivers/hwmon/raspberrypi-pmic-hwmon.c  |   2 +-
+ drivers/hwmon/scmi-hwmon.c              |   7 +-
+ drivers/hwmon/scpi-hwmon.c              |  11 +-
+ drivers/hwmon/sg2042-mcu.c              |   2 +-
+ drivers/hwmon/sht15.c                   |   2 +-
+ drivers/hwmon/sht3x.c                   |  23 +-
+ drivers/hwmon/sht4x.c                   |  18 +-
+ drivers/hwmon/shtc1.c                   |  13 +-
+ drivers/hwmon/simatic-ipc-ec-sensors.c  |   7 +-
+ drivers/hwmon/sis5595.c                 |   1 -
+ drivers/hwmon/sl28cpld-hwmon.c          |   2 +-
+ drivers/hwmon/sparx5-temp.c             |   2 +-
+ drivers/hwmon/spd5118.c                 |   2 +-
+ drivers/hwmon/starfive-pwm-fan.c        |   2 +-
+ drivers/hwmon/stts751.c                 |   9 +-
+ drivers/hwmon/surface_fan.c             |   2 +-
+ drivers/hwmon/surface_temp.c            |   2 +-
+ drivers/hwmon/tc654.c                   |   1 -
+ drivers/hwmon/thmc50.c                  |   9 +-
+ drivers/hwmon/tmp102.c                  |   2 +-
+ drivers/hwmon/tmp103.c                  |   6 +-
+ drivers/hwmon/tmp108.c                  |  28 +-
+ drivers/hwmon/tmp401.c                  |  37 ++-
+ drivers/hwmon/tmp421.c                  |  37 ++-
+ drivers/hwmon/tmp464.c                  |  19 +-
+ drivers/hwmon/tmp513.c                  |  18 +-
+ drivers/hwmon/tps23861.c                |   8 +-
+ drivers/hwmon/tsc1641.c                 |   6 +-
+ drivers/hwmon/ultra45_env.c             |   2 +-
+ drivers/hwmon/vt8231.c                  |   1 -
+ drivers/hwmon/w83773g.c                 |   9 +-
+ drivers/hwmon/w83781d.c                 |  19 +-
+ drivers/hwmon/w83795.c                  |   9 +-
+ drivers/hwmon/xgene-hwmon.c             |   4 +-
+ 233 files changed, 2790 insertions(+), 1354 deletions(-)
+
+
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+-- 
+2.53.0
+
