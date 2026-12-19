@@ -1,100 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797706215;
-	b=FZZvquNypAGfINhI3miFwv5ddrezoYeyhV7Quh+5yRuow+rZauETjJIABOhOZjG3Vuey
-	 ZpkMcLAsI5UvzvgIIN5M0bMvZtvhNZAZGkkXJ7btnWy5Xk/D8J8hNYu3N0NFJkTWdMDos
-	 3Afoec0q34uFRLIuvjX6EZUOaWiab368aH9uxBMCMYqzdMb8rZmrNgg4lNQ61y7OkIddv
-	 DnXXiVtRcPGJMiID+tkIuRr7zKOaLGwABDUQQY7J80w0/PtM76+l5ve5UHY1kGvobpNeS
-	 Reqw1t44J/hCY5lmIBuzysGHDrhKVhtnDduHggxHKUce95iJDAd25flJg4vYepqBF/g==
+	t=1797707817;
+	b=klEzNQGC8uoj0pJ6nnpVA2uBYJzEKEeUnAWgCPL+imauZxNw4SalqLr5ytzG/iLChpd1
+	 Fp6qwihammhF0d47C+/SVJJ6q4ti/1N5B1S2K7oNqTAwxlWhHs4cr+vc8m1ysx18T8rE4
+	 0rfUmIilhvIWf6wWgEqQhBK80nOjGvPnJECizWyVt47FwMLVpBwjmrFnBuIEG4OIrhG8l
+	 q4nlc+P7lWCStvO7ePZ0FUahaKddnOX6CJvpiecJBWmCtW9Dkkff283F/hsTiIwtJkjSI
+	 xgrrW8WFkkVMXJTyxbYKs3fEgfb5NksSn/YSJR8JgIbAx4GQgrLiLROA33zf5duoBkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797706215;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9mdSvMcfR8zqM8bT3k7USDxWr0LnbEvXeUCbs3/9g2o=;
-	b=1i2+iPSZBN1dgxPKRcG0AH3XOtm8tNQjsfVfuIPLLS+R9KspoytNrvt+CrNXEqzKq+CT
-	 7l2WJaLPoWcDMesP5mpgR5h9jadLupWRzljPwc/tcL/e5cW6xSax0dEOotK6u0J2L5k7R
-	 k25M0/2YWEjSsGsrNTVPQNsh5gI8kiNf2Jj19x3iPUiZzyZXsdBF9xfsSAIA/L/WGGC75
-	 h3CI++Cw+tBU+VeD3nDqkkfcpgN0nxNxhSmkgY/sd3YEw7PdTrh37CTIVSgL1iF9fLEGl
-	 ess3oTjyrV2vjNDGV3NZ6ZHthYJCMpGZvulHOchU15Z+jyf8wCltg0/sknckDMJQwmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797707817;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-MBO-RS-META:X-MBO-RS-ID;
+	bh=NX35TQz3cV1WSJlFLZnhtU2CSY4SxURTLKWBVovuWig=;
+	b=r0ueriGe5DR6ypRFl0yPtBMhZn+7FblHn91VACxg8mfi3Jd2KqeCHCYtvWWY2rKlU5ZT
+	 U4mKEvKB9MsFUrOKHDfvL7jkH+wo0kpTJlEeQUUdzL4szHhBLHyDLHz7LMz24WT323w8d
+	 O75CBQSEkDQHnJtDppveUhA/2cwzvROJnnz6O1gnCZflR8m+/FQ3RoI6qvUit+Z6KAK+H
+	 wvNdkZxTg0SgtMELHPyHSLTlMV7A3w7K51PuDbEswqHAVrV9ANzq3j+3p24D6Nt7fp/Bp
+	 cNXQUNG0lNcb+4BLiXFtbU9z+jv87/zCYI9U5gwsz3JFD0Ij89FQ5fc0GXHbUGHyncA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIPzhTzV;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ncQgzFYR;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 300B0606A681
-	for <linux-renesas-soc@vger.kernel.org>; Sat, 19 Dec 2026 18:50:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 300B0606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB362606A32F;
+	Sat, 19 Dec 2026 19:16:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB362606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIPzhTzV
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b9ad194012so309844a91.0
-        for <linux-renesas-soc@vger.kernel.org>; Sat, 19 Dec 2026 10:50:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797706214; x=1798311014; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9mdSvMcfR8zqM8bT3k7USDxWr0LnbEvXeUCbs3/9g2o=;
-        b=eIPzhTzVQedcmLLCld7FerTqtp2yVz6QLI/T1VmotIUQH0KaaJr3KEFnmkvxj6yD9D
-         1CccPruU2NHzziBMXlx3MGBmd8n76r2hBAliMkuv0UQvs4DtOGHdOktKoE8u4RQKnhCl
-         tRFbJIwaIN4wZt4L50nvOKIeCJ/5K/e+cY1iFsVlqHIOjk6moSBLHdVqL4DmLGpidaQw
-         CsjZs7iSlv5nrcFYk2bWqttVkqZaxc2VkkN/AvUy6LQetxohJ9ozP2AewOpM0IxrCd9l
-         3o5aTXOJjGnxd8aGK/BMHBLBqd1KZLcm+3t7NH8DGFjczgkr265Q8uQFDEiktHsg+2H5
-         DgrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797706214; x=1798311014;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9mdSvMcfR8zqM8bT3k7USDxWr0LnbEvXeUCbs3/9g2o=;
-        b=YaDc2MqbstUG7Mm4t7GWosEgOq2rE0ihG4DCvlb+ltenS6MDG7pQDDBTCDuF6gxbHW
-         4NkFtk2R/BwjzN16PIKuTHPfjWHFH2EU6x350/WR9XgOwbBM/4cudjNUzsJTznubmdQg
-         F90aS6wCXiRVPY0ez1HfxvL4Rxx1IXMJlvZ6RQL8gsezaiXkRtGeMDJERh2ZNTgVLaPF
-         RupPtt3gV4I3uCAs3icSl2cpRDFIa8QEaIXTZ6slTYIDZor56fWiB3RLfAR4HtMRbvao
-         qz0UKippdirFSZgXIq9XonzhdI2qJ9ty5PuaX4ZV0e7Uluy1A9vjRCQ6fnIy1YWg0DdK
-         vwvA==
-X-Forwarded-Encrypted: i=1; AL+hErEIIy3LbQ7X9kPeel6H0uQ+KRfcD5g0t8COyLKfRdm9821FDd9GtAC2GqqgO3Da80RwQdLxrBG14gjTJv2P+99c9g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8ZbAtuGwnNpzC+LAipHZz0VOT1FvUYUBBLZmn/QEvazCgd7ZK
-	me6an/eGvHWR6UnYqfDjb+bGowvjcUIrcBBcPbzVpPLreS0/daH67Ps/
-X-Gm-Gg: AZFdTZfFWJ9XPHQA5RiK3WlRwqrjfYekWdc02ETudsV/cMtOu+IABS4o2+NucUpgrde
-	5Y08ENwU0H06jfvEntsu9zT4COYXZEscfo2y3cYYYSCAIHSILDk0dszBtYgRXi0IGym0J1jsEKe
-	757D/aPd3R8Y2WqCBDf6DoXW8OyvWbJkE9D4YMCwIvzYxdGKlpJDRpmJHodlJwFlXCmZ3NW6uHp
-	NTVHUYk/DBtVvTTed1LGfBlG2GWyvPKhrvARk2hec4PysXGNmJ14zYAGDvxSBZHaeaBRLz9ibAB
-	r/tB5h0dT7K0zLGYaEs1+iDYA7DzDfjB92hQqRHAtYQapsUwDkYxEe8PsWgCePSOnWhIwi30qCr
-	yB9ts+jtIqp9oSQ2W9rbwTk9m3K4zVA0dRoXorW5m5/TBMle/Plc4Qq9AyBfWiGlh1Zqu3vZNDA
-	k0wq58QU/h4IzB2rBBOlTrdPhwV8TOD9glnoNymwSU4mm1y3HbohaC+5yQJo8BCQtQVztUf1Ys6
-	B1PE0NCwYA7AdwwzXy5TQqHuNXioVpfRSUuf52MjJnBkU5E0SFyCxJjLU/umT/ecAj89t74gDzi
-	qq0gxjBzSmv/lnth4K4puknJyWGkNFlfAzGOnfJrgN4YpcUO3fERatS/EodasqwAnTm+B/Q7wnU
-	VIE+VpOFSxK0FDlwhFHkFdSRq+Ei7
-X-Received: by 2002:a17:90b:2e51:b0:3b7:e55b:c4cc with SMTP id 98e67ed59e1d1-3b9b34872bemr2079884a91.3.1797706214548;
-        Sat, 19 Dec 2026 10:50:14 -0800 (PST)
-Received: from localhost.localdomain ([112.158.192.173])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98939d534sm5471287a91.0.2026.12.19.10.50.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 10:50:14 -0800 (PST)
-From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-To: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ncQgzFYR
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jsDm54rFSzKnBt;
+	Sat, 19 Dec 2026 20:16:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797707813;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=NX35TQz3cV1WSJlFLZnhtU2CSY4SxURTLKWBVovuWig=;
+	b=ncQgzFYR3FyIKrGMdWIZU3YcTv0Vu9pIKh6SWhVqSPwnesUn3OHlWNQdePcdo9LVHPehqx
+	J7VtvaN95hz68vO36jQKgrJUY90aJu7ttOvGmB2QaVj9+lVdFSiRzUXVrji5uYrDRo3ddJ
+	CgfWenx1S3vOO8cFeedp/b0nO0TtRNjnRjf6tHiPVqbctV/WrYyQmnM2RKpqe5qtLL3mzy
+	PcXr3QIkWgbWCvgdRBG1FuYI9WQ+CYBSJPzmouqPW0M1CLM3bwSL8DLtkTBpnkWI7GuN3P
+	uhBN4yN1/fZznL4rcbNw7eSZhryXdBfPnYTLi0uxKeaIIe8Qh2V5VGViScx78Q==
+From: Marek Vasut <marek.vasut+renesas@mailbox.org>
+To: linux-usb@vger.kernel.org
+Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 3/3] media: rcar-isp: Fail buffer preparation if the ConfigDMA buffer is full
-Date: Sun, 20 Dec 2026 03:49:50 +0900
-Message-Id: <20261219184950.913310-4-hyeonjunhong330@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261219184950.913310-1-hyeonjunhong330@gmail.com>
-References: <20261219184950.913310-1-hyeonjunhong330@gmail.com>
+	linux-renesas-soc@vger.kernel.org
+Subject: [PATCH v4] usb: dwc3: dwc3-generic-plat: Assure PD enabled during probe
+Date: Sat, 19 Dec 2026 20:16:21 +0100
+Message-ID: <20261219191647.84026-1-marek.vasut+renesas@mailbox.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -104,93 +71,213 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-MBO-RS-META: q4gumyng31dr4r516jd81rtq7yfwhe85
+X-MBO-RS-ID: c30187218240241fd44
 
-risp_conf_dma_prepare() returns -ENOMEM when the ConfigDMA buffer is
-full, but none of the rppx1 block handlers that call it checks the
-result of the write callback. rppx1_params() then returns 0, the
-remaining register writes are dropped without notice and the truncated
-configuration is queued.
+The dwc3_generic_probe() currently toggles reset with controller power
+domain and clock disabled, which means the reset has no effect on some
+SoCs. Change the dwc3_generic_probe() function in such a way, that the
+power domain in which the controller is located is powered on first,
+the clock are enabled second, and finally the reset is toggled third.
 
-Keep counting the pairs in the writer once the buffer is full, without
-storing them, and fail risp_io_params_buffer_prepare() with -ENOMEM if
-the count is above the number of pairs that fit.
+Since the driver is not fully initialized when the first
+pm_runtime_resume_and_get() is called, make sure the runtime pm
+.suspend/.resume/.idle callbacks handle this partly initialized
+state simply by doing nothing. A proper runtime pm behavior is
+invoked only when the dwc3_core_probe() ran.
 
-As the result of the write callback is not used by any caller, change
-rppx1_reg_write to return void to make that clear. The rcar-isp writer
-is its only implementation.
-
-Not tested on hardware. Build tested for arm64 with W=1, and the writer
-and the prepare path were checked in a userspace model built with
-AddressSanitizer.
-
-Fixes: 2151350f60d1 ("media: rcar-isp: Add support for ISPCORE")
-Suggested-by: Niklas Söderlund <niklas.soderlund@ragnatech.se>
-Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 ---
- .../media/platform/renesas/rcar-isp/core-io.c | 21 ++++++++++++-------
- include/media/rppx1.h                         |  2 +-
- 2 files changed, 14 insertions(+), 9 deletions(-)
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: linux-usb@vger.kernel.org
+---
+V2: - Disable runtime PM if pm_runtime_resume_and_get() fails
+    - Move dwc3g->num_clocks = ret below devm_clk_bulk_get_all_enabled()
+V3: - Patch dwc3 core and handle potentially already enabled runtime PM
+    - Include pm_runtime.h
+V4: - Reword commit message
+    - Cache runtime PM state at the beginning of dwc3_core_probe()
+      and use the state during teardown
+    - Handle error return from dwc3_core_probe() and tear down runtime PM
+---
+ drivers/usb/dwc3/core.c              | 19 +++++---
+ drivers/usb/dwc3/dwc3-generic-plat.c | 66 ++++++++++++++++++++--------
+ 2 files changed, 61 insertions(+), 24 deletions(-)
 
-diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
-index 611dfbea52ad..1385d070f88e 100644
---- a/drivers/media/platform/renesas/rcar-isp/core-io.c
-+++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
-@@ -503,20 +503,21 @@ struct risp_conf_dma_write_desc {
- 	unsigned int count;
- };
- 
--static int risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
-+static void risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
+diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+index 46d793d20576c..05b7eca0ee331 100644
+--- a/drivers/usb/dwc3/core.c
++++ b/drivers/usb/dwc3/core.c
+@@ -2326,6 +2326,7 @@ int dwc3_core_probe(const struct dwc3_probe_data *data)
  {
- 	struct risp_conf_dma_write_desc *desc = priv;
+ 	struct dwc3		*dwc = data->dwc;
+ 	struct device		*dev = dwc->dev;
++	bool			rpm_enabled = pm_runtime_enabled(dev);
+ 	struct resource		dwc_res;
+ 	unsigned int		hw_mode;
+ 	void __iomem		*regs;
+@@ -2431,11 +2432,14 @@ int dwc3_core_probe(const struct dwc3_probe_data *data)
+ 	mutex_init(&dwc->mutex);
+ 	mutex_init(&dwc->connect_mutex);
  
--	/* Bounds check */
--	if (desc->count >= RISP_IO_PARAMS_MAX_PAIRS)
--		return -ENOMEM;
-+	/*
-+	 * Increment the number of pairs but ignore the write if it would
-+	 * overflow the buffer. The count is checked before the buffer is
-+	 * used to detect the overflow.
-+	 */
-+	desc->count++;
-+	if (desc->count > RISP_IO_PARAMS_MAX_PAIRS)
-+		return;
+-	pm_runtime_get_noresume(dev);
+-	pm_runtime_set_active(dev);
++	if (!rpm_enabled) {
++		pm_runtime_get_noresume(dev);
++		pm_runtime_set_active(dev);
++	}
+ 	pm_runtime_use_autosuspend(dev);
+ 	pm_runtime_set_autosuspend_delay(dev, DWC3_DEFAULT_AUTOSUSPEND_DELAY);
+-	pm_runtime_enable(dev);
++	if (!rpm_enabled)
++		pm_runtime_enable(dev);
  
- 	(*desc->buf++) = desc->base | offset;
- 	(*desc->buf++) = value;
+ 	pm_runtime_forbid(dev);
+ 
+@@ -2487,10 +2491,13 @@ int dwc3_core_probe(const struct dwc3_probe_data *data)
+ 	dwc3_free_event_buffers(dwc);
+ err_allow_rpm:
+ 	pm_runtime_allow(dev);
+-	pm_runtime_disable(dev);
++	if (!rpm_enabled)
++		pm_runtime_disable(dev);
+ 	pm_runtime_dont_use_autosuspend(dev);
+-	pm_runtime_set_suspended(dev);
+-	pm_runtime_put_noidle(dev);
++	if (!rpm_enabled) {
++		pm_runtime_set_suspended(dev);
++		pm_runtime_put_noidle(dev);
++	}
+ err_disable_clks:
+ 	dwc3_clk_disable(dwc);
+ err_assert_reset:
+diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3-generic-plat.c
+index 506e208742782..438eb687d4ab5 100644
+--- a/drivers/usb/dwc3/dwc3-generic-plat.c
++++ b/drivers/usb/dwc3/dwc3-generic-plat.c
+@@ -11,6 +11,7 @@
+ #include <linux/clk.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
++#include <linux/pm_runtime.h>
+ #include <linux/reset.h>
+ #include <linux/regmap.h>
+ #include <linux/mfd/syscon.h>
+@@ -152,26 +153,40 @@ static int dwc3_generic_probe(struct platform_device *pdev)
+ 	if (IS_ERR(dwc3g->resets))
+ 		return dev_err_probe(dev, PTR_ERR(dwc3g->resets), "failed to get resets\n");
+ 
++	pm_runtime_enable(dev);
++	ret = pm_runtime_resume_and_get(dev);
++	if (ret < 0) {
++		dev_err_probe(dev, ret, "failed to enable power domain\n");
++		goto err_rpm;
++	}
++
++	ret = devm_clk_bulk_get_all_enabled(dwc3g->dev, &dwc3g->clks);
++	if (ret < 0) {
++		dev_err_probe(dev, ret, "failed to get clocks\n");
++		goto err_pm;
++	}
++
++	dwc3g->num_clocks = ret;
++
+ 	ret = reset_control_assert(dwc3g->resets);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "failed to assert resets\n");
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to assert resets\n");
++		goto err_pm;
++	}
+ 
+ 	/* Not strict timing, just for safety */
+ 	udelay(2);
+ 
+ 	ret = reset_control_deassert(dwc3g->resets);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "failed to deassert resets\n");
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to deassert resets\n");
++		goto err_pm;
++	}
+ 
+ 	ret = devm_add_action_or_reset(dev, dwc3_generic_reset_control_assert, dwc3g->resets);
+ 	if (ret)
+-		return ret;
++		goto err_pm;
+ 
+-	ret = devm_clk_bulk_get_all_enabled(dwc3g->dev, &dwc3g->clks);
+-	if (ret < 0)
+-		return dev_err_probe(dev, ret, "failed to get clocks\n");
 -
--	desc->count++;
--
--	return 0;
+-	dwc3g->num_clocks = ret;
+ 	dwc3g->dwc.dev = dev;
+ 	probe_data.dwc = &dwc3g->dwc;
+ 	probe_data.res = res;
+@@ -184,17 +199,26 @@ static int dwc3_generic_probe(struct platform_device *pdev)
+ 	probe_data.fixup_properties = plat_config->fixup_properties;
+ 	if (plat_config->init) {
+ 		ret = plat_config->init(dwc3g);
+-		if (ret)
+-			return dev_err_probe(dev, ret,
+-					     "failed to init platform\n");
++		if (ret) {
++			dev_err_probe(dev, ret, "failed to init platform\n");
++			goto err_pm;
++		}
+ 	}
+ 
+ core_probe:
+ 	ret = dwc3_core_probe(&probe_data);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "failed to register DWC3 Core\n");
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to register DWC3 Core\n");
++		goto err_pm;
++	}
+ 
+ 	return 0;
++
++err_pm:
++	pm_runtime_put(dev);
++err_rpm:
++	pm_runtime_disable(dev);
++	return ret;
  }
  
- static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
-@@ -541,6 +542,10 @@ static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
- 	if (ret)
- 		return ret;
+ static void dwc3_generic_remove(struct platform_device *pdev)
+@@ -238,17 +262,23 @@ static int dwc3_generic_resume(struct device *dev)
  
-+	/* The writer can not fail, check that all pairs fit in the buffer. */
-+	if (desc.count > RISP_IO_PARAMS_MAX_PAIRS)
-+		return -ENOMEM;
+ static int dwc3_generic_runtime_suspend(struct device *dev)
+ {
+-	return dwc3_runtime_suspend(dev_get_drvdata(dev));
++	struct dwc3 *dwc = dev_get_drvdata(dev);
 +
- 	/* Fill params header. */
- 	cpu_addr[0] = desc.count;
- 	cpu_addr[1] = 0x0;
-diff --git a/include/media/rppx1.h b/include/media/rppx1.h
-index 2e761046db38..0ea4c7e41265 100644
---- a/include/media/rppx1.h
-+++ b/include/media/rppx1.h
-@@ -27,7 +27,7 @@ int rppx1_stop(struct rppx1 *rpp);
++	return dwc ? dwc3_runtime_suspend(dwc) : 0;
+ }
  
- bool rppx1_interrupt(struct rppx1 *rpp, u32 *isc);
+ static int dwc3_generic_runtime_resume(struct device *dev)
+ {
+-	return dwc3_runtime_resume(dev_get_drvdata(dev));
++	struct dwc3 *dwc = dev_get_drvdata(dev);
++
++	return dwc ? dwc3_runtime_resume(dwc) : 0;
+ }
  
--typedef int (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
-+typedef void (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
- int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
- 		 rppx1_reg_write write, void *priv);
+ static int dwc3_generic_runtime_idle(struct device *dev)
+ {
+-	return dwc3_runtime_idle(dev_get_drvdata(dev));
++	struct dwc3 *dwc = dev_get_drvdata(dev);
++
++	return dwc ? dwc3_runtime_idle(dwc) : 0;
+ }
  
+ static const struct dev_pm_ops dwc3_generic_dev_pm_ops = {
 -- 
-2.34.1
+2.53.0
 
