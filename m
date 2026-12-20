@@ -1,126 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797767995;
-	b=QpLo7clcX4oWIfwXW8fb3ELZ3eRmyerEIbkQYI+CRk6FG1VB/zN+zgKqko119KXg0RcY
-	 uK4+QmcPmeXmtFmLHCGwFQcOkZf7feVAXXaOKon3yS6ZXnCOSAE12+x/6br4udXkrk8R+
-	 dfJiuUD5bcbur12juBz2+TY1gWmx82D+tzoby3J60Ty/On6Yw8aPpRyq3v7GdHrNAOm39
-	 0Mvu2dnm/4veWyPezb7Ef+goGaWEd1c2Yk40/0RHRsWtyzQiaLk9TuIpLN22IBmp4T776
-	 DeNlDl1TIAo9P8AiA6jmzrqExCEQdvCgsRL+GbieKLYskv3pXMU29TXFdnJ1YQQ+oqA==
+	t=1797771942;
+	b=UHZC1xkt9xBfwrzObc73PuT+4wPtr/x6+FuRhOOMYEFBhoAqZQS1iI+E8QAS4T1gyFi7
+	 51QLX6Lv1YCdQNdTbUOXTdI6blNqUlF2D+hLJaLF8LUfxY0DcqVWt7SgShEk9Bsgy3vyH
+	 11HdaNX0cbMNc9gAHyht37Rm4OAwnsbo1Ry6eXIcw5U8jWk4oyeR7grG5eNempnkCw4WY
+	 3GXGfmd0ylKzoE/5276aQwNOkpofLBK9wqwRXrzMift0OZQWjDMcPXUBX5ul/ru5GBvRO
+	 TCaRGo3jqWHNyO62NPkjVtfjcgwBSxC2x48P22VbHLC+kzPU/PC3aovsi4rbqI3e6cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797767995;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=hm6i/bfJOTbSVFAipla36uHrRuXPodP2otRWhXmfXDc=;
-	b=bmUroUyK7w8LwKDJBc4/BfKXONB59tOMCB3i75dAkmLXzYaohBDRG973O4cibsWJyEXB
-	 WZLLT2hSJ9MIy+wZkAYArsxSofO45iHRPEA0q/IMU0suddHiu/jhk0RkcLob/yDbN9dwJ
-	 hExBZgTHvjHny5ZufteIxCk40dTQgqOR6Le1g20gOf8CHeuMjGoFWrIOjhC49T8eolTh7
-	 trPescXOwSdtIOXrbm1X3Z1vIZn++ZuYlZ8CsOkiZtOW2I8wnk7Ahu25VjVc2xiymkmzz
-	 Ku+TcsPmaEI7+nhPJkrUB7lDTbKK05QGq2Hom/ZQqvOb9J0lOQpJe9uHU9SDgjFPoyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797771942;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=XKIASvVQIBIBiOSYTLvCwJ1V7pVs1RWyRT75KprQCrk=;
+	b=3MwFVyvRKlPLU+tgoiqIY8c4ww3Sc7BiT3yc990nNhadACuXpj5h1bL5+iqO4jlOpRAw
+	 KkXWll3JCtHiQjyGP6AsqmdXpX3TkCnSWi923rP5ZqaZfH7PyBT/ULmlGf/fXsaxnSxwa
+	 ZJkboHkYKh2vzIwaPNlq+RD21/D2ynAkzYAT128dLuA+2i88j5S8aJjEAqjt0QSWMSXGr
+	 As+Jl9syNPxD2JWC9Kh6JSRLs7BIU2YkiN1Ialu9ZMAW1R0VXa52YBRy8rYx+KdvXvuwU
+	 IHfh2onlalIMsdtzjaER1kEX6eeGQOnXaiEITXTKKggqfMNHUi784IS9t3RJXxihF2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=NjvRml1B;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UQJpRN3E;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=j4f59AQJ;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B7C606A325
-	for <linux-renesas-soc@vger.kernel.org>; Sun, 20 Dec 2026 11:59:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15B7C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FDFD606A325;
+	Sun, 20 Dec 2026 13:05:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FDFD606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=NjvRml1B;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UQJpRN3E
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id E8C371400257
-	for <linux-renesas-soc@vger.kernel.org>; Sun, 20 Dec 2026 06:59:53 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Sun, 20 Dec 2026 06:59:53 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797767993;
-	 x=1797854393; bh=hm6i/bfJOTbSVFAipla36uHrRuXPodP2otRWhXmfXDc=; b=
-	NjvRml1BuEgQqspAeTAPTC2w8+iwOwVLjDaTQ5h/HtTMZHlIOzX7U08JtDgQTEhi
-	ITHBLGQj+lr18M6SXuwJkF3bn92hoxKfRF9ZzKMqV02AiF8jYLgGLa4lAYDRYxeM
-	2YYAgsCmV7pkvSfviCmIyRbC9jOfgwZh4tq3atSYewwbarcGhrJTBL+f/FwagSij
-	HkyjnWlDKTDYi8tjIl+hW++RZgMhjfBPeyyqTS94APJ6Kd0bwIxY0vHI87I6nVLE
-	X1DFsztf17kLe2kDVQzNqSTEgYULXA3k0+tBZ/URMNNWcZZ+7p00AxqYcZ1s5C/c
-	m6OAp3OX7v70x1c6dgKy6A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797767993; x=
-	1797854393; bh=hm6i/bfJOTbSVFAipla36uHrRuXPodP2otRWhXmfXDc=; b=U
-	QJpRN3EBItBo+rxqnQyEDKuYVBjhujQ5FP0kuNJU0GpoGRSsCy8Yxxug4ErIPYsr
-	F3DS9whdlTHPNi0TU300PlEKTAGeTb3k/Uu58vqxdHO2PV6bwFhnI9DtBxnq9VEG
-	4Zo6SlUWijcTO+mWpNJdWxapwKgk+skGx4N8Lz2nlrkOaPP0mJ5NemqECFH8Ucoo
-	317+zp87Y4g2RwneAOif+fhuWgM4yr481zZCfXj3WPC+BAQn+j6pVR37rYEraVKL
-	r+8BJrYdjDKEJPVacdnOnU8r/ZN6bbMndhJ9Vvimv6uOMJ1e7JArozuBCPJmBW93
-	7JCaNseUIyJu2g0eJFYyw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797767993; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm3:rsa-sha256:dASm8cH+8sG02avZimficvBvEKoBmytUxfl3IjE9r0Mwteg
-	T+bsDTp5PN1JjjtI7Ka0nsDdQ4sij1g/BY93jgsuZrIdqv2uurIe2jBC87r5jRvr
-	Nq/0CMikeLvL5IzUg2ZaHyHxHVeEsd7vtjdk3Orm/qG12DMlSKAzXK8ByeixL+lp
-	bD1OleR6Jh2wdf3kUHYBHc30Nj9gu5o3EKGqJf6u6wEoW0li/I2Tdabp7pCT0amx
-	3bIhIohSrdsLCv7H+aTtRAO/XfLwoe3yvPRvGLHK0+lbD/Y7v7wFGmm1v/RWGnOk
-	7YmTrMEnN012F9m4QqEzE9+bpkgTGM4+eQ6Xxkw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:pmPyWzfZtM/vvTNzwcaHVOY+cTv3O/Wl/j2rR0HUIOk=:y7IyqlotN/3VRKiMe3W+ps9VxgREuQu4+PINHUHjpKE=;
-X-ME-Sender: <xms:OcMna-jN1B4BDC3GNBppcjx-2ZH2x14UhvQ9iJ2DSpyLPvAZj0-gIA>
-    <xme:OcMnaxn8LYbQbBk_3iFAc81_X-3dwsStRZ7e-N2MXDa1AlBSDJ_pO5DVNst6QesWw
-    KcRCAw8YEzfJwk-QZqNajsgR6wYHp8JiwgolPcQXHLSQ0UAajNK6uzS>
-X-ME-Received: <xmr:OcMna5uhPA7VR4J8L7KZXtDFI-jLKKCSHbGAaZ1DvGSob7jxnN69aSfUN29QcQq4pA5rzNpBNJBr6wN8HKwCgbqjZefu6zw>
-X-ME-Proxy-Cause: dmFkZTEIc+84QJ+7ljCJ5LzjMvo5YTyz8nsf8Ec/CggU5+z9SvN0TWFIf/pwKsvfA9t8Y0
-    UQ8BK7iuk18HC7r9F/7CMa3z/tCRdGB3FTGEw3apEC4ITxVf8lMKJwfcOldiyiou0Vqdrb
-    zCPPxBPYjA5hjywgvkVBCouPyeTmwzOQALABgRm4i4DjhTG4OBc1x1yBthfM+rHpOSEmX7
-    8Ip7e9tFTM32mqLHkqcOmOGhm45KbcX+t562BkyeQ0o3vi6tI+c6St/FMaVHUgv3lOw5ZS
-    Khqzdtey3zeNmjxAAuLR8ae4uEzhgtJvmXRdaLao17KDSrQBdz9xNwWU6j9WJYDCkUZFcH
-    T1WvD9GSWyaZZCIMbt+RpsBZTssBVROKKybw4BbTB7B/24NsYB1ch1SihVMpLnb63LuYqL
-    BTsS0WX3ITofL/NScvBwMqco7gR3OFk0avQ5tAOWucdIfPO/A2D69mF4g7IMRc56VgB3tw
-    hkSoLlvna4BSkEQAD5Etdo/+DN2WDLALSWi0EPL1F1+0bSATC7GEylpHc8rqgA7wf7Em77
-    ZbJRDPWwZ4W52TurFRyFNxAIGx7FuVX5eYpgv7SPce83MDKwWsc8RcS9YqdTdlv/S/4fJd
-    G1x9SMI+Ddjy8/OgeD7jkv3+bH4FLobGj8W50PW3LA2sf6Sen26SvdwDj3hg
-X-ME-Proxy: <xmx:OcMna3bGcvuZ04R-MoLWELsoSn2K2mLad_n96pVLgXDxO0Nuh4WkVA>
-    <xmx:OcMnaxC0dPiP6o0eJ1R8AoJSppm-aEJfR9xAbHFTVXSeMXhULw1rlA>
-    <xmx:OcMna__A2JPZuMslY4fxplCPdGNr8UhmHqUTJh7c7Vs31QBds6AUyQ>
-    <xmx:OcMna9RCyoZxeSqvsfeHECjiDQ4VJR9v2k1lxOc7GhZ0xyyw6BFmtw>
-    <xmx:OcMna-i-OTjQ7UkFZJHsAmXwI971ysK4i5HJZXL-VZqxoRz4yWqIP7Dt>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 20 Dec 2026 06:59:53 -0500 (EST)
-Date: Sun, 20 Dec 2026 12:59:50 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-To: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] media: rcar-isp: Account for the header in the
- ConfigDMA bounds check
-Message-ID: <20261220115950.GN1104229@ragnatech.se>
-References: <20261219184950.913310-1-hyeonjunhong330@gmail.com>
- <20261219184950.913310-2-hyeonjunhong330@gmail.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=j4f59AQJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=XK
+	IASvVQIBIBiOSYTLvCwJ1V7pVs1RWyRT75KprQCrk=; b=j4f59AQJ3T6b2N0H5e
+	cEkDgIx+yKyX1/o7/8rM4q67ejYiEv8DtvIRbMqWkrK5RioKjc9pGYm8VR+heQtO
+	dTM7DPwt1WT/PxWrXaoQCEPFMTGRmyEpXCPwqysPJMbzfCOy6KVdmgPw0TFHEpVs
+	kAkX1inT1Z4hDrdMh8cDU+WkI=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wAnBSJw0idrpgk_QA--.50816S2;
+	Sun, 20 Dec 2026 21:04:48 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Geert Uytterhoeven <geert+renesas@glider.be>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-renesas-soc@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] clk: renesas: r9a06g032: check parent clock before registering children
+Date: Sun, 20 Dec 2026 21:04:46 +0800
+Message-ID: <20261220130446.209560-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261220093406.183318-1-zihengw03@163.com>
+References: <20261220093406.183318-1-zihengw03@163.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -130,88 +67,87 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261219184950.913310-2-hyeonjunhong330@gmail.com>
+X-CM-TRANSID:_____wAnBSJw0idrpgk_QA--.50816S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZFyDXw4UuF17GrW3AFWDurg_yoW5ZFWUpF
+	s7Kr15Aw4jqw48uwsFv3WDAF95G3Z5KayUAr4rJ3WfZryUZry8AF4xWa4FyFZ8ArZ5Aw4j
+	vFsYgw4v9r4DZFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jFjgxUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RB1xWsn0nA+UAAA3N
 
-Hi Hyeonjun,
+r9a06g032_clocks_probe() stores each registered clock in
+clocks->data.clks[] and later passes clocks->data.clks[d->source - 1]
+directly to __clk_get_name(). While the four driver helpers
+r9a06g032_register_{gate,div,bitsel,dualgate}() return NULL on failure,
+clk_register_fixed_factor() (K_FFC) returns an ERR_PTR. Because
+__clk_get_name() only handles NULL and dereferences ERR_PTR values, a
+K_FFC registration failure crashes when a later child clock looks up
+its parent name.
 
-Thanks for your work.
+Converting K_FFC errors to NULL would hide failures from DT consumers
+(since of_clk_src_onecell_get() returns clocks->data.clks[idx] verbatim
+and the clock core treats NULL as a valid 0-Hz dummy clock) and would
+register detached child clocks with no parent or a NULL parent name.
 
-On 2026-12-20 03:49:48 +0900, Hyeonjun Hong wrote:
-> risp_io_params_buffer_prepare() fills the ConfigDMA buffer with
-> address/value pairs starting 8 bytes into the buffer, the first 8 bytes
-> being reserved for the header. The bounds check in
-> risp_conf_dma_prepare() compares the size of the pairs alone against
-> RISP_IO_PARAMS_BUF_SIZE, so it accepts one pair more than fits and the
-> last accepted pair is written to bytes 16384..16391 of the 16384 byte
-> buffer.
-> 
-> The number of pairs is controlled by the parameters buffer queued by
-> userspace. v4l2_isp_params_validate_buffer() accepts repeated blocks of
-> the same type and a header-only block still results in register writes.
-> For example 171 header-only RPPX1_PARAMS_BLOCK_TYPE_CCOR_POST blocks
-> with V4L2_ISP_PARAMS_FL_BLOCK_DISABLE set (1368 bytes of block data)
-> produce more than the 2047 pairs that fit.
-> 
-> Add defines for the header size and for the number of pairs that fit
-> after it, and use the latter in the check. Also correct the comment
-> that says the buffer holds 2048 pairs.
-> 
-> Fixes: 2151350f60d1 ("media: rcar-isp: Add support for ISPCORE")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+When d->source is non-zero, check IS_ERR_OR_NULL(parent) before calling
+__clk_get_name(parent). If the parent clock is missing or an ERR_PTR,
+propagate parent into clocks->data.clks[d->index] and skip registering
+the child, avoiding the __clk_get_name() dereference while preserving
+error reporting through of_clk_src_onecell_get() and
+create_add_module_clock().
 
-Reviewed-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+Fixes: 4c3d88526eba ("clk: renesas: Renesas R9A06G032 clock driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+Changes in v2:
+- Keep ERR_PTR values in clocks->data.clks[] instead of converting
+  K_FFC registration failures to NULL, so DT consumers and
+  create_add_module_clock() still observe errors rather than a 0-Hz
+  dummy clock.
+- Check IS_ERR_OR_NULL(parent) before calling __clk_get_name(parent),
+  propagate parent into clocks->data.clks[d->index], and skip
+  registering the child clock so no detached child clocks are created.
+- v1: https://lore.kernel.org/r/20261220093406.183318-1-zihengw03@163.com
 
-> ---
->  drivers/media/platform/renesas/rcar-isp/core-io.c   |  4 ++--
->  drivers/media/platform/renesas/rcar-isp/risp-core.h | 12 ++++++++++--
->  2 files changed, 12 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
-> index b60b91f43d42..611dfbea52ad 100644
-> --- a/drivers/media/platform/renesas/rcar-isp/core-io.c
-> +++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
-> @@ -507,8 +507,8 @@ static int risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
->  {
->  	struct risp_conf_dma_write_desc *desc = priv;
->  
-> -	/* Bounds check, 8 bytes = address (4)+ value (4). */
-> -	if ((desc->count + 1) * 8 > RISP_IO_PARAMS_BUF_SIZE)
-> +	/* Bounds check */
-> +	if (desc->count >= RISP_IO_PARAMS_MAX_PAIRS)
->  		return -ENOMEM;
->  
->  	(*desc->buf++) = desc->base | offset;
-> diff --git a/drivers/media/platform/renesas/rcar-isp/risp-core.h b/drivers/media/platform/renesas/rcar-isp/risp-core.h
-> index 627a762d6b19..5f9364297393 100644
-> --- a/drivers/media/platform/renesas/rcar-isp/risp-core.h
-> +++ b/drivers/media/platform/renesas/rcar-isp/risp-core.h
-> @@ -23,8 +23,16 @@
->  #include <media/rppx1.h>
->  #include <media/vsp1.h>
->  
-> -/* Max 2048 address + value pairs in one VSPX buffer, increase if needed. */
-> -#define RISP_IO_PARAMS_BUF_SIZE	16384
-> +/*
-> + * One VSPX buffer holds an 8 byte header followed by address + value pairs
-> + * of 8 bytes each, max 2047 pairs. Increase the buffer size if needed.
-> + */
-> +#define RISP_IO_PARAMS_BUF_SIZE		16384
-> +#define RISP_IO_PARAMS_HEADER_SIZE	8
-> +#define RISP_IO_PARAMS_PAIR_SIZE	8
-> +#define RISP_IO_PARAMS_MAX_PAIRS \
-> +	((RISP_IO_PARAMS_BUF_SIZE - RISP_IO_PARAMS_HEADER_SIZE) / \
-> +	 RISP_IO_PARAMS_PAIR_SIZE)
->  
->  struct rcar_isp_core;
->  
-> -- 
-> 2.34.1
-> 
+Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1,
+CONFIG_COMPILE_TEST=y, CONFIG_CLK_R9A06G032=y); not tested on real
+hardware.
 
+ drivers/clk/renesas/r9a06g032-clocks.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/clk/renesas/r9a06g032-clocks.c b/drivers/clk/renesas/r9a06g032-clocks.c
+index 871a915c24b8..f0f252430702 100644
+--- a/drivers/clk/renesas/r9a06g032-clocks.c
++++ b/drivers/clk/renesas/r9a06g032-clocks.c
+@@ -1353,11 +1353,21 @@ static int __init r9a06g032_clocks_probe(struct platform_device *pdev)
+ 
+ 	for (i = 0; i < ARRAY_SIZE(r9a06g032_clocks); ++i) {
+ 		const struct r9a06g032_clkdesc *d = &r9a06g032_clocks[i];
+-		const char *parent_name = d->source ?
+-			__clk_get_name(clocks->data.clks[d->source - 1]) :
+-			__clk_get_name(mclk);
++		const char *parent_name;
+ 		struct clk *clk = NULL;
+ 
++		if (d->source) {
++			struct clk *parent = clocks->data.clks[d->source - 1];
++
++			if (IS_ERR_OR_NULL(parent)) {
++				clocks->data.clks[d->index] = parent;
++				continue;
++			}
++			parent_name = __clk_get_name(parent);
++		} else {
++			parent_name = __clk_get_name(mclk);
++		}
++
+ 		switch (d->type) {
+ 		case K_FFC:
+ 			clk = clk_register_fixed_factor(NULL, d->name,
 -- 
-Kind Regards,
-Niklas Söderlund
+2.43.0
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+
