@@ -1,60 +1,157 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873680;
-	b=MJZvA6MmJqwAAtSlnHvFO61BjznINwexM0bCYoqTZ3OCLF1ppCv6NjqiAvTuDWp/XOIO
-	 zOZ/K10+DuheRy+aDF4ijPJEo9syQ14nVfGiQyOjvLb+JnmhKvIKqMYlTEuFe9KBLgpBx
-	 nkv7KijMNg11JeAxExqgGeBdyYofM02XPh33to4Ij3U9T0Mhhwi0/SxlOArk/qAYI1qq9
-	 mT0hZKZvN1NZd9XgXJA1iuvd+vA5YI33zPc9+7C7u8cuxscA3wSC4QUi+KwQDTmF93WTA
-	 BJ3IXcLtToqBpr76djZ4ilkpUrd9fAyjw7FLYf7Ie4gUMiD7EdbG/sWE4msxUnENFKg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873680;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6JRDwuH9oiqQbToSFpAUvcojwfPutVpeCPMry0aiQzY=;
-	b=5rSaBed20Apg09Evj5dNwJkgoITWyxMElS6XW4yEvnj9anbsJ9i7YCbBihW0+8rb3AJG
-	 +FRZfRs7xN4SRGo/6oo8Gmkf3Z0Huc4uR16d5smA4+v2t6P/+earDorvK1sf07EaAljCi
-	 SF9kjST6qF7K6iW+9fvuWjIXyqpr+k9lZR9YOVQIZjIcWcqluaji0TnM7ajM1iAkBERL9
-	 5BhF1VgdLqVCfaXMqpOrmjxMVFemTR6dJk8L05wj8FgJJYqez3nmQSX0Q71+OBwuBKII3
-	 6NHrSHrOWmRHtld0W7JRrhS5BVB+BtWH/fOekcAHtIOk99JaWIAaBC7LwR8u0Au1UPA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIbSzz6T;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.0
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797875493;
+	b=aCdZ0/fwF5eBGHND6Wnk07b6SkUZYqEuKQqHIoER4E3Pydl7HIhpYadtNjnvqxaPZw7u
+	 IM6m10NlaH+Fc0whMqusEa9wPXiD18j9VQG2V5OpeTktZsXFVF6Qbq53aiUPOgcTjD11P
+	 6LnWeJMm/FsRK13UJmcoJluT+az6mgip7RmgKE/puyaBlVhNOIAbF5y07LAHMrWQ28BE7
+	 XPGpFcdUAFjeLhkYCjP1Q7ubAPz7jwALBudUy1AwWA23Q4l5a+5Wau0VMRrbgShH5AXI/
+	 FjHz0ZpnP4EU/MlrYk3RdxJM95QVYJ0J1Mgn+OjJf/UaNgGvwCI9Z1yBb4Y2GrFJgcA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875493;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ld-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pJdmXWdLUk2YLMnGmp2oacAzNjFLDB7DDFmqClBLhbA=;
+	b=c8rEJizttdkDbL6vVAnyJc46eQ4fWLXgEF8XY5Bv8mYQTdvSgQVpFWLywMc5PI3fivRJ
+	 mY/vZah9rLCYmTZjM48kT+V9odGhSruVvVkCUWooOt2fRo8RcYraPrXuTS1sf36JrZIMa
+	 C2to+yUbpTF07QQcc1tgLvUBFVWAbCr9OprgGgPNb+m0TriCjyG1LdDc4b78xUSgYyZ8X
+	 +tVL7Vujs01Fhd0SoDdcdSieAtf4gRwdMlURJNMOTHD9yzCqgEMWgsjbTBfjKecT8Cg+y
+	 zwpGf7GLUokZ08aJM8tSkO4g5J9ZPpZApHNlqrM0HsUOxYnEyz7i/QYsO1zgVifwmQA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=ZI2hMsh0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.0
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11010000.outbound.protection.outlook.com [52.101.229.0])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35F6D60A2BCC;
-	Mon, 21 Dec 2026 17:21:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E428608FD3D;
+	Mon, 21 Dec 2026 17:51:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E428608FD3D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mIbSzz6T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3531F1F000D9;
-	Mon, 21 Dec 2026 17:21:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873680;
-	bh=6JRDwuH9oiqQbToSFpAUvcojwfPutVpeCPMry0aiQzY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mIbSzz6Tq+o7oLGaVSNvk9GvaF+MHL7ySnf+oLNgg3vmF+aLWYTRBcYDZ1EArn6sU
-	 Suy047ZYWG6fXNg8lsI9UHL5VjQ3vomZwOISWUFF4mUTF9Dwls67W0jP8m2SJqYllj
-	 eMV/SlM4bXPjib1FfgEYGzJ1yMgwu3onUB2pnRmqWp3GSaTedlwroQB+JOWDyfN2/m
-	 GjtNpjs03bq7hVZ6DX3mj7Q314+dnT23YKIT+MYNKrzvnjbPmSELpKq3JlafN2d8FA
-	 1cqWcRsClinD3JxNvCwF5Y8lnZENzRy76L/r9nAzdrweUmj14cKg7UZjEoLoOgp3UP
-	 2hUYEP5UDEvjQ==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Sasha Levin <sashal@kernel.org>,
-	magnus.damm@gmail.com,
-	linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] soc: renesas: Kconfig: Enable ICU support for RZ/G3E and RZ/V2N
-Date: Mon, 21 Dec 2026 11:52:57 -0500
-Message-ID: <20261221171316.1184659-262-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=ZI2hMsh0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=iDt3pqaFR5dmPkDpKhyn3f+2vxfXroMhgIaC6yoyoLLvJmLxV+9aQG5VlbtGYMuncki50am8BQo9wZ3T+81PWtihA3l+dLAzhOJW8AYYQQE+lB+LKL8x48jQlhlmj22V30uP3xgqzcAi5A7WoDW+0VbH/TGstVZH2GeWEEIymmwO+ZIxHJtL709LfwkTBsIWlqP8qbxVdWzGRZfCWrJ8UWrlWOxOeOIFquZmJoVAcbOOUnITWd5FrBm4LAk6oVM86FuTpdtX9GGB/+o8Auj968T+cizMhTx75yolGsZrxREshyt27mdMJLVuo6kfAaQkTCyCDNxvtS1/MyZobwAp7Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pJdmXWdLUk2YLMnGmp2oacAzNjFLDB7DDFmqClBLhbA=;
+ b=MrWb0dsUBshm6YDjVzBayy7NIgzZAqtO8jaEDCNo/5TnIgA1vQo18AXpVZY5XtT65/ot24UO5LwH/ShSGhV2IMzTgl9WUrDEF/rkIMRPM+EvMqWUBJ4+YduBbJ10qNZAlTjKLhrXj014si5LOe4MG10cVd6dxJSvAndcJIUmvBzI377ZdLC8qr1054H+7v2iaGKP65sawfeM8eEI8FmgaRVZMgfEy9WMSa0uZWJGtBHPV70yqwXeZuMsHG/9T2IW+s+zzOLzrpFvgNpErMtpw2B4XMK5GjRivJ9JfshcgOiB16uswAXy/1WSpUnm+TBeCF1NzkMdksdYlQ2H5Inycw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pJdmXWdLUk2YLMnGmp2oacAzNjFLDB7DDFmqClBLhbA=;
+ b=ZI2hMsh0OKSj/I3SdkhfhwVryupr1qk6Pdp+8CRWsLEaG2cMMOuXSTp3mXHZLd0WxNbjjoHoIPuNIiC214xAD5piD2e1Oi7CZ3StN5HYIhvS2gvR+dRHcLDT2qXdLhHYvp1hAuclf1iqcuoEC2UJnlYF4Ndee0tPYxf31CVB60w=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by TYRPR01MB13804.jpnprd01.prod.outlook.com (2603:1096:405:216::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 17:51:28 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 17:51:28 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: Andrew Lunn <andrew@lunn.ch>, Russell King <linux@armlinux.org.uk>, Igor
+ Velkov <iav@iav.lv>
+CC: Heiner Kallweit <hkallweit1@gmail.com>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Russell King
+	<linux@armlinux.org.uk>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, geert renesas
+	<geert+renesas@glider.be>, Prabhakar Mahadev Lad
+	<prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+	Chris Paterson <Chris.Paterson2@renesas.com>, Ovidiu Panait
+	<ovidiu.panait.rb@renesas.com>
+Subject: RE: [PATCH net-next v3 5/5] net: phy: Move phy_init_hw() from
+ phy_resume() to __phy_resume()
+Thread-Topic: [PATCH net-next v3 5/5] net: phy: Move phy_init_hw() from
+ phy_resume() to __phy_resume()
+Thread-Index: AQHcyoTCwk/y+FOuVk2TB1SqOfN5wrXeu0yAgAAsRFCAAP1L0IGJbTQQ
+Date: Mon, 21 Dec 2026 17:51:27 +0000
+Message-ID:
+ <TYYPR01MB6603BBCF789B0EB334311AC586592@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <20260412140032.122841-1-biju.das.jz@bp.renesas.com>
+ <20260412140032.122841-6-biju.das.jz@bp.renesas.com>
+ <b3521be0-c5da-45ef-b6bd-64e4a7b97966@lunn.ch>
+ <TY3PR01MB113462DBCD0E25184E2B1630186252@TY3PR01MB11346.jpnprd01.prod.outlook.com>
+ <TY3PR01MB113463FB20FC50C03F10A6FD186222@TY3PR01MB11346.jpnprd01.prod.outlook.com>
+In-Reply-To:
+ <TY3PR01MB113463FB20FC50C03F10A6FD186222@TY3PR01MB11346.jpnprd01.prod.outlook.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TYRPR01MB13804:EE_
+x-ms-office365-filtering-correlation-id: c9bb4607-85cc-4326-2c1b-08df5f8b09df
+x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|22082099003|10067099003|261021121427099003|261026140227099003|261009223027099003|261026121527099003|261022105027099003|261022075727099003|38070700021|261028144727099003|261102123227099003|261102124527099003|6133799003|56012099006|4143699003|11063799006|5023799004;
+x-microsoft-antispam-message-info:
+ ZXInJDH0wqGOtTngoQc5Pcg5aL+lpV99jBO4cxfWZPoVThKY7cbzcR6FkgIr0EeltuYd5FTb9mJBUcrlUhYIyqYkANwBlAnM4CGrtU0U5jYT9Rpxcy/DlSnK9gamgkix0GHrkHucsUGHW1JtJJIqgDaJn3yglOxnjt2SUv19Z8jIeVr2P/TaIQsPWJfr5ynY1KaEZV0uNWIKOJsUGEnZeVOzs/bdS3PMrBN4vyUCCZbnKI7rKRRDjC0YXS0WweArgZG5h0p7Py2dQOp5i0eB9ioRspovQ6hii2bJMkXw7OhLOS/h/BH+6LBbKF3OphOdOFx1scRB7S0zYa0kcWlIdAl5r2rS1QLoy7GqVkAoljm/HhVnoLWCUNVbQ4S4Zhr/1GOWPCfk8NLq86XZtS+pT1/UGW52OUJg1k9bxL61mxTXBOc+C/PnZ4Bec+BkMESXLejxQXc6aj3MWS/GK7+NeC07MIhLyYU/aOzglw6sBy2eXIZX+IRgqNoYoDPRlwDDqm8acoYA0rUluBgggT8Y7pMa4ztc11E2hbTwIlDdEW53ZWCchQRS+rk0ZaoO7iq2kdOH0P+DVkhxvMwFn7KPJW1rlzze3qXiEv+ky4TJQt8eGl3xML9d5lJEGqzlqIFVe1BlyLjBw6e/psYA8ITJbfJUM+qfZWUfrcMmGGxTxJLQuQFTm+gKdBDl9GOtGdlY
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(261021121427099003)(261026140227099003)(261009223027099003)(261026121527099003)(261022105027099003)(261022075727099003)(38070700021)(261028144727099003)(261102123227099003)(261102124527099003)(6133799003)(56012099006)(4143699003)(11063799006)(5023799004);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?1Y67KU0I/kIWPqOa57Y3yz2m9B0VwLNS9eHZX7p09LcHuDGEjNTte/bQB4xF?=
+ =?us-ascii?Q?1gk85VIziL+bHbuYx4Rm2X1TUSgUFzQjPNpj36Mm4ae/qIYNklsGhbmyoFLu?=
+ =?us-ascii?Q?NGRc4oUgYZpHIj3atb5GXqgrzdyW/Uao4xo5X2bZ0jqFMZbgSjCy5bm+5Dph?=
+ =?us-ascii?Q?SYEp91Ziy1mqQ5Sm3IYGTX2y8zFPf502fqYxzYqBP8LbQ1dYmtyyK0xjFdGN?=
+ =?us-ascii?Q?Vp3lvQOWmbTA8rxPoYsDKJej2O8kqET1nx5qA5ZSLWbBLUKvkJLn32rO5BWo?=
+ =?us-ascii?Q?B7uLz49FE60SM/KoMfX/YWiYj7ehQ6+DMcIHf9sqOChYPtAeQkhSKXa07fLJ?=
+ =?us-ascii?Q?3OkZesjh7Zz9B9PjQdQWWhwI86d+m3PjWj/XKN2/kjwQtNS0VVoKh1mTrRSs?=
+ =?us-ascii?Q?sDlo7v8QyUa0gt3GFV5xpoe5EbHVuq5RF3EsNbTJ7+e8FPLTDgMH8R4OiWZe?=
+ =?us-ascii?Q?wwhQsg17hxJ0BNAQx7iezyuCmG9N3PO/OYTNjeROd6SZ3MoM5SdAqCP4s1jR?=
+ =?us-ascii?Q?dWckKZuH2VRmot6or95t/skBvdIRkYcS2UjJ6Jp/srXyr4n3poKKr2WEi1eK?=
+ =?us-ascii?Q?v0Cjkg4+G2qukMxAQv3lYKvMFQGRTGYLZPGAr3qx46zD8Tw0CQiAx5d+c9ZO?=
+ =?us-ascii?Q?//q4/ZqWq+jhcEJxrbcKTOGU9kfm2eWPhT92+VqMMzYSRMB3C1NoTbYbUJTV?=
+ =?us-ascii?Q?lrLS9rA0hFXLrKhpntVKOrW1VlXIWAOXkXOgHMu2QaQgFJK5d2qVvIc+G+Bx?=
+ =?us-ascii?Q?vtHC82ojwP5abYEiSs0TyCwogkGBFKciR0258uNU3+zr+tm9IZrOvfz8rqja?=
+ =?us-ascii?Q?fFiiG3+3QJD6w5L7S5GhvlcxOAExiZY6pEKdcmcDpYBYt542WCzLBSgLNLTh?=
+ =?us-ascii?Q?smhHqk27jiDOlXPAKMvp+MmDGCbDUaFBmI+c2+ZTodLBgVw6dCO7CkQmdxua?=
+ =?us-ascii?Q?uA5hW2AlVxvx0nxpZDOnxN8zSBvujbrnriTClZ3O8yxkgUZW5FFTOiueedvq?=
+ =?us-ascii?Q?GO2O5kS06yuQS36GXDHsV8wIaaxhaT1e7ikzo/7+5dMp19ckX3vsNLZWkiTU?=
+ =?us-ascii?Q?adzVqzPWPMOlCnr+ZtyKjY677xM8TwcFlfY091J5oBwniI8xl9/hraBDX19i?=
+ =?us-ascii?Q?yUYCsOhd5fRUtBoRnb566S50huoOV5r2NREEqcMePZi4ETDxliHn1aw+qShK?=
+ =?us-ascii?Q?QkoxkB9+ZqQ9sYcYuDBiuw4UAHIgK9hjPaPoQEqWP+T20KJ8jIp0faoFhVf0?=
+ =?us-ascii?Q?a6dfX4LtcYWgJm40w1n0Ir/w/R8yhINszLsxw1aqNvZ0ZTJeLrSDEmQOuZhI?=
+ =?us-ascii?Q?nB4kVoHHYh9MmfLGFe+KI1RrPcMd50dNUqkVOvhUtX9u6r+gxRuAp6GYzsfN?=
+ =?us-ascii?Q?IfZ6nCLbEL5vervtgDp6sspGjrh5hyz9GuC8jwu/3ZdhR3rAJ2kyfEWOU/By?=
+ =?us-ascii?Q?Zxx2D5CmXyO14nF/rbs7CTwFrm08qgF4RdhXSEKdJgk6FAqE3mgmCiWQr99K?=
+ =?us-ascii?Q?mtw6brJWM/3ILjpidVjqZgrQMY+93K+dfWQwoFMIYGXV8CVsLil7M2zq+lpw?=
+ =?us-ascii?Q?DmkALV26gM6O4VSpe8Yid4etr2lh7P4NtfMcVtK26LOM1i1yvcwGmyQs7Tfi?=
+ =?us-ascii?Q?Jfr4LvAz4W+lzEJ4ynAnsQG6n/fYP4uF+3CfbTm/J2j8SyHlEtPAFXy5JNTJ?=
+ =?us-ascii?Q?iHzGPm7I0K1/0FFNUXmhxV6NezSEH78EyDyWm6sjxFxt9hqy8AhmEDSPuZtT?=
+ =?us-ascii?Q?Ih5lfXUKMg=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -64,248 +161,84 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c9bb4607-85cc-4326-2c1b-08df5f8b09df
+X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 17:51:28.0029
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: umnJp95zVDfKQytWIV6y2pOejJpzZ5uV9Eh66GWhZJBwwlDCSuMKgESjMHe82C6PssD0Lf3dN40abve8pLDgmWd8zEmYQRhzxQxZUVyAHV4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYRPR01MB13804
 
-From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Hi,
 
-[ Upstream commit a251a759b52082627f2e78068560e29765de1ae7 ]
+> -----Original Message-----
+> From: Biju Das
+> Sent: 15 April 2026 11:00
+> Subject: RE: [PATCH net-next v3 5/5] net: phy: Move phy_init_hw() from ph=
+y_resume() to
+> __phy_resume()
+>=20
+> Hi Andrew/Russell,
+>=20
+> > -----Original Message-----
+> > From: Biju Das <biju.das.jz@bp.renesas.com>
+> > Sent: 14 April 2026 19:43
+> > Subject: RE: [PATCH net-next v3 5/5] net: phy: Move phy_init_hw() from
+> > phy_resume() to __phy_resume()
+> >
+> > Hi Andrew,
+> >
+> > > -----Original Message-----
+> > > From: Andrew Lunn <andrew@lunn.ch>
+> > > Sent: 14 April 2026 17:03
+> > > Subject: Re: [PATCH net-next v3 5/5] net: phy: Move phy_init_hw()
+> > > from
+> > > phy_resume() to __phy_resume()
+> > >
+> > > On Sun, Apr 12, 2026 at 03:00:27PM +0100, Biju wrote:
+> > > > From: Biju Das <biju.das.jz@bp.renesas.com>
+> > > >
+> > > > Now that redundant locking has been removed from PHY driver
+> > > > callbacks,
+> > > > phy_init_hw() can be called with phydev->lock held.
+> > > >
+> > > > Many MAC drivers and the phylink framework resume the PHY via
+> > > > phy_start(), which invokes __phy_resume() directly without going
+> > > > through phy_resume(). Keeping phy_init_hw() in phy_resume() means
+> > > > it is not called in this path.
+> > > >
+> > > > Move phy_init_hw() into __phy_resume() so that PHY soft reset and
+> > > > re-initialisation happen unconditionally on every resume,
+> > > > regardless of which code path triggers it.
+> > >
+> > > I would change the order of these patches. First remove the
+> > > redundant locks. You can then put
+> > > phy_init_hw() into __phy_resume(), rather than first moving it into
+> > > phy_resume() and then __phy_resume().
+> >
+> > Agreed.
+>=20
+> One of my colleague pointed out that this patch may break[1], but we don'=
+t have the hardware to
+> test this IP. According to him
+>=20
+>  "It does a phy_init_hw(), resetting the PHY, it applies some ethtool set=
+tings and then it calls
+> phy_start(). Since we are calling phy_init_hw() again during phy_start(),=
+we might be undoing the
+> ethtool settings"
+>=20
+> This kind of cleanup/fixing will be in 7.2 cycle, right?
+>=20
+> [1] https://elixir.bootlin.com/linux/v7.0/source/drivers/net/ethernet/mar=
+vell/mv643xx_eth.c#L2327
 
-Explicitly select the RZ/V2H ICU driver for RZ/G3E and RZ/V2N, as GPIO
-and IRQ interrupts are routed through the ICU block on these SoCs.
+Gentle ping for mv643xx_eth. Does this series work for you or is it breaks =
+because of the above findings?
 
-Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Link: https://patch.msgid.link/20260925224927.14951-1-prabhakar.mahadev-lad.rj@bp.renesas.com
-Signed-off-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-
-LLM Generated explanations, may be completely bogus:
-
-# Should a251a759b5208 ("soc: renesas: Kconfig: Enable ICU support for
-RZ/G3E and RZ/V2N") go to v7.3.6?
-
-Yes. It is a two-line Kconfig fix that adds a missing `select`. Without
-it, an arm64 config that enables RZ/G3E or RZ/V2N but not RZ/V2H(P)
-builds a kernel whose pinctrl/GPIO driver never probes on those boards.
-The ICU driver, the ICU DT nodes and the pinctrl dependency on the ICU
-are all already in this tree.
-
-## Phase 1: commit message
-
-- **1.1 Subject.** `soc: renesas: Kconfig:`; verb "Enable"; adds a
-  missing Kconfig select of the ICU irqchip driver for two SoCs.
-- **1.2 Tags.**
-  - Author SoB: Lad Prabhakar (Renesas).
-  - Reviewed-by and committer SoB: Geert Uytterhoeven, the Renesas SoC
-    maintainer.
-  - Link: patch.msgid.link/20260925224927.14951-1-...
-  - No Reported-by, Tested-by, Fixes: or Cc: stable.
-- **1.3 Body.** On these SoCs, GPIO and IRQ interrupts are routed
-  through the ICU, so the ICU driver must be selected. The message gives
-  no symptom.
-- **1.4 Hidden fix.** Yes. It is phrased as "enable", but it fixes a
-  missing dependency: the hardware cannot route GPIO/IRQ interrupts
-  without the ICU driver.
-
-## Phase 2: diff
-
-- **2.1 Inventory.** One file, `drivers/soc/renesas/Kconfig`, +2/−0.
-  `select RENESAS_RZV2H_ICU` is added to `ARCH_R9A09G047` and
-  `ARCH_R9A09G056`.
-- **2.2 Before and after.**
-  - Before: `RENESAS_RZV2H_ICU` is only selected by `ARCH_R9A09G057`.
-  - After: G3E and V2N select it too, matching what G057 already does.
-- **2.3 Mechanism.** Kconfig dependency fix. `RENESAS_RZV2H_ICU` is
-  `bool "..." if COMPILE_TEST` with no default, so a normal user cannot
-  enable it by hand.
-  - In this tree, the pinctrl node in `r9a09g047.dtsi` and
-    `r9a09g056.dtsi` has `interrupt-parent = <&icu>`.
-  - `rzg2l_gpio_register()` returns `-EPROBE_DEFER` when
-    `irq_find_host()` finds no ICU domain, and `rzg2l_pinctrl_probe()`
-    passes that up. With no ICU driver, pinctrl defers forever and every
-    device that needs pinmux or GPIO waits on it.
-  - DMAC request routing (`rzv2h_icu_register_dma_req`) also silently
-    falls back to an empty inline stub.
-- **2.4 Quality.** Obviously correct: it copies the existing G057 line.
-  The selected symbol has no `depends on`, and it only selects
-  `GENERIC_IRQ_CHIP` and `IRQ_DOMAIN_HIERARCHY`, so no unmet-dependency
-  warnings are possible. Regression risk is close to zero.
-
-## Phase 3: git history
-
-- **3.1 Blame.** The G057 select came from 0d7605e75ac2d (ICU driver,
-  v6.13 merge window, irq-core-2024-11-18). The G047/G056 entries never
-  had the select.
-  - RZ/G3E driver support is 399b279998523 (irq-drivers-2025-03-23,
-    v6.15); its DT node is b7509775670d6 (v6.16 cycle).
-  - RZ/V2N driver support is 8d4c354bef3cc (irq-drivers-2026-02-09,
-    v7.0); its DT node is b449dbc0bb030 (v7.0 cycle).
-- **3.2 Fixes: tag.** None. The bug is effectively present since the ICU
-  DT node landed for each SoC, and both are in v7.3.
-- **3.3 Related changes.** The sibling commit 1bea7e94bf09e ("Enable ICU
-  support on RZ/N2H") made the same kind of change for RZ/N2H. This
-  patch is standalone, not part of a series.
-- **3.4 Author.** Lad Prabhakar is a Renesas engineer and a regular
-  contributor to the rzv2h ICU driver and the RZ SoC code.
-- **3.5 Dependencies.** None. Both selected and selecting symbols exist
-  in this tree.
-
-## Phase 4: mailing list
-
-- **4.1 Thread.** `b4 dig` found a single v1 with one reply. Geert gave
-  his Reviewed-by and said he would queue it in renesas-devel for v7.4,
-  not as an urgent fix. No NAKs and no stable nomination.
-- **4.2 Recipients.** Geert, Magnus Damm, linux-renesas-soc, LKML, Biju
-  Das and Fabrizio Castro (author of the ICU driver).
-- **4.3 Bug report.** None exists; the issue was found by the vendor.
-- **4.4 Series.** Standalone.
-- **4.5 Stable discussion.** No stable-list search was run (UNVERIFIED).
-
-## Phase 5: code semantics
-
-- **5.1–5.3 Affected code.** `irq-renesas-rzv2h.c` matches both
-  `renesas,r9a09g047-icu` and `renesas,r9a09g056-icu` in this tree.
-  Users of the ICU:
-  - the pinctrl-rzg2l GPIO irqchip, whose parent domain is the ICU;
-  - rz-dmac, via `.icu_register_dma_req`.
-- **5.4 Reachability.** The failure happens at boot, on every boot of an
-  affected board with an affected config.
-- **5.5 Similar cases.** `ARCH_RZG2L` selects `RENESAS_RZG2L_IRQC` the
-  same way, and RZ/N2H got the same fix in 1bea7e94bf09e.
-
-## Phase 6: this tree
-
-- **6.1 Present?** Tree is v7.3.6. `ARCH_R9A09G047` and `ARCH_R9A09G056`
-  lack the select; the ICU driver, the DT nodes and the pinctrl
-  dependency on the ICU are all present.
-- **6.2 Applies?** `git apply --check` succeeds, both hunks at an 8-line
-  offset.
-- **6.3 Already fixed?** No other fix for this is in the tree.
-
-## Phase 7: subsystem
-
-- **7.1** Renesas arm64 SoC Kconfig, which is PERIPHERAL (platform-
-  specific).
-- **7.2** An actively developed SoC family.
-
-## Phase 8: impact and risk
-
-- **8.1 Who is affected.** Users of RZ/G3E or RZ/V2N boards whose config
-  leaves out `ARCH_R9A09G057`. Defconfig users are not affected, because
-  every `ARCH_R9A09G0*` defaults to y under `ARCH_RENESAS`. Trimmed
-  product or BSP configs are the case that breaks.
-- **8.2 Trigger.** Every boot with such a config. The user cannot work
-  around it without enabling `COMPILE_TEST` or an unrelated SoC.
-- **8.3 Severity.** HIGH for affected boards: pinctrl never probes, so
-  there are no GPIOs or GPIO interrupts and every pinctrl consumer
-  defers forever. DMA request routing also silently does nothing.
-- **8.4 Benefit vs. risk.** The benefit is moderate (a narrow
-  population, but a total functional failure for it). The risk is very
-  low: a two-line `select` with no dependencies, and no change for
-  configs that already build the ICU.
-
-## Phase 9: synthesis
-
-**For:**
-- It fixes a real missing dependency that leaves pinctrl/GPIO unable to
-  probe on G3E/V2N-only configs.
-- The ICU symbol cannot be enabled manually without `COMPILE_TEST`.
-- Two lines, the same pattern as the G057 entry, reviewed by the
-  maintainer, and applies cleanly.
-- Kconfig dependency fixes are an accepted stable category.
-
-**Against:**
-- No Fixes:, no bug report, and the maintainer queued it for the next
-  merge window rather than as a fix.
-- Defconfig users are unaffected.
-
-**Stable rules checklist:**
-
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct | PASS |
-| 2 | Fixes a real bug | PASS (missing select leads to pinctrl probe
-deferral) |
-| 3 | Important issue | PASS (affected boards lose pinctrl/GPIO
-entirely), though for a narrow set of configs |
-| 4 | Small and contained | PASS (+2 lines) |
-| 5 | No new features | PASS |
-| 6 | Applies to this tree | PASS (verified) |
-
-**Exception category:** build/Kconfig dependency fix.
-
-## Verification
-
-- [Phase 1] Read the commit message and tags of a251a759b5208 in
-  origin/master (next-20261030).
-- [Phase 2] Read the diff (+2 select lines). Confirmed in
-  `drivers/irqchip/Kconfig:323` that `RENESAS_RZV2H_ICU` is promptable
-  only under `COMPILE_TEST`, has no default, and selects only
-  `GENERIC_IRQ_CHIP` and `IRQ_DOMAIN_HIERARCHY`.
-- [Phase 2] `git grep RENESAS_RZV2H_ICU`: the only selector in this tree
-  is `ARCH_R9A09G057`.
-- [Phase 2] `include/linux/irqchip/irq-renesas-rzv2h.h`: the DMA req/ack
-  helpers become empty inline stubs when the symbol is off.
-- [Phase 2] `pinctrl-rzg2l.c:3191-3194`: `irq_find_host()` returning
-  NULL gives `-EPROBE_DEFER`. Lines 3332-3334: the probe passes that
-  error up.
-- [Phase 3] `git blame`: the G057 select came from 0d7605e75ac2d. `git
-  describe --contains` dated the G3E/V2N driver support and DT nodes as
-  listed in Phase 3, all before v7.3.
-- [Phase 3] Looked at the sibling commit 1bea7e94bf09e (RZ/N2H ICU
-  select).
-- [Phase 4] `b4 dig -c` and `-a`: one revision, v1. `b4 dig -m`: Geert's
-  Reviewed-by, queued for v7.4 via renesas-devel, no objections, no
-  stable request.
-- [Phase 5] DT check: the pinctrl nodes in `r9a09g047.dtsi` and
-  `r9a09g056.dtsi` use `interrupt-parent = <&icu>`, and the ICU driver
-  matches both compatibles. Boards that use these SoCs:
-  r9a09g047e57-smarc and r9a09g056n48-rzv2n-evk.
-- [Phase 6] `git describe HEAD` = v7.3.6; current Kconfig lacks both
-  selects; `git apply --check` succeeds.
-- UNVERIFIED: I could not run a Kconfig-only reproduction, because an O=
-  build from this worktree is refused while the source tree is not
-  clean. The claim that the ICU symbol drops out when G057 is off rests
-  on reading the Kconfig: it has no default and G057 is its only
-  selector.
-- UNVERIFIED: no stable-list search was run.
-- UNVERIFIED: no runtime boot test showing the pinctrl deferral; it is
-  inferred from reading the code.
-
-The fix is two lines, obviously correct, and applies cleanly. It
-restores working pinctrl/GPIO on RZ/G3E and RZ/V2N configs that leave
-out RZ/V2H(P), with essentially no regression risk.
-
-**YES**
-
- drivers/soc/renesas/Kconfig | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/soc/renesas/Kconfig b/drivers/soc/renesas/Kconfig
-index eb8ac0d47d9d4..7036e506ddaa3 100644
---- a/drivers/soc/renesas/Kconfig
-+++ b/drivers/soc/renesas/Kconfig
-@@ -410,6 +410,7 @@ config ARCH_R9A09G011
- config ARCH_R9A09G047
- 	bool "ARM64 Platform support for R9A09G047 (RZ/G3E)"
- 	default y if ARCH_RENESAS
-+	select RENESAS_RZV2H_ICU
- 	select SYS_R9A09G047
- 	help
- 	  This enables support for the Renesas RZ/G3E SoC variants.
-@@ -417,6 +418,7 @@ config ARCH_R9A09G047
- config ARCH_R9A09G056
- 	bool "ARM64 Platform support for R9A09G056 (RZ/V2N)"
- 	default y if ARCH_RENESAS
-+	select RENESAS_RZV2H_ICU
- 	select SYS_R9A09G056
- 	help
- 	  This enables support for the Renesas RZ/V2N SoC variants.
--- 
-2.53.0
-
+Cheers,
+Biju
