@@ -1,65 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797847472;
-	b=FjYk7zvggfOmZhqldj8N28IoPZB3G2ACOjbMbwjeehqDpX1mhTerk5v+3ynoeE3+yQV/
-	 naBwIG8Syc7jpwxSL7/Ba9kMAV19qP+zTjWppGrHDk/Y/GN8S5sQ7McOdSk3tr9Si6ag0
-	 imsGBx0gukKZS4t2rSexv/KVGDJsRVEtVx673VF2lvpQms2DsPmBQu0CeZR9KEoT35NmI
-	 +2x3LAz0JCxAbpjY9f7bbpPB/ZzRL8WUAJh8dzMLmgBQIOjHJB4V1+BLcAz73AqJlXHWc
-	 G/F2MDLnQiHIRZJZ5lI7QpVdA6v3Rdt1Z9Oe/JKs2u+z49Zpp3CBrdrrvHe2RMM+oUg==
+	t=1797847473;
+	b=z+GzzWYXHmkharOOrpHZw/Mk6Z0QNi2V4qBPu/VIcjYKsgG5fUyd1GYAbjMDAO1CxXtd
+	 GnYuuz7O/71slyaGlPxWjndp9faIyZsxp9zB2kJILMHlD8zCTSoaH7128RtDKlhFuWwRN
+	 HW35mWc4G3wdjqbP7481yUsdfRa1oMW5OcvdPqiUeST+DgMlpP3tglU1J39OE1tWK+ZO7
+	 wqzQlH9YWjppdcB4OPOgRjn3NXudAt+LbuXAI/0YHM1EJS3nmsX/WCfVgo8E//FPx4A5G
+	 0RgnmDrEyeJm31u87wXqUNgsYi6j+4mpzYmek9kgAXdkNYXQi/60Xrg7yQk6nxoYQOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847473;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=szFv9Eg11TNX67NPS3TWM9borHSpq/VAuFMKFhTexIE=;
-	b=EF9KKyKLmh8IirLgFIeQ5LMF0tduNOinhSAKI3c7JxucqaWgatgcN0n8n/yXMzMUKDw5
-	 nr20UYxm+Ahzj1e1ZZC1ZcajNkk5rLfq7JCMY6r5VDQZJN6Wh8GLxf3YTAer+04yNRAp4
-	 uE6wKFvuAoeEhWYGmpcBabJ0G2hReJRUB4q9IDJYGXh/qPuid9a2YsF1DfJRMh4ZyFm1q
-	 uaTvwZ1foiY5vPmGuD7jUOg5sTDBfs1E8QRnXrTRyPdLlk+6fSjb2xneKv8F7nRzygULB
-	 r9roXWQJjyyS/QS7lC11Dw5NDNTDAVQkETNOKmZVM7bGJQ145tOFFdPvExapd0iTk6Q==
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=K8wJDezdJo6CAGBMZZLTS3vgrHNp60LEK/cntleqrnE=;
+	b=aZov4ZazFrF+EouWdvCXhdYqOynRVlYPM7P91qC9xDGw0/OkdW11Xj2hgTGC8UBAKdax
+	 ozxR9QlQchctTRqrIqVRTzeO6q/O+wpGjrByUVHmWoqexOGcEpvQWk3jLkjHftZOilIgh
+	 qiuQzS1gRE9ZMdpUUaUCxPth0owGErsx3sNGO57AhBBU/I6LkW3GdVjIdaJSXGPSFFTJs
+	 E5zxu+J0i9pMDRK8xq/mwkr3LXrvuQqSrfUIHH4a1s1igj45E/ce/Mvcg9/28n3NM07Xe
+	 OoUBcCMdS823rQhqTyZDTLWmfIrqM5B1sfb6vNft53ZUN+8s7+U/oLU3bkY4E+vye/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=sang-engineering.com;
 	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=T4jBckWB;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=G2tCQfO2;
 	arc=none smtp.remote-ip=194.117.254.33
 Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89548606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89428606A335
 	for <linux-renesas-soc@vger.kernel.org>; Mon, 21 Dec 2026 10:04:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89548606A337
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89428606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=T4jBckWB
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=G2tCQfO2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	sang-engineering.com; h=from:to:cc:subject:date:message-id
-	:in-reply-to:references:mime-version:content-transfer-encoding;
-	 s=k1; bh=szFv9Eg11TNX67NPS3TWM9borHSpq/VAuFMKFhTexIE=; b=T4jBck
-	WBjJv1aIuXBAcI08aR1R8YKXTlZECcvWVDIglzj5zCOxzdQ0bwgoHMWOrkPFTlFD
-	sAWxcd2wqbmW98TQeyY39kRuzzWa1H3gtfaPqbY+C5CiManGy5hHu1b1TNer+NFq
-	yuqlM62x2MLUF5zvD7inI0HVVR9WtEwr633t1zirkztI6w6dVsXs6YsgsdYpWcXH
-	Av8vNu5HSgeYdjBjNthGO9CSoKQw8YNdlPdktfDbMrvji7SIrfH89zNlQwnsd0mQ
-	7k4PZ5ufLOWl2uv3odsabFI/1D7Xy91PIgCwH1yPR6dYE4hv8JaGeKp3zWxJSoo8
-	EHdu3GnobcYioExQ==
-Received: (qmail 1348915 invoked from network); 21 Dec 2026 11:04:28 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 21 Dec 2026 11:04:28 +0100
-X-UD-Smtp-Session: l3s3148p1@HIyy+yFj2OgujnsD
+	:mime-version:content-transfer-encoding; s=k1; bh=K8wJDezdJo6CAG
+	BMZZLTS3vgrHNp60LEK/cntleqrnE=; b=G2tCQfO2UiMKOP1Jm2z5DTFRZ+w3+Z
+	S8aceC8x2cqqnpKpDFM2EZx6L6EU8Rql88T1Dkff9f1z4lgbfkNEB4FlgC4sQVDo
+	qNdhutpKM+AGU+kjMQgFNzCFhqjo03VCgPD570TVcNPLF7M30EUsbii1og8c5JIp
+	ggPoGG6ikjTAp2RESNF67IKeWayGIV9u54E7qeaDShoV26owvEZeR8tmaoiTJ6fo
+	jXVrMMNJiXBTPLfWkJ/IDGS0dhKXMc7/BTtMjgtQ2lM9YhJasJQqvt7POda5OO3D
+	3JklkA/15FJQ+6iRLSUV/okewa9gFfrKOQ1zYPSmQCIDHUJyrPiGkLaw==
+Received: (qmail 1348822 invoked from network); 21 Dec 2026 11:04:26 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 21 Dec 2026 11:04:26 +0100
+X-UD-Smtp-Session: l3s3148p1@iPGc+yFjxugujnsD
 From: Wolfram Sang <wsa+renesas@sang-engineering.com>
 To: linux-renesas-soc@vger.kernel.org
 Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
 	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
 	Guenter Roeck <linux@roeck-us.net>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-watchdog@vger.kernel.org,
 	Magnus Damm <magnus.damm@gmail.com>,
-	linux-watchdog@vger.kernel.org
-Subject: [PATCH v4 2/2] watchdog: renesas_wdt: Add R-Car Gen5 support
-Date: Mon, 21 Dec 2026 11:04:25 +0100
-Message-ID: <20261221100423.4268-6-wsa+renesas@sang-engineering.com>
+	Rob Herring <robh@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>
+Subject: [PATCH v4 0/2] watchdog: renesas_wdt: add support for R-Car X5H and Gen5 SoCs
+Date: Mon, 21 Dec 2026 11:04:23 +0100
+Message-ID: <20261221100423.4268-4-wsa+renesas@sang-engineering.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221100423.4268-4-wsa+renesas@sang-engineering.com>
-References: <20261221100423.4268-4-wsa+renesas@sang-engineering.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -71,27 +72,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the compatible string for the R-Car Gen5 family. No further driver
-changes are needed.
+Change since v3:
+* add reset-else branch for older SoCs (Conor)
 
-Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
----
- drivers/watchdog/renesas_wdt.c | 1 +
- 1 file changed, 1 insertion(+)
+Gen5 describes a second reset, so update the binding description. The
+resets are currently not used in the driver itself, so its change is
+minimal for now.
 
-diff --git a/drivers/watchdog/renesas_wdt.c b/drivers/watchdog/renesas_wdt.c
-index d9760f2a3b23..d88ffdeda0c7 100644
---- a/drivers/watchdog/renesas_wdt.c
-+++ b/drivers/watchdog/renesas_wdt.c
-@@ -327,6 +327,7 @@ static const struct of_device_id rwdt_ids[] = {
- 	{ .compatible = "renesas,rcar-gen2-wdt", },
- 	{ .compatible = "renesas,rcar-gen3-wdt", },
- 	{ .compatible = "renesas,rcar-gen4-wdt", },
-+	{ .compatible = "renesas,rcar-gen5-wdt", },
- 	{ /* sentinel */ }
- };
- MODULE_DEVICE_TABLE(of, rwdt_ids);
+Tested on a Ironhide board (R-Car X5H) and DT checks pass here.
+
+
+Wolfram Sang (2):
+  dt-bindings: watchdog: renesas,wdt: Add R-Car X5H support
+  watchdog: renesas_wdt: Add R-Car Gen5 support
+
+ .../bindings/watchdog/renesas,wdt.yaml        | 35 ++++++++++++++++++-
+ drivers/watchdog/renesas_wdt.c                |  1 +
+ 2 files changed, 35 insertions(+), 1 deletion(-)
+
 -- 
 2.53.0
 
