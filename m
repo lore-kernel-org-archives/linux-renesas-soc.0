@@ -1,102 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797939690;
-	b=SHq7adUTdiCZQIm5lTvM5NEhEHeUjXf9F97pLMSxQfMH1AGF5cd/fOkR91AosB4MhliO
-	 0AQ280TBIVuCn2dSjqi6SniXNEX4u6x5tW7uDAVudWlnYJBZclTx4VBX58JVRoFrcpffo
-	 P1rP4BRDL1NOuPRaZbZSSnxcUjfb8jGLWkQclZZDx5lynagaRriOxDNW/VTAJ1z2q/UMf
-	 CTt6SMMb+qW/EK6uxFFmgVg+RAzG34V3628GyMn8YzmvDThaAlbJhICujjbAZughRFuv/
-	 7Uw80YOPcBtfahXX4gSnPa9j1GtIzC1oNGY95M1101qK08vc/dVVgSNRVx7NYMGPBsQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797939690;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=7V8b/DPOiYEHbEvrNV5kPyeGOEDyjiyImyilVIEAfY4=;
-	b=U6C4juYnASb9cbcOqt2GFl3TeqlXSSFcl2do5RyigL0xxGFAOIEu89AwObiUQHt5pt62
-	 Eva0RLEuYqsguBrwokZCjlefOw5dnIht4wrOdWqOMZLV2b7CNeyNtdAt+7b+aFeL3MSuh
-	 RJaHDEaRPZoJMwpDYZZ7yFK3JAw1o6XpLL4PbS+OESGF7R/EfEy/DDCOX6NXWzxyAz+6u
-	 tAfVM/b/TgJFgV0ggeFRFNfz6blTq5JxRvpbsvKPCNOUDdPaR6oAJAoaggijEr464/CDd
-	 9vT5JpzJMmyQjR03uJdZbM2+23QhFqxvJXMjZSmyDZkfRR0RlaUost5TtsCWO9gFOgw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pVUExNI1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797940152;
+	b=tbTCo0wxY34z6LZE2rwkoaNcd8O42aKhRkN0YQL2YK5IAPIpIAInFpj+vsV4kckn2ZvH
+	 asllXzkBjCckX/eWrRXSV72W3FPWkp8ZDEbOISAQgp6hWisp82qSUa6TYoRlStd6BYyTK
+	 lCJuZfWMDMZgWZ5x+iVICMBsjn+sG8OMe8sZjOvveSWVO7F7LChJTiDaYeU9QmzrNuv9q
+	 oKqOKrkZAfi830ofoO3LijPNJ2x4z+mfnq1Kc2h0Mq15kWonG86bfrtyZnUZvfWGhRp7i
+	 +3Vkolr4+C1swVUgsP9jTithuhZg/7RySjETiweWKfVA+hJPJ9aPKnlBbKBec4ugS2Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797940152;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=LC/AZCo8mH2WbZ8oGqddUDtg2gnREMUgoQATSahggPY=;
+	b=GgGK0G7PKhcXAjo+syEs1hVG1/y0xPqgFLPLs++EkLOjcgxTbVaBez5ttlCVwknmsall
+	 2PKbWJmNp4O4peLn+ZVXZ43Fq1e9pas1vSO6c8Ub1dj6q+rNniBfFgB1ab3DvRMXTtkbK
+	 BlyxbNN1hRzcTjNd1PabmFQT3fFmXPmr1WVqvFV267YtNl7xdqoeNYqEIG5D1zD1YHLuL
+	 y/PqIcOD3516yP0C4dfE0KR5WH0JoAG0k4clf4AgqfBddNggA3TuRp+ZLTLQkK9m5SVy7
+	 ZJkf9dOeAx8gViXU+7jgrjBGTw7qFDrw1vi+UpY/15/qppStI0llrVyKeFWGZr3iwzw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=utDMAXlm;
+	arc=none smtp.remote-ip=212.227.15.4
+Received: from mout.web.de (mout.web.de [212.227.15.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0EEA606A698
-	for <linux-renesas-soc@vger.kernel.org>; Tue, 22 Dec 2026 11:41:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0EEA606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FDB606A33E
+	for <linux-renesas-soc@vger.kernel.org>; Tue, 22 Dec 2026 11:49:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47FDB606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pVUExNI1
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so5574695e9.0
-        for <linux-renesas-soc@vger.kernel.org>; Tue, 22 Dec 2026 03:41:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797939688; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WQzN/dHVKsT/tV+N8SpR9GAMx4eyP5BbEdh4qEyUnp0DS3fTx1GFGjWjmByWiGYgzb
-         tPnwG2tBc2Rbel3eZBLGCOFNjRFBGJ2l2R/7elcOJeOIsCSqDHiDY2gQ5BJ9yl0Oc6J7
-         /0u+2HjXtgel7fmbsCITwWkcHnglpehSDru6Zahm8wQk58u5W8fodx0JbKBDBHdkXsgb
-         fKYbNNUG7yFvgSQdKRk9o6o14Iss2V+kkqj6IuJIdD6vewCchUQ6oL/U+B0JwMExvHSv
-         AHkC731vHuII7PIjucEknpvEUGEBNdYNYWA0Fn9hQGaP87h9uBUEMq/COADzLt0CN/yo
-         fG4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=7V8b/DPOiYEHbEvrNV5kPyeGOEDyjiyImyilVIEAfY4=;
-        fh=bTbiXZW234sGBMKUxDVa/2i21lw5T1MtfOVbzdsFkAg=;
-        b=WPigW6KFRFBSy+OeJFSqHMk0fjFu8HxopxWu84x/3X7Ao5Deag0VTAxSaTlzKbB/En
-         JfIlgFho8FBBtJaQkDQWUn2TP9alJLsLkZVF+zBCSotSBnSkpIUYNtRnInAepmcdPsu6
-         udN2w0tfe46VBboBm5rzBfFIYD9uruHNky2kcIHQ1XatCP1IUlxM3a8zzjnX7LKRBQy5
-         ZbKT+50X1SzIaVrEbxPYgO9y+/p/L/l5p0S7vrkSkPgLaSyqC7BafBB2W0JbXaG4z0j9
-         uomMZL71bKKhnArHz1UQEBkcPSqT626D7QkL0TDXSfAYXJV3Gpj1z3UZ5IdzFD59a0JT
-         ie7w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797939688; x=1798544488; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7V8b/DPOiYEHbEvrNV5kPyeGOEDyjiyImyilVIEAfY4=;
-        b=pVUExNI1cAJ/RLKTTs2PdcnwHCoFD+hNWXeIgbJIf/KmH/o1KOenIssYNvEx2uO/Cj
-         ZufbH4qJSPBNu3TvQaFRwLNddVgfz9EJvIpFntviIgGhDLXV9IiGR2m3LllENlz9KssV
-         n+A6YuxIt9mcqoHcu3f+xwY6qfQg/V3x97k7mqTOfuw5hYxD7M2b5aPJzd92Iy5338Ku
-         6AJVfUH97dgGJACI0MkkkXPAgcap5ucSuFcCwvGawDAjwvbms3lxcTZjRqUHm7l7BK4b
-         HyO7wkuB79r2gx/pindchH0/JQUh7qu252NkLa5hYK2e1I14kZMTyhTyUlXeEOWfmYjU
-         ofzQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797939688; x=1798544488;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7V8b/DPOiYEHbEvrNV5kPyeGOEDyjiyImyilVIEAfY4=;
-        b=nSA0y8iHJhnkhe/6GTKvHBypcHcPMAWcGxaN4grMboa8tAPBUhq1KvsYidBQVBAb4/
-         EdZj2X9XwfSwRFrRDFrm0DloYeIp1PJuolO8o6Ya4+4lAYNlpa5mAml7EkvcYXAE72+H
-         G/5JhOqNQlcKkHDQVNNo2TFV8JPIxi5rZrBlVS8Tk+GDUo8Y+gs2Nk/LBmMCeun215J+
-         +gpZsEHp3HDXY/+D74mAYYjRJeOIurC6yFBoMdayKDlp3m7DCkgU6mLyWP7ig2BxQPWX
-         RCwVD3JrGeEa5I4l5wZmZSajzlJd/VwOpyJKqCvtQACBAdApQ0YTPs8aETwMGXLZnwg4
-         +DwQ==
-X-Forwarded-Encrypted: i=1; AL+hErFQ+miklDchjBhuiJWwfHASvrjTRUifzsLr44Dm40uAJ49K/33KpqWmgJtuQRE7OB0vafH+Qcz6fVplYT8L1KfP9w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8ksGldBfZJV6CnZKeehGQKXjyLoYWq9WFqbixuqOxzmmU0clX
-	rpQtAL7wEYt4hlS5yrjH71XReWa/1CbUCEMrQZkVE0nUjpIZayK6o4jZXUeoMxWnkHQm5v1x4pY
-	ulVClPlXdmb+lAzt7g4l+dBUgCW8SNgQ=
-X-Gm-Gg: AZFdTZeQkOIBv6C7Sp7PSzJ3e8NtLAk0jZhqopDc5xWUyD83dpTP3oL2zXCc0X7H+At
-	KZYYzxh7We62aWv7C387BMHEu48sERhD9jBLPDNM/KuW12bRNotbzGaXccZePLumnWfY2KH6O1f
-	D6AF/3Xu9lfjN8TUhB2lwdCZiSEVMoPvpds0QFrUgLq7fgzi0DiFGQfozb9ErkQ1qxAG11pGoSO
-	my8Cs2F/Rc2fo75WX9hecvBRnNLgTtHrJyC126XAt97s+83Nb1gyRY4sVe/Q77VUWh5cmUThZr3
-	vXEtVnfNtdlFRFH3ydh3WALDZ2UaCV4HkWae4aic7a3P4dfF03fVEhOve8E6i9nj983+k/8Chk6
-	QK9I4ftLAgzx1B9/On4Thccl5tWOHZvtou2o+CNAPuz9cuhOOg4eeNDexLwEnbHHFIGai78Bdbo
-	XuZuOSc+lYU2IxU7qv7+NKbfzN6fD+Q6EWVBaiGxZdfLCW19yLs6TIdSEuscuHT+Gc+2ZAAemcZ
-	bZtecarpw==
-X-Received: by 2002:a05:600c:c4ab:b0:4bd:b9c9:52f with SMTP id
- 5b1f17b1804b1-4bdcf8bb3e6mr36954145e9.31.1797939687788; Tue, 22 Dec 2026
- 03:41:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=utDMAXlm
+DKIM2-Signature:  i=1; m=1; t=1797940147;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
+ d=web.de;
+ s=s29768273:rsa-sha256:pVIPvD8OqmpHNrBgAoLU/nRT/NKT
+   QfKJWjCN4JnW2kxXJzNpb9TPJzVLub3ZEBqrNdfHqiL8Q8eDIgETD0tfFHKe1CItjil9+h6SeTs
+   qgEB06P2RQi7qfCsc0mAlosgWjUfLvxPJFm1vkfe7db+GTIBxaM9+jrVGLqUuO8tMGJqz1rzgQp
+   nLIG/YGbaYb8uAY/SY2dM1PRYuPwELGC64r12YITDeUmNAHHozQQupmZ9nrTOfR7Ju4inUfbF6I
+   zm6pJv14RtRLO0/KVL8uGXK+jIfeKMQrlYj3uhDnFzbpCu/pqtICCufNjzOXIkxVnH5bXqnVcJx
+   rg4HFYeO2CX51w==;
+Message-Instance:  m=1;
+ h=sha256:
+   y69AvoxafdYpyxihypfkZ+0CF5ZJzCHG0oB4hoLdkQU=:
+   17NhsKOnoCJa8nYbqU7tNaK0GfDqW/nmU35NnvAvrDQ=,
+  sha512:
+   qdWyoz1HcsZRe0bjgIDYBod6PSSLQerzoP3NVk/EIFqT7TgO5zkfoR+uCiG/z3/NWHfNiyk5W9s8e5hv38W1og==:
+   1JosPwjEsOr9hIYvweH5M4tEhurDGKaqXU0gUZaup75pfrPDKbD9hEtjsN2dGz7BBUxn63jZNE+Ol5/MJMGtOg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1797940098; x=1798544898; i=markus.elfring@web.de;
+	bh=LC/AZCo8mH2WbZ8oGqddUDtg2gnREMUgoQATSahggPY=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=utDMAXlmUoXTEMYRSlpv5VxE0I1xPetAg/cX7DCqRTlcDxLQWt9lb0MUIKD3+M8J
+	 8JQGiU7B5T/SWzTaeddslumu2vcWoeRNicDgLfrq7WhMR4sKyTqRAp23K8r8nFvFX
+	 CDyuzNnlBsKOA0q4Qjav6YisMSRyRDD9rRlde7jBCWgc5C/sKbjcIQ5lI7h9yeZG9
+	 Psd7d59TWRGtDyY7eYIF8rfXRIxCSNLGrQmEPZO7S5ybf56GzAUnLM//fgbmCs4EW
+	 vLGNA1kN3IqqGFJ3My+6zd4K3nPKunLMItBeElReMr6UhXwA6SGMHePt9DFusUVuM
+	 eQA225uHsTqnAMIp4w==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb005
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1MPKFF-1y16g03AQ1-00IAG1; Tue, 22
+ Dec 2026 12:48:17 +0100
+Message-ID: <ecd4323e-3dce-4f60-82aa-49ba50302086@web.de>
+Date: Tue, 22 Dec 2026 12:48:07 +0100
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -106,178 +79,152 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260909193640.8069-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-In-Reply-To: <20260909193640.8069-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-From: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>
-Date: Tue, 22 Dec 2026 11:41:00 +0000
-X-Gm-Features: Aa3M54rOv1o3nMEpg0c5ej34iWX3NXR01o10BbVZEYlMkqKREm8x6oPBaxHCDvA
-Message-ID: <CA+V-a8vCrag88r37Oqj73CUAE+TpS4NMJREVYkv_a-9bZBEVuw@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/3] soc: renesas: Add address extension support for RZ/V2H
-To: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Magnus Damm <magnus.damm@gmail.com>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, 
-	Prabhakar <prabhakar.csengg+renesas@gmail.com>, Biju Das <biju.das.jz@bp.renesas.com>, 
-	Fabrizio Castro <fabrizio.castro.jz@renesas.com>, 
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+To: Biju Das <biju.das.jz@bp.renesas.com>, linux-renesas-soc@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-clk@vger.kernel.org,
+ devicetree@vger.kernel.org, Brian Masney <bmasney+clk@redhat.com>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Magnus Damm <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>,
+ Stephen Boyd <sboyd@kernel.org>
+Cc: Biju Das <biju.das.au@gmail.com>, LKML <linux-kernel@vger.kernel.org>
+References: <20261222-xspi_rzg3l-v1-4-0dce0df2eb7d@bp.renesas.com>
+Subject: Re: [PATCH 4/6] pinctrl: renesas: rzg2l: Add XSPI output enable
+ control for RZ/G3L
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261222-xspi_rzg3l-v1-4-0dce0df2eb7d@bp.renesas.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:JyBvLOKegT8kgLOKedcno1aHPnDhkSGA4pJESy6TSiD55XpXyV9
+ NrptfWv8NJGhrquKrDtvRpSsdJaMho0sy/oPSpO2MAUqC7jko2ibj2C/mZDb1/c8a9P5b9u
+ icuuht75utXiU0NcNlSSDplyh06gxyZBZ9efO1euMhCKTisARzRGvnPzIRrQQqUVoSgUwVg
+ /D9nc/yZGTcwcNotHyRfA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:kMRlAEnUyJc=;JdaNSj0RghDt4n7w30ZF86Mcb+6
+ XcMJnMkBGPBw0jU2n34GLflAr3uRAfv6hRAfzc46C2aORwC49HHKzdQbs8JY62pXIfUG351xP
+ b8MZgN0iDHBNuTOFIDMrU7Vd8JmR7xaMYcaYDN2xCUPNTxeF2xagUt+Px6msYn1xNejFFS3k9
+ MP5Q1Dr3bvyW+o8NcLlCTq585qYOaim3Z7teMBZmef8/VCanUNTFq3BI6maObQudyRRCY4Ycb
+ Rrs3FmPm3zqiKMFtHBQl/EKskhrPJJQ6un/3ZpidvO3AuVWWl/TP1RQikFajIf3CDxEpm1wue
+ Nwvj5FYMQMYm3coomHPBsxsCY+GlPNeG1NHnZAUI+xPomSWJPJYytf5n2S5Dw3P30u1m0QqkP
+ qgYZvUsjRUdnMzKynIAlNdEh66Tqgi1ZumUAG7kUy70dvj8RloS7ME1We1xOe6hTMJ2eFeTxw
+ gpKFtMHUDkG5hqHkedYRn5RIE9aYMqGD5eBAvEvitTLdPdXeJBsX66hNfCrNnwL3XFPs0VhL8
+ yNDkps61SM8CO051KpFPgP4BGR/cKrlV7P4drM75doY4NAQfM82bCI1E6rBbb/xgJkJ/fjgr8
+ Kq8t9boXAYEtdohzRnPxRaPwAev3O2j50DO4Kp5WDcMfbEMJwW+b2DYBB1j89MMPYeadCOrzR
+ Ugr8DxlvUUQLFByoiHyxe5OdZfxjcT7Jd9HiLaZQP2cSUa247EnHN83eLiw+r2gWQjbcl5+oD
+ H+8ua039XKT3B8MEKDGAfJWT85GMyokTZolTdKkx0V8STB20A/AankIQuEcgqu9tpowliD4qc
+ ZCCEbVjx2aMH1vWre1fRudKqUD0JtpVeCy50QFfSAF9kFWWK1Mbk8a8D2/VvyRQ4BJ5ai8XYS
+ mf6eNTL7Yy2QKKBkji56dh3+QiYMBzdX0947Jyiqenajn6Y+xWUA8r3ZJ37JgZxeVPl3yqLoj
+ EjEHu7Iio4Dwl+n/7lObZU2dW+KOBfQhuKcR/E4GoSgEHx7qbxv639UJCeuSU7OXrEKQk4xZW
+ Oi5yI5fLR3ifaJCX0i3rtmqbRaS+oj5Czz1j5p2IQ3bUDe6S0zZM1E/Ra6OxNM/O5Ka7jyxuW
+ asydpQ2OMzHKlZ+FYhRj8FRJgzTrwBNKA4QhJGxD/xc9ZYzxRKuezNlK1AAMRPBxG0wRO7Yy3
+ 55cIkHhL32dXgPyWFQEcbmScdDfBYr4NZyyscZ/SiIthR+yd6Y0lfey/TEhn2x5oHze/F/iyt
+ NKyj/e+vOqgux5WyFKO2d0x1zufDVqEhA5GORbfvGRD/AMusE27Uwy6Gre5NpVTFsCsvTZ0SM
+ 45IfOp0U2fQFF7r6v3Jh7d712yNi5TYQo8LgBAgzbKH8qBjZbQyJchtMhlcTf052SFJ1a3Yml
+ wFLFOVXAQEGu3lzkAyI7kbutgUAct0O62Nc7ALsoUeLOGJGK5fnDVZJxqRiqoXsqt4OcRR7TM
+ lluYjuaxME4GSIcZtoYzueD7Yz9l+jNyuo7WE+y9jsHelqse77tUOkMmGWpENQqbTPZywmLr/
+ OZwvifl/L19hE8L7fQkPRVSqOwoDGqswWeTr7LbqZDUdbxxdz6NtJd4RLXSsJ1czQkQhr/2jt
+ 00CQoY+ZOKA/t1pbGawHqKEA51lJ13Y86FtH+YXmKFZbiB67ZUC1tsu9XEmxej0Avkm/PPpiy
+ 1DmfrGSSJVVVcGmEys9qN/wcCvrQvd/E9Q0G8CNksqhP/+VtJSCOfBAYwahk18bqiV0r/iC6n
+ zeMNBgwgsWdtIp3/GZ+N6Z2/YMBPDfkZF3f1zc7yrrOFbK7JF80jX0HNVzegASUkUISfLfRNn
+ PMZaHE1MWUAMOyUsFSvSMlRIuwX0+UPr5ZMMRwwqhjouYKHuavGy9OXmjVqujW3csnNpOQN5/
+ CwPr0g5gcymWDTKlOEnjDPi3y0uyx7Lmbw5fRipjwQqxQtEvRe0SKIIM/E9KFhswuFKt2mn1M
+ ioDawtiUbcsdjoDaO8Y6BCrzlLgUeTy4pLh4TeJmFU7aOsiu+AL59apRqteAJvLCGkHFWclpI
+ TmRml7BklFK/9s5tyFlS35SBJKXff1VMNgtgCO3y8TxZ+OW4fQpIaJPm8BqpaO+A1iQqKJ4X5
+ fHf+bdnA+kb1+dLqQfSaNOwVQ4QRyyDEs5/hDrob2Qk3HiL46GesY4OhQLvuEGeOTi4s8ibJn
+ BSQjqCaviCuSjJwBw2HzPhFH3LAQZvV+Rosb5ggWkaDTbqSdug1YW1fodz34g7evQ8cn3UNuf
+ floEDZYNpQqBf2BGfc/dDVZlMFac3oo+tbtMwExcylvtmMJAEKpZnhBUKjqycE/vikdWYz0af
+ hBvn5XNAIGfdk2T4pPyhcyuAaweli//rYr+XqFbQrfHYBePbryIubZYhsx13SqYOWi+C0yNWt
+ OMKlLAKymtJ58UI+eeGCvDu1WRr57k+LB8siTpES3lbMB+OXH/mEzxtAbL67WxpQFx6Ad2WRR
+ OaHSFL3UweuGewD5H0suGI/LCegZANuhif1KnUrkoRBeWxG9WxlitGA9mbjDTywTcWx9XxjTE
+ Ufo+fBMl8YT9WMzjJwk9ZjrnwLcbkNxt7tYFoc3xdKwyfEpU/xAcOY+rU6/zxdSNunKdMbbun
+ ksbzoU5ndI+z8lmkMMKTrd/7DBNXgzY/KXcEAm1adrXvGwWPN29dcDoxxY8lq+NrGR8MUqrGP
+ Q/gVdD9O0/os/A2hFsJhbwjipoOysALT6YcAhLnzWX86m1RByWB538l+QyzR1EYxqVrh20FaV
+ GIwj1ZJ1I5+MG1hGseAc9OgGwSY8YkIxjo+zesZXB2n7BYooJwTXRa3Q+FNC2AjK48jJXd7j2
+ Q11VCn/taWuz3FvDC8dsCzgPe/ecK5HCL7c56upYhStF9jC5mcvPPAGNpAbFIB4sE0spunI8b
+ GH1+zVQ9c8nNoDwZn+ZXJLBnfgSn8OopFzaICUtKT0GknXRZ06KIQWa20R/y4f27Cc4++upmM
+ FmaipcjvzdMEjrFe/dQzwwS2hKRF72Y81ehoetx2CoiTcolVnPKGgOncowqz9axweuqWI7CBY
+ 1/381iOGbpPjG7aJaCa3Z66xY6YmoIWuJmFPGeZ4DoCxWHw0IVuaFe0Lpy1Bma+cIucs4oNVO
+ DVCau4Xad7E/vPdBYhFdE1Uy4uE40IRgFPfQomFOvZ0Iu2uxnq3P2s7ZeWdX63gfVHTwGFbb3
+ TXsCKrgJbJ0LQ1gn8Oc0KwmOOKkCek4Dv2V5rDovgz95FEUiMroIgsfEna+x/3e3jzWtWwvDg
+ 0/gK4wwaNCVjrd7vWIIfcc9M0iAv+p8iToWQc15ZIq0JqMBAkSwErf4XC2LWSE+XL3G+zOdda
+ GfqtBaJ1WVImjqYxVODizI+89u5MBEnlNLcU3gWOEtQ+yfB9vmLKnHuZWmrYl8E8ezZV+fqcW
+ gqt+hHbCatBU92b9SL/KH3SN6NWmLSh3pd7gq96BcjHbDB3JYcfrfdIr54qNmxST+9AWActLe
+ bWgNdwwijviZm09blpWHTy5j/+HKQ9TowCpzazKaE+ffvpkq1tQrNo1LofzG49vge68EFzq7X
+ mU3gNGOK+L1spgfcNw6FCOCDH+uuUVmJwDCwh5MUN/kwILGwpMbu9OFmhEFPak9JlmwYjEZqV
+ qFR+T5FnMS2IbfE1m+q/MogGsVEsdDJzpYjvheMhzroEQ4iyeHrp0eVPmnRpF2ss2a8IAiR5V
+ 8op0YCmEruT4juZqgrm1/AHhgcmSIYpKTbr08z6nEAKYkgbuDWwIRdI/O+i7YaWVs3sRRdHys
+ A/A8NYHo6DFPI77+6bfDmWPFu/6aWRUnajrog9QwuYt8cidOUBL4xZ9UTpfNHh4NnMQ6sleDQ
+ PEBCzH2QJtYrfuAoy8oM/wmSRp4xmSqYvedC7s13VtYeUGS14bGhgHxDpCTpyXu3HY8S5D5cm
+ bOLj0NqHs/9pSSRlI1064uEVdfIL7sbCH12501p0j/BIXfP/dkj6rzsSZscFTMMGngqJQFZVh
+ gHcWCR2oItdP7UoTDPLAfP7bL84767EVHtSahFq/b3x4c6QZKqAAK01xYoqEXcmRbVo5rQgK4
+ nuVh4BgOHTIJS+4aNh7hlyZovXV2whpNK8wPK/fmhn4a0dQB5+isnfFliTk4YQxvgpqO6qDQV
+ c/HoK2yK2jXHGcM6uTZF617wJscQ7SmpiFxgt45rjAXqVLAsJrFplysDuyLijii1LqilnjNv2
+ SL6GZMDdCZnegDvtX5fHkytDez03fDrGjoGcqdhEsV2xu9ndJg6VbfpdEAYRDZCW1kyNxX/5b
+ ATRYyoShJ6DZMP9p1yPCcKMmNnTVeKI7kCIzToSvwpZ1/1ct3JcZ16l5z+3TnviEoDVWMq5ik
+ axLHwP3R9qReapXxlHlh/Irfx+CzAA7MIFsVqoB/PtwKEI8QRfC01vqwl0fzl9gv/5bPZSg4b
+ pkMMt/TCuBMm4UGItSSFowHGA8O12CtxKfQ5yzCMZLS0LpGbYVjGu1EQEw7/eLzDdwqbcT8Ob
+ MyyB3TUmNwFgnhkp6NeIbc40fRdHFJkaD5kgwC2tEKp8Xv56WvplKVAZ9AFbdawTKNSHvPwVO
+ SWQSyYBC96SZkFRzzRX3b/1JBjaOyVxWu9yJvlbmsxYjTm887xVtON+lttL2jVnq2UqjTLY1D
+ Nr24CKvao5ibpTBsvP2qMWXISF9SDGcRV024Gm9RfeWOUMlvxdHvp7LxMyMyWVH/ycq91O6Cx
+ gfjXrM9NOO40dBVJKHkl/WQS8n5nrg8FIcKBU2bMIMqDnW31iETjYz78NPb2S8VnqE8VRYRCI
+ jNM4aGpnh7VY9NhEnchGWFKxN/FKBgd0TD/zpt13HVEBo9kfw8etBJJlrYL9/sZVQHHab0nJu
+ gD3K35uyXitq/T0Kz1E4A7fUTg8iJ1pBZtMnf3P2AQktgJJ9g3WMYHc1n6mAtT4C67zAgKu6a
+ eUGPBwWcvoGv86AOzeo+Vbee5QKFR0ediGQxc9OkS1EBEOV9Ohh+ckeV5TYps5xWXpQfrOIB7
+ zXVRaFlnEseXckXADfpnMPUciG2F/soeDrbHUGoY2GAfQTL+lswpvufVFNTGhetXlw9OVwYUo
+ qRMHAaSGCqwXh+G4u/nGNC8JbIcMPxxrt8z7H1xaDIcfRTQrJQYjniwy08I3e60pyeyYSdMvJ
+ SF3Pu7oAj3OHCgetRM100VK8ZPLpP70B2244uOniDT5Y1WfcSh2fxFl0B0LawhUYZMxOZ2RK5
+ i8jzJqPlMRzjheEf7T0zCQcEh/FGRhueySXGS+A7DiMRImuhUA8zjdfSdrXSknzZyLzTyOH8s
+ C0LagcLFJHIdykRdmfHynEnXDizYP29H0WeFOA45bOorEfEEPIrXDbagKXQOXX7DQfB/z07pO
+ Amj6UoUWRPNGYt6qhgiHEaKhdAau9ytd/YdwvMwCFC9RuH2wWeBlhQsp0YYIduAeJpXiSXDEC
+ CHmCKEfuarqsMdaoxiXP7WKWg6z3tosJ31ZONJ7jvrTy4aLnCTy6annj3g9sKCW0ugeBfUjUz
+ 8v7odJ5cB74KenEBj1IWSwpyYBemkyQc6ietXZfv8mO7PCHu+2WmzqfC9Uxqn6rwe4WoDHvy7
+ e7OeiZsYQGgGpKdxjTqRcdMn4V4DLrynt+LFmDUFcO5bX1j+UmCDUPK/jtXRI5MgpfrJHh0h2
+ y4372WhIrIPMDXM2FYc0ivR5AaQG7OYn7BuSA8K7fB/5i1pI1zRkSnXJSr8taa4w8qNvYjKXK
+ /rQZLXfkQULZABm9jhToOq0VgDtpPx/Phc0+bvNcvAe4/WQmQwPDxHLzBoZoha9MlLyq/kFws
+ LRevyfGNx1gDJXl4K8DrVp4qz8HMeCNou+Tu8Nr0lLwOfEE/pzCmqVK4jhwOOzMX/EgzgVcqo
+ 4NTq6ZIEvHTXRA9uOkSjQRkcTbwZm63taG64bwCw6DOO4QPygiD9ZbLhqUwcgNP/JKO11izFq
+ pqtj4nOH/stHSv9CpobggXfrOdKv0KodHZr1Rfd0bQxwvTDSD1lxqMqlY9Tzbu8YkT/dnTNgb
+ wlBC8IDusZnuD1uDzUvpWWypNu5/Xr8dYGDfxH1jM77H9J6BBo1GoGvCcAvV53YhHcmWc4pUW
+ 5Wrj2kPt1cMO1P+zO+9IpzbkFUq2sC8eulOw4Dp1yqhcU7qbYBsQBxqx0DZn9lKpFiAc21WBn
+ eJc5CtF4dnzsWUx6MSqvPlIJR+9KxOYwGHjXcyfNXIBHy+/4Sk0OnOmcBb94cV1OQS8hyjvfV
+ 1v7jG4WCgMKrwNmf0AU+BnP6YXaq1CRvEwiCjsfh2iNOzz2doguRUQ5ELyuj56rqHWsxN9hBr
+ DgZk5WC3dp16bEJK3Gkppr64uhP6skBaQSjZq5MPVTYvxX6+jsvgefvlFSxPirVnRu/L0dEVT
+ aogZX8Q2d99z/hHwghejLJkr45LU/H56a9wxdECJwEjANEcn0LgyTZ29q55+NwRurRTHdxM/k
+ FlYOGVl9gJGW7DIAY/2vj8PGHZBeamulykAlhSW/l4vFfYVcfUlm6jXq28TkObYeH1X7puH7b
+ AWJyQFq+FH2t12Arveq0ZCHKl10CyATc6weH8dCNScF0t6MHFaAzhrODo6ROtrFf7ezp/b1w5
+ 2cGHyPWtNR/4JpRs94A4t9bNpS4+nqSknydpBatHoonFFZKhUNvID18KW/3hs0ROPaQhF9Rl1
+ XYi44M+t0aAsBGQpq0GNEueA0i9WDPdaNfYayi4wKuU3vrciLTChZ+wveiI1gS1zvIawMgJ6y
+ DVOenBZMoE0tetLX5+vC5vaBJ5yelXhv0Wk2Wm7XhwSuIRmQFh3PCtCJjNxcaoCIifgSmPIqA
+ 7GlR/+DC9h8+4GeBI7/2sTWRiqb7dgXcNKBYdppBx4RX6CnoRR/HPdiufQzCISzXnlnBP713A
+ YW1gGXy+MfcBfgI+J4I69xeo0T7ZQgV4hmCyDfr1KVnWuhDaIsjB9kY7b2/8OSNQq4zL+k9q8
+ B90aPk/vJdp/RA8vYY5Ax06tKD8CE5ujk5us/wXUEeB+nxFovrnLlmhN43oXZnlpiCf0Kcils
+ Q8jKrgMD2W9KMG0rC21vTvQeCqCXv6ja+k+0EiYfFR1dsLhXG/Sffr+HcHDetgsc0dHKbLXZn
+ kryHFdv/AjnIOlDFr2gTidBKF+rAe6XL823HuBr2S5bDS4YMN/5gcbQC+14dcRxidoBO6MDF1
+ 5b550z3LFw1iUDj5NrKupz3OVFSM8U4EZm1ObQeD1FVADG9Ttmw5eH8qWxOQZ/OPQBK186g53
+ 4spAKTCnVTYoMV2w3qVYmQSFeiFp5O4wlHGybTOT0gtIpgi0z6DCOrfDhSatlqeWNw73u4kDb
+ FuiO7jnxh5XGnyoUDyy/O4is
 
-Hi Geert,
+=E2=80=A6
+> +++ b/drivers/pinctrl/renesas/pinctrl-rzg2l.c
+=E2=80=A6
+> @@ -1449,9 +1555,29 @@ static int rzg2l_write_oen(struct rzg2l_pinctrl *=
+pctrl, unsigned int _pin, u8 oe
+=E2=80=A6
+> +		raw_spin_lock_irqsave(&pctrl->lock, flags);
+> +		val =3D readb(pctrl->base + xspi_oen);
+=E2=80=A6
+> +		writeb(val, pctrl->base + xspi_oen);
+> +		raw_spin_unlock_irqrestore(&pctrl->lock, flags);
+=E2=80=A6
 
-On Wed, Sep 9, 2026 at 8:37=E2=80=AFPM Prabhakar <prabhakar.csengg@gmail.co=
-m> wrote:
->
-> From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
->
-> Hi all,
->
-> This series adds support for the SYS_AOF (Address Offset Function)
-> address extension mechanism on RZ/V2H, and enables it for the SDHI
-> internal DMAC so SD/eMMC DMA buffers are no longer confined to the
-> low 4 GiB of physical memory.
->
-> Background
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> RZ/V2H contains bus masters (SDHI, USB, GBETH, VCD, DSI, LCDC, ISP,
-> DMAC, ...) that can only generate a 32-bit address on their own
-> bus. The SYS controller's SYS_AOFn registers let bits [31:30] of the
-> address such a master issues select one of four independently
-> configurable 6-bit fields; the selected field supplies the
-> corresponding upper bits ([34:30] or [35:30]) actually driven onto
-> the AXI interconnect, with bits [29:0] passed straight through. This
-> splits each master's native 4 GiB space into four relocatable 1 GiB
-> windows, letting it reach a 35-bit (DDR0/DDR1) or 36-bit (+PCIe0/
-> PCIe1) physical address space. See RZ/V2H Group Hardware User's
-> Manual, Figure 1.7-2 and Sections 1.7.3.2 and 4.3.3.2.88-90,
-> reproduced here in text form:
->
->                      +--------------------+
->                      |       Master       |
->                      |  32-bit address    |
->                      |      [31:0]        |
->                      +----------+---------+
->                                 |
->               +-----------------+-------------------+
->               | bits [31:30]                        | bits [29:0]
->               | select field                        | passed through
->               v                                     |
->     +---------------------------------+             |
->     |         SYS_AOFn register       |             |
->     |  +------+------+------+------+  |             |
->     |  | Reg3 | Reg2 | Reg1 | Reg0 |  |             |
->     |  |  11  |  10  |  01  |  00  |  |             |
->     |  +--+---+--+---+--+---+--+---+  |             |
->     +-----|------|------|------|------+             |
->           +------+------+------+ supplies           |
->                      |    [35:30] or [34:30]        |
->                      v                              v
->               +-------------------------------------+
->               |          AXI interconnect           |
->               |        35- or 36-bit address        |
->               +--------------------+----------------+
->                                    |
->                                    v
->      +-----------------------------------------------------+
->      |               Physical address space                |
->      |  F_FFFF_FFFFh +-----------------------------------+ |
->      |               |          PCIe1 - 23 GiB           | |
->      |  A_4000_0000h +-----------------------------------+ |
->      |               |          PCIe0 - 24 GiB           | |
->      |  4_4000_0000h +-----------------------------------+ |
->      |               |           DDR1 - 8 GiB            | |
->      |  2_4000_0000h +-----------------------------------+ |
->      |               |           DDR0 - 8 GiB            | |
->      |  0_4000_0000h +-----------------------------------+ |
->      |               |  SRAM, peripheral, xSPI - 1 GiB   | |
->      |  0_0000_0000h +-----------------------------------+ |
->      +-----------------------------------------------------+
->
->      Four 1 GiB windows, each independently redirectable to
->      any 1 GiB-aligned target above; 35-bit-limited masters
->      must keep bit [5] of every field clear (1.7.3.2.1).
->
-> In case the image isnt formatted correctly please refer the link
-> https://raw.githubusercontent.com/prabhakarlad/img/refs/heads/main/Screen=
-shot%202026-08-12%20162004.png
->
-> Without this, SDHI (and other masters in the same category) are
-> limited to buffers in the low 4 GiB.
->
-> Approach
-> =3D=3D=3D=3D=3D=3D=3D=3D
->
-> Rather than hardcoding SYS_AOFn programming per board, this series
-> derives it from the devicetree dma-ranges property already used to
-> describe DMA address translation:
->
->  - Patch 1 adds generic AOF parsing/programming infrastructure to
->    the rz-sysc driver. Each SoC lists its AOF-capable masters as
->    (MMIO base, SYS_AOFn index, address width) tuples; at probe time,
->    the driver walks "simple-bus" wrapper nodes carrying a dma-ranges
->    property, matches the wrapped device against that table by MMIO
->    base, and programs the corresponding SYS_AOFn fields directly
->    from the dma-ranges translation. Devices with status =3D "disabled"
->    are skipped. Malformed or out-of-range entries (misaligned,
->    exceeding the master's own 4 GiB space, or requiring bit [5] on a
->    35-bit-limited master) are rejected.
->
->  - Patch 2 moves the SDHI nodes in r9a09g057.dtsi into per-instance
->    simple-bus wrapper nodes with a default, no-op (DDR0-targeting)
->    dma-ranges -- no functional change for boards that don't further
->    override it.
->
->  - Patch 3 demonstrates a non-default window on the RZ/V2H EVK:
->    SDHI1's dma-ranges is pointed at an 8-12 GiB DDR1 window, backed
->    by a restricted-dma-pool reserved-memory region so buffers handed
->    to SDHI1 are guaranteed to physically land inside the range the
->    programmed SYS_AOF17 fields can actually reach.
->
-> Boards that do not override an SDHI instance's dma-ranges see no
-> functional change: the default wrapper mapping added in patch 3 is
-> an identity remap onto DDR0's native address.
->
-> Trade-offs
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->
-> - Attaching a restricted-dma-pool to a device makes every DMA transfer
-> for that device bounce unconditionally (is_swiotlb_force_bounce()),
-> regardless of whether the buffer's physical address would otherwise
-> have been directly usable.
-> - Each master will require a restricted-dma-pool.
->
-> Testing
-> =3D=3D=3D=3D=3D=3D=3D
->
-> Tested on the RZ/V2H EVK (r9a09g057h44-rzv2h-evk) with SDHI1 remapped
-> to an 8-12 GiB DDR1 window, running repeated large-file dd read/write
-> and mmc_test against an SD card, with no functional errors observed.
-> While running mmc_test a loss of ~4% was seen for read/write tests as
-> the mmc_test module allocated the memory using GFP_DMA flag.
->
-> This series does not yet cover the remaining AOF-capable masters
-> (USB, GBETH, VCD/DSI/LCDC/ISP, DMAC channels).
->
-> Request for feedback
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> The ~4% loss above comes from restricted-dma-pool's unconditional
-> bounce policy (is_swiotlb_force_bounce()): every SDHI transfer is
-> copied through the pool, even when the source buffer's physical
-> address would already have been usable without any copy at all.
-> This is a direct consequence of using restricted-dma-pool as the
-> correctness mechanism for a device whose real addressing constraint
-> doesn't map onto the flat dma_mask/dma-ranges model the generic DMA
-> layer otherwise assumes.
->
-> Before optimizing this further, I'd like inputs on whether
-> restricted-dma-pool is the right tool here. Suggestions and pointers
-> to prior art for similar SoC address-extension/aperture hardware would
-> be very welcome.
->
-Gentle ping.
+Under which circumstances would you become interested to apply a macro cal=
+l
+like =E2=80=9Cscoped_guard(raw_spinlock_irqsave, &pctrl->lock)=E2=80=9D?
+https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/spinlock.h#=
+L594-L597
 
-Cheers,
-Prabhakar
+Regards,
+Markus
