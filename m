@@ -1,50 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797958637;
-	b=MWE+aHXV5Bxsqa6477ttsK0MKXgqE1VtPWt91qupHMVNRqfi6LRn6fumy1OWexb9Rk1w
-	 3kg1S6xhp3vrC4vpWLGHhY6AOqOQjUXk0HxJN7wOSh0mNGGHlxzPNz6DFu9S9XiIhfq/+
-	 Ad7z5GMuxf2QgtNQbq9O1osWhVdc6rpPFeYKuDA+TIwHZKYqpWWE8pYBFao1r8gqBwPPr
-	 LZhJn9PO5ZNudVpSBYQKtrcA3b/nFK6uMsTssG/cBAIHATvL/TneZVlG2HHg4/asU2jkL
-	 0mioJUI5U4+LC3/9pobNtgZ1xDoWX5ytq9nn+HHzkMk84usCpBcCR02uZHYZB5e5/pg==
+	t=1797969554;
+	b=iMc6n9McGbtKPsbn2rjDEcnvo+dC74Dk6LRfXvZVyUVs9gR7mJADQtvD2TUJSonmLDB/
+	 DhQR+r/iANa6qNxfldHwHq/m310wTbm0AWHbXzVdpT4VNWRa5cOjnijn3S/KJI0fwg8BC
+	 1btMq9lqI4rNGWdeTsYYu8qEX4jTfmJaINU93K5WlijyZBi1+49VzMrM7nFnr3EXoDZxl
+	 TRXQP3ErLynsZd0H8qZiM8fJosbKNDQ2Xgf531iqrxxgUshNaxfD1XfSqfpOZseNfe1iS
+	 07TG2LUEhGQot5ZbH96j0B7tBrSpwl2ul6ZQ3PsgZtM4x9w2tBgKNR+JUb/GUKEP8CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797958637;
-	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dO7sbw7IDo2If2lvgJlH0WdWIFfP5vUZ4hoR5Is3ZIk=;
-	b=LJhbeVvM/L/9L7HfnIRxYkAwfTbGHhjsqW9ZAuJdrDfkPLz0J8WZqy08B/hBCPQ9KEOu
-	 Evh7Hsm0z6Ea3gFqL9IxRpGBcdgOB10EYWJB0Zq+w1s7bvuFYJ7wEyfk10TvBkIaK2Gtz
-	 OhmM5B8sGPqpzbTOQQKVJ3gcz3mdoQCfsQpSD1yIHzFxxaDOXWsdJLoFTTaajxoZrPVzp
-	 6xzr0Z2W0/L6swnIZrS7k5GV7Yk6feTVvIFN47DxaXw1abrc3Fzsbbs9Grx4YGZydtxgE
-	 lEmsPluorNUMfEy/JTyH/NMQuzQQ58sj6g8BmAn4OW/FpchcAVGKE+FbCqyUDhipdUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797969554;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=VS7oCODt6Pan0EDGA2aefIfdXlWCnQ8US7gD2/KwZMg=;
+	b=3X2MbdH9xOocGPvLeabSEeNJIs51fZ+0TpaI8ITFqSZyqbK+bNFMGjgv9uHsN9aUGXnC
+	 thEbZTe8Vyi+v5jbB7qBthBFadkZCc8AiBBbJ+vd8jklQEP4KtgP2YXzAi5BnOrmyGy32
+	 rRl03ehyDOWrsB9Y97xJmhkJD5Hi6hfP7jccTECkafeLy5ncnqW5R5tiqAomqJKUPzm6E
+	 J2k7MMnde6PXrtdNs8Q0UGEJe8grKrqkAWtY9mkpherFtx7xtpodL6HkWzK5Iy5T+I1zh
+	 GfK3lDInCF/YK1DdmSRBVcycX+zQkzEE4kRJXlFo7nvdTdEaEgesjAQ4EWZkqD4lwEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lwAs0wP2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ITl1HwTj;
+	arc=none smtp.remote-ip=80.241.56.172
+Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6399606A31A
-	for <linux-renesas-soc@vger.kernel.org>; Tue, 22 Dec 2026 16:57:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0864C606A31A;
+	Tue, 22 Dec 2026 19:59:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0864C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lwAs0wP2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFB3E1F000D9
-	for <linux-renesas-soc@vger.kernel.org>; Tue, 22 Dec 2026 16:57:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797958637;
-	bh=dO7sbw7IDo2If2lvgJlH0WdWIFfP5vUZ4hoR5Is3ZIk=;
-	h=From:To:Subject:Date;
-	b=lwAs0wP2GsiPXcDhBOnTU3jhnSvBdWhxg6L/gAoqSCYzpmus/k4cN/yPg28xMX708
-	 fyV/wIvn8J3Y7wB0owmdPpIyv8urKXYVAWAR422aQwtgsL1uhUZ7ZNz+0hlnrJ1YuK
-	 GlQt0s6zRb9zHni9lidmTOvL/4SSXGfNLz2X6Aeplf3eIhZ97TA8q/TM8vILq3ShfE
-	 jonDZrViK5Ssr1HawTGOsHcn3MLMIHbBDRn2Z3RGmsxrhD1n4j6NkceGYw6zf4mfEo
-	 MiKt/g8756PibIG8Ynbv9ZcSgJ1+6sxx0jBmQArKKioe5vs4kEXQ8v3QHVjTI+jrTc
-	 QTdH3KVfHuQFg==
-From: Geert Uytterhoeven <geert@kernel.org>
-To: linux-renesas-soc@vger.kernel.org
-Subject: renesas-drivers-2026-12-22-v7.4
-Date: Tue, 22 Dec 2026 17:57:14 +0100
-Message-ID: <20261222165714.1342008-1-geert@kernel.org>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ITl1HwTj
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jv5YN2541zMlfQ;
+	Tue, 22 Dec 2026 20:59:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797969544;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=VS7oCODt6Pan0EDGA2aefIfdXlWCnQ8US7gD2/KwZMg=;
+	b=ITl1HwTjw6pK026lBglLiPkUB/66ZvXMjApO577uN78FFHo57jvHpwPGf1aQdW5JP0rUA2
+	ATDsLFRZ1/vsW0GFnwUclAdfv27/bQavd/07ruKHuLgBNfGbszNqutxt4POyZLyKlxRV3/
+	CHd6Cmm1tDBGK3fW+0AvZc05k+zEsZMkLOechfiYgN/LVPe5PsI+8LdqKK2seK0MgQ5uoO
+	XIeQXILMK8RWWxMwnUR5uifjumZjrRs6BAyYJ2j3yrdVri5uO//TqzvW/GIuIyeLE7UKOd
+	ENKJQ1BqbkBSzj9sbHCkZOB6x3Y4DLxqNklBLyKjK2qKFyCfMgvll2NYh8RfXg==
+Message-ID: <04b1f2c5-0088-49d2-a443-6536d50fcc1d@mailbox.org>
+Date: Tue, 22 Dec 2026 11:59:06 +0100
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -54,96 +62,48 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: R-Car V4H remoteproc and RPMsg support
+To: =?UTF-8?B?TMOqIFZp4buHdCDEkOG7qWM=?= <levietduc0712@gmail.com>
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
+ Mathieu Poirier <mathieu.poirier@linaro.org>,
+ linux-renesas-soc@vger.kernel.org, geert+renesas@glider.be,
+ linux-remoteproc@vger.kernel.org
+References: <CANLsYky79gbFQ0Ogf6fN_7zZjN6grgvTWXprBW_y4N8LLgofSQ@mail.gmail.com>
+ <axGVGtUN8744vafx@ninjato> <08d4990b-6d58-4755-87c3-0ca68f133657@mailbox.org>
+ <CAFQZb6L4=RTWsrjniYhbtEp84-XdQenTD5JaTNf-1TwZ6osYpw@mail.gmail.com>
+ <1d1fcbde-37a8-4ce2-8284-2e3d2e845282@mailbox.org>
+ <CAFQZb6LixZ3MLMB=opjQnsKs14q2bh3UdKXTeUw0LrByjqqoHg@mail.gmail.com>
+ <ec1ab266-672d-4400-91ed-d1b0e879f7be@mailbox.org>
+ <CAFQZb6KisxmLH=TdO3UDGj6R819tTOKzpEucRoC7vomUEjhDaQ@mail.gmail.com>
+ <08dba4ed-2e7c-445e-b703-1c07c9e13d80@mailbox.org>
+ <CAFQZb6Je8QqJqWJzMLg+tVCZ9xof9MXV5FsAv16y_82XCBQMqg@mail.gmail.com>
+ <ayJq1bgU1gglT0aR@shikoro> <8d488613-e3cb-408a-9356-625d390927bd@mailbox.org>
+ <CAFQZb6JDokqu3xh7BJQm0p7T+1v2kjqdxAV4Au1zpvhvNYwbVA@mail.gmail.com>
+Content-Language: en-US
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <CAFQZb6JDokqu3xh7BJQm0p7T+1v2kjqdxAV4Au1zpvhvNYwbVA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: 03d43648a973bf949ee
+X-MBO-RS-META: 6dpkui4wn6kbed1763eue8i91nk81x56
 
-I have pushed renesas-drivers-2026-12-22-v7.4 to
-https://git.kernel.org/cgit/linux/kernel/git/geert/renesas-drivers.git
+On 12/22/26 5:23 AM, Lê Việt Đức wrote:
+> Hi Wolfram, Marek,
 
-This tree is meant to ease development of platform support and drivers
-for Renesas ARM and RISC-V SoCs.  It is created by merging (a) the
-for-next branches of various subsystem trees and (b) branches with
-driver code submitted or planned for submission to maintainers into the
-master branch of my renesas-devel.git tree.
+Hello Duc Le,
 
-Today's version is based on renesas-devel-2026-12-21-v7.4.
+> Thanks for clarifying.
+> 
+> I've now replaced the Bakery lock with a dedicated MFIS hardware
+> spinlock (lock 63 in my tests), shared by Linux and the R52 EL2
+> monitor. This worked on Sparrow Hawk.
+> 
+> I've prepared separate RFC series for MFIS and remoteproc. I'll send
+> the MFIS series first.
 
-Included branches with driver code:
-  - renesas-clk-for-v7.6
-  - renesas-pinctrl-for-v7.6
-  - topic/rcar-x5h-ironhide-scmi-cpg-mdlc-remapping-wip
+This is really nice, thank you !
 
-Included fixes:
-  - [TEST] soc: renesas: rcar-rst: Enable WDT reset on early R-Car V4M
-  - ARM: shmobile: defconfig: Update for renesas-drivers
-  - [LOCAL] arm64: renesas: defconfig: Update for renesas-drivers
-  - [LOCAL] riscv: rzfive: defconfig: Update for renesas-drivers
-
-Included subsystem trees:
-  - git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git#linux-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git#clk-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/brgl/linux.git#gpio/for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git#mtd/next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git#main
-  - git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git#tty-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/andi.shyti/linux.git#i2c/i2c-fixes
-  - git://git.kernel.org/pub/scm/linux/kernel/git/andi.shyti/linux.git#i2c/i2c-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/i3c/linux.git#i3c/next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can-next.git#master
-  - git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/usb.git#usb-next
-  - https://gitlab.freedesktop.org/drm/tip.git#drm-for-linux-next
-  - https://gitlab.freedesktop.org/drm/kernel.git#drm-next
-  - https://gitlab.freedesktop.org/drm/misc/kernel.git#for-linux-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/iommu/linux.git#next
-  - git://linuxtv.org/media_tree.git#master
-  - git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/mmc.git#next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git#pwm/for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/daniel.lezcano/linux.git#timers/drivers/next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/vkoul/dmaengine.git#next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/staging.git#staging-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/rmk/linux.git#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/broonie/regmap.git#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git#irq/core
-  - git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git#irq/drivers
-  - git://git.kernel.org/pub/scm/linux/kernel/git/libata/linux#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/sre/linux-power-supply.git#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/groeck/linux-staging.git#watchdog-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git#for-next/core
-  - git://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git#next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/phy/linux-phy.git#next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/thermal/linux.git#thermal/linux-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git#for-mfd-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/robh/linux.git#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/herbert/cryptodev-2.6.git#master
-  - git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git#driver-core-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/glaubitz/sh-linux.git#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/pza/linux.git#reset/next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/krzk/linux-mem-ctrl.git#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/deller/linux-fbdev.git#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/jejb/scsi.git#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/mkp/scsi.git#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/riscv/linux.git#fixes
-  - git://git.kernel.org/pub/scm/linux/kernel/git/riscv/linux.git#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/ulfh/linux-pm.git#next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/andy/linux-auxdisplay.git#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/srini/nvmem.git#for-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc.git#char-misc-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/jic23/iio.git#togreg
-  - git://git.kernel.org/pub/scm/linux/kernel/git/sudeep.holla/linux.git#for-linux-next
-  - git://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git#kbuild-for-next
-
-Gr{oetje,eeting}s,
-
-						Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-							    -- Linus Torvalds
+-- 
+Best regards,
+Marek Vasut
