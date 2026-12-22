@@ -1,111 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.138
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797945003;
-	b=NpQqwINVvKJQoTtQrVokNQMj39CG8Z1aYwMhxElu1pVm1mGs+Ov6xJ7MX6ZuicaW/rsw
-	 fsrHSoCBRgLonhX+zitzjEw18+22wS8ytbjf2GYVjAEq+T/B9ArpQikIwji4QHwfItZAH
-	 Hjf7AQ1zYVppO8RU5ljtI7wNRcuQPNlKlSwTbr/e6gYJYhiur4SIjzqIoFU5CN8SvHMBg
-	 rISn3GgSZh7xOZ3O2fh+1UwiIRJCdRqhV0IZ97gw68ob7UAsDmJrx0OJfeTWcHgyHpVBp
-	 SJyhPXn9dTdRfsV0dkJW1GuNOX/f/YO+MnsB2RuA9USWF5zOXX0kbwTI3MFrENx3o2w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797945003;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=fVztejQl9XwNUmURvFFNzcwGNfw+J/RlBGBgpvHCAOU=;
-	b=YTcyEwX6JZ3LFNdALv9ffTiVLCyNTbR7CNvbw6DQ/nD0VOo1Zg9iGjjg4T1fl+BThVcS
-	 7d1HEE4y6S+WX51Fkl24WuuylM6ut57CPHf5/j2ACxKqjZ43JW000K4cQfbe9F9BkbuKV
-	 5sH0Xz0wmC3VzBoSb0Sg5TO+6Gbck2LTYoPQg1gXGckuTuXoRpfStY/aq0PY6tDBByhXh
-	 E1EQ/pIr0To20zpnk/+ap+iuTSlsQKEkNVDuFOrg6ZFMN0keJ/Jmys/obulKU8TepDXaj
-	 2wMb7Na5c/fnqQVFqiyhbSdCiPQtclrHs7ACWVYbKZUZ905N8ZgXWmQ+fqVTBH167LQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b="Nts75/aY";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PNyWmZiH;
-	arc=none smtp.remote-ip=202.12.124.138
-Received: from flow-b3-smtp.messagingengine.com (flow-b3-smtp.messagingengine.com [202.12.124.138])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797947655;
+	b=VJzNfOd+VsHXRAQMCUc2obB+X7juUnxGYxjdB9/Az3ypG0ccuOLpoKn++r7nW+RxcyJr
+	 CaOpuPrhKvqB5bZ2MQ2zXl29ExSRU99nwcLavvobGHyeZYDk/LYct9z6RXtwSXVSQ1RDq
+	 nqyRcJldFWLm+qHL0h5eA6jBzpHf8FD/OI2LbQ6LzVwut+QcsJiQLDSq01RB9CRtbls1x
+	 nB5obYQD3a6uiMp9WagIWUqNctcpDTFrSIS/kztEhktZJoZ5AKZI7efujA581mMQWs5Eo
+	 BE3W5wupIdEdyKfBbe5qqp+NNNYLmQ3VSmp7bEuIq3kdMwxY0rkVPL152c3Ag4ougRg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797947655;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=5YFl2dJfHKKEGbUvpwPhXsMJ46Mc2wW8D1Bde1m7z8w=;
+	b=xcUwqNiZvbq20HwUrq9aDy8WQfiFuUqUfmIlpM0Zv5ZyCpnoA8ssh0eIOsULgesTLFt8
+	 MeecHQ2uKZOF5H06gYtgHRmeKCNaypQvAtC/5HCoyoPWNXfC+bCuv7sm77uWEDyDfKAYl
+	 gEWrye+r1DHVI/UiW5Ugy6Iu2Kbofkc+98M0TiOe2OLBnztyeASZChclEKB2QePHyV5rB
+	 jEizLLGdWMBu9MxjyXlNO8HY53Yc88zvUtinbC0UqxT718aJuumGaN5B6aGvLRvjecJjW
+	 8r/9YKm35I/YNtQQvS5oDS9b7ossdkb+cLqkwPSoawS1wA6S7n+7VKimWOtMYjqc3EQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hu00zCCz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC23C606A680
-	for <linux-renesas-soc@vger.kernel.org>; Tue, 22 Dec 2026 13:10:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC23C606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19623606A334
+	for <linux-renesas-soc@vger.kernel.org>; Tue, 22 Dec 2026 13:54:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19623606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=Nts75/aY;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PNyWmZiH
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id B972713008AA
-	for <linux-renesas-soc@vger.kernel.org>; Tue, 22 Dec 2026 08:10:01 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Tue, 22 Dec 2026 08:10:01 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797944985;
-	 x=1797948585; bh=fVztejQl9XwNUmURvFFNzcwGNfw+J/RlBGBgpvHCAOU=; b=
-	Nts75/aYZcPPmCQlGhqC+HqySgZIfGi3NBWGb+wgwQScrhfvPUFQMiLaRgjWCC0f
-	l71XSYvTKC7n/nxe9Z4zlc0B2JeNkHvA2vKs1QV7soV80MC6Y2NkLc9aTP+huOlm
-	xPyxDfpdMBUnTWLMyA1TZcmH/gnKVxeybSifekE1mq6dQ7LWnBSk7A2eCw8y2TuQ
-	OrZ1Ydaz3gH+TXFBEPPmYvLVmpQqCKlqe5+EdaXKISs3Le3iPUIA4fMDx6yx9sYi
-	v8iayzR8IBLK4zROyQ0Cpz9Sb7tw2EdC8Gvyulp80rbKEVdOJVjjpRzpXe/KIgzm
-	OFUApQF8gIphPCb+pBJE3w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797944985; x=
-	1797948585; bh=fVztejQl9XwNUmURvFFNzcwGNfw+J/RlBGBgpvHCAOU=; b=P
-	NyWmZiHsipG0hYxxTAEnhT9hFBMfDCTHeArsOviC1XuJo3AFvp45otkVys64g/fs
-	Yqx9CeYbCavk8qXM0R4hrERxWtIWnQRymCjv9RYu1WWCvn+EWITlfqnyPt+vOEKm
-	j5ZAMIClOc4XCnD3G5G+WI2KWSeHi2eoKss/fNHbazhgmU4HVTXzDsvM3Q8LVDEU
-	Mw4MzdF3MsESADDoQk3Twdrp8mi1fDjfpXAqGUzOesNnunxXibQlZtQa9bFypD8e
-	SAfoNe9vqqBK2GaUSL5SA/6/8/gTMOGsE9LvLl+iMSepQhESi7BTXnEELJ8VaDIN
-	ne1AsZDW40RK6h9Zyf7dw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797944985; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PGxpbnV4LXJlbmVzYXMtc29jQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:Qp/Z0N2iLsAFz3KVTzRpbdiYHI/PYhV7KmEPSyV9gkkwuuO
-	dSr1HedOFfG7ZDgXXqk5dvCCC2meoOzqd+wHhhoW+sznfJpQecedP36fFfU8ZjjC
-	d06AtS2P2lFQ554uRstoDKlxnDuDsHMIC+NSvixR/jWXrqHAW6S0xkxhRwzC0bv/
-	yGQqw6ru0hJO2mY7YkWlquqEenC8Ah5GIBOh0q24NSwspiCnlYANjnmJFWZdACop
-	pPN50nOiY9EijIwljIa6cvIyVPoJw4l1wFLiHQneVFSdYXD6a6hmqlBCZoeV61Uz
-	rbHBzPzeiP+SEAkkfVUop97c1DCvg/f5ikL6k1A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:SzVZ5LomCLrGnR+fRJ28cUMR1toIJ5b3kSraK+c2Ytg=:5PrPOQESngV0tsJaXzuSnYWkvdMTSEBfXzfnwz5V7uQ=;
-X-ME-Sender: <xms:jnYqayFw13byrZf4kaipTiifPPxHN6bmkKSo5P4fiHdf99IRPcz3Kg>
-    <xme:jnYqa-I3cwCUHVHfxSwNlAPUYli9szfg54CEFRv34pSlUVKs8ySTE-13N51VNAd8L
-    AhnwlFxIhsYsCV03f3JmJ7V6US87zffsb9wL_hchDdyF0Z1wAi3gA>
-X-ME-Proxy-Cause: dmFkZTFxmtPlf8eMs6yXm0x4Ye/W/3cyq2RnFk+9hBoeVIvNyoBs+HJ/n+vMDY8ModaFmE
-    cllHf4Ud98FuXBoCa5jDVo1+D7OpBOedtNSNWfA5n1STp+cD2O2tUt1EgsypCwFc8jZWdD
-    PevfPMrJb/+s4quQTUYP9+djfBUh8xJA3JU6RgFyTFlrjUOGt9/0MOk0vtneQMBOF1an2Y
-    4ZlPRNgtFUzl1hF/unQaAMpFJ5WJ89Klv3N9M/kVE2tcY+1gCjDI/u0WlQff4o35acy4SH
-    GrNcbw6K6HiF0yCkfkElgY4/GK6JtNeNlatDrUL4hC+p5xx2/tqISTqfCFiZfu9OkOJzQ7
-    JZZBV3KoEnGD0h9nabA2bltr0BgmrMmnm+5GhIkhRCcQihbxLm+AvfI8u6FIR72jHdmDnl
-    IuE3/irBbJJ8rnmIrWKDd9L9N04+w2K99PbAufNIHD6WiLNKwZ4LFEFGNvpnUoedCJwZso
-    JWjc/el+xCSNy0imLUadBrcpuqyrg6K0W1T0FGfU7lRUucwwPFq/Z+ky8CpBz4Qr6ejHad
-    16FB7AbuFAL3a9ZVG39VSJtE/+xY0tqDYP2cyDro973E3gXQ9pWZYP+OlOmBWMbgpSVfJM
-    RtWOkHkYQaPys0PZiVMVfzlCSKUQaVNpzYiF9JFbAGchVIDIPrIzS9aG0aGg
-X-ME-Proxy: <xmx:knYqa22TUPQKFpIWLE6uPvvjJzmmSPsTTAu7S2FRDSr2kinRQd2yzw>
-    <xmx:knYqaxdMg0NoCPrz5zw33LflhJEfmZm3I-ENt4Yw7SdyYVtCrh49Zw>
-    <xmx:knYqaxFoPPdean5cw3mpbOXiYjSBV42bbx0M0HeS2b7MPWEcSLjA7g>
-    <xmx:knYqa_rGQSmVJQKtR8mZ1weTNm1Ks7wNwI9iuFxsuPtIxzQ6S40JfQ>
-    <xmx:mHYqa5YOlVB5hS-g3ysWMngPK7qxiAlIyO7fJe_eZcnhjt4-0iZGcC4_>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 9698FF8009C; Tue, 22 Dec 2026 08:09:34 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hu00zCCz
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-681dc3c31ddso890658d50.0
+        for <linux-renesas-soc@vger.kernel.org>; Tue, 22 Dec 2026 05:54:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797947654; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EZoJbRrMpsRzywsOblR+Rg3+ABb7raKbljlzKxA7QkWubIkdA0Cf5jlD3ZxG0tvOSF
+         NHBRHJwpR4oX0FFAB4LTs7kNJof9YlPBBhbcJg5N2n58QQRs7gHtMYf4sXRG+BvSKAZv
+         /K94mWLk0HZtWby48RvaWm/GKTFtXg43lDf/Tpm+TPCbfg1dyUdQ+kIghE4e398wR2Ty
+         oHnVYzt2u3FLK3rP2+hm8KgvCdAzNpl/5zSMq+az4QLRGhsM/qVuKdk1zEQQvGPGHw3N
+         RDn45fXMJd0uk05sJlnAnoj0fMSr7g9MQpWz3g5zORKHLfbZZ9q5CxhWc4ue0z7qmHHU
+         4HzQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=5YFl2dJfHKKEGbUvpwPhXsMJ46Mc2wW8D1Bde1m7z8w=;
+        fh=W3T4DHkKcI9Eizc2YsPCzAlYSYentJo9W7Qky63voeI=;
+        b=K1++BnkqdsWOiB9GidDuhyusvOmXU0WkouWxzB7+HMghwbgXCTWMSwycgjGdhUdd8N
+         ZCKGOIj7mPV3BFG+nWp3vb71wMAUP60ODSObNI/4hcT2bQWs8c0ly0Qro2mbZiyh/Evh
+         YtvkGSGcB5cV5e5VrTGUMVkp3OAVbg6hNsnhDlH2TYQ40qllsu7ltuZIBe769GMNRzun
+         RfrrOdQh8/Bft1YyUMquE4cROGZgfNxXIyiCgTAKhLnltC2MWpfitpaBR0IVEXvTv4/0
+         F+tLuYgeB3GbscKbr+sUD9r5MQ7Y8depIHWXxIHPKRPP5Yalg8oHx/23Lpdj05Bz+X1s
+         qyIQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797947654; x=1798552454; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5YFl2dJfHKKEGbUvpwPhXsMJ46Mc2wW8D1Bde1m7z8w=;
+        b=Hu00zCCzQPvWNmv7PEBlqRkEUZF4pj5rbQWbJMyshy8zuo04i4MYja4xiCj8oRqjz3
+         nmJWMqjp2Aek+bQ2GCrqaXAWgxUZrXSNWIqQSnL0hB7DcMKxH165Brn7lAHfBvlp02DA
+         QcY+7t8HFiclS0Ql6SBtIlRufj/vQiNwFjZxSLijiLiyWnReJTst55oTqPwbdmUfWJjt
+         IlDVAKMNv+64XGe8m1G6jPU5R0H8gikj74H229aIhZi6T0202afTJGeDjF5j64cKVg5h
+         CahRGXxQYn/dFvu2GycUuOBhB8mJmyPtCF3iD/7r0utdIp+mpvFIP23lp/gzVWevj3Jv
+         vvmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797947654; x=1798552454;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5YFl2dJfHKKEGbUvpwPhXsMJ46Mc2wW8D1Bde1m7z8w=;
+        b=YBLctJIXvNjGBKlGTjSqS+rfdHoSB57pRZfx4osbOQ2whAcHImbZJwIRSWncQ2pMAs
+         WjPcSakTmDs7JE1wQZUuMt9ow8LpMvnV+BqBRHEfK1gs+uLfSTFvDjxgrBzlSaq2wqp4
+         fdIykWfsDPT08PMfVA91R4ozWZxqG/uuwhxtWI0BQsQjUTRcTTy0eZUsbjnIpDa2Z6yk
+         ND5XBi82wFaA/tvzT0F6ui61ahT0toNyFu63UVXcZvTO29mm8LaSUMXt0905pqdM1XUh
+         /89bz6KguJOLXJZtvZgI9AeBUOrdPVimDKRtsFdiSBVlqWCG4RWFy5d9CAyeSx+nL0l3
+         wvGw==
+X-Forwarded-Encrypted: i=1; AL+hErETu3MwIwLSoUQk3ZXoz9MGofvNL7+l6Yxc5VCd6m4aiYxapcqezEfxNfE+G3ZIzuDXrHnlEqIK5I0oAXabZ7oIGA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGU7s5Hv6Am4hSlhBYyubg2qqdzrp9phIPWA0n8T8Xp8n8fHPOO
+	URmKm5RA81UIs7RD5dO3+azv4Ay9GNudAcIdQ/icoccOWZlQEGMA+byAEduISbsKNIRpv6LNKw/
+	qOMXQ8cyBXjzyCqDIgOD9Qwbluv63Wrs/PKY5xF0=
+X-Gm-Gg: AZFdTZcTo5DQb+t8CggEx3hAj/RpyaBOPmRDLw1/Rnek1ENcUBRa74YBafdeojWNDup
+	BnPTAdDnCH90RLBuCjIt+Zp9zqVwLCq/8VdvPmprtMdr/bIJ/Efel2aQ7oExVufssy2PEcvazdR
+	bdStI8TjpXaxhvnwUGwKQjKznmTLqgvT1UizJMOdlf9JI8QjPCJiPg2wHsLkBpEI87e5wM4zTl0
+	7bda6NTKv0Szmm0cGtLD9T2sXBSqDFdzDv6oEC4l8zavFDbAlDj7Q8ZPsiSJ19ewzzUCXEhK5Jl
+	6TndoxvwqC8VapVeqIjLTAGdUbJJxpBnM7+soUZVqH6e0clc24t34n4Kvefvx5z+2D39w3F/qWk
+	RbNHFr3fWxMCFpCiEQHIKEQrgq023iPto7bOgIPpNBaAKDCAlSJWTXw2s
+X-Received: by 2002:a05:690e:47de:20b0:680:46e4:1df with SMTP id
+ 956f58d0204a3-6820eb2200cmr500756d50.21.1797947653925; Tue, 22 Dec 2026
+ 05:54:13 -0800 (PST)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -115,101 +103,89 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AlSFCt_DZt2J
-Date: Tue, 22 Dec 2026 14:08:52 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Kai-Heng Feng" <kaihengf@nvidia.com>
-Cc: "Shuah Khan" <skhan@linuxfoundation.org>,
- "Randy Dunlap" <rdunlap@infradead.org>, "H. Peter Anvin" <hpa@zytor.com>,
- "Rob Herring" <robh@kernel.org>, "Jon Mason" <mason@myri.com>,
- "Jesse Barnes" <jbarnes@virtuousgeek.org>,
- "Benjamin Herrenschmidt" <benh@kernel.crashing.org>,
- linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- mochs@nvidia.com, "Jonathan Corbet" <corbet@lwn.net>,
- "Bjorn Helgaas" <bhelgaas@google.com>, "Thomas Gleixner" <tglx@kernel.org>,
- "Ingo Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
- "Lorenzo Pieralisi" <lpieralisi@kernel.org>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- "Manivannan Sadhasivam" <mani@kernel.org>,
- "Marek Vasut" <marek.vasut+renesas@mailbox.org>,
- "Yoshihiro Shimoda" <yoshihiro.shimoda.uh@renesas.com>,
- "Magnus Damm" <magnus.damm@gmail.com>
-Message-Id: <a5e69860-940c-4e0a-998b-a3c2c323813e@app.fastmail.com>
-In-Reply-To: <20261222081254.35582-4-kaihengf@nvidia.com>
-References: <20261222081254.35582-1-kaihengf@nvidia.com>
- <20261222081254.35582-4-kaihengf@nvidia.com>
-Subject: Re: [PATCH v2 4/4] PCI: Test pcie_bus_perf MRRS tuning with KUnit
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261220153856.26124-1-davemadmaxxx@gmail.com>
+ <20261220153856.26124-2-davemadmaxxx@gmail.com> <e7d18835-3006-4125-b5ce-54a454984e62@app.fastmail.com>
+In-Reply-To: <e7d18835-3006-4125-b5ce-54a454984e62@app.fastmail.com>
+From: dave mad maxXx <davemadmaxxx@gmail.com>
+Date: Tue, 22 Dec 2026 10:55:22 -0300
+X-Gm-Features: Aa3M54oAj5JAccGyHFx15jhdoPspN-oQ3F4XucbYPsnklSn1z-O8SLu3T0nPlQM
+Message-ID: <CADy8qZhQa+Fvhf15q4RfEKDz8Jr2-Z-meTsWocVie=NiQCpULA@mail.gmail.com>
+Subject: Re: [PATCH 2/2] ARM: shmobile: sh73a0: check ioremap() return values
+ in smp_prepare_cpus
+To: geert+renesas@glider.be
+Cc: magnus.damm@gmail.com, linux@armlinux.org.uk, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-renesas-soc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Kai-Heng,
+Hi Geert,
 
-On Tue, Dec 22, 2026, at 09:12, Kai-Heng Feng wrote:
-> Exercise bus configuration and later driver requests using synthetic
-> PCI configuration space. Start with a 512-byte MRRS and a 128-byte
-> MPS below a 256-byte Root Port. Check that performance mode raises
-> MRRS to 4096 and that other policies preserve the firmware MRRS.
+Thanks for the clarification.
+
+Static analysis flagged the missing ioremap() return value checks.
+My intention was simply to improve code robustness.
+
+Other maintainers have pointed out a similar limitation during early
+boot. I now understand that if the system is already compromised at
+that stage, the patch does not provide a meaningful recovery path.
+
+Please drop this patch.
+
+Sorry for the noise, and thanks for your time.
+
+David.
+
+
+On Tue, 22 Dec 2026 09:31:21 +0100, Geert Uytterhoeven
+<geert+renesas@glider.be> wrote:
+> Hi David,
 >
-> Pass the bus policy explicitly to private helpers so the tests can
-> exercise all five modes without changing the system-wide policy.
-> Use the public interfaces for the actual boot policy.
+> On Sun, Dec 20, 2026, at 16:38, David Maximiliano Hermitte wrote:
+> > In sh73a0_smp_prepare_cpus(), neither ioremap(AP_BASE, ...) nor
+> > ioremap(SYSC_BASE, ...) is checked for NULL before writel() accesses
+> > both mappings.
+> >
+> > Check both return values, unmap ap if the second mapping fails, release
+> > the requested boot memory region, and return early on failure.
+> >
+> > Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 >
-> Cover VMD-like domains, switch and Function limits, a conventional
-> Host Bridge sharing a Root Port slot, SR-IOV, partial hotplug passes
-> and failed configuration accesses. Isolate the effect of Mixed MPS
-> with a Root Port configured below its maximum supported payload.
-> Test the ARI Function 0 setting independently of the requester's
-> supported payload size. Cover stale and reserved local MPS values,
-> the smaller driver fallback and contention with a smaller sibling
-> Function. Combine an unreadable or reserved MPS with a device that
-> rejects all requests above 128 bytes. Check that a missing PCIe
-> capability cannot be mistaken for a valid 128-byte setting.
+> Thanks for your patch!
 >
-> Exercise both rejected and silently ignored MRRS writes through
-> enumeration and later driver calls. Check that a failure at the
-> original MPS cap still reaches the driver.
+> > --- a/arch/arm/mach-shmobile/smp-sh73a0.c
+> > +++ b/arch/arm/mach-shmobile/smp-sh73a0.c
+> > @@ -53,7 +53,16 @@ static void __init sh73a0_smp_prepare_cpus(unsigned
+> > int max_cpus)
+> >
+> > /* Map the reset vector (in headsmp.S) */
+> > ap = ioremap(AP_BASE, PAGE_SIZE);
+> > + if (WARN_ON(!ap)) {
 >
-> On hosts that forbid MRRS increases, check both a prohibited
-> increase and an ARI request that succeeds at the requesting
-> Function's own MPS. Model the BCM5719 chip revision register to
-> test the A0 workaround, later revisions and recovery after a
-> failed revision read.
+> Please do not use WARN_ON().
 >
-> Signed-off-by: Kai-Heng Feng <kaihengf@nvidia.com>
-
-Thanks for your patch!
-
-Where can I find v1? What has changed? No cover letter?
-
-> --- a/drivers/pci/Kconfig
-> +++ b/drivers/pci/Kconfig
-> @@ -271,6 +271,17 @@ config VGA_ARB_MAX_GPUS
->  	  Reserves space in the kernel to maintain resource locking for
->  	  multiple GPUS.  The overhead for each GPU is very small.
-> 
-> +config PCI_MRRS_KUNIT_TEST
-> +	bool "KUnit tests for PCIe MRRS limits" if !KUNIT_ALL_TESTS
-
-Any specific reason this cannot be tristate?
-
-> +	depends on KUNIT=y
-> +	default KUNIT_ALL_TESTS
-> +	help
-> +	  Use the KUnit kernel unit testing framework to check PCIe Maximum
-> +	  Read Request Size during enumeration and driver requests on
-> +	  synthetic PCI hierarchies, including performance mode.
-> +
-> +	  If unsure, say N.
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
+> > + release_mem_region(0, SZ_4K);
+> > + return;
+> > + }
+> > sysc = ioremap(SYSC_BASE, PAGE_SIZE);
+> > + if (WARN_ON(!sysc)) {
+> > + iounmap(ap);
+> > + release_mem_region(0, SZ_4K);
+> > + return;
+> > + }
+> > writel(0, ap + APARMBAREA); /* 4k */
+> > writel(__pa(shmobile_boot_vector), sysc + SBAR);
+> > iounmap(sysc);
+>
+> How does this improve the code?
+> If any of these ioremap() calls fail, the system is dead anyway, as
+> it ran out of memory.
+>
+> Gr{oetje,eeting}s,
+>
+> Geert
+>
+> --
+> Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+>
+> In personal conversations with technical people, I call myself a hacker. But
+> when I'm talking to journalists I just say "programmer" or something like that.
+> -- Linus Torvalds
