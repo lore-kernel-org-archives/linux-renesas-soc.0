@@ -1,44 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.79
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797986949;
-	b=hQPefM9trizaO+QX+/nXiRL1stc4HbMEmLyOxUdaN0TNrlyl9n53RSn0u2guFPD447fW
-	 qFV4NvB7/RPyqK3VsOMXR/uH78a7Sl6XB2Rwe9h7SGrmI5wYeU7MBtcoK8zQkvCm38pek
-	 v8j4Ckef0bgb5QwuosblbPoBMYq8aHKJD2IHMGC35KdQNpfuDNhwHnQvG0Blu6tBV/1qP
-	 IchGm2l6t7Hfkf/EYCdNh2AN+v68aHUYKjgjM+DVz9RcDBQ0pyU74vhSLLB4oW2n2w2Tp
-	 QYBqSSCd03RzcAwvUV3yfKR2PKTTlH8hRuE+H1geluwfq8gXB78J6T9s0aLCzxqGuTA==
+	t=1798009948;
+	b=pSzrcOyvX2cy6FEW+an+PhBxnPb+nE0rUxmjFYZ39wBk/YZdgxM1QA4FBA67SCoWOh+x
+	 A1U+ZPAee2zZmXUaaXu/g9MfmpbUWvsO0p9xGWnBKxHit9DXznQb2yLjGc1FtM+GA7TSo
+	 brjbeukDuakBJSRx14rtuVljUL2XcPPqW0jN3AhghB//D2VLwpc4k34dYUvp/UCo9ZI+g
+	 BcaOJPzB4j0r7kEiViXOjb2ASnwq8TlPap6OqH3Q4Zmzp9vOkpKEwtIM6lSUhZKEeJbpW
+	 yldqX9YHrC9jJFWrUae90Q0G+Ih95vVdhPJNiYh0mLaxjfppGug+Ykp4X3JI1UmXqHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986949;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=Q7+U1wSN8EDEX6GNJPdde3IReJtcswL4GwGB87FncIY=;
-	b=GciuwFtCZtCr1UbmOuhHAb82cla5ZBwtGkSCy/zqoIL0bhkBihbIkYjY22bsTujyvEq+
-	 Bnrwnts9X/Ne/od9+h0XQFE5Xc2U5X7k4OcD5RqKjXv/sksB6IlqyxeS2Q/CrEN+JfNhW
-	 rdp7MxEzi3YYfJAhUYHuUnA5zcAMts/KyDl4hnelrGq0RK193HRv5S5DPtlZ6NvnyzLi6
-	 YY9emyGji8zPOc2YyLEcr3IxmW4Mcdd3CWu6xmXONGzcQokaLlaMfrjuFQe7sZRO6o+HP
-	 I0+Gjmh6br6aJUAnejaXk/vQLrHUrH9XIIXZYI1UP2jZOwDZ3vQfMGO7kEDhkOvMnnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798009948;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=hQ4mqLaABNetpyW0I5LITkqIuEjjo9V8RbYDhYtBgmo=;
+	b=0EmTqPnCjr6Es7gRvbCjIbam/Wod0bsqZNL7brI/2GTdJ/ckj24x8VS1iJJf4mxfxcvA
+	 g7ZRdlrBWqNpQWyp/yaxHWCRnsbwOCHIU+twykkEEtHjjhMaQF6rIH2V/EOGjMCewlYlM
+	 1eY7tEw5XhQzmMhuomd2mTjxblpQP2XgywRAxx1ejHarLOP8D5w0z86YT/O9lG+M9BE7/
+	 o6H9iaYf4RDBXYJMyLASUz6hTK5DDczmiidwX2xzKqFwY/rc0orPgTxBXRmMrBnQMAl+0
+	 BhdO7eE1C7moa132vXtsu2Q/BfXw4K0JjwnOEV32MYjT5bXofnXtW6bvkIXYu56WzlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DAdeOpX+;
-	arc=none smtp.remote-ip=156.224.83.79
-Received: from mail-m8379.xmail.ntesmail.com (mail-m8379.xmail.ntesmail.com [156.224.83.79])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=tuxon.dev;
+	spf=pass smtp.mailfrom=tuxon.dev;
+	dkim=pass header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=PCA0Hcaf;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6842C606A333;
-	Wed, 23 Dec 2026 00:49:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6842C606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D10F1606A31A
+	for <linux-renesas-soc@vger.kernel.org>; Wed, 23 Dec 2026 07:12:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D10F1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tuxon.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxon.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DAdeOpX+
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71e506c7b;
-	Wed, 23 Dec 2026 08:48:56 +0800 (GMT+08:00)
-Message-ID: <9faf03ba-ecc9-44f6-ab97-4d5e84e5fe09@rock-chips.com>
-Date: Wed, 23 Dec 2026 08:48:53 +0800
+	dkim=pass (2048-bit key) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=PCA0Hcaf
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso11023825e9.0
+        for <linux-renesas-soc@vger.kernel.org>; Tue, 22 Dec 2026 23:12:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=tuxon.dev; s=google; t=1798009946; x=1798614746; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hQ4mqLaABNetpyW0I5LITkqIuEjjo9V8RbYDhYtBgmo=;
+        b=PCA0HcafMl1tGqs9nE5zqAJ/rDW/i6QtgrI5/82FgUl2Jl8Zbawu9HYw+GcqxGUsRg
+         jYL/XKPIwYRvzCSp8PVE2N+WDI9IPy5rbZiNsixHsItZnhLBOKYE459BzcD4aaVGAxfG
+         IL6WiVzNnSZrcEdrmECFWX0xiaDtIWL4+gMY+14dSDBp51kxDFRLskonVJNqHIdpOjcS
+         Ek73d9mrxAFT8qe2os0dBjjwYu6el8bt6MIPrRDf/O/G2HtnS3N6zV3e8i/VfYUXY7KN
+         EiDIKtY6IeDJL4uyu/RWSGkNt/qqddFzswAUItimDPXB+DpsfZD6xzYpHheivYYK4KzV
+         XOYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798009946; x=1798614746;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hQ4mqLaABNetpyW0I5LITkqIuEjjo9V8RbYDhYtBgmo=;
+        b=HqSI+v1eO3dQquy+UmWU8495bWhu+rYyGpxEQhPhgN7AXzkYRsciex+VDrbx+H268h
+         8HdK3mhnRImCJeC5q8eYY5LNHOpQNlD/BJtnErq6df31YueKhyn2ABnBtNVeeF/xwPiM
+         9axj3v9YiO+L0Hd0OzUphEcbagreWG8QL8xKrEQ5wsuayeDT6KDTAvqJ6ZWoD49v0ZO9
+         CW0o4JZjSSXXD59UNEvq+bUuhXpEJzoobzoXEqvADu+uhs2BXb8x/l9e455xikTV+Dav
+         doj+tei7he4U0USbsGIGHAwDcAwSPQk5HBSuDM+xNrAcn+R/H8M5j39txAf8b2cyEEyW
+         ADEA==
+X-Gm-Message-State: AB4q+uFM6lK7KoGhR5g5jyknvRCF2HTi0+vQt7WnH9hd3SqhcOEk9ZwT
+	+A5MSheNK+i3Qp+z6BxrjpWVKfQu2oZOLzZ7W1e7gPmLVBFXoh7wOO1Hva5suE/EjpY=
+X-Gm-Gg: AZFdTZcy2Vs1X84hbkDCLgxVB5gIMsW1/pQ0TV6BO6Zq1z/hkV6NCfnzeIPEb7vVI13
+	NihaS78X7tlvjuuyABD62whFNygld+SeQDAUDvhUItg9/If/gps5NY/tttzYNmmLQUyN9iJboQJ
+	hicP8itfySsJIT0xggx3o00iGNUYot+rWyB4u24f2UjeL5pM4XYMONq3rh2ImVf0yjjoyT2Gm+a
+	I7u3pT2g5j0Bp7gVGtHh0O3KLqTX8U/6hzx9Yg+tncro7WYx5NJLpPaFZac1wSdmRFqRrSXz+Po
+	dTtMZd21rhf8M8Xy+hzkBR4C2tRyx3Ejf0GUtjemWAY4ortyNCRhdP+fX8KSo2524DAtKDHv8Z+
+	2T6vCb/IDrMWPL5UJS0GzdftFABrZzOvuR0JN491G/3C6DbsKWGfOlPYrqOscNbTqUbu6UTrzY8
+	fbAi4PSu+w+A0PQdXM4tGx1+RXAnYcBQzU8xdjr8eaCgcqH/deFcEO/ep6qItKzMCHG377VKdDB
+	i/ja/nIov8kaQoscy7aksfa/D2rlTtS53JTyHAMy4eohkKYpczaavN5UivVhbl3ffjWfn4GCeUl
+	8Edjrnql5CaW670ITsqTOdj+hQmzbgcGkqtV1GL61uUew7JYlbmoKvwxuQ==
+X-Received: by 2002:a05:600c:6287:b0:4bc:c059:a342 with SMTP id 5b1f17b1804b1-4bdcf891a69mr77753375e9.9.1798009946172;
+        Tue, 22 Dec 2026 23:12:26 -0800 (PST)
+Received: from [192.168.50.4] ([82.78.167.19])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d3a5f4sm290003725e9.15.2026.12.22.23.12.25
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 23:12:25 -0800 (PST)
+Message-ID: <d32245ba-c83d-4bf1-9c9a-b126cec301c9@tuxon.dev>
+Date: Wed, 23 Dec 2026 09:12:24 +0200
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -49,242 +91,58 @@ List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, linux-scsi@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, linux-renesas-soc@vger.kernel.org,
- linux-rockchip@lists.infradead.org, imx@lists.linux.dev,
- devicetree@vger.kernel.org, clizzi@redhat.com, aruizrui@redhat.com,
- eballetb@redhat.com, echanude@redhat.com
-Subject: Re: [PATCH v14 11/15] ufs: pltfrm: Add a flags argument to
- ufshcd_pltfrm_init()
-To: Larisa Grigore <larisa.grigore@oss.nxp.com>,
- Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>,
- Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>,
- Pedro Sousa <pedrom.sousa@synopsys.com>,
- Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
- Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Krzysztof Kozlowski <krzk@kernel.org>, Peter Wang <peter.wang@mediatek.com>,
- Chaotian Jing <chaotian.jing@mediatek.com>,
- Stanley Jhu <chu.stanley@gmail.com>,
- Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
- Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Chunyan Zhang <zhang.lyra@gmail.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-References: <20261222-b4-ufs-s32n7-v14-0-3de35659645a@oss.nxp.com>
- <20261222-b4-ufs-s32n7-v14-11-3de35659645a@oss.nxp.com>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <20261222-b4-ufs-s32n7-v14-11-3de35659645a@oss.nxp.com>
+Subject: Re: [PATCH v2 0/2] clk: renesas: rzg2l-cpg: MSTOP adjustments
+To: Claudiu Beznea <claudiu.beznea@kernel.org>, geert+renesas@glider.be,
+ sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com
+Cc: linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+ Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+References: <20261204094532.1052522-1-claudiu.beznea@kernel.org>
+Content-Language: en-US
+From: claudiu beznea <claudiu.beznea@tuxon.dev>
+In-Reply-To: <20261204094532.1052522-1-claudiu.beznea@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2a05f65cb03a4kunm2e77598054b59
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSEMfVk0aGk4fTx4YGB4aGFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	tNT01VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=DAdeOpX+agHkwe6ge7QnRAasB7SAtsihHGMBnY6mxhEzSCGu9PDI5ylt9KxHbTCx+YP/uM7HJo4UTMg9z0Cky7oqUvlzLCnh/NoRUe1sLqu3hP67Pfrciaxnh4sZdfkTuebKmAL4IhHE4bRb413QOcdYK7wiXtjE+UF/u8fB8SI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=Q7+U1wSN8EDEX6GNJPdde3IReJtcswL4GwGB87FncIY=;
-	h=date:mime-version:subject:message-id:from;
+Content-Transfer-Encoding: 7bit
 
-在 2026/12/22 星期二 19:34, Larisa Grigore 写道:
-> Add a flags argument to ufshcd_pltfrm_init() so that glue drivers can
-> request optional behavior from the common platform code without
-> affecting the other users of the helper.
-> 
-> No flags are defined yet, so all callers pass 0. No functional change.
-> 
-> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
-> ---
->   drivers/ufs/host/cdns-pltfrm.c        | 2 +-
->   drivers/ufs/host/tc-dwc-g210-pltfrm.c | 2 +-
->   drivers/ufs/host/ufs-amd-versal2.c    | 2 +-
->   drivers/ufs/host/ufs-exynos.c         | 2 +-
->   drivers/ufs/host/ufs-hisi.c           | 2 +-
->   drivers/ufs/host/ufs-mediatek.c       | 2 +-
->   drivers/ufs/host/ufs-qcom.c           | 2 +-
->   drivers/ufs/host/ufs-renesas.c        | 2 +-
->   drivers/ufs/host/ufs-rockchip.c       | 2 +-
+Hi,
 
-Acked-by: Shawn Lin <shawn.lin@rock-chips.com> # rockchip
+Gentle ping.
 
->   drivers/ufs/host/ufs-sprd.c           | 2 +-
->   drivers/ufs/host/ufshcd-pltfrm.c      | 4 +++-
->   drivers/ufs/host/ufshcd-pltfrm.h      | 3 ++-
->   12 files changed, 15 insertions(+), 12 deletions(-)
+A PCIe fix [1] also depends on patch 1/2 from this series now.
+
+Thank you,
+Claudiu
+
+[1] https://lore.kernel.org/all/sashiko-outbox-257430@kernel.org
+
+
+On 12/4/26 11:45, Claudiu Beznea wrote:
+> From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 > 
-> diff --git a/drivers/ufs/host/cdns-pltfrm.c b/drivers/ufs/host/cdns-pltfrm.c
-> index 3ef62acb04fa..f6a19a5d7f14 100644
-> --- a/drivers/ufs/host/cdns-pltfrm.c
-> +++ b/drivers/ufs/host/cdns-pltfrm.c
-> @@ -292,7 +292,7 @@ static int cdns_ufs_pltfrm_probe(struct platform_device *pdev)
->   	vops = (struct ufs_hba_variant_ops *)of_id->data;
->   
->   	/* Perform generic probe */
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
->   
-> diff --git a/drivers/ufs/host/tc-dwc-g210-pltfrm.c b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
-> index 454ac88c357d..5ac1bc8ee7ce 100644
-> --- a/drivers/ufs/host/tc-dwc-g210-pltfrm.c
-> +++ b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
-> @@ -62,7 +62,7 @@ static int tc_dwc_g210_pltfm_probe(struct platform_device *pdev)
->   	vops = (struct ufs_hba_variant_ops *)of_id->data;
->   
->   	/* Perform generic probe */
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
->   
-> diff --git a/drivers/ufs/host/ufs-amd-versal2.c b/drivers/ufs/host/ufs-amd-versal2.c
-> index d9dc6716257d..03f5ded60d3e 100644
-> --- a/drivers/ufs/host/ufs-amd-versal2.c
-> +++ b/drivers/ufs/host/ufs-amd-versal2.c
-> @@ -385,7 +385,7 @@ static int ufs_versal2_probe(struct platform_device *pdev)
->   	int ret;
->   
->   	/* Perform generic probe */
-> -	ret = ufshcd_pltfrm_init(pdev, &ufs_versal2_hba_vops);
-> +	ret = ufshcd_pltfrm_init(pdev, &ufs_versal2_hba_vops, 0);
->   	if (ret)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", ret);
->   
-> diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
-> index 265e01467a9b..c96ebf12c218 100644
-> --- a/drivers/ufs/host/ufs-exynos.c
-> +++ b/drivers/ufs/host/ufs-exynos.c
-> @@ -2137,7 +2137,7 @@ static int exynos_ufs_probe(struct platform_device *pdev)
->   	if (drv_data && drv_data->vops)
->   		vops = drv_data->vops;
->   
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
->   
-> diff --git a/drivers/ufs/host/ufs-hisi.c b/drivers/ufs/host/ufs-hisi.c
-> index 5217e2e294f8..8537602a594a 100644
-> --- a/drivers/ufs/host/ufs-hisi.c
-> +++ b/drivers/ufs/host/ufs-hisi.c
-> @@ -528,7 +528,7 @@ static int ufs_hisi_probe(struct platform_device *pdev)
->   
->   	of_id = of_match_node(ufs_hisi_of_match, pdev->dev.of_node);
->   
-> -	return ufshcd_pltfrm_init(pdev, of_id->data);
-> +	return ufshcd_pltfrm_init(pdev, of_id->data, 0);
->   }
->   
->   static void ufs_hisi_remove(struct platform_device *pdev)
-> diff --git a/drivers/ufs/host/ufs-mediatek.c b/drivers/ufs/host/ufs-mediatek.c
-> index 1a25fa0814d1..af3d61ae858d 100644
-> --- a/drivers/ufs/host/ufs-mediatek.c
-> +++ b/drivers/ufs/host/ufs-mediatek.c
-> @@ -2457,7 +2457,7 @@ static int ufs_mtk_probe(struct platform_device *pdev)
->   
->   skip_phy:
->   	/* perform generic probe */
-> -	err = ufshcd_pltfrm_init(pdev, &ufs_hba_mtk_vops);
-> +	err = ufshcd_pltfrm_init(pdev, &ufs_hba_mtk_vops, 0);
->   	if (err) {
->   		dev_err(dev, "probe failed %d\n", err);
->   		goto out;
-> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-> index 059be29f32c6..9e7785cffb76 100644
-> --- a/drivers/ufs/host/ufs-qcom.c
-> +++ b/drivers/ufs/host/ufs-qcom.c
-> @@ -2980,7 +2980,7 @@ static int ufs_qcom_probe(struct platform_device *pdev)
->   		vops = &ufs_hba_qcom_vops;
->   
->   	/* Perform generic probe */
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		return dev_err_probe(dev, err, "ufshcd_pltfrm_init() failed\n");
->   
-> diff --git a/drivers/ufs/host/ufs-renesas.c b/drivers/ufs/host/ufs-renesas.c
-> index e418c5878038..4267202185d8 100644
-> --- a/drivers/ufs/host/ufs-renesas.c
-> +++ b/drivers/ufs/host/ufs-renesas.c
-> @@ -535,7 +535,7 @@ MODULE_DEVICE_TABLE(of, ufs_renesas_of_match);
->   
->   static int ufs_renesas_probe(struct platform_device *pdev)
->   {
-> -	return ufshcd_pltfrm_init(pdev, &ufs_renesas_vops);
-> +	return ufshcd_pltfrm_init(pdev, &ufs_renesas_vops, 0);
->   }
->   
->   static void ufs_renesas_remove(struct platform_device *pdev)
-> diff --git a/drivers/ufs/host/ufs-rockchip.c b/drivers/ufs/host/ufs-rockchip.c
-> index a97d1523f016..20336d9a8d1f 100644
-> --- a/drivers/ufs/host/ufs-rockchip.c
-> +++ b/drivers/ufs/host/ufs-rockchip.c
-> @@ -254,7 +254,7 @@ static int ufs_rockchip_probe(struct platform_device *pdev)
->   	if (!vops)
->   		return dev_err_probe(dev, -ENODATA, "ufs_hba_variant_ops not defined.\n");
->   
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		return dev_err_probe(dev, err, "ufshcd_pltfrm_init failed\n");
->   
-> diff --git a/drivers/ufs/host/ufs-sprd.c b/drivers/ufs/host/ufs-sprd.c
-> index c812eb3e6b11..4ccba216fb03 100644
-> --- a/drivers/ufs/host/ufs-sprd.c
-> +++ b/drivers/ufs/host/ufs-sprd.c
-> @@ -423,7 +423,7 @@ static int ufs_sprd_probe(struct platform_device *pdev)
->   	const struct of_device_id *of_id;
->   
->   	of_id = of_match_node(ufs_sprd_of_match, dev->of_node);
-> -	err = ufshcd_pltfrm_init(pdev, of_id->data);
-> +	err = ufshcd_pltfrm_init(pdev, of_id->data, 0);
->   	if (err)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
->   
-> diff --git a/drivers/ufs/host/ufshcd-pltfrm.c b/drivers/ufs/host/ufshcd-pltfrm.c
-> index c238f6073ad0..f8b2d64b6b4b 100644
-> --- a/drivers/ufs/host/ufshcd-pltfrm.c
-> +++ b/drivers/ufs/host/ufshcd-pltfrm.c
-> @@ -641,11 +641,13 @@ EXPORT_SYMBOL_GPL(ufshcd_init_host_params);
->    * ufshcd_pltfrm_init - probe routine of the driver
->    * @pdev: pointer to Platform device handle
->    * @vops: pointer to variant ops
-> + * @flags: bitmask of UFSHCD_PLTFRM_* flags
->    *
->    * Return: 0 on success, non-zero value on failure.
->    */
->   int ufshcd_pltfrm_init(struct platform_device *pdev,
-> -		       const struct ufs_hba_variant_ops *vops)
-> +		       const struct ufs_hba_variant_ops *vops,
-> +		       unsigned int flags)
->   {
->   	struct ufs_hba *hba;
->   	void __iomem *mmio_base;
-> diff --git a/drivers/ufs/host/ufshcd-pltfrm.h b/drivers/ufs/host/ufshcd-pltfrm.h
-> index 0a18a8aed94d..0dc48c8d89d5 100644
-> --- a/drivers/ufs/host/ufshcd-pltfrm.h
-> +++ b/drivers/ufs/host/ufshcd-pltfrm.h
-> @@ -31,7 +31,8 @@ int ufshcd_negotiate_pwr_params(const struct ufs_host_params *host_params,
->   void ufshcd_init_host_params(struct ufs_host_params *host_params);
->   void ufshcd_parse_gear_limits(struct ufs_hba *hba, struct ufs_host_params *host_params);
->   int ufshcd_pltfrm_init(struct platform_device *pdev,
-> -		       const struct ufs_hba_variant_ops *vops);
-> +		       const struct ufs_hba_variant_ops *vops,
-> +		       unsigned int flags);
->   void ufshcd_pltfrm_remove(struct platform_device *pdev);
->   int ufshcd_populate_vreg(struct device *dev, const char *name,
->   			 struct ufs_vreg **out_vreg, bool skip_current);
+> Hi,
+> 
+> This series adds two patches for the RZ/G2L CPG driver:
+> - patch 1/2 fixes the MSTOP state restore when resuming
+> - patch 2/2 skips restoring the MSTOP and reset settings when resuming
+>    from a suspend that did not go through the firmware (e.g. s2idle),
+>    as the CPG state is preserved in that case
+> 
+> Please let me know your feedback.
+> 
+> Thank you,
+> Claudiu
+> 
+> Changes in v2:
+> - added patch "clk: renesas: rzg2l-cpg: Do not set MSTOP to standby on
+>    resume if in use"
+> - adjusted the description for patch 2/2
+> 
+> Claudiu Beznea (2):
+>    clk: renesas: rzg2l-cpg: Do not set MSTOP to standby on resume if in
+>      use
+>    clk: renesas: rzg2l-cpg: Skip resets and MSTOP restore on s2idle
+>      resume
+> 
+>   drivers/clk/renesas/rzg2l-cpg.c | 12 +++++++++---
+>   1 file changed, 9 insertions(+), 3 deletions(-)
 > 
 
