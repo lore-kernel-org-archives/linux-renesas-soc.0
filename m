@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798036772;
-	b=vfpU64RJXyuXgfoAoGBGZMVI3gRlL2pMShFT+xh2X6BdfIVgDfvd5roIY8jN79xsPG8y
-	 1RfDTpcaDvm26Xo4aAEgAL/KwFDRbkJXcivIna0E8YM4918I50whxXP6X1UAHtOvTBBtc
-	 4+ALyCpgK5Q4JeQguTup8AC4XKslDVVnbvkttbTnkjRCdcXVcnmEKlmfjKy4tSGlQsmMd
-	 koNvS2pdbnpubkBGFzI9Ut3nbtik7gWU3VJa7axxCOt1yQvHD5nyav0fEuoO9Saiy02MK
-	 gtb60a0LD11oI0g6gYLcuO6YrTdMdQ+ivU0yYKA0ssQF85/wkBo6vplY5RZmZ8fwAew==
+	t=1798039243;
+	b=fpkP9n2yWAA4ZY2tJW3icG7yEjTfvoEQ75L+S8Tz0QeN0Guo01svtgGDgVVUNWC9cUpy
+	 dmQ/SgXEdaUhuWRZ1fPBfKseDdZ47YLz/3vHqmHsQP3x4+s2Ey5WtpkkysAac8XLkZpdB
+	 hixZh4wOjfKP/Oh61q9F4hnbbztOswqETydc6QqlX0pembGm3T5ZAvZWQsXr61cNZGuaB
+	 strarbqCEmMJUXQ+yDrlwl6he+0v7gSav8Y0hvOItk1Dn3kcXe7RpjDRt3Kpjrx+IOPkw
+	 hXpqaJkwq9e3L1l1m1ODgAunj/2ZjrK4gFqxo922nzO+XKF6/0yAhSQ7Cgbbo1nmVbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798036772;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qvfLZTnAM7KWKasXV3knlVGp0vzu6nnmfEJe5VtwMtA=;
-	b=dRZDoHMBxuZaEal0jW57M3gfEGdcu1CAiX5baAjFt1FI07jOGMNozPlOHQmuPNneqOxb
-	 optM69dPGRemd4jDWbse5IDVMtRGu9r5wYTd63tHU5PiXU+vt3cWct7lSUkGlbyzzUA/w
-	 JZjd/R3ivTME6G3+gg8zy+nF0zp9Mr6VdGu7qCJWyTTUnpAJDNCu/b+l238kZWtQCI0sE
-	 2CPbI6cpUbZ2Kpcp/LK90m2CydfVNLmYANsdz3umMa5X7WIaPEZrS60dnmbt6HJtvKtiO
-	 A9V9OYCjMXhvR6XE1GunRJwYhzNmWMEC2QMEfT/3ZFietq10QvAi2ZFcCj/KL/zTHWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798039243;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=/vFFLxAE4k5PAOs48nzOjpKGQ3F89CslZgOu0pX5Hpg=;
+	b=o7ZKQPZJIa2pJEIojCeg0dDNesNQaFDZltzIHa1mlR6TuY82zGhUFrW0bDYj63QfYZJU
+	 7KmCYqv090TXkdZYzmVQo7X0CZ0ssEmUvtUG25I+ZZ0CpF3RIGkjZHiqnyQ8TXgrJWKjP
+	 5rh7/m+VomxrIYpeRXLUsaN3inkkDnUiOtF/mcYCWgh8TeqpnKEIdW0lrfSphNUQwK9qC
+	 bnZAIB+5M86jyKnGV/5sfBJmtq4dygFLq3m2siVqPpX9NidBHfwH9W+oZ9c6931FQyaeC
+	 7pTmDUdViVWV2EKi8dqGs0Bpya8SQssazwB3Ds7lM4QYcqOjQRuMoA4tlMemeBIj7qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiy9A1Cz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMVvRQjv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3811A606A333
-	for <linux-renesas-soc@vger.kernel.org>; Wed, 23 Dec 2026 14:39:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92E4A606A681;
+	Wed, 23 Dec 2026 15:20:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kiy9A1Cz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2FC21F000DE
-	for <linux-renesas-soc@vger.kernel.org>; Wed, 23 Dec 2026 14:39:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMVvRQjv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1A361F000E7;
+	Wed, 23 Dec 2026 15:20:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798036771;
-	bh=qvfLZTnAM7KWKasXV3knlVGp0vzu6nnmfEJe5VtwMtA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=kiy9A1CzSppwXFT8YSrFr8Myj0vOH5lGKyXaM5cktygG4i0R/rPdrwVFkbJHZ2GUQ
-	 in6DqCiwkKHusdhKpWaS9xsbEI35+gPU7sf39qiqImaWrjWjHmW3r1oCe9rwjC7uFo
-	 os3/hYGWWEaK9d0XjL0aIQgxH973axyzC3Tjr2jER8Hb6e3qY7Zb5lgup2bGJbDeBx
-	 ROoeXB/dANft9PpkZaUL26+D2H3MuuFuLVsZagzDyc4AIFi9Hba3ez8lyBQxiOI6Ix
-	 YScAE+JQfNQefeozGLqUK3MNP42m44wLY5r6m3xKAqhPwK0f9o4UP9937h6Um0oZSP
-	 7V9plcujr5vMQ==
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c5ae7750edso1293434e87.2
-        for <linux-renesas-soc@vger.kernel.org>; Wed, 23 Dec 2026 06:39:31 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFlFWSl0aSl9mfsKsoly+xGd6uwfLziEmudi3U7FHhc1qMLEUAZkADylznUUMQAXoyP3XVPL4YXY6mWnDKWiav6Yw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEbVpd2Z/9SEf+d69CRDOkQXyw/p38/fzVDRTLAyJiINJmd+80J
-	awZC8B11FttjdPHsqLiSEor+O0npX+t4dMXy0bGqtKCnpPitWf2NYsSUPet1gKuZPdyeii29/G6
-	b3cAb5fudxHBQsnEJjciK2OccnHhM+/I=
-X-Received: by 2002:a05:6512:1243:b0:5c5:566d:f050 with SMTP id
- 2adb3069b0e04-5c5a3d09496mr1353894e87.49.1798036770546; Wed, 23 Dec 2026
- 06:39:30 -0800 (PST)
+	s=k20260515; t=1798039243;
+	bh=/vFFLxAE4k5PAOs48nzOjpKGQ3F89CslZgOu0pX5Hpg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=iMVvRQjvznceKNa0rtxcDN/VbAhYPDH26gydBSEfqBPAfHIsBZ4LWcHQHMn6DUjsE
+	 p+Fy6MsqAmfDkXtT46C4JYCs6x4kf7WhZdo1sEKFqCLG5RHlM2O43Y+LISFhn09Cl4
+	 lOsJwIFFlY+AvopSJoSm9NZ5xFAio1QfmrjTljLjm4v7ZXmnf6U3DsqD/Wsz9ZnEeM
+	 Qsf4bAsLGRP+Lx3g2E0eLxVEQZMC9Vxhb1U7fGDrh+XSZViKiBCUoDyEObsYOJyRjh
+	 crxV0GdO0bMB/Lg6ZJO455chqut6twQWchsxwQyqZ95/6mOJQomgcIB/tM6CQ/yIjX
+	 6uvvZZgwxUsyg==
+From: William Breathitt Gray <wbg@kernel.org>
+To: Cosmin-Gabriel Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>,
+	Biju Das <biju.das.jz@bp.renesas.com>
+Cc: William Breathitt Gray <wbg@kernel.org>,
+	"linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>
+Subject: Re: [PATCH v6 08/19] counter: rz-mtu3-cnt: remove manual runtime PM handling
+Date: Wed, 23 Dec 2026 10:20:37 -0500
+Message-ID: <20261223152038.904870-1-wbg@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <TYYPR01MB6603964C7D44522DEFD8F471865F2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <TYYPR01MB6603964C7D44522DEFD8F471865F2@TYYPR01MB6603.jpnprd01.prod.outlook.com>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -59,185 +62,209 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117-arm-lazy-preempt-v1-1-b5a9b0824b59@kernel.org> <CAMuHMdV0dGTFA08beu16LNS28RHYY6yDjjmuC42rP4izMTwddA@mail.gmail.com>
-In-Reply-To: <CAMuHMdV0dGTFA08beu16LNS28RHYY6yDjjmuC42rP4izMTwddA@mail.gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 23 Dec 2026 15:39:17 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=bqO+cvAH=kTNedOyLMGBmXs9aXXhoGOhviOg=RjKUSQ@mail.gmail.com>
-X-Gm-Features: Aa3M54o_hfuz6B3noJv7CWFE84s3g71Rm-pS1lzc9V49cvJ_GKK1p5wtxR2iiOM
-Message-ID: <CAD++jL=bqO+cvAH=kTNedOyLMGBmXs9aXXhoGOhviOg=RjKUSQ@mail.gmail.com>
-Subject: Re: [PATCH] ARM: enable PREEMPT_LAZY
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: Russell King <linux@armlinux.org.uk>, Mark Rutland <mark.rutland@arm.com>, 
-	Arnd Bergmann <arnd@arndb.de>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, 
-	Linux-Renesas <linux-renesas-soc@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8257; i=wbg@kernel.org; h=from:subject; bh=08BRNWPUVPWS8s2lGF3C1mnywXyXmuRPdkrkQ/4S+Uk=; b=owGbwMvMwCW21SPs1D4hZW3G02pJDNnazzrTS5Kn55x9dPvkveOyYu+UNrUePnRwe6jPnvqmu 1cWXdzZ11HKwiDGxSArpsjSa3727oNLqho/XszfBjOHlQlkCAMXpwBMJEuW4X9Kx9KcMmXJBXp7 f0x4piv6ka++PFpNsOJxTvWBaPdXLB2MDDtP21fF+IfMuLChcoN6774bd78YXV5Q0W6y6iy32sb kmYwA
+X-Developer-Key: i=wbg@kernel.org; a=openpgp; fpr=8D37CDDDE0D22528F8E89FB6B54856CABE12232B
+Content-Transfer-Encoding: 8bit
 
-Hi Geert,
+On Tue, Dec 15, 2026 at 03:56:30PM +0000, Biju Das wrote:
+> 
+> 
+> > -----Original Message-----
+> > From: Cosmin-Gabriel Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
+> > Sent: 15 December 2026 15:52
+> > To: Biju Das <biju.das.jz@bp.renesas.com>; William Breathitt Gray <wbg@kernel.org>
+> > Cc: linux-iio@vger.kernel.org; linux-kernel@vger.kernel.org; linux-renesas-soc@vger.kernel.org
+> > Subject: RE: [PATCH v6 08/19] counter: rz-mtu3-cnt: remove manual runtime PM handling
+> >
+> > > -----Original Message-----
+> > > From: Biju Das <biju.das.jz@bp.renesas.com>
+> > > Sent: Tuesday, December 15, 2026 5:45 PM
+> > > To: Cosmin-Gabriel Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>;
+> > > William Breathitt Gray <wbg@kernel.org>
+> > > Cc: linux-iio@vger.kernel.org; linux-kernel@vger.kernel.org;
+> > > linux-renesas-soc@vger.kernel.org
+> > > Subject: RE: [PATCH v6 08/19] counter: rz-mtu3-cnt: remove manual
+> > > runtime PM handling
+> > >
+> > > Hi Cosmin,
+> > >
+> > > > -----Original Message-----
+> > > > From: Cosmin-Gabriel Tanislav
+> > > > <cosmin-gabriel.tanislav.xa@renesas.com>
+> > > > Sent: 15 December 2026 15:35
+> > > > Subject: RE: [PATCH v6 08/19] counter: rz-mtu3-cnt: remove manual
+> > > > runtime PM handling
+> > > >
+> > > > > From: Biju Das <biju.das.jz@bp.renesas.com>
+> > > > > Sent: Tuesday, December 15, 2026 5:03 PM
+> > > > >
+> > > > > Hi Cosmin,
+> > > > >
+> > > >
+> > > > Hi Biju, thank you for the review.
+> > > >
+> > > > > > -----Original Message-----
+> > > > > > From: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
+> > > > > > Sent: 15 December 2026 14:17
+> > > > > > Subject: [PATCH v6 08/19] counter: rz-mtu3-cnt: remove manual
+> > > > > > runtime PM handling
+> > > > > >
+> > > > > > The clock is already managed by the CPG power domain attached to
+> > > > > > the parent device for all supported SoCs.
+> > > > > >
+> > > > > > When runtime PM is enabled on the parent device,
+> > > > > > __device_attach() temporarily resumes the parent for the
+> > > > > > duration of the child's probe and drops the runtime PM reference
+> > > > > > afterwards. Runtime PM usage by the child device also
+> > > > keeps the parent device active.
+> > > > > >
+> > > > > > As a result, explicit runtime PM handling in the counter driver is not necessary. Remove
+> > it.
+> > > > > >
+> > > > > > Signed-off-by: Cosmin Tanislav
+> > > > > > <cosmin-gabriel.tanislav.xa@renesas.com>
+> > > > > > Reviewed-by: Biju Das <biju.das.jz@bp.renesas.com>
+> > > > > > ---
+> > > > > >
+> > > > > > V6:
+> > > > > >  * no changes
+> > > > > >
+> > > > > > V5:
+> > > > > >  * adapt to the new unbind patch
+> > > > > >
+> > > > > > V4:
+> > > > > >  * collect Reviewed-by from Biju Das
+> > > > > >
+> > > > > > V3:
+> > > > > >  * no changes
+> > > > > >
+> > > > > > V2:
+> > > > > >  * remove struct rz_mtu3_cnt::clk documentation
+> > > > > >  * remove clk.h include
+> > > > > >
+> > > > > >  drivers/counter/rz-mtu3-cnt.c | 46
+> > > > > > +++--------------------------------
+> > > > > >  1 file changed, 4 insertions(+), 42 deletions(-)
+> > > > > >
+> > > > > > diff --git a/drivers/counter/rz-mtu3-cnt.c
+> > > > > > b/drivers/counter/rz-mtu3-cnt.c index
+> > > > > > 5df777a38a72..2a5e3bf6ceb9 100644
+> > > > > > --- a/drivers/counter/rz-mtu3-cnt.c
+> > > > > > +++ b/drivers/counter/rz-mtu3-cnt.c
+> > > > > > @@ -6,7 +6,6 @@
+> > > > > >   */
+> > > > > >
+> > > > > >  #include <linux/bitfield.h>
+> > > > > > -#include <linux/clk.h>
+> > > > > >  #include <linux/counter.h>
+> > > > > >  #include <linux/mfd/rz-mtu3.h>
+> > > > > >  #include <linux/module.h>
+> > > > > > @@ -76,7 +75,6 @@
+> > > > > >  /**
+> > > > > >   * struct rz_mtu3_cnt - MTU3 counter private data
+> > > > > >   *
+> > > > > > - * @clk: MTU3 module clock
+> > > > > >   * @lock: Lock to prevent concurrent access for ceiling and count
+> > > > > >   * @ch: HW channels for the counters
+> > > > > >   * @count_is_enabled: Enabled state of Counter value channel @@ -84,7 +82,6 @@
+> > > > > >   * @mtu_32bit_max: Cache for 32-bit counters
+> > > > > >   */
+> > > > > >  struct rz_mtu3_cnt {
+> > > > > > -	struct clk *clk;
+> > > > > >  	struct mutex lock;
+> > > > > >  	struct rz_mtu3_channel *ch;
+> > > > > >  	bool count_is_enabled[RZ_MTU3_MAX_LOGICAL_CNTR_CHANNELS];
+> > > > > > @@ -859,34 +856,11 @@ static struct counter_comp rz_mtu3_device_ext[] = {
+> > > > > >  				 rz_mtu3_ext_input_phase_clock_select_enum),
+> > > > > >  };
+> > > > > >
+> > > > > > -static int rz_mtu3_cnt_pm_runtime_suspend(struct device *dev) -{
+> > > > > > -	struct clk *const clk = dev_get_drvdata(dev);
+> > > > > > -
+> > > > > > -	clk_disable_unprepare(clk);
+> > > > > > -
+> > > > > > -	return 0;
+> > > > > > -}
+> > > > > > -
+> > > > > > -static int rz_mtu3_cnt_pm_runtime_resume(struct device *dev) -{
+> > > > > > -	struct clk *const clk = dev_get_drvdata(dev);
+> > > > > > -
+> > > > > > -	clk_prepare_enable(clk);
+> > > > >
+> > > > > This never check return value, so any register access during
+> > > > > Failure will lead to external abort.
+> > > > >
+> > > > > So
+> > > > >
+> > > > > Fixes: 0be8907359df ("counter: Add Renesas RZ/G2L MTU3a counter
+> > > > > driver")
+> > > > >
+> > > >
+> > > > This is a commit which we really do not want to reach stable because
+> > > > it depends on the runtime PM behavior being enabled in the MFD
+> > > > driver and will silently break the driver if applied without the MFD driver changes, see
+> > 3570928befa8 ("mfd: rz-mtu3: Enable runtime PM") in next-20261214.
+> > > >
+> > > > I left Fixes: out intentionally to avoid it being picked up by stable.
+> > > >
+> > > > > After this patch, still the driver is still using
+> > > > > pm_runtime_get_sync() up to next fixes tag in patch#19.
+> > > > > If this API fails, any register access will lead to kernel crash.
+> > > > >
+> > > > > Not sure, Maybe move patch#19 to here so that all the fixes patches together??
+> > > > >
+> > > >
+> > > > If we move pm_runtime_resume_and_get() conversion earlier, we will
+> > > > have to adjust it to cover all the runtime PM calls. Then the
+> > > > following patches will remove all these additional converted runtime PM calls when
+> > implementing caching.
+> > > >
+> > > > It is less diff churn to only convert it after we've implemented
+> > > > caching which removes most of the runtime PM calls.
+> > > >
+> > > > It is too much code to change for a theoretical failure point.
+> > > >
+> > > > Runtime PM calls for our SoCs end up in the CPG power domain.
+> > > >
+> > > > For RZ/T2H, the PM domain implementation cannot fail.
+> > > >
+> > > > For RZ/G2L-based SoCs, it can only fail if
+> > > > rzg2l_mod_clock_endisable_helper()'s CLK_MON read doesn't see the clock enabled.
+> > > >
+> > > > If that happens, then there's something wrong with our clock
+> > > > implementation and it would affect other drivers too.
+> > > >
+> > > > Either way, until commit 80dc3ff40fb7 ("PM: clk: Report clock enable
+> > > > failures from
+> > > > pm_clk_resume()") in linux-next, runtime PM clock errors weren't even reported to the caller.
+> > > >
+> > > > So this does not need any backporting realistically.
+> > > >
+> > > > Let me know if this addresses your concerns.
+> > >
+> > > Normally fixes tag should be in the starting of series. In this series it is at the last.
+> > > How patch#19 can be backported to stable? That is the reason for suggestion.
+> > >
+> >
+> > The Fixes: tag on patch 19 was added in V4 at your request. It only documents where the unchecked
+> > pm_runtime_get_sync() calls come from, there is no Cc: stable, and, as explained above, there is
+> > no reason to backport it.
+> >
+> > If a new version of the series is needed, I can drop it then if you want.
+> 
+> No need I guess, William can remove it while applying.
+> 
+> Cheers,
+> Biju
 
-On Tue, Dec 22, 2026 at 5:21=E2=80=AFPM Geert Uytterhoeven <geert@linux-m68=
-k.org> wrote:
+Cosmin,
 
-> > Tested with Debian armhf on QEMU virt with four Cortex-A15 CPUs, in
-> > both lazy and full modes: 45 futex, 21 POSIX timer and 12 nanosleep
-> > checks passed, along with CPU/syscall, affinity and signal stress.
-> > A temporary test module verified scheduling on lazy-only syscall
-> > return requests. Single-CPU lazy-mode boot and stress also passed.
-> > ARMv5 and Thumb-2 static-lazy return-path build checks passed.
->
-> Cortex-A15 has the arch timer...
+I can remove the Patch 19 Fixes tag while applying, assuming we have no
+additional revisions of this patchset; otherwise, drop it in the v7
+submission.
 
-I tested on stuff with TWD as well (such as the U8500).
+I'll wait for Biju's review of the other Fixes patches at the beginning
+of this patchset, and then pick them up as a subset so we can start
+slimming down this submission.
 
-Also on Gemini (custom timer drivers/clocksource/timer-fttmr010.c)
-and IXP4xx (custom timer drivers/clocksource/timer-ixp4xx.c)
-
-Tested again on the Gemini now, and managed to enable all the
-RCU tests and it worked fine.
-
-> On R-Mobile A1 (Cortex-A9, sh-tmu instead of arch timer), the boot
-> hangs at:
->
->     Running RCU Tasks wait API self tests
-
-So the RCU self-tests.
-CONFIG_PROVE_RCU=3Dy
-CONFIG_TASKS_RCU=3Dy
-?
-
-This requires CONFIG_RCU_EXPERT and kernel debugging
-to even get here, right.
-
-Does this mean the system actually boots fine and works if you
-don't enable expert debug options? (They should work of course,
-just checking how serious this is.)
-
-Were these RCU tests even *configurable* and *runnable*
-before this patch? I.e. is it really a regression in the sense
-that something that used to work is now no longer working?
-
-> Presumably this hangs because the test is run before the sh-tmu timer
-> is initialized (timestamps are still "[    0.000000]").
-
-Yeah... I think it is safe to assume the RCU tests think they
-have a clocksource when they run.
-
-> ARCH_HAS_PREEMPT_LAZY has impact on kernel/Kconfig.preempt:
->
->     choice:
->          prompt "Preemption Model"
->         default PREEMPT_LAZY if ARCH_HAS_PREEMPT_LAZY
->         default PREEMPT_NONE
->
-> and on kernel/rcu/Kconfig:
->
->     config TASKS_RCU
->         bool
->         default NEED_TASKS_RCU && PREEMPTION
->
-> and on kernel/rcu/tasks.h:
->
->     #ifdef CONFIG_TASKS_RCU
->             pr_info("Running RCU Tasks wait API self tests\n");
->             tests[0].runstart =3D jiffies;
->             synchronize_rcu_tasks();
->             call_rcu_tasks(&tests[0].rh, test_rcu_tasks_callback);
->      #endif
->
-> Before, I was offered:
->
->     Preemption Model
->     > 1. Voluntary Kernel Preemption (Desktop) (PREEMPT_VOLUNTARY)
->       2. Preemptible Kernel (Low-Latency Desktop) (PREEMPT)
->     choice[1-2?]:
->
-> The default was PREEMPT_VOLUNTARY, and TASKS_RCU stayed disabled.
->
-> After, I am offered:
->
->     Preemption Model
->       1. Preemptible Kernel (Low-Latency Desktop) (PREEMPT)
->     > 2. Scheduler controlled preemption model (PREEMPT_LAZY)
->     choice[1-2?]:
->
-> The default is PREEMPT_LAZY, and TASKS_RCU becomes enabled,
-> thus the RCU Tasks wait API self tests are run =3D> hang.
->
-> Note that chosing PREEMPT triggers the hang before/after, as it
-> enables TASKS_RCU, and thus runs the test.
-
-I had to select the self tests manually, it sound wrong that the self
-test are run constantly, maybe this is a Kconfig issue then?
-
-> On Cortex-A9 MPCore with working global timer (e.g. R-Car H1, SH-Mobile
-> AG5), everything works fine.
-
-OK nice
-
-> On Cortex-A9 MPCore with broken global timer (RZ/A2M), I have
-> PROVE_LOCKING disabled (the bootloader cannot load kernels larger than
-> 4 MiB), so NEED_TASKS_RCU is disabled, and the test is not run.
-> But the ostm timer is initialized earlier than sh-tmu anyway:
->      subsys_platform_driver(sh_tmu_device_driver);
->      TIMER_OF_DECLARE(ostm, "renesas,ostm", ostm_init);
-
-OK looks safe
-
-> BeagleBone Black has Cortex-A8 and is not affected, as dmtimer is
-> initialized early:
->      TIMER_OF_DECLARE(systimer_am33x, "ti,am335x-timer", dmtimer_systimer=
-_init);
-
-OK looks safe
-
-> I guess sh-tmu should be switched to TIMER_OF_DECLARE(), too?
-
-Yeah you bet it should. :D
-
-To me the entire implementation in sh_tmu.c seems to assume that
-there is another timer available.
-
-Then there is this:
-
-static struct platform_driver sh_tmu_device_driver =3D {
-        .probe          =3D sh_tmu_probe,
-        .driver         =3D {
-                .name   =3D "sh_tmu",
-                .of_match_table =3D of_match_ptr(sh_tmu_of_table),
-                .suppress_bind_attrs =3D true,
-        },
-        .id_table       =3D sh_tmu_id_table,
-};
-
-subsys_platform_driver(sh_tmu_device_driver);
-
-#ifdef CONFIG_SUPERH
-sh_early_platform_init("earlytimer", &sh_tmu_device_driver);
-#endif
-
-Eh... if this is also used as the *only* timer on *ARM* systems,
-why is this only early initialized for superH?
-
-#ifdef CONFIG_ARM
-TIMER_OF_DECLARE()
-#endif
-should do the trick I think.
-
-> Regardless, I expect more fall-out on other SoCs lacking the arch or
-> global timer...
-
-I have just tested on Gemini and it has neither.
-
-The real issue is lack of early timer, which is something of a bug,
-because at least one timer should by definition be available early.
-The affected systems should be possible to patch up like above
-I think.
-
-But I have been known to be overly enthusiastic.
-
-I will ask an LLM to analyze the situation for a second opinion.
-
-Yours,
-Linus Walleij
+William Breathitt Gray
