@@ -1,49 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798095216;
-	b=tY5HxWXCfIdsZiWotrc/ykpshwKnN1UJZYgCcHFHGkQ1A4EDk6D5lOooyiawQuuNf/eO
-	 xajUDP5bAqGdLLBsxE/Ug3mFWvbhh3hC6Cxx7v6PIS1yrzSNfYTLUFy83MW5j4zwOa7s1
-	 yAzSXGcXs6yFKYRRyabuTih6UyDZVLSc41bH55KIEhSdZRVy//chbVvsaHeWjPR/wXFdD
-	 t7eD7uARHc6/3e4T97kDzgEF1AzMerW4qcF2xydwv9F09h4cQohJPgRyBBFh6ejX25FQK
-	 ogzkoXgycHTPVK9BODncnosg5RCtwRiPw8wv8ro7Z9q1n3OZpdsAbRrOdPlyvN4K4xQ==
+	t=1798096715;
+	b=JsfPqmCLu9HcrGQ8SQ+mKU7h9NW7hXiXvLB1QLnOp5pxrNb5KmEvBDnFZ9FCCjjHR1Np
+	 p/zhgokfAUKkCWAby1WBfUL3d81C/Aq8VibQrLc1gHXjZerscRn4mgaom/QiSqsgA/tLn
+	 LJxrcd98yFEJtgawmL5WwagP4no74Lb/ewkhHuKbjPMjdkFN57NqvAkjkgeBcE/6goON6
+	 LOFLJTkwUedXldy4OTaf3pkH5ZznAjKNX7qdDZ3gPamKT2WV5Uqg7mC7C4iN102YbqT8Q
+	 NfCPrdDrNZlmzoQdY3MMOF9vbU9OKQSsjffRKlqA3tr50HfTjZa0/8zhNHDkTSJcFIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798095216;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=9e/n2+RteETF+l86TGgCG4b8ewoG3NqP/EJDV55uAdE=;
-	b=PTjaWM5/fw7FysALj/tls5/jVs3LYtYIWUrseCk6hgyASDCjq8gS0u7jgwdzfLY9yodA
-	 JPJVcNyaWwUAZTMQecTTWdQyMsG4Rv+jd/lyXxOw/Crt4z98S8ISzcm0ku2rSlh12eVwN
-	 EdQJsS02IqcycZvv2s/35DOt6+X8DclYigBBnt4RUIkrjtZDRf4mn4xJOsXgxv+lKOXCz
-	 OULRltbPZaskR2eVKe/HteN6a/t1BiGQT1UGffVRCmRZHYwgP7cHFjmXdh83amwU6KusI
-	 hSer9MX5kNQflo1re4WjSN/jKfjgwPiUJdEidB/kVTmQTBT62sBusev68u76xYwqpsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798096715;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6gCrABJtYQJCuDHT9GJbljjJYdQs1bEw+qyJ3h1KHck=;
+	b=OF00CnYez8rKT/f1wElKlHvQd+e82Sq4lS6aftl7o63BF1L1v1z5tar77Hc9usH7wV5d
+	 43ywi5NdnhS65amcyBfFoI8C5H/ybuy8cu4McctyG3VgP6ghC8yEPOVK7OJdu6f/3sSjG
+	 Ol5M/9jl19F7NeWPuqmm6rMEK8L2pafSeFj6CZroVdl5eh4UHnPwj9nMKyJ+vUA+3KRBC
+	 ttFz6/7sZI6r4HjpXS4F5ceXd2qH8PjBX5571jjTqnznHEbNHGEzeEkyzYD0sW8NG1QRt
+	 dhyTytOXFXpAl4etVMxk2ZSFmdRzxgLCzmQr6erLAuIn/+9IaAksEVTb/c2hW8PBgJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e9A+Ax4K;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=tuxon.dev;
+	spf=pass smtp.mailfrom=tuxon.dev;
+	dkim=pass header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=M0+bYL8o;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA5EF606A6A3;
-	Thu, 24 Dec 2026 06:53:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5153E606A31F
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 24 Dec 2026 07:18:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5153E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tuxon.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxon.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e9A+Ax4K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E0941F00AF6;
-	Thu, 24 Dec 2026 06:53:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798095215;
-	bh=9e/n2+RteETF+l86TGgCG4b8ewoG3NqP/EJDV55uAdE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=e9A+Ax4KC2WG6+i6XIyjD3QZTJquP3MqXN9BRns7kYrABzlcYRC4IvSXr0y0cQ/kD
-	 BNbFsyxmFvP4O332GP1m4HEydHaRnefFntiyd77MGH8kwpNJqfILvw3lIKHwdXXt4g
-	 Wu3KQC1HhsOF6aS6nOLYHgAyZ64J7gdMdcTauHG/oRvs0cfh79AbvqqXe8an1xu/XF
-	 pJXMTmTqtTThiJ6VMI/Mjk+0ezi1IOQ38I2u/phJWo4xmTUmPcofGdYZmuo5tLGMwS
-	 aueoFWT8VJ1U3EvpqCd1aKNoACNBACwJ6OaZ6ErCTAc5jF0i6g0n4QBAE8+Ioy552G
-	 Sju7ozOsBXxPw==
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 24 Dec 2026 07:53:16 +0100
-Subject: [PATCH v2 3/3] clocksource/drivers/em_sti: Start the system timer
- early on EMMA Mobile EV2
+	dkim=pass (2048-bit key) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=M0+bYL8o
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so18772655e9.0
+        for <linux-renesas-soc@vger.kernel.org>; Wed, 23 Dec 2026 23:18:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=tuxon.dev; s=google; t=1798096712; x=1798701512; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6gCrABJtYQJCuDHT9GJbljjJYdQs1bEw+qyJ3h1KHck=;
+        b=M0+bYL8oMxn0fv2FnXe36g8k/6cAERRuEvHhsqx7EcjSwXBqLB8MgTZ9uPlNudm/+Z
+         kzvR2DkRAUTWqu4ISDyXprJtxlcrz+5H3QJR3vqchzTKLNaaj5fMtYkKghWYTtoVxers
+         HNHyN+7ukJIEgAZW76p/xF6GLTcQWCviDwiBKbWkW50LBVq+iNesz6quooIAF7mdkEc+
+         fkcna2RMpOaqHfWOUk2l6lGfPnVwHvQJJcoFam3Z8XBe0kQOxToeBTb2QILb+clwu75Q
+         hMeGIE4qCsQ3vo4ayt8OWPaBA2Qr4B6EulGfMuGKOXHxhV4yTKnYwLcFTV1ZOFQBo0BH
+         q3mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798096712; x=1798701512;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6gCrABJtYQJCuDHT9GJbljjJYdQs1bEw+qyJ3h1KHck=;
+        b=bzww7MvDekW20bJaass0AEycaNeyyM4WkD6unuWIXS5aL7qNDxPcdr2NpFgV0zKnrt
+         z1KSIAHwtUredYyyyUJ7DFTe82DZ+D6fBXzkZlQ5U2sCBAyGdlWLMe5FIjOda95PhnsP
+         JpwHVuECmUvY0qMsQaL7qU1eSXYKXcWOQ3WaKL63AWD1FiaALrl9UGDqHVERe6Z1CDCa
+         Efg3GWArV84DwGu/QG9mX5+zm7K1SRzSZPP0zl5XsnmLvP06u9vuYtpldnKt3U5aTyaX
+         X8xYs5HIqbbMVZom1kwKS7IdnWyFj9CtZbeYQi9QjMNrioTxkdk0NxGZPj28extRnM0D
+         YaHg==
+X-Forwarded-Encrypted: i=1; AL+hErFhd3TKqzj8wiBBsHxhzHZLhs9lFUzOFQCkNj2gBvO/6ZRWWvP1ukGur+IFASMsYEXcNFjO2XLZWCMmdpc7inT/hQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH90JDqFUYfTcjHdp+eAeOa4A3MoXjyUjssiE9WZv7qZcj1Uy0s
+	eCCZzi8cJrGJ4E3MzfZ+yE+RggB1innmXyk47vckauiFd29nGHBlXTrgtMIqzhjMtuo=
+X-Gm-Gg: AZFdTZeVFwbGrlseK+1ebfLPGaASFSWu1P19Yc0K8hAHAUe1J+1W+Qrli7AeeXJ0oao
+	Re0/Q8hTgQ2gX0xz/lgUodPBeS1jcI9QcmwMMM0lySaX79Vne+xQFx5ivfx94xnXrNx6PtujLCv
+	+9UDUG4k7vepqAcDgEHbXML5aE9tFoXUpGyf3UXkolPGb+WxrJKmEa/1NsrPKUVtIGjCWNw0PA5
+	Sne/9NTUhnik24bMYVucL9cbzTHiwAQrCDh/5YzlmRdM+oCDuHNruE6VEAdWAnkj7E8Lg5e1Dme
+	BvooUOIMMWK1uSYzt6Q7vdFGIjpEYKvK7iHX7iDuwiFY8uo1A++34kFOBQDeyAiasyr7OTldml5
+	GJW3PRlDXSYD+Utqx4pcHIhRstW+urBOlkKjfOHnOhuG6E1jo1jBKLSgXDYEmWwJPaV3c7YwxvN
+	tx6g7sa20leJH+oYHVbZro9oWtMF+e/dPbU9g8BFPhbuxbbjkVRD6r76kCBnfjERTDk4zbPaaoj
+	VWEPYSrvtVcWzgKpLa0D0YyURZ3I62bLhn9Y1UG2x7i0ARlxU6esFBTk4m8LmO5lhrTjtZr5naG
+	ZM4v3b8Ydl7eJN9ajQiahVhbyPXHu/iE6j7tD0ZS329xY7T57f9ThfRDJeSsIK6rAfK340UIwYp
+	0Z0ElUIIF95+Uv8akLVKf94W7
+X-Received: by 2002:a05:600c:4e45:b0:4bd:c09f:8d76 with SMTP id 5b1f17b1804b1-4bdcf8d6febmr145250895e9.24.1798096712504;
+        Wed, 23 Dec 2026 23:18:32 -0800 (PST)
+Received: from claudiu-TUXEDO-InfinityBook-Pro-AMD-Gen9.. ([2a02:2f04:6106:d400:d26e:b19:d05f:d8de])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46c0163sm302108925e9.3.2026.12.23.23.18.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 23:18:32 -0800 (PST)
+From: Claudiu Beznea <claudiu.beznea@tuxon.dev>
+X-Google-Original-From: Claudiu Beznea <claudiu.beznea@kernel.org>
+To: geert+renesas@glider.be,
+	magnus.damm@gmail.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	biju.das.jz@bp.renesas.com
+Cc: claudiu.beznea@tuxon.dev,
+	linux-renesas-soc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+Subject: [PATCH] arm64: dts: renesas: rzg3{l,s}-smarc: Drop clocks property from codec DAI
+Date: Thu, 24 Dec 2026 09:18:24 +0200
+Message-ID: <20261224071824.468359-1-claudiu.beznea@kernel.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -53,320 +103,59 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-arm-lazy-preempt-v2-3-7bb3620396e0@kernel.org>
-References: <20261224-arm-lazy-preempt-v2-0-7bb3620396e0@kernel.org>
-In-Reply-To: <20261224-arm-lazy-preempt-v2-0-7bb3620396e0@kernel.org>
-To: Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, Linus Walleij <linusw@kernel.org>, 
- Russell King <rmk+kernel@armlinux.org.uk>, soc@lists.linux.dev
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, 
- linux-renesas-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
 
-On KZM9D the STI is the only source of timer interrupts. The platform
-driver registers at subsys_initcall() time, after the RCU Tasks wait
-API self-test. With PROVE_LOCKING and the new ARM preemption default,
-the test can sleep waiting for a tick and prevent the driver from
-ever registering.
+From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 
-The EMMA Mobile SMU clock driver already selects the 32 kHz input
-and releases the STI from reset during early clock initialization.
-Use timer_probe() to set up the STI clocksource and clock event at
-that point. The STI has no power domain to attach to later, so
-replace the platform driver with a single timer-of initialization
-path. Keep the IRQ masked until the clock event is ready.
+The RZ/G3{L,S} SMARC boards use a DA7212 audio codec. Its driver manages
+its own master clock (MCLK): in da7213_set_component_sysclk() it rounds the
+requested rate, and on power up (through da7213_set_auto_pll()) it selects
+the PLL clock mode accordingly (table 33, "PLL clock modes", of the DA7212
+datasheet).
 
-EMMA Mobile EV2 is the only in-tree user of the STI driver and
-already requires CONFIG_OF. The new dependency therefore excludes
-no in-tree boards.
+According to table 33, each PLL clock mode has different requirements
+regarding the MCLK rate.
 
-Fixes: f5b2b08e7157 ("ARM: 9529/1: enable PREEMPT_LAZY")
-Signed-off-by: Linus Walleij <linusw@kernel.org>
+When the clocks property is also present in the simple-audio-card codec DAI
+node, the sound card also sets the DA7212 MCLK rate. But it does this by
+calling clk_set_rate() directly, without taking into account the PLL clock
+mode that the DA7212 will select later.
+
+Drop the clocks property from the codec DAI node and let the codec driver
+manage its MCLK.
+
+Fixes: 24bfc042ba3d ("arm64: dts: renesas: rzg3s-smarc: Add sound card")
+Fixes: 0d4ed954061e ("arm64: dts: renesas: r9a08g046l48-smarc: Enable audio")
+Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 ---
- drivers/clocksource/Kconfig  |   3 +-
- drivers/clocksource/em_sti.c | 140 +++++++++++++++----------------------------
- 2 files changed, 51 insertions(+), 92 deletions(-)
+ arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts | 1 -
+ arch/arm64/boot/dts/renesas/rzg3s-smarc.dtsi       | 1 -
+ 2 files changed, 2 deletions(-)
 
-diff --git a/drivers/clocksource/Kconfig b/drivers/clocksource/Kconfig
-index da83483296d5..def6ea72a87b 100644
---- a/drivers/clocksource/Kconfig
-+++ b/drivers/clocksource/Kconfig
-@@ -579,8 +579,9 @@ config SH_TIMER_TMU
+diff --git a/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts b/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
+index 21fd0b3a47b1..3e81ffba20df 100644
+--- a/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
++++ b/arch/arm64/boot/dts/renesas/r9a08g046l48-smarc.dts
+@@ -80,7 +80,6 @@ cpu_dai: cpu {
  
- config EM_TIMER_STI
- 	bool "Renesas STI timer driver" if COMPILE_TEST
--	depends on HAS_IOMEM
-+	depends on HAS_IOMEM && OF
- 	default SYS_SUPPORTS_EM_STI
-+	select TIMER_OF
- 	help
- 	  This enables build of a clocksource and clockevent driver for
- 	  the 48-bit System Timer (STI) hardware available on a SoCs
-diff --git a/drivers/clocksource/em_sti.c b/drivers/clocksource/em_sti.c
-index 5cf19d9287dd..b9129a1a9561 100644
---- a/drivers/clocksource/em_sti.c
-+++ b/drivers/clocksource/em_sti.c
-@@ -6,30 +6,25 @@
-  */
+ 			codec_dai: codec {
+ 				sound-dai = <&da7212>;
+-				clocks = <&versa3 1>;
+ 			};
+ 		};
+ 	};
+diff --git a/arch/arm64/boot/dts/renesas/rzg3s-smarc.dtsi b/arch/arm64/boot/dts/renesas/rzg3s-smarc.dtsi
+index 272b6c3e6f22..ac8145168159 100644
+--- a/arch/arm64/boot/dts/renesas/rzg3s-smarc.dtsi
++++ b/arch/arm64/boot/dts/renesas/rzg3s-smarc.dtsi
+@@ -81,7 +81,6 @@ cpu_dai: simple-audio-card,cpu {
  
- #include <linux/init.h>
--#include <linux/platform_device.h>
-+#include <linux/of.h>
- #include <linux/spinlock.h>
- #include <linux/interrupt.h>
--#include <linux/ioport.h>
- #include <linux/io.h>
- #include <linux/clk.h>
--#include <linux/irq.h>
- #include <linux/err.h>
--#include <linux/delay.h>
- #include <linux/clocksource.h>
- #include <linux/clockchips.h>
- #include <linux/slab.h>
- #include <linux/module.h>
+ 		codec_dai: simple-audio-card,codec {
+ 			sound-dai = <&da7212>;
+-			clocks = <&versa3 1>;
+ 		};
+ 	};
  
-+#include "timer-of.h"
-+
- enum { USER_CLOCKSOURCE, USER_CLOCKEVENT, USER_NR };
- 
- struct em_sti_priv {
--	void __iomem *base;
--	struct clk *clk;
--	struct platform_device *pdev;
-+	struct timer_of to;
- 	unsigned int active[USER_NR];
--	unsigned long rate;
- 	raw_spinlock_t lock;
--	struct clock_event_device ced;
- 	struct clocksource cs;
- };
- 
-@@ -52,13 +47,13 @@ struct em_sti_priv {
- 
- static inline unsigned long em_sti_read(struct em_sti_priv *p, int offs)
- {
--	return ioread32(p->base + offs);
-+	return ioread32(timer_of_base(&p->to) + offs);
- }
- 
- static inline void em_sti_write(struct em_sti_priv *p, int offs,
- 				unsigned long value)
- {
--	iowrite32(value, p->base + offs);
-+	iowrite32(value, timer_of_base(&p->to) + offs);
- }
- 
- static int em_sti_enable(struct em_sti_priv *p)
-@@ -66,9 +61,9 @@ static int em_sti_enable(struct em_sti_priv *p)
- 	int ret;
- 
- 	/* enable clock */
--	ret = clk_enable(p->clk);
-+	ret = clk_enable(p->to.of_clk.clk);
- 	if (ret) {
--		dev_err(&p->pdev->dev, "cannot enable clock\n");
-+		pr_err("%pOF: cannot enable clock\n", p->to.np);
- 		return ret;
- 	}
- 
-@@ -92,7 +87,7 @@ static void em_sti_disable(struct em_sti_priv *p)
- 	em_sti_write(p, STI_INTENCLR, 3);
- 
- 	/* stop clock */
--	clk_disable(p->clk);
-+	clk_disable(p->to.of_clk.clk);
- }
- 
- static u64 em_sti_count(struct em_sti_priv *p)
-@@ -139,9 +134,9 @@ static u64 em_sti_set_next(struct em_sti_priv *p, u64 next)
- 
- static irqreturn_t em_sti_interrupt(int irq, void *dev_id)
- {
--	struct em_sti_priv *p = dev_id;
-+	struct clock_event_device *ced = dev_id;
- 
--	p->ced.event_handler(&p->ced);
-+	ced->event_handler(ced);
- 	return IRQ_HANDLED;
- }
- 
-@@ -205,11 +200,11 @@ static void em_sti_clocksource_resume(struct clocksource *cs)
- 	em_sti_clocksource_enable(cs);
- }
- 
--static int em_sti_register_clocksource(struct em_sti_priv *p)
-+static int __init em_sti_register_clocksource(struct em_sti_priv *p)
- {
- 	struct clocksource *cs = &p->cs;
- 
--	cs->name = dev_name(&p->pdev->dev);
-+	cs->name = p->to.clkevt.name;
- 	cs->rating = 200;
- 	cs->read = em_sti_clocksource_read;
- 	cs->enable = em_sti_clocksource_enable;
-@@ -219,15 +214,12 @@ static int em_sti_register_clocksource(struct em_sti_priv *p)
- 	cs->mask = CLOCKSOURCE_MASK(48);
- 	cs->flags = CLOCK_SOURCE_IS_CONTINUOUS;
- 
--	dev_info(&p->pdev->dev, "used as clock source\n");
--
--	clocksource_register_hz(cs, p->rate);
--	return 0;
-+	return clocksource_register_hz(cs, timer_of_rate(&p->to));
- }
- 
- static struct em_sti_priv *ced_to_em_sti(struct clock_event_device *ced)
- {
--	return container_of(ced, struct em_sti_priv, ced);
-+	return container_of(to_timer_of(ced), struct em_sti_priv, to);
- }
- 
- static int em_sti_clock_event_shutdown(struct clock_event_device *ced)
-@@ -241,9 +233,7 @@ static int em_sti_clock_event_set_oneshot(struct clock_event_device *ced)
- {
- 	struct em_sti_priv *p = ced_to_em_sti(ced);
- 
--	dev_info(&p->pdev->dev, "used for oneshot clock events\n");
--	em_sti_start(p, USER_CLOCKEVENT);
--	return 0;
-+	return em_sti_start(p, USER_CLOCKEVENT);
- }
- 
- static int em_sti_clock_event_next(unsigned long delta,
-@@ -259,11 +249,10 @@ static int em_sti_clock_event_next(unsigned long delta,
- 	return !safe;
- }
- 
--static void em_sti_register_clockevent(struct em_sti_priv *p)
-+static void __init em_sti_register_clockevent(struct em_sti_priv *p)
- {
--	struct clock_event_device *ced = &p->ced;
-+	struct clock_event_device *ced = &p->to.clkevt;
- 
--	ced->name = dev_name(&p->pdev->dev);
- 	ced->features = CLOCK_EVT_FEAT_ONESHOT;
- 	ced->rating = 200;
- 	ced->cpumask = cpu_possible_mask;
-@@ -271,82 +260,51 @@ static void em_sti_register_clockevent(struct em_sti_priv *p)
- 	ced->set_state_shutdown = em_sti_clock_event_shutdown;
- 	ced->set_state_oneshot = em_sti_clock_event_set_oneshot;
- 
--	dev_info(&p->pdev->dev, "used for clock events\n");
--
--	clockevents_config_and_register(ced, p->rate, 2, 0xffffffff);
-+	clockevents_config_and_register(ced, timer_of_rate(&p->to), 2, 0xffffffff);
- }
- 
--static int em_sti_probe(struct platform_device *pdev)
-+static int __init em_sti_init(struct device_node *np)
- {
- 	struct em_sti_priv *p;
--	int irq, ret;
-+	struct timer_of *to;
-+	int ret;
- 
--	p = devm_kzalloc_obj(&pdev->dev, *p);
--	if (p == NULL)
-+	p = kzalloc_obj(*p);
-+	if (!p)
- 		return -ENOMEM;
- 
--	p->pdev = pdev;
--	platform_set_drvdata(pdev, p);
--
--	irq = platform_get_irq(pdev, 0);
--	if (irq < 0)
--		return irq;
--
--	/* map memory, let base point to the STI instance */
--	p->base = devm_platform_ioremap_resource(pdev, 0);
--	if (IS_ERR(p->base))
--		return PTR_ERR(p->base);
--
--	ret = devm_request_irq(&pdev->dev, irq, em_sti_interrupt,
--			       IRQF_TIMER | IRQF_IRQPOLL | IRQF_NOBALANCING,
--			       dev_name(&pdev->dev), p);
-+	raw_spin_lock_init(&p->lock);
-+	to = &p->to;
-+	to->flags = TIMER_OF_BASE | TIMER_OF_CLOCK | TIMER_OF_IRQ;
-+	to->of_clk.name = "sclk";
-+	to->of_irq.handler = em_sti_interrupt;
-+	to->of_irq.flags = IRQF_TIMER | IRQF_IRQPOLL | IRQF_NOBALANCING |
-+			   IRQF_NO_AUTOEN;
-+
-+	ret = timer_of_init(np, to);
- 	if (ret)
--		return ret;
-+		goto err_free;
- 
--	/* get hold of clock */
--	p->clk = devm_clk_get(&pdev->dev, "sclk");
--	if (IS_ERR(p->clk)) {
--		dev_err(&pdev->dev, "cannot get clock\n");
--		return PTR_ERR(p->clk);
--	}
--
--	ret = clk_prepare(p->clk);
--	if (ret < 0) {
--		dev_err(&pdev->dev, "cannot prepare clock\n");
--		return ret;
--	}
--
--	ret = clk_enable(p->clk);
--	if (ret < 0) {
--		dev_err(&p->pdev->dev, "cannot enable clock\n");
--		clk_unprepare(p->clk);
--		return ret;
--	}
--	p->rate = clk_get_rate(p->clk);
--	clk_disable(p->clk);
-+	ret = em_sti_register_clocksource(p);
-+	if (ret)
-+		goto err_cleanup;
- 
--	raw_spin_lock_init(&p->lock);
- 	em_sti_register_clockevent(p);
--	em_sti_register_clocksource(p);
-+	enable_irq(timer_of_irq(to));
-+
-+	/* The clocksource and clock event now gate the prepared clock. */
-+	clk_disable(to->of_clk.clk);
-+	of_node_set_flag(np, OF_POPULATED);
- 	return 0;
--}
- 
--static const struct of_device_id em_sti_dt_ids[] = {
--	{ .compatible = "renesas,em-sti", },
--	{},
--};
--MODULE_DEVICE_TABLE(of, em_sti_dt_ids);
--
--static struct platform_driver em_sti_device_driver = {
--	.probe		= em_sti_probe,
--	.driver		= {
--		.name	= "em_sti",
--		.of_match_table = em_sti_dt_ids,
--		.suppress_bind_attrs = true,
--	}
--};
-+err_cleanup:
-+	timer_of_cleanup(to);
-+err_free:
-+	kfree(p);
-+	return ret;
-+}
- 
--subsys_platform_driver(em_sti_device_driver);
-+TIMER_OF_DECLARE(em_sti, "renesas,em-sti", em_sti_init);
- 
- MODULE_AUTHOR("Magnus Damm");
- MODULE_DESCRIPTION("Renesas Emma Mobile STI Timer Driver");
-
 -- 
-2.56.1
+2.43.0
 
