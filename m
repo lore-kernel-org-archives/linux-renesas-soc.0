@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798117482;
-	b=TXsL9D2d5J39cYNRKXwwrKlYg54s2dt3zwLs9cwPvwjWGvblDrMVLj9Ktqkvs5oykC2Z
-	 Kh/6IOpPh0V77jvbkiHFXrGWWaqhdfHvhVIg08dP4hXyxDm00qDkxeJcvcwCvCKpSrwL+
-	 cjtoHQz2/1uEvX4PKaxY/gY6t7QTgGIHiW2h2DhZNkf1fQXZZLkm9w2g1Dene9/i2iRDR
-	 TOmBwkLXUPIiIGKdT13PXkJBv+Vq06qVN22+9VA+g2NrsmBu5xOBv1dzcusl6TnmdgjGd
-	 MLBGBI3rI9qN6T9b7VqItAjQkaS3Po4vJv+BnKSlo3MSeJmfAyPyhRLuPHKoLwHeaQA==
+	t=1798117484;
+	b=bBpVm8yAuR9bzwhG34OgURPeSUTY2grn4kkpqX/d4LtR8YcrRtGa08bOlfGXHfIgDy2m
+	 JTPnoa0h5T7mx35ktkd5my/0Fy3dgjPr7Gcjt/caVlEzyOZ5ZMq0Lwf7r1vKVTIzV5ooF
+	 yav9+FFVVb0M94YmkI9ezlOx3oZGOIsHi/4TxAd0JwTyNVfcdJFHVkyQ2W70TBOGxd5II
+	 zb2CCi2IDCAogMdWhTPLIPJjzxIoQsohF0lbLcYfz7jRHdcKDll5k7RQ0lvaIT3F5Y9a9
+	 JTgSDs/Cy76riRS0C43FTUGSiR//yf4lyKVqjzvQhYza8l6+oLwVYIp39aCHrjN2U7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798117484;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=p4QrhBUqUb3LYLN09NdEWucTaE2UVqcbDBpcxJV+j2o=;
-	b=wMuOdVsxcgeshoayhebD4+yqcYCQkB4v+c/OYo1EOQtK1KlqrHbHQZnp8YJ+fLdsRAo5
-	 mqRoC0Y4Co7FAHofMHR4GoYDigDwAPdcl5WGt+Q7IwRHcNYh86JVrpdjDRSnwLPltmH/u
-	 +iNoEbnLCWzYaT4K7RTxxglLgDcMDn0AqdFmon9XiM9Kw5sw26D/alG1TFb7FexGFMwgp
-	 4leuxB9xPbRv9FRFoibTxq+EfWq2uJnHPRzH+NA5rtem3UQ/jZ009jNg5iM6gpycIAu7q
-	 kLlefXYOLw5izwHSSv5Mn7aEz416ZCrlf3Fiq38JBj7PJwV7PZdaGdaWYkVHtXv7PgQ==
+	bh=JWAj7n38Q71vCR1t98kzkLdk23+L9ZFW+qkgsna5wEY=;
+	b=mPrFaJiDeD6knuLz/EM1uR+umrZd/9FZWBZTYugNkZknPexK5ajp+AbG7ThEksa0fu7/
+	 RA6oS/ImHBmnmC4gZq6jo7KFRPNxRzttKlExAQ4v1GS0dvPk52M1tMj5Nd0hYJ4wV+1v1
+	 PM0t0gCI3jR+k05Po38KK8s30M96PnNo2X2+noOzJ3JMJZSuWIKuVndeQxLkoXTbOldea
+	 GAwgzhtZLx01XkwaKjaPz0+eYf5whb7Q1/c7DGo7OEmngDtzdenBfe/2V+H8kroryVEEC
+	 pk5mX6QD3rnJrFwuqXbhj0OwnRFHvkNuwGoF/NAiD5ph6wHgooHLj9CogApTsMNPnaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=tuxon.dev;
 	spf=pass smtp.mailfrom=tuxon.dev;
-	dkim=pass header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=hbjyyFjL;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=lMywCdLM;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357AA606A31F
-	for <linux-renesas-soc@vger.kernel.org>; Thu, 24 Dec 2026 13:04:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 357AA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C121A606A31F
+	for <linux-renesas-soc@vger.kernel.org>; Thu, 24 Dec 2026 13:04:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C121A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tuxon.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxon.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=hbjyyFjL
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4efdb556955so1413574f8f.3
-        for <linux-renesas-soc@vger.kernel.org>; Thu, 24 Dec 2026 05:04:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=lMywCdLM
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so20823945e9.0
+        for <linux-renesas-soc@vger.kernel.org>; Thu, 24 Dec 2026 05:04:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tuxon.dev; s=google; t=1798117480; x=1798722280; darn=vger.kernel.org;
+        d=tuxon.dev; s=google; t=1798117482; x=1798722282; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=p4QrhBUqUb3LYLN09NdEWucTaE2UVqcbDBpcxJV+j2o=;
-        b=hbjyyFjLKIDz+PkPKQf8B9rT7LgWdmc+BuiTzEwK7cnTK+Ra9mO7n1uoF79deip2w5
-         CCvLE/yrdlgnUy8aOSCBzXy1uqJRlYQa8l1YetiWkkmOR7HiPs42XpDlTDyspOMTVnkJ
-         qAiXuRTyPJrGu8j4S6G/iLmEe2EbUVkBE2MeFCVPtjjuQWf35+GHIpOJ/IxZRVv3CPnC
-         H6/+ce6mEtVKHF0IOR6WfwGIbPDzGsycvJRpV0H/TEXKWIUyjYxkG3XuToashjG7UCd+
-         M8wf41W7dBM+UIgKYqaXUCpY2wMOsOB2VGEeZNfOTMzEGyag6IKNGwg5VHlo6TZngTxw
-         W3MA==
+        bh=JWAj7n38Q71vCR1t98kzkLdk23+L9ZFW+qkgsna5wEY=;
+        b=lMywCdLMeXDzWFK2bI39+lbUIN9KQQt7Jke+HAXUtRHu3MBL1BDV8I9AzNSQ1uZBBl
+         7Syvasgi9U5dpPHNlLSWwhL9fwF7RthyQlaSznddjR5/GGi0wKLfnTuj285or2B/6tiJ
+         d/BGfS1AvEAT/h3Slb98Sr5TFdAj+KMyEQ7wWX/L46yzJUpVZJcD8jpvjddMicioqEoX
+         JkzVvVDzjXPFigXpBEl0MZ3OsPWaDDJBH5bnAmgx9O/9T/3HBfVU1k33kAdsqf9p8faw
+         MuBSbNKmXgYNfjI8lmpGjnx2TgAQ+pZxyUTk/0yV1AlxQzcCsEhw6vunTZi3BvgaGWrP
+         rD8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798117480; x=1798722280;
+        d=1e100.net; s=20260707; t=1798117482; x=1798722282;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p4QrhBUqUb3LYLN09NdEWucTaE2UVqcbDBpcxJV+j2o=;
-        b=DPtsYVEsdvgaTivE7DKd8LgTRqxxihOFjhLjFi6gCABMiNqNBodGKmk+P8gVV0baYh
-         P4VmxRcmOtzMV2hFBe5lFuOU4MMDOys4BXDzL90j2hwE/W2vR0kqPQBxQL8r4cRxljMb
-         epzwQl8GPPULIZzLpIXJAUJPKGjn9r73pn7X3u39iubLz7u1FoN9MtDrYy9JEnzdW82t
-         dwd4CxE8/dk+LmtL0aTqW86b4lRZQiARBSpRxDlt4cHBNgio4KTka7Nwz8K5weXv6MgM
-         aZMSgvhVRHTWBuCi9kzfQMuWgf7hJfwI/v5jfOxf4o8Xeaoed8UQeushhF8qCOzWcwFY
-         Ix4A==
-X-Forwarded-Encrypted: i=1; AL+hErEGxsZ1RwHScCDUv0NrY+gwvd5lNYo9yprjgA8IxwkxaemQEJyPgkeCwMWpZaR3a6k1k4cLmvHnkn+qeuQo/wgGKA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJ/T46rvIuZh1EJkny1Oh8wubAIGo/1Mxc+7UwB6h3lSbMyIjo
-	VZ/gQys9JZM+T19abWiO8zIV6ZxA+MFGjzMKgzZ4Cy257qKM1mBz4EsOU5jlba1ki8k=
-X-Gm-Gg: AZFdTZfPnM9Ta6UbuR+m3Oy4ReC/XSBFtepmNWOMyqH+h0ktMVCLZjxBzPtEkS407yz
-	ukWz9nCBBLglSoaJLCq3tmALLVDFUTk6NFXZ/Cxt9CFw4+c1LVih/mqIxs9D0BfUTgifNCy/VBq
-	aDS7OMnZg9dIt/y0FXx/RI8zZd/98/x7ushH3Ekp4Ggy2n30oCfvXeMwJraaNitsHXajFORbx4E
-	yXTYEY3Aad5k5aK914bqyp38fPPUDUe0Plib0ucX4xC/TmhmYilPMv7TFxLtT1BPsFL7Xh1KubD
-	UOIWftKCsw/UVITk16wLNmwiWeDZSV5r6HzDyzmbpTMmPYmo0T6XO/uYdbZlyiINYIBV315F/9/
-	1gcmabZVGMdta4KNqpLjg4sVGVmBaEk/vS4o0H9Msd9ZqsgJ082+aS2Pu/U9fPoZEKm2fkQ6zhs
-	lUtfLwer4VaFS1bJe4DfEFx6yvqhK/79NTBUbjHBYqsFOdH7s+HqntkvYB8fa3FVPjddM8OeWCW
-	+G3x0GWvybPe6s+KcG/LQmtP28uZEKXzq2d2H3VmYBEjL+yfhFmuh2TGcTbGwKP0weYHNGV0MO0
-	nAbnlpO0ZFmdqB2SzDCk9bsF+A2rWB6BlDub1JaxmGzSJoNzAvzLJ/tIyw5VftRHUQOlpl+LNgs
-	Yi3vVCpPc7PWUHff8DAR1FqiANpYd
-X-Received: by 2002:a05:6000:2997:10b0:4b7:760c:70db with SMTP id ffacd0b85a97d-4effb7a700cmr12168811f8f.4.1798117480611;
-        Thu, 24 Dec 2026 05:04:40 -0800 (PST)
+        bh=JWAj7n38Q71vCR1t98kzkLdk23+L9ZFW+qkgsna5wEY=;
+        b=i2KeykgBSmNjp3Su69Z1f2NN95Sskej6dzSPPXG0DNVWAr5AGFmTW7pgJ+Jx7Xh6Nt
+         s3c/azkBgZda6PLtWWJWPwaQQX524yV0y8O0HS0ILeN806q0Y6HGsEnZXHYonZQZPCdl
+         0OMFRJVtdqWxqdd0pNxcKlQLFzeWgYqhlEPMPwYnr5sYo6Lod/RqahIkA/s4y51HRLqV
+         fJ98GRHzCy0w+OdXKKe8lW5g+ttrDsm8xgcbnPmmGaIq7SaMEQxCR2YHXwYNBgCPVKdA
+         FikBo1cPK0Myj3WM4Q8USoBIG7w3HyT91NIEJJzb3SI7E8n/hwkiEMu6qKydslgmQ/JR
+         qdeg==
+X-Forwarded-Encrypted: i=1; AL+hErHk50lX5D+IUhUkk+mtBN8uB/4rl8NxAdhtXeQpAV0JoLb7b+/FH6jqqnyhLzxYNR0KF9oKSm0+B5wV1eQbFxqF2g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3qLDtFVwHSxlZ4fFsnPwFMXsb+h6m6sV1csqhxV1qjzZay9f5
+	/6jJE2E4/40dam8wtHnCsrPpC1Thl9mDza3QVgBds6DDJuY7RqTzttATv2eXtfzlHZ4=
+X-Gm-Gg: AZFdTZfWfYoh6UY5OtYbCph6tfeNNVgOCwMRLzLpalMsqRvt7wo7BKGhtgTaemDGJna
+	3d1a5meGQiqd1QZKYXNULx7aStGXmLayfafskQ9qSZ6vok3QHyAEdmiHMUrMOX5BRwAByBO06KY
+	Qw765GuY6p0sGme+FgUC15ck965KkU4ZACVYwgPKFzjBZ2xl62GWSA0hkUIh6xFVHgnnD/dkXkW
+	/j73BkX4KVQIZxXF7L1IVA/Y/+/UK4ReOjtJvDtQVInofa24WNVZUiXMHyv13vLiyiWy1KZSUXV
+	e4fvEm1Gpeh56S9zzUya6mS/yfQdMXt3LJApisfaJTOXSwq0DCR4qlj2XZ59O28+9vMGLZhWTxI
+	K4FIoahKH0ZGr1wvWhTs+sqBMTfvZ4n98lIDECjr9+nnH2jCUelaDIoyCLiF/e/9z5Jq1HoQbNC
+	k8WHWmzFxvc/H9ljotUl9IzwAUX+aBHIhL+CfBK4/1Ym7ia0FeOqMPCPQa6QqBo6RSH+WDRQdID
+	QkET+EPSlsqbrfh5ykg1vgF4gPlyb+3eSNWMD4wis4tEaNBuG54fe2SndiDaH3+WmgpMQsjFdQx
+	3znw0TcheX2jSiW8JZc5N8zG5aN2nmfU/Diunk9HQIV87pKlsJ0927iloSxrPR0zS1IDSFB1vkO
+	nk7iq4lF2V+ytwdZlYAmSk2azsE9M8ghvJOl8/0FQtN2ahwoF
+X-Received: by 2002:a05:600c:8594:b0:4bd:c2a8:797b with SMTP id 5b1f17b1804b1-4bdcf8d098cmr135185525e9.21.1798117482139;
+        Thu, 24 Dec 2026 05:04:42 -0800 (PST)
 Received: from claudiu-TUXEDO-InfinityBook-Pro-AMD-Gen9.. ([2a02:2f04:6106:d400:dc87:53ff:bc66:8841])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm39817442f8f.53.2026.12.24.05.04.39
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm39817442f8f.53.2026.12.24.05.04.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:04:40 -0800 (PST)
+        Thu, 24 Dec 2026 05:04:41 -0800 (PST)
 From: Claudiu Beznea <claudiu.beznea@tuxon.dev>
 X-Google-Original-From: Claudiu Beznea <claudiu.beznea@kernel.org>
 To: geert+renesas@glider.be,
@@ -95,9 +95,9 @@ Cc: claudiu.beznea@tuxon.dev,
 	devicetree@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
 	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-Subject: [PATCH 3/6] arm64: dts: renesas: r9a07g044c2-smarc: Document CAN transceiver standby control
-Date: Thu, 24 Dec 2026 15:04:19 +0200
-Message-ID: <20261224130422.481754-4-claudiu.beznea@kernel.org>
+Subject: [PATCH 4/6] arm64: dts: renesas: r9a07g044l2-smarc: Document CAN transceiver standby control
+Date: Thu, 24 Dec 2026 15:04:20 +0200
+Message-ID: <20261224130422.481754-5-claudiu.beznea@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261224130422.481754-1-claudiu.beznea@kernel.org>
 References: <20261224130422.481754-1-claudiu.beznea@kernel.org>
@@ -115,7 +115,7 @@ Content-Transfer-Encoding: 8bit
 From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 
 Add GPIO8_CAN0_STB and GPIO9_CAN1_STB defines to document how to enable
-standby state control of the CAN transceivers on the RZ/G2LC SMARC EVK. The
+standby state control of the CAN transceivers on the RZ/G2L SMARC EVK. The
 control is available only when the SW7 (CAN0) or SW8 (CAN1) DIP-switch is
 set to the OFF position, which routes the transceiver standby pin to the
 SoC GPIO.
@@ -125,17 +125,24 @@ purposes.
 
 Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 ---
- arch/arm64/boot/dts/renesas/r9a07g044c2-smarc.dts | 7 +++++++
- 1 file changed, 7 insertions(+)
+ arch/arm64/boot/dts/renesas/r9a07g044l2-smarc.dts | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/renesas/r9a07g044c2-smarc.dts b/arch/arm64/boot/dts/renesas/r9a07g044c2-smarc.dts
-index ee5bf2c58051..7fca19232308 100644
---- a/arch/arm64/boot/dts/renesas/r9a07g044c2-smarc.dts
-+++ b/arch/arm64/boot/dts/renesas/r9a07g044c2-smarc.dts
-@@ -50,6 +50,13 @@
- /* Please set SW_I2S0_I2S1. Default value is 0 */
- #define SW_I2S0_I2S1   0
+diff --git a/arch/arm64/boot/dts/renesas/r9a07g044l2-smarc.dts b/arch/arm64/boot/dts/renesas/r9a07g044l2-smarc.dts
+index b36749f94ccb..2c9b10ad31b9 100644
+--- a/arch/arm64/boot/dts/renesas/r9a07g044l2-smarc.dts
++++ b/arch/arm64/boot/dts/renesas/r9a07g044l2-smarc.dts
+@@ -34,6 +34,20 @@
+  */
+ #define PMOD0_GPT	0
  
++/*
++ * To enable CAN transceiver standby state control for CAN channel 0:
++ *  - Set DIP-Switch SW7 to OFF position
++ *  - Set GPIO8_CAN0_STB to 0
++ */
++#define GPIO8_CAN0_STB	0
++
 +/*
 + * To enable CAN transceiver standby state control for CAN channel 1:
 + *  - Set DIP-Switch SW8 to OFF position
@@ -143,9 +150,9 @@ index ee5bf2c58051..7fca19232308 100644
 + */
 +#define GPIO9_CAN1_STB	0
 +
- #include "r9a07g044c2.dtsi"
- #include "rzg2lc-smarc-som.dtsi"
- #include "rzg2lc-smarc.dtsi"
+ #include "r9a07g044l2.dtsi"
+ #include "rzg2l-smarc-som.dtsi"
+ #include "rzg2l-smarc-pinfunction.dtsi"
 -- 
 2.43.0
 
