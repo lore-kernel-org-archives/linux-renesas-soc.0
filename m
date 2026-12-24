@@ -1,104 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798063645;
-	b=Hv9jshdTP8eEe2Z/eBayzIpQkk4vjSEAi5gVfV6uxFkl7n5EejttoRndZ4WS3dX32OVZ
-	 ec5k/ucVHUi3dNtSd6ahMDjH4AqvQ6cw2EB7zxPjZ3T4hqJ7MoaQvBnSXiti1vANCK4V9
-	 qgWcq+dXxSqvwlSiKfoopT0lW6t2RwiNjIz8QjMjMzL9PWAEqR3cQQDVdxlnk2d6o3hJk
-	 2oTjhwF1djPXJqvx4fL3PAfVIrknFP/D8+bUgdE9oVJOjnwxztUkbN2EYiMkHsHd9U6TW
-	 DjzZ6lyY2KiSs+c6rtrv5nCBMcPfKJVuYM3SUijsCSzBwQ1hOk8PzzGt1z7N0d3Qorw==
+	t=1798089643;
+	b=wY+nF7Pebuj6J/2JQRC94Wy+P64s72oiWnARLXh0RaA1LRlxOucQUSwUU4oRCFDZ4dok
+	 rn8plldP1oryPDPx4vLSbYKleZU5CpeUlQRObWLDjMJwHupV8Y7FE9lu4YW7YDNCwP60I
+	 Sac4cRX0LDrKcum/iIrnEAeiLozNMmpu9+UxmNxE52GzqEtOZZVvyYuyBFDqsx+XQwICW
+	 LwGVjxUES6++f1nm8unyNFON5FBfFXQVMZGuZHfXlCGy368iPFWWk5xW3fBheV+IW4egw
+	 Z0IVXeoPXdcEC+wsMgpWt6ByupqTOe/FKJSCNGVs3T3wdesrbLVLd2BSXhNcST6snXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798063645;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SYeaMZgJn3j5nz8JzTWRdoK90MYR7iDGN8hEXUIquEk=;
-	b=nrXuVRjiVB7KArZ4i6XVHjKNdafN2hKVeTpLn5PE4rSsLoUDazjr9ntZZI+dGqmoeKnw
-	 tXOG5qvglEMDYOfw/djpAtGBdqZInxbn3zKprOR/P2vBsKLKTa5VWwaKgMefR4md7og1+
-	 eb+1iGzfptLksLElVC0erJ3QMbCf/odlSYnxbvADYuL05b1jhpcp+xyKDsujxyAuAMAKv
-	 Lwyp61LftjWxfyBII/1XUdbMTMl1lhTI0Q9+SZrAOISY7cRbHBZ5Xwn589JwVwDfP1gEZ
-	 P1g5+XTlC7kBhjdjZ0WTaTTAoepo+LicFsLf5C6JKlW7Ju4MCsPqHXrJjglb295KduQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798089643;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=A1OmsvYQ17R/SV2u/zbo1hog8s2lCpkpAajDEpw2xM8=;
+	b=wRm+LJyGPoASc76OavOBzRSAinWIt21AlODlHMILGwrW5ZMPqBOQoj8vtS3/3AHhz3lo
+	 MjDLuFLvpqYSkD2jZe1PyaXznfo2ZeXM2ZKR6/z14KWdsm5l+QOz+tN2a7n9HgK2EI+pA
+	 J1r7lE/PsSu5RmBspjEN/+BWwmVrA/crp3gAuqGYgfxeqXMga3z9Nu8SqIB3cdc4P3UFH
+	 MwDgZcOhmWa5pcDwooKLKubq7+1pRepkLseuRS/M/DZcK2akRr92EeCKsf64JZt2mPCyp
+	 jGhI1pIj4sLwFaZiZwSykKSUAhPSz/rcX8D9qg0KUy3VSrn7iYkHk+tLiPEsdbyTmIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WZ+E2OwT;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQ0nHanX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5195260A2606
-	for <linux-renesas-soc@vger.kernel.org>; Wed, 23 Dec 2026 22:07:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5195260A2606
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A64BF606A31F;
+	Thu, 24 Dec 2026 05:20:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WZ+E2OwT
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4efc9afdbe8so1502639f8f.1
-        for <linux-renesas-soc@vger.kernel.org>; Wed, 23 Dec 2026 14:07:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798063643; x=1798668443; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SYeaMZgJn3j5nz8JzTWRdoK90MYR7iDGN8hEXUIquEk=;
-        b=WZ+E2OwTTwcZ9Uk4+yLkC2WPZpzptBbgpzjIwIOCT3vzKa7LSElKnDuoaZwkMTTWvU
-         Yg4XMQfDozsigLLKCE0SZyt9pHqQjt8bdn7gUeMN9UgaQK+YvNaBeufxF3PRlTxoJKyk
-         VMNdy9CeylNEpjVD8b78I+AC5Bf1q4Tg5ORKZt/4XlqOBdJyFUyS9tNc4M9lGFafacMz
-         0gwOmcHHveEs6W0Xdw8vhY4B1tDZIlRFw8W9loR8HEi5kJZ7cas23G+7JbfoPnZaoET/
-         ycslbhDlZZQJ+lx+doDjtJKPjiSW7XIei8KB+HpNZsOLwaJ8V0FGV13QQwuPcKNu+G3t
-         /YDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798063643; x=1798668443;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SYeaMZgJn3j5nz8JzTWRdoK90MYR7iDGN8hEXUIquEk=;
-        b=y1LxWxSdTGsDv0w9O8upRa/lwKtfpsiNCPy4Ztbm1LScJO0EZp3xwDuFoI47CUdFEx
-         jGZmz+RqIc6+GuXXwwMkiLOkEhtqnwgfi8cYCHK3RbeXAujJRFoHk8O5ZuReC8sIyRr+
-         GR522boPYEr/FqaMiFp1VD08y8UW0ZO5TLcT0+eAbIw4Xlb7fEOQ+keTpLxQ+LP+9jA5
-         4imjxjYUhkxxBxm9ZPrXNTEsT75ewYftrMyDDBzDtmlE3Fg3IZxvOlxh7aLLnIHetxGg
-         APNibTU/Oc9t6t6yeBFbZMmF/a77cdeITNJHS1eAlmojUSndWWwvv4Wn3fLx31DOb8R9
-         jDdQ==
-X-Gm-Message-State: AB4q+uE7wjAYqpp6TELBiqzWJNLa+K1eDLxCvAugxsbBRa/WAFJYUOpq
-	TawhjgNsbUr+1CGb9HtsoQV9pXo5gI2OxXkbALd7hi68pzzIjEBD/xz8
-X-Gm-Gg: AZFdTZdJw7emZxSiy9Ni94Ur/jx5dM1lZeWCHIF3xsskT6nHiP5FqAdUtIan8G9Uq4N
-	zDl/mR6Vqk2zKFyORKnvSJnfeUWSpbWX3rL0hny9y/g49mBw6qRGpwNX34M4AbgHmBQM0Ar3R3N
-	gMGQerHZcyrdycWe6TjYwIIaCesGIP8r+DO245U9O4vFQ6PfIrPCAhCWwJQ9gjKX0k10wEqcm/Z
-	B+qPqEtkk+IJAeJRYHqJF7XcdjMwv7U9rMQ9+ok0CpNsWeO696oSCWphyIaaFlqOZPtB8j7THRz
-	1v2y9ML4zhm0n3rELyE4Alw2AIPCN9lTZeFQUWx8Aqa494wxoIAFE45Ytt4a9+VyWIOH4F3rwTn
-	aVlrQiwhH8hjs6d4xYk+dK6OB+qcZ+F6vMOk42xb2NphWkdTgYaj+5KNjC9C2H8o7fvoar/Rq9c
-	wZB92RMzUyIFCPkyNkVi1xNectD+lPad6MPQoN3LdPwL5Vjcb6RKi4XR/6IYPDIb9PLMu8/RALn
-	pbycX9BLZyPBrJKGRVbYjWtEcSHv65OtFMsyXHX8JTqIxOtxTw5KpRBIl2lItO/pBQM5SX+52Es
-	tfhvbkBxED4W7u4d9RYJCPwbcX0p6o5nns0hj6fhp2X2oTF7che+iwWLO1VURoYa1gRpP7Nlyy4
-	EtrAYt/+WOMqY+zByCJeUa9bAUhC446jW0maUL8BEZhc5uBZqY9QLFfWdgcOQWBplJ4umXiHbxt
-	KtEgM8uI879MxASyf9yoxTkK8TS37gmkqGdoO9QRWhw+I/R/+mcBQ=
-X-Received: by 2002:adf:fed0:0:b0:4e2:4c71:6ea6 with SMTP id ffacd0b85a97d-4effe7be31amr9908180f8f.48.1798063642583;
-        Wed, 23 Dec 2026 14:07:22 -0800 (PST)
-Received: from iku.example.org ([2a00:23c8:254f:fd01:1eaa:9091:77c5:f9bb])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635cfsm6743205f8f.29.2026.12.23.14.07.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 14:07:22 -0800 (PST)
-From: Prabhakar <prabhakar.csengg@gmail.com>
-X-Google-Original-From: Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-renesas-soc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Prabhakar <prabhakar.csengg+renesas@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Subject: [PATCH 7/7] arm64: dts: renesas: rzt2h-n2h-evk: Enable Ethernet switch
-Date: Wed, 23 Dec 2026 22:07:09 +0000
-Message-ID: <20261223220709.169970-8-prabhakar.mahadev-lad.rj@bp.renesas.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261223220709.169970-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
-References: <20261223220709.169970-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQ0nHanX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C4811F000D9;
+	Thu, 24 Dec 2026 05:20:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798089642;
+	bh=A1OmsvYQ17R/SV2u/zbo1hog8s2lCpkpAajDEpw2xM8=;
+	h=From:Date:Subject:To:Cc;
+	b=AQ0nHanXoY2RUdwcepRgVLuESoBEbHAzxLO7jQtPtJ/U4YBOcuQlJ6rDc+FqbzCs0
+	 Gv6OEtxwJ+U+jvWQp82T6UJB97O7S0gtLJ/v5REqoOLICIQwl1s7Y6XtzBtAtjWCuh
+	 0nJmNUVrGIgMoNVwzGLjE5kLuiqjuo+b1Z2mtNd0pJ+9oWcUW8Pm3PrbBiTQjVRu3+
+	 HhzX61pcbNUBa/ELR0gDryYLFibKUeu9UJyy3aHH5cHBCJW86JHaIPmmx3nMvRBgDZ
+	 qpJnxP9MRIIrotdUvcEkKLH6LmAgHd5ERkEFw9F682puFpFJeY5/X1bWWa5iD2HqS6
+	 FZ6BdCKCBceww==
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 24 Dec 2026 06:20:37 +0100
+Subject: [PATCH] clocksource/drivers/sh_cmt: Start CMT1 early on R-Mobile
+ A1
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -108,423 +53,395 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261224-arm-lazy-preempt-v1-1-979aa0a0a7e3@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf+2AiUFpriJdBB3rQNUwKWIr3
+ l3oO8A7UcRUCiKdMNm16LYikqsIw5zWl7COiARf+9Z5HzjZwu/0+3I2kSV/2IWuCd1jGkLToiJ
+ kk0mPf9k/r+sGfG2GKGIAAAA=
+X-Change-ID: 20261224-arm-lazy-preempt-1473479fc436
+To: Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>, Linus Walleij <linusw@kernel.org>, 
+ Russell King <rmk+kernel@armlinux.org.uk>, soc@lists.linux.dev
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, 
+ linux-renesas-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
 
-From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+On R-Mobile A1 both the CMT and TMU drivers register at subsys_initcall()
+time. With PROVE_LOCKING enabled, boot hangs in the RCU Tasks self-test
+at core_initcall() time. The first grace period can sleep for HZ / 10
+ticks to recheck runnable tasks, but no timer interrupt can wake it up.
 
-The ETHSS mux can route EVK ports to the Ethernet switch, but Linux
-cannot use those ports while the switch is disabled.
+Enabling lazy preemption on ARM exposes this with the default preemption
+model. Full preemption already triggered the same hang.
 
-Share the switch configuration between the mode overlays and the
-default mode 6 DTS. Enable only the user ports routed to the switch in
-each mode and point their ethernet aliases at the corresponding DSA
-ports:
+Set up CMT1 in the always-on C5 domain from timer_probe(). Register
+the clock event at early_initcall() time so that the delays between
+register writes use the calibrated delay loop. Reuse the running timer
+when the platform driver probes and attaches to the power domain.
 
-  Mode  Switch ports
-  0     ETH0, ETH1, ETH2
-  2     ETH2
-  4     ETH0
-  5     ETH0, ETH2
-  6     ETH0, ETH1
-
-Use GMAC0 as the DSA conduit over a fixed 1 Gbit/s full-duplex GMII
-link. Disable its MDIO bus and use the switch MDIO bus with the shared
-P11_0 PHY reset. Reuse the board's MII and RGMII pin groups, keeping
-the switch MDIO and PHYLINK pins in separate groups.
-
-Force the VSC8541 PHYs' LED1 outputs on and configure the MII
-converters for active-low PHYLINK. LED1 also drives the PHYLINK inputs,
-so activity blinking would look like a link drop.
-
-Document the DIP switch and jumper settings.
-
-Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Fixes: f5b2b08e7157 ("ARM: 9529/1: enable PREEMPT_LAZY")
+Reported-by: Geert Uytterhoeven <geert@linux-m68k.org>
+Closes: https://lore.kernel.org/CAMuHMdV0dGTFA08beu16LNS28RHYY6yDjjmuC42rP4izMTwddA@mail.gmail.com/
 ---
- .../renesas/rzt2h-n2h-evk-ethss-mode0-5.dtsi  |  58 ++--
- .../renesas/rzt2h-n2h-evk-ethss-mode6.dtsi    |   4 +
- .../boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi | 260 ++++++++++++++++++
- 3 files changed, 302 insertions(+), 20 deletions(-)
- create mode 100644 arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi
+Geert, could you test this on R-Mobile A1 with PROVE_LOCKING
+enabled? CMT1 is in the always-on C5 domain and can provide the
+tick before the TMU platform driver probes.
 
-diff --git a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode0-5.dtsi b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode0-5.dtsi
-index 7a4932490470..e9ebee409f42 100644
---- a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode0-5.dtsi
-+++ b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode0-5.dtsi
-@@ -16,39 +16,53 @@
-  * 4    | Switch  | ESC     | ESC     | GMAC1
-  * 5    | Switch  | ESC     | Switch  | GMAC1
-  *
-- * The tables below cover the enabled Linux Ethernet ports. Switch and ESC
-- * (EtherCAT) ports are not enabled by these overlays.
-+ * ESC (EtherCAT) ports are not enabled by these overlays. In switch modes,
-+ * GMAC0 is the switch CPU port and the enabled switch PHYs use the shared
-+ * P11_0 reset.
-  *
-- * ETH2/3 use 1.8 V (RGMII). CN9 (T2H) and JP35 (N2H) select the ETH2 MDIO
-- * supply and must match the ETH2 MDIO routing switch.
-+ * Keep the factory PHY I/O settings: ETH0/1 use 3.3 V (MII) and ETH2/3 use
-+ * 1.8 V (RGMII). CN9 (T2H) and JP35 (N2H) select the ETH2 MDIO supply and
-+ * must match the ETH2 MDIO routing switch.
-  *
-  * RZ/T2H EVK:
-  *
-  * Setting     | Mode 0  | Mode 1  | Mode 2  | Mode 3  | Mode 4  | Mode 5
-  * ------------|---------|---------|---------|---------|---------|--------
-- * SW2[6]      | -       | OFF     | -       | -       | -       | -
-- * SW2[7]      | -       | ON      | -       | -       | -       | -
-+ * SW2[6]      | ON      | OFF     | ON      | -       | -       | ON
-+ * SW2[7]      | ON      | ON      | ON      | -       | -       | ON
-  * SW2[8]      | ON      | ON      | ON      | ON      | ON      | ON
-- * SW6[1]      | -       | OFF     | -       | -       | -       | -
-- * SW6[2,3]    | -       | ON/OFF  | -       | -       | -       | -
-- * CN9         | -       | 2-3     | -       | -       | -       | -
-- * CN39        | -       | 1-2     | -       | -       | -       | -
-- * CN40        | 1-2     | 1-2     | 1-2     | 1-2     | 1-2     | 1-2
-+ * SW4[1,2]    | ON/OFF  | -       | -       | -       | -       | -
-+ * SW4[3,4]    | ON/OFF  | -       | -       | -       | -       | -
-+ * SW6[1,2,3]  | OFF/OFF/| OFF/ON/ | OFF/OFF/| -       | -       | OFF/OFF/
-+ *             | ON      | OFF     | ON      |         |         | ON
-+ * SW6[4,5]    | OFF/ON  | -       | OFF/ON  | -       | OFF/ON  | OFF/ON
-+ * CN9         | 1-2     | 2-3     | 1-2     | -       | -       | 1-2
-+ * CN37, CN38  | 2-3     | 2-3     | 2-3     | 2-3     | 2-3     | 2-3
-+ * CN39, CN40  | 1-2     | 1-2     | 1-2     | 1-2     | 1-2     | 1-2
-  *
-  * RZ/N2H EVK:
-  *
-  * Setting        | Mode 0  | Mode 1  | Mode 2  | Mode 3  | Mode 4  | Mode 5
-  * ---------------|---------|---------|---------|---------|---------|--------
-- * DSW5[6]        | -       | OFF     | -       | -       | -       | -
-- * DSW5[7]        | -       | ON      | -       | -       | -       | -
-+ * DSW5[6]        | ON      | OFF     | ON      | -       | -       | ON
-+ * DSW5[7]        | ON      | ON      | ON      | -       | -       | ON
-  * DSW5[8]        | ON      | ON      | ON      | ON      | ON      | ON
-- * DSW8[1,2]      | -       | ON/OFF  | -       | -       | -       | -
-+ * DSW8[1,2]      | OFF/ON  | ON/OFF  | OFF/ON  | -       | -       | OFF/ON
-+ * DSW12[3,4]     | OFF/ON  | -       | OFF/ON  | -       | OFF/ON  | OFF/ON
-  * DSW12[5,6]     | OFF/ON  | OFF/ON  | OFF/ON  | OFF/ON  | OFF/ON  | OFF/ON
-  * DSW12[7,8]     | -       | OFF/ON  | -       | -       | -       | -
-- * DSW13[7,8]     | -       | OFF/ON  | -       | -       | -       | -
-- * JP8            | -       | 1-2     | -       | -       | -       | -
-- * JP9            | 1-2     | 1-2     | 1-2     | 1-2     | 1-2     | 1-2
-- * JP35           | -       | 2-3     | -       | -       | -       | -
-+ * DSW13[1,2]     | ON/OFF  | -       | -       | -       | -       | -
-+ * DSW13[3,4]     | ON/OFF  | -       | -       | -       | -       | -
-+ * DSW13[5,6]     | ON/OFF  | -       | -       | -       | -       | -
-+ * DSW13[7,8]     | OFF/ON  | OFF/ON  | OFF/ON  | -       | -       | OFF/ON
-+ * DSW21[1,2,3]   | ON/OFF/ | -       | -       | -       | -       | -
-+ *                | ON      |         |         |         |         |
-+ * JP6, JP7       | 2-3     | 2-3     | 2-3     | 2-3     | 2-3     | 2-3
-+ * JP8, JP9       | 1-2     | 1-2     | 1-2     | 1-2     | 1-2     | 1-2
-+ * JP35           | 1-2     | 2-3     | 1-2     | -       | -       | 1-2
-+ *
-+ * ETH3 needs DSW5[8]: ON. DSW21[1,2,3] also route P34_4 to the BSC1
-+ * header (CN42), which must be left unused.
-  *
-  * Copyright (C) 2026 Renesas Electronics Corp.
-  */
-@@ -75,6 +89,10 @@
- #error "Select an ETHSS mode from 0 to 5"
- #endif
+Assisted by an LLM.
+---
+ drivers/clocksource/sh_cmt.c | 157 ++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 118 insertions(+), 39 deletions(-)
+
+diff --git a/drivers/clocksource/sh_cmt.c b/drivers/clocksource/sh_cmt.c
+index 0bca806f8405..24abbd2bca8e 100644
+--- a/drivers/clocksource/sh_cmt.c
++++ b/drivers/clocksource/sh_cmt.c
+@@ -18,6 +18,8 @@
+ #include <linux/irq.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
++#include <linux/of_address.h>
++#include <linux/of_irq.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_domain.h>
+ #include <linux/pm_runtime.h>
+@@ -109,7 +111,9 @@ struct sh_cmt_channel {
+ };
  
-+#if ETHSS_MODE == 0 || ETHSS_MODE == 2 || ETHSS_MODE == 4 || ETHSS_MODE == 5
-+#include "rzt2h-n2h-evk-ethsw.dtsi"
-+#endif
+ struct sh_cmt_device {
+-	struct platform_device *pdev;
++	struct platform_device *pdev;	/* NULL until platform probe */
++	struct device_node *np;
++	const char *name;
+ 
+ 	const struct sh_cmt_info *info;
+ 
+@@ -353,7 +357,8 @@ static int sh_cmt_enable(struct sh_cmt_channel *ch)
+ {
+ 	int ret;
+ 
+-	dev_pm_syscore_device(&ch->cmt->pdev->dev, true);
++	if (ch->cmt->pdev)
++		dev_pm_syscore_device(&ch->cmt->pdev->dev, true);
+ 
+ 	/* make sure channel is disabled */
+ 	sh_cmt_start_stop_ch(ch, 0);
+@@ -374,8 +379,7 @@ static int sh_cmt_enable(struct sh_cmt_channel *ch)
+ 	ret = sh_cmt_write_cmcnt(ch, 0);
+ 
+ 	if (ret || sh_cmt_read_cmcnt(ch)) {
+-		dev_err(&ch->cmt->pdev->dev, "ch%u: cannot clear CMCNT\n",
+-			ch->index);
++		pr_err("%s ch%u: cannot clear CMCNT\n", ch->cmt->name, ch->index);
+ 		return -ETIMEDOUT;
+ 	}
+ 
+@@ -392,7 +396,8 @@ static void sh_cmt_disable(struct sh_cmt_channel *ch)
+ 	/* disable interrupts in CMT block */
+ 	sh_cmt_write_cmcsr(ch, 0);
+ 
+-	dev_pm_syscore_device(&ch->cmt->pdev->dev, false);
++	if (ch->cmt->pdev)
++		dev_pm_syscore_device(&ch->cmt->pdev->dev, false);
+ }
+ 
+ /* private flags */
+@@ -482,8 +487,8 @@ static void sh_cmt_clock_event_program_verify(struct sh_cmt_channel *ch,
+ 			delay = 1;
+ 
+ 		if (!delay)
+-			dev_warn(&ch->cmt->pdev->dev, "ch%u: too long delay\n",
+-				 ch->index);
++			pr_warn("%s ch%u: too long delay\n",
++				ch->cmt->name, ch->index);
+ 
+ 	} while (delay);
+ }
+@@ -491,8 +496,8 @@ static void sh_cmt_clock_event_program_verify(struct sh_cmt_channel *ch,
+ static void __sh_cmt_set_next(struct sh_cmt_channel *ch, unsigned long delta)
+ {
+ 	if (delta > ch->max_match_value)
+-		dev_warn(&ch->cmt->pdev->dev, "ch%u: delta out of range\n",
+-			 ch->index);
++		pr_warn("%s ch%u: delta out of range\n",
++			ch->cmt->name, ch->index);
+ 
+ 	ch->next_match_value = delta;
+ 	sh_cmt_clock_event_program_verify(ch, 0);
+@@ -705,7 +710,8 @@ static void sh_cmt_clocksource_suspend(struct clocksource *cs)
+ 		return;
+ 
+ 	sh_cmt_stop_clocksource(ch);
+-	dev_pm_genpd_suspend(&ch->cmt->pdev->dev);
++	if (ch->cmt->pdev)
++		dev_pm_genpd_suspend(&ch->cmt->pdev->dev);
+ }
+ 
+ static void sh_cmt_clocksource_resume(struct clocksource *cs)
+@@ -715,7 +721,8 @@ static void sh_cmt_clocksource_resume(struct clocksource *cs)
+ 	if (!ch->cs_enabled)
+ 		return;
+ 
+-	dev_pm_genpd_resume(&ch->cmt->pdev->dev);
++	if (ch->cmt->pdev)
++		dev_pm_genpd_resume(&ch->cmt->pdev->dev);
+ 	sh_cmt_start_clocksource(ch);
+ }
+ 
+@@ -734,8 +741,7 @@ static int sh_cmt_register_clocksource(struct sh_cmt_channel *ch,
+ 	cs->mask = CLOCKSOURCE_MASK(ch->cmt->info->width);
+ 	cs->flags = CLOCK_SOURCE_IS_CONTINUOUS;
+ 
+-	dev_info(&ch->cmt->pdev->dev, "ch%u: used as clock source\n",
+-		 ch->index);
++	pr_info("%s ch%u: used as clock source\n", name, ch->index);
+ 
+ 	clocksource_register_hz(cs, ch->cmt->rate);
+ 	return 0;
+@@ -773,8 +779,8 @@ static int sh_cmt_clock_event_set_state(struct clock_event_device *ced,
+ 	if (clockevent_state_oneshot(ced) || clockevent_state_periodic(ced))
+ 		sh_cmt_stop_clockevent(ch);
+ 
+-	dev_info(&ch->cmt->pdev->dev, "ch%u: used for %s clock events\n",
+-		 ch->index, periodic ? "periodic" : "oneshot");
++	pr_info("%s ch%u: used for %s clock events\n", ced->name, ch->index,
++		periodic ? "periodic" : "oneshot");
+ 	sh_cmt_clock_event_start(ch, periodic);
+ 	return 0;
+ }
+@@ -813,7 +819,8 @@ static void sh_cmt_clock_event_suspend(struct clock_event_device *ced)
+ {
+ 	struct sh_cmt_channel *ch = ced_to_sh_cmt(ced);
+ 
+-	dev_pm_genpd_suspend(&ch->cmt->pdev->dev);
++	if (ch->cmt->pdev)
++		dev_pm_genpd_suspend(&ch->cmt->pdev->dev);
+ 	clk_unprepare(ch->cmt->clk);
+ }
+ 
+@@ -822,7 +829,8 @@ static void sh_cmt_clock_event_resume(struct clock_event_device *ced)
+ 	struct sh_cmt_channel *ch = ced_to_sh_cmt(ced);
+ 
+ 	clk_prepare(ch->cmt->clk);
+-	dev_pm_genpd_resume(&ch->cmt->pdev->dev);
++	if (ch->cmt->pdev)
++		dev_pm_genpd_resume(&ch->cmt->pdev->dev);
+ }
+ 
+ static int sh_cmt_register_clockevent(struct sh_cmt_channel *ch,
+@@ -832,16 +840,18 @@ static int sh_cmt_register_clockevent(struct sh_cmt_channel *ch,
+ 	int irq;
+ 	int ret;
+ 
+-	irq = platform_get_irq(ch->cmt->pdev, ch->index);
+-	if (irq < 0)
+-		return irq;
++	if (ch->cmt->pdev)
++		irq = platform_get_irq(ch->cmt->pdev, ch->index);
++	else
++		irq = of_irq_get(ch->cmt->np, ch->index);
++	if (irq <= 0)
++		return irq ?: -ENXIO;
+ 
+ 	ret = request_irq(irq, sh_cmt_interrupt,
+ 			  IRQF_TIMER | IRQF_IRQPOLL | IRQF_NOBALANCING,
+-			  dev_name(&ch->cmt->pdev->dev), ch);
++			  name, ch);
+ 	if (ret) {
+-		dev_err(&ch->cmt->pdev->dev, "ch%u: failed to request irq %d\n",
+-			ch->index, irq);
++		pr_err("%s ch%u: failed to request irq %d\n", name, ch->index, irq);
+ 		return ret;
+ 	}
+ 
+@@ -865,9 +875,10 @@ static int sh_cmt_register_clockevent(struct sh_cmt_channel *ch,
+ 	ced->min_delta_ns = clockevent_delta2ns(0x1f, ced);
+ 	ced->min_delta_ticks = 0x1f;
+ 
+-	dev_info(&ch->cmt->pdev->dev, "ch%u: used for clock events\n",
+-		 ch->index);
+-	clockevents_register_device(ced);
++	pr_info("%s ch%u: used for clock events\n", name, ch->index);
++	/* Early CMT1 registration is completed by sh_cmt_early_clockevent(). */
++	if (ch->cmt->pdev)
++		clockevents_register_device(ced);
+ 
+ 	return 0;
+ }
+@@ -942,11 +953,9 @@ static int sh_cmt_setup_channel(struct sh_cmt_channel *ch, unsigned int index,
+ 	ch->match_value = ch->max_match_value;
+ 	raw_spin_lock_init(&ch->lock);
+ 
+-	ret = sh_cmt_register(ch, dev_name(&cmt->pdev->dev),
+-			      clockevent, clocksource);
++	ret = sh_cmt_register(ch, cmt->name, clockevent, clocksource);
+ 	if (ret) {
+-		dev_err(&cmt->pdev->dev, "ch%u: registration failed\n",
+-			ch->index);
++		pr_err("%s ch%u: registration failed\n", cmt->name, ch->index);
+ 		return ret;
+ 	}
+ 	ch->cs_enabled = false;
+@@ -958,6 +967,11 @@ static int sh_cmt_map_memory(struct sh_cmt_device *cmt)
+ {
+ 	struct resource *mem;
+ 
++	if (!cmt->pdev) {
++		cmt->mapbase = of_iomap(cmt->np, 0);
++		return cmt->mapbase ? 0 : -ENXIO;
++	}
 +
- &{/aliases} {
- 	ethernet3 = "/soc/ethernet@92000000";
- #if ETHSS_MODE == 1
-@@ -119,8 +137,8 @@ eth3_phy: ethernet-phy@3 {
- #endif
+ 	mem = platform_get_resource(cmt->pdev, IORESOURCE_MEM, 0);
+ 	if (!mem) {
+ 		dev_err(&cmt->pdev->dev, "failed to get I/O memory\n");
+@@ -1027,17 +1041,21 @@ static const struct of_device_id sh_cmt_of_table[] __maybe_unused = {
+ };
+ MODULE_DEVICE_TABLE(of, sh_cmt_of_table);
  
- /*
-- * The converter inputs select the ETHSS mode even when their switch or
-- * EtherCAT endpoints are not yet supported.
-+ * The converter inputs select the ETHSS mode even when their EtherCAT
-+ * endpoints are not yet supported.
-  */
- &mii_conv0 {
- #if ETHSS_MODE == 0 || ETHSS_MODE == 4 || ETHSS_MODE == 5
-diff --git a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi
-index 3a66b7d95de2..63b3b5f0c881 100644
---- a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi
-+++ b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethss-mode6.dtsi
-@@ -11,6 +11,10 @@
- #include <dt-bindings/net/renesas,r9a09g077-pcs-miic.h>
- #include <dt-bindings/pinctrl/renesas,r9a09g077-pinctrl.h>
+-static int sh_cmt_setup(struct sh_cmt_device *cmt, struct platform_device *pdev)
++static int sh_cmt_setup(struct sh_cmt_device *cmt)
+ {
++	struct platform_device *pdev = cmt->pdev;
+ 	unsigned int mask, i;
+ 	unsigned long rate;
+ 	int ret;
  
-+#define ETHSS_MODE	6
-+#include "rzt2h-n2h-evk-ethsw.dtsi"
-+#undef ETHSS_MODE
+-	cmt->pdev = pdev;
+ 	raw_spin_lock_init(&cmt->lock);
+ 
+-	if (IS_ENABLED(CONFIG_OF) && pdev->dev.of_node) {
+-		cmt->info = of_device_get_match_data(&pdev->dev);
++	if (cmt->np) {
++		const struct of_device_id *match = of_match_node(sh_cmt_of_table, cmt->np);
 +
- / {
- 	aliases {
- 		ethernet3 = &gmac1;
-diff --git a/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi
-new file mode 100644
-index 000000000000..371c71f02540
---- /dev/null
-+++ b/arch/arm64/boot/dts/renesas/rzt2h-n2h-evk-ethsw.dtsi
-@@ -0,0 +1,260 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++		if (!match)
++			return -ENODEV;
++		cmt->info = match->data;
+ 		cmt->hw_channels = cmt->info->channels_mask;
+ 	} else if (pdev->dev.platform_data) {
+ 		struct sh_timer_config *cfg = pdev->dev.platform_data;
+@@ -1051,9 +1069,12 @@ static int sh_cmt_setup(struct sh_cmt_device *cmt, struct platform_device *pdev)
+ 	}
+ 
+ 	/* Get hold of clock. */
+-	cmt->clk = clk_get(&cmt->pdev->dev, "fck");
++	if (pdev)
++		cmt->clk = clk_get(&pdev->dev, "fck");
++	else
++		cmt->clk = of_clk_get_by_name(cmt->np, "fck");
+ 	if (IS_ERR(cmt->clk)) {
+-		dev_err(&cmt->pdev->dev, "cannot get clock\n");
++		pr_err("%s: cannot get clock\n", cmt->name);
+ 		return PTR_ERR(cmt->clk);
+ 	}
+ 
+@@ -1107,8 +1128,6 @@ static int sh_cmt_setup(struct sh_cmt_device *cmt, struct platform_device *pdev)
+ 		mask &= ~(1 << hwidx);
+ 	}
+ 
+-	platform_set_drvdata(pdev, cmt);
+-
+ 	return 0;
+ 
+ err_unmap:
+@@ -1123,6 +1142,51 @@ static int sh_cmt_setup(struct sh_cmt_device *cmt, struct platform_device *pdev)
+ 	return ret;
+ }
+ 
++static struct sh_cmt_device *early_cmt __ro_after_init;
++
++#ifdef CONFIG_ARCH_R8A7740
++/* CMT1 is in the always-on C5 domain on R-Mobile A1. */
++static int __init sh_cmt_early_init(struct device_node *np)
++{
++	struct sh_cmt_device *cmt;
++	int ret;
++
++	if (early_cmt)
++		return -EBUSY;
++
++	cmt = kzalloc_obj(*cmt);
++	if (!cmt)
++		return -ENOMEM;
++
++	cmt->np = of_node_get(np);
++	cmt->name = of_node_full_name(np);
++	ret = sh_cmt_setup(cmt);
++	if (ret) {
++		of_node_put(cmt->np);
++		kfree(cmt);
++		return ret;
++	}
++
++	early_cmt = cmt;
++	return 0;
++}
++
++TIMER_OF_DECLARE(sh_cmt, "renesas,r8a7740-cmt1", sh_cmt_early_init);
++
 +/*
-+ * RZ/T2H and RZ/N2H EVK Ethernet switch configuration.
-+ *
-+ * Port | Pins (function)             | RZ/T2H          | RZ/N2H
-+ * -----|-----------------------------|-----------------|-----------------
-+ * ETH0 | P20_0-P21_3, P22_1-P22_4    | -               | -
-+ *      | (MII data/control)          |                 |
-+ *      | P21_4/P21_5 (ETHSW MDC/MDIO)| -               | -
-+ *      | P21_6 (ETHSW_PHYLINK0),     | -               | -
-+ *      | P21_7 (REFCLK), P22_0 (IRQ) |                 |
-+ *      | P11_0 (PHY0/1 reset)        | SW6[4,5]:       | DSW12[3,4]:
-+ *      |                             | OFF/ON (1)      | OFF/ON
-+ *      | VCC1833_0 3.3 V (MII)       | CN37: 2-3       | JP6: 2-3
-+ * -----|-----------------------------|-----------------|-----------------
-+ * ETH1 | P24_5-P26_0 (MII data/ctrl) | -               | -
-+ *      | P26_6 (ETH1_TXER)           | -               | DSW21[1,2,3]:
-+ *      |                             |                 | ON/OFF/ON (2)
-+ *      | P26_7 (ETH1_RXER)           | -               | DSW13[1,2]:
-+ *      |                             |                 | ON/OFF
-+ *      | P27_0 (ETH1_CRS)            | SW4[1,2]:       | DSW13[3,4]:
-+ *      |                             | ON/OFF          | ON/OFF
-+ *      | P27_1 (ETH1_COL)            | SW4[3,4]:       | DSW13[5,6]:
-+ *      |                             | ON/OFF          | ON/OFF
-+ *      | P21_4/P21_5 (ETHSW MDC/MDIO)| -               | -
-+ *      | P26_3 (ETHSW_PHYLINK1),     | -               | -
-+ *      | P26_4 (REFCLK), P26_5 (IRQ) |                 |
-+ *      | P11_0 (PHY0/1 reset)        | SW6[4,5]:       | DSW12[3,4]:
-+ *      |                             | OFF/ON (1)      | OFF/ON
-+ *      | VCC1833_1 3.3 V (MII)       | CN38: 2-3       | JP7: 2-3
-+ * -----|-----------------------------|-----------------|-----------------
-+ * ETH2 | P29_1-P30_4 (RGMII data)    | SW2[7]: ON      | DSW5[7]: ON
-+ *      | P31_0 (REFCLK)              | -               | -
-+ *      | P31_1 (IRQ13, T2H)          | -               |
-+ *      | P13_7 (IRQ14, N2H)          |                 | DSW13[7,8]:
-+ *      |                             |                 | OFF/ON
-+ *      | VCC1833_2 1.8 V (RGMII)     | CN39: 1-2       | JP8: 1-2
-+ *      |                             |                 |
-+ *      | ETH2 on switch port 2 (modes 0, 2 and 5):
-+ *      | P21_4/P21_5 (ETHSW MDC/MDIO)| SW2[6]: ON      | DSW5[6]: ON
-+ *      | VCC_ETH2_MDIO = VCC1833_0   | CN9: 1-2        | JP35: 1-2
-+ *      | P30_7 (ETHSW_PHYLINK2)      | -               | DSW5[7]: ON
-+ *      | P11_0 (PHY2 reset)          | SW6[1,2,3]:     | DSW8[1,2]:
-+ *      |                             | OFF/OFF/ON,     | OFF/ON,
-+ *      |                             | SW6[4,5]:       | DSW12[3,4]:
-+ *      |                             | OFF/ON          | OFF/ON
-+ *      |                             |                 |
-+ *      | ETH2 on GMAC2 (modes 1, 6 and 7):
-+ *      | P30_5/P30_6 (GMAC2 MDC/MDIO)| SW2[6]: OFF     | DSW5[6]: OFF
-+ *      | VCC_ETH2_MDIO = VCC1833_2   | CN9: 2-3        | JP35: 2-3
-+ *      | P17_5 (PHY2 reset, T2H)     | SW6[1,2,3]:     |
-+ *      |                             | OFF/ON/OFF      |
-+ *      | P03_1 (PHY2 reset, N2H)     |                 | DSW8[1,2]:
-+ *      |                             |                 | ON/OFF,
-+ *      |                             |                 | DSW12[7,8]:
-+ *      |                             |                 | OFF/ON
-+ * -----|-----------------------------|-----------------|-----------------
-+ * ETH3 | P33_2-P33_7, P34_0-P34_5    | SW2[8]: ON      | DSW5[8]: ON
-+ * GMAC1| (RGMII data)                |                 |
-+ *      | P34_6 (REFCLK)              | -               | DSW5[8]: ON
-+ *      | P26_1/P26_2 (GMAC1 MDC/MDIO)| -               | -
-+ *      | P27_2 (IRQ3, T2H)           | -               |
-+ *      | P17_3 (IRQ15, N2H)          |                 | -
-+ *      | P32_3 (PHY3 reset, T2H)     | -               |
-+ *      | P03_2 (PHY3 reset, N2H)     |                 | DSW12[5,6]:
-+ *      |                             |                 | OFF/ON
-+ *      | VCC1833_3 1.8 V (RGMII)     | CN40: 1-2       | JP9: 1-2
-+ *
-+ * (1) Tables 7-25/7-26 also list SW6[2,3]: OFF/ON, which joins the PHY2
-+ *     reset to P11_0. That is only needed when ETH2 is a switch port;
-+ *     otherwise PHY2 uses its own reset (P17_5, SW6[1,2,3]: OFF/ON/OFF).
-+ * (2) This also routes P34_4 (ETH3_RXD3) to the BSC1 header (CN42),
-+ *     which must be left unused.
-+ *
-+ * ETH3 is not a switch port; GMAC1 drives it in all switch modes.
-+ *
-+ * Copyright (C) 2026 Renesas Electronics Corp.
++ * Starting the clock event requires calibrated delays between CMT writes.
++ * Wait until after calibrate_delay(), but before the RCU Tasks self-tests.
 + */
++static int __init sh_cmt_early_clockevent(void)
++{
++	if (early_cmt)
++		clockevents_register_device(&early_cmt->channels[0].ced);
 +
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+#include <dt-bindings/net/mscc-phy-vsc8531.h>
-+#include <dt-bindings/pinctrl/renesas,r9a09g077-pinctrl.h>
-+
-+#define ETHSS_SW_PORT0	(ETHSS_MODE == 0 || ETHSS_MODE == 4 || \
-+			 ETHSS_MODE == 5 || ETHSS_MODE == 6)
-+#define ETHSS_SW_PORT1	(ETHSS_MODE == 0 || ETHSS_MODE == 6)
-+#define ETHSS_SW_PORT2	(ETHSS_MODE == 0 || ETHSS_MODE == 2 || ETHSS_MODE == 5)
-+
-+&{/} {
-+	aliases {
-+#if ETHSS_SW_PORT0
-+		ethernet0 = "/soc/switch@80120000/ethernet-ports/port@0";
-+#endif
-+#if ETHSS_SW_PORT1
-+		ethernet1 = "/soc/switch@80120000/ethernet-ports/port@1";
-+#endif
-+#if ETHSS_SW_PORT2
-+		ethernet2 = "/soc/switch@80120000/ethernet-ports/port@2";
-+#endif
-+	};
-+};
-+
-+&ethsw {
-+	pinctrl-0 = <&ethsw_mdio_pins
-+#if ETHSS_SW_PORT0
-+		     &gmac0_pins &ethsw0_pins
-+#endif
-+#if ETHSS_SW_PORT1
-+		     &gmac1_eth1_pins &ethsw1_pins
-+#endif
-+#if ETHSS_SW_PORT2
-+		     &gmac2_pins &ethsw2_pins
-+#endif
-+		     >;
-+	pinctrl-names = "default";
-+	dsa,member = <0 0>;
-+	status = "okay";
-+
-+	mdio {
-+		clock-frequency = <2500000>;
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		reset-gpios = <&pinctrl RZT2H_GPIO(11, 0) GPIO_ACTIVE_LOW>;
-+		reset-delay-us = <2000>;
-+		reset-post-delay-us = <15000>;
-+
-+#if ETHSS_SW_PORT0
-+		ethsw0phy0: ethernet-phy@0 {
-+			compatible = "ethernet-phy-id0007.0772", "ethernet-phy-ieee802.3-c22";
-+			reg = <0>;
-+			interrupts-extended = <&icu 27 IRQ_TYPE_EDGE_FALLING>; /* IRQ11 */
-+			vsc8531,led-0-mode = <VSC8531_LINK_100_ACTIVITY>;
-+			/*
-+			 * LED1 also drives ETHSW_PHYLINK0. Keep it on so
-+			 * activity does not appear as a link drop.
-+			 */
-+			vsc8531,led-1-mode = <VSC8531_FORCE_LED_ON>;
-+		};
++	return 0;
++}
++early_initcall(sh_cmt_early_clockevent);
 +#endif
 +
-+#if ETHSS_SW_PORT1
-+		ethsw0phy1: ethernet-phy@1 {
-+			compatible = "ethernet-phy-id0007.0772", "ethernet-phy-ieee802.3-c22";
-+			reg = <1>;
-+			interrupts-extended = <&icu 28 IRQ_TYPE_EDGE_FALLING>; /* IRQ12 */
-+			vsc8531,led-0-mode = <VSC8531_LINK_100_ACTIVITY>;
-+			/* LED1 also drives ETHSW_PHYLINK1. */
-+			vsc8531,led-1-mode = <VSC8531_FORCE_LED_ON>;
-+		};
-+#endif
+ static int sh_cmt_probe(struct platform_device *pdev)
+ {
+ 	struct sh_cmt_device *cmt = platform_get_drvdata(pdev);
+@@ -1133,6 +1197,17 @@ static int sh_cmt_probe(struct platform_device *pdev)
+ 		pm_runtime_enable(&pdev->dev);
+ 	}
+ 
++	/* Let the platform device take over PM for the running timer. */
++	if (early_cmt && early_cmt->np == pdev->dev.of_node) {
++		struct sh_cmt_channel *ch = &early_cmt->channels[0];
 +
-+#if ETHSS_SW_PORT2
-+		ethsw0phy2: ethernet-phy@2 {
-+			compatible = "ethernet-phy-id0007.0772", "ethernet-phy-ieee802.3-c22";
-+			reg = <2>;
-+			interrupts-extended = <&icu ETHSS_PHY2_IRQ IRQ_TYPE_EDGE_FALLING>;
-+			vsc8531,led-0-mode = <VSC8531_ACTIVITY>;
-+			/* LED1 also drives ETHSW_PHYLINK2. */
-+			vsc8531,led-1-mode = <VSC8531_FORCE_LED_ON>;
-+		};
-+#endif
-+	};
-+};
++		cmt = early_cmt;
++		platform_set_drvdata(pdev, cmt);
++		guard(raw_spinlock_irqsave)(&ch->lock);
++		cmt->pdev = pdev;
++		dev_pm_syscore_device(&pdev->dev, ch->flags & FLAG_CLOCKEVENT);
++	}
 +
-+&gmac0 {
-+	phy-mode = "gmii";
-+	status = "okay";
-+
-+	fixed-link {
-+		speed = <1000>;
-+		full-duplex;
-+	};
-+};
-+
-+&mdio0 {
-+	status = "disabled";
-+};
-+
-+&pinctrl {
-+	ethsw_mdio_pins: ethsw-mdio-pins {
-+		pinmux = <RZT2H_PORT_PINMUX(21, 4, 0x11)>, /* ETHSW_MDC */
-+			 <RZT2H_PORT_PINMUX(21, 5, 0x11)>; /* ETHSW_MDIO */
-+		drive-strength-microamp = <5000>;
-+		slew-rate = <0>;
-+		input-schmitt-disable;
-+	};
-+
-+#if ETHSS_SW_PORT0
-+	ethsw0_pins: ethsw0-group {
-+		phylink-pins {
-+			pinmux = <RZT2H_PORT_PINMUX(21, 6, 0x11)>; /* ETHSW_PHYLINK0 */
-+		};
-+	};
-+#endif
-+
-+#if ETHSS_SW_PORT1
-+	ethsw1_pins: ethsw1-group {
-+		phylink-pins {
-+			pinmux = <RZT2H_PORT_PINMUX(26, 3, 0x11)>; /* ETHSW_PHYLINK1 */
-+		};
-+	};
-+#endif
-+
-+#if ETHSS_SW_PORT2
-+	ethsw2_pins: ethsw2-group {
-+		phylink-pins {
-+			pinmux = <RZT2H_PORT_PINMUX(30, 7, 0x11)>; /* ETHSW_PHYLINK2 */
-+		};
-+	};
-+#endif
-+};
-+
-+#if ETHSS_SW_PORT0
-+&mii_conv0 {
-+	renesas,miic-phy-link-active-low;
-+};
-+
-+&switch_port0 {
-+	label = "lan0";
-+	phy-mode = "mii";
-+	phy-handle = <&ethsw0phy0>;
-+	status = "okay";
-+};
-+#endif
-+
-+#if ETHSS_SW_PORT1
-+&mii_conv1 {
-+	renesas,miic-phy-link-active-low;
-+};
-+
-+&switch_port1 {
-+	label = "lan1";
-+	phy-mode = "mii";
-+	phy-handle = <&ethsw0phy1>;
-+	status = "okay";
-+};
-+#endif
-+
-+#if ETHSS_SW_PORT2
-+&mii_conv2 {
-+	renesas,miic-phy-link-active-low;
-+};
-+
-+&switch_port2 {
-+	label = "lan2";
-+	phy-mode = "rgmii-id";
-+	phy-handle = <&ethsw0phy2>;
-+	status = "okay";
-+};
-+#endif
-+
-+&switch_port3 {
-+	phy-mode = "gmii";
-+	status = "okay";
-+};
-+
-+#undef ETHSS_SW_PORT0
-+#undef ETHSS_SW_PORT1
-+#undef ETHSS_SW_PORT2
--- 
-2.56.1
+ 	if (cmt) {
+ 		dev_info(&pdev->dev, "kept as earlytimer\n");
+ 		goto out;
+@@ -1142,12 +1217,16 @@ static int sh_cmt_probe(struct platform_device *pdev)
+ 	if (cmt == NULL)
+ 		return -ENOMEM;
+ 
+-	ret = sh_cmt_setup(cmt, pdev);
++	cmt->pdev = pdev;
++	cmt->np = pdev->dev.of_node;
++	cmt->name = dev_name(&pdev->dev);
++	ret = sh_cmt_setup(cmt);
+ 	if (ret) {
+ 		kfree(cmt);
+ 		pm_runtime_idle(&pdev->dev);
+ 		return ret;
+ 	}
++	platform_set_drvdata(pdev, cmt);
+ 	if (is_sh_early_platform_device(pdev))
+ 		return 0;
+ 
+
+---
+base-commit: cbf447874921ff28393477dcbeeba00ea9dc822e
+change-id: 20261224-arm-lazy-preempt-1473479fc436
+
+Best regards,
+--  
+Linus Walleij <linusw@kernel.org>
 
