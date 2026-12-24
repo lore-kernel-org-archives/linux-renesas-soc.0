@@ -1,106 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798117488;
-	b=FUzEYWDqkWTO157f+0vvACN0NsX7MLtBctpJnAVP2HSS2kovMR3ViPLn5+tToaFYi/Uf
-	 V0Ba5SGn+d2rmuB4oCGRSwyd56O0YbWzpLskpgtRMGdGLBjXSXSntqhhJH8OYslgVPwRz
-	 5qTsQiyW0/qPW7BfLNFk/vBI+Fz4b0oat2XSKBDEEZ34v42ZwVzplQCBT6ZMACCefwhcW
-	 Sa4N4/nWOXIO/kgicI1FMF9v8nPQNfA8Lv5K1NkllFP21cPhsY72gpN3L4Tqxf0N/4FWE
-	 7tJVCL0VQbiyvWZfGhaAy+oFiUNQHB6lpoyEg0W8ngVjzPMNxjSIVkQ+8gNJnS/hKKg==
+	t=1798118834;
+	b=z+eQr28wwyPPs3L1yll9PKDF+81jKU8kL5tIgHgYEIE4E4scjvdDeKcY+S0E/OpzFQW4
+	 ct+fcR+wbMVxAB6WcSfaPFlzSA/TMmLbxpPiR9DkK11wyTiSID5fpuqBvwJEjsxS0/uwX
+	 nXUXmU1QN2MfK9QhMPltx2Sx4+9+1nioWdj/vyU0CcPZxZtK1mE29TLDrl84lnwgIT2V0
+	 Pr4KUr4p9zcMo3EVr0Q5SWCyqYgPSoKNfcFlbSpJ6Fgf8zzSu/gxShhMg2g+foY9cjb3x
+	 K+sfRRmsT+zUxCfmaff35v+jPtEf+siW6rtT18CrMyGJpu/I4tE/mM90uWR405iQMdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117488;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FB3cwtuKhj9zHBMTS8cquzOjH7E8haFxkVXkkZXllRk=;
-	b=kFMsFAA2s+eKG/4de18ePgTPltCK8R3ktkY4JNI+t6L1qvs5ow244W3GBdUFJ2tNKRSE
-	 vrO/FBjYnv0IqxooGAb0Fat0ziROlYf/vJfKvBp9ToEw2yDBm1TtseulTn8umNQDuiwza
-	 +l+UUd0tZNH+R8K2I7gImQfkBSgeUv1k5iFMKbRop0PEvMELJPO3TnjY4jM+82bFA125J
-	 WU16ftK5QF+bRIi/2qFBPZAXKzdmLjL0UU+edbOSlU76zuVIqt0U8DjlQUETAzC79CaZw
-	 bwo0rd7+q4quZBoqU6zI4OCRkgXLUOxG32PTS7FW4HvvFKr9lvREKwWjMDQtzrsKI+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798118834;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=WR175Nrm1rFTF0GBcXpj0z4O+f9kxpojZvRcWsmK65Y=;
+	b=IpzrOIa4aL3Wi0Ahu/pkruUVygejZ8v0HToJ+sl8JbZTWT/KQJG+93tree8f6HblT+35
+	 C/PPfNZOl5XsfcrRfqZoG4ZnRZk6InsRf1ytQa7NycyeY1Vry1HVacMOIlHfg0HSfZRmD
+	 RHWzLAc8pYm5fDwk8ZU/8ONQKLJ2f90DFLTZKs7nUTfQgC8X7nHS7AJbwf5YiQpyzDUwG
+	 jgQB0d4SgA9kUOQKAAKHQrKGOvlyE+dTx/07Nky02QgLdCw6MucNup+zncwm1iQOnWtm4
+	 t4ILIdxE89assSGTLqG8l9EykzFm5W5+2d64gmiR0aThmCKkONsmolXwpLqgRqrUOhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tuxon.dev;
-	spf=pass smtp.mailfrom=tuxon.dev;
-	dkim=pass header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=ZulrXe4e;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kjCZgG/n";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C435606A324
-	for <linux-renesas-soc@vger.kernel.org>; Thu, 24 Dec 2026 13:04:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C435606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tuxon.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxon.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E54A1606A31A;
+	Thu, 24 Dec 2026 13:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=ZulrXe4e
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f154008758so131506f8f.0
-        for <linux-renesas-soc@vger.kernel.org>; Thu, 24 Dec 2026 05:04:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tuxon.dev; s=google; t=1798117485; x=1798722285; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FB3cwtuKhj9zHBMTS8cquzOjH7E8haFxkVXkkZXllRk=;
-        b=ZulrXe4e/O/k4IZrT3o+/RU1//mTK5n/I892r9vPK6hxlWS9G/RphBYpmlQHy/oTiA
-         AGoyDg8GToKCGSeotxyiIh8NtkaHOjOYJy8/Ka+vaAyuiYjvkHMBuLLVzuQaOfHOku1E
-         j+cKRA0uuD9YuS3U435d//Jvw8deA4E4mnONsYP/nYC5JGHE5rTByki4dQP5mju9NNkN
-         3Imrgn1dv7bH9ItOEzuBR6p5oG+Iz7eQJIv2G3D3gshcMKg7dWPCC+uOiIJs7X01fMxd
-         wRg2WurWSGSAa7tk4+1BwH4cdBEMPZIkMdKVV+Y4ruprvqrsS7NlfmUgAXfNd9QBHXoB
-         qy0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798117485; x=1798722285;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FB3cwtuKhj9zHBMTS8cquzOjH7E8haFxkVXkkZXllRk=;
-        b=PgLyUQzIfnF3Qnn3em3MN1S5suw/kCJXlaGBWRQGm/+FEGAr9w/OJ6/6nqEutAxDBx
-         jSjG0jBdwe3/IW9cx5wcHcH+EYGcEe/YNEV0S+VzBIroyGGzQEpO7npT/tqOACCpf7uC
-         COqSqsRJ7ETNI9TQdVu9k7A2/K85zLV5AOcurOSpE2YCuCy2fin4bULMgBlUBdDmlgJQ
-         eIWo6CTtJ486soHWQgJUvlg/dYW+gAHg45PcGav/sZXK2Bx5sBgq0vrKvMXwslDN8oZO
-         QTiBQFG0C88RXKCHQ5BkGQqJT7YNnlhDgATRSTg5w+iyS56PuW7GzMOZWtW6rsuoJZBt
-         fODQ==
-X-Forwarded-Encrypted: i=1; AL+hErHO/UYAXLDjFFUFYmAqL0m7SJM9K/VzHezRN3pi2EmdN7215LH03nHYk3iq9e6MBFPGeXiOZWjnGwspsExxJ+hlgQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvYOKxaDwBbLnIRoagAVq0Is+VNTS5mPE53Kno9uggXl+0VfjP
-	KN0WybeQQ/lDmyNIQ923Mm8S9RlDecWtdtHAOl1PfK/lGpOa0mX1AKoE5uG+a8C1/5Y=
-X-Gm-Gg: AZFdTZdsocojeQCbP1Ca/P6mYR3+Z7eiS4/+DwuZeplwth/8Rat9RoeqnkDLmZcfyVl
-	fbNwUoYb0vmZLUj6hVPeuJ4aQz0voSoWSKnfs35pDhpiI1JgB/JyBBIg/j0pJ0/ZQNI7GT8+HFp
-	+UxBQYZP/3SG+KDchscZDwU46FjVhl6qVjM7GnbnRq7kMIzTO4ehCEqwR5cEBp5gnvGgKiYPi3+
-	2VXjg1Bou62UwetwfQLHOaGAUuDnCjLvcaupzNqTTJpdf4C8+MIFtdhx3iPB5Xt7Ow7Jak1SgvW
-	pOMXtZFmfLEFlfEVuXIylAXI2tFHWIAsRuV+ohVQxqa+X6IqRyX6RV3SRtq+/vJIeiO3jcZjHQO
-	OgJEpcnaTJg4HnQwfKhSBfhL/HtHdBeDR3dbCQ04AoxPGKptQcmzF5PMCR/sUYcJ9GPelDr2CXO
-	0m/0Qt0Tvepht51ub+dYu3WDE6xns1MkyIaJtExZnQNdJ1h5GBlfZgXMWuTdDJteKHKZXjW5Ui7
-	ZQGWimcKc1eD12eXSOnBP2MPu4iAKvfVaruZhIzW4DDmWKLO0LmUhVniw8C6iCCqBejh5DzMBkJ
-	+5CGktGJ6W/uqq0FH24ZQruwxT/z2uwDv/hg3BO+ZMNYmxaqMsxbXcqwbJRygjii/Jwk8rLEfRM
-	B+dZrY75v5oTNozBzoHNcT4kFwwc=
-X-Received: by 2002:a05:6000:248a:b0:4f1:3f79:2dd0 with SMTP id ffacd0b85a97d-4f13f792edamr9911096f8f.18.1798117485444;
-        Thu, 24 Dec 2026 05:04:45 -0800 (PST)
-Received: from claudiu-TUXEDO-InfinityBook-Pro-AMD-Gen9.. ([2a02:2f04:6106:d400:dc87:53ff:bc66:8841])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm39817442f8f.53.2026.12.24.05.04.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:04:45 -0800 (PST)
-From: Claudiu Beznea <claudiu.beznea@tuxon.dev>
-X-Google-Original-From: Claudiu Beznea <claudiu.beznea@kernel.org>
-To: geert+renesas@glider.be,
-	magnus.damm@gmail.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr
-Cc: claudiu.beznea@tuxon.dev,
-	linux-renesas-soc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-Subject: [PATCH 6/6] riscv: dts: renesas: r9a07g043f01-smarc: Document CAN transceiver standby control
-Date: Thu, 24 Dec 2026 15:04:22 +0200
-Message-ID: <20261224130422.481754-7-claudiu.beznea@kernel.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261224130422.481754-1-claudiu.beznea@kernel.org>
-References: <20261224130422.481754-1-claudiu.beznea@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjCZgG/n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0193C1F000D9;
+	Thu, 24 Dec 2026 13:27:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798118833;
+	bh=WR175Nrm1rFTF0GBcXpj0z4O+f9kxpojZvRcWsmK65Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kjCZgG/niSU9Lkk0Ty2wqwrUQqbyrLtTCf0HomdMf7l/TUy9J6ptJR6xnCEKKB2JC
+	 pOj9J4ZCLZTROwDMxr4HCNemnna+x5QEol6GAMLlquO4Y7SEo96j0aKIbyiwIPJ137
+	 AfNlUD4tugktyssqWJ2XeL1X73lmQkp9pPXwyvfhW/PXYqpqO10mia0K5V1lIf4T/i
+	 OaVfRuCUnukqoqA2CTlydvwyswoGpdmU31YmTcE53V6JQg+YNHpVElx1/WHDcjNOmp
+	 xIuT5tZ1An9nWYKamoPkVcp7kLtwxwirxMajyieFijsDcmkAqBzQsEaXxLvjttEYoE
+	 YOiW5/buc1lTQ==
+Date: Thu, 24 Dec 2026 18:57:00 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Koichiro Den <den@valinux.co.jp>
+Cc: Marek Vasut <marek.vasut@mailbox.org>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, linux-pci@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>, 
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Alex Elder <elder@riscstar.com>, Arnd Bergmann <arnd@arndb.de>, 
+	Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@nxp.com>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Jingoo Han <jingoohan1@gmail.com>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Magnus Damm <magnus.damm@gmail.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Randolph Lin <randolph@andestech.com>, 
+	Rob Herring <robh@kernel.org>, Sherry Sun <sherry.sun@nxp.com>, 
+	Siddharth Vadapalli <s-vadapalli@ti.com>, Vidya Sagar <vidyas@nvidia.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Wilfred Mallawa <wilfred.mallawa@wdc.com>, 
+	Xincheng Zhang <zhangxincheng@ultrarisc.com>, Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
+	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH 1/2] PCI: dwc: rcar-gen4: Replace pe_rst GPIO PERST with
+ GPIO reset aux driver
+Message-ID: <ay0djXYytu6WOlRw@debian>
+References: <20261028172133.20903-1-marek.vasut+renesas@mailbox.org>
+ <18b4e960-caa1-48b0-a5aa-f3585274787d@mailbox.org>
+ <auNPg8kAs2_O2_9R@ashevche-desk.local>
+ <d71a988a-988e-4769-8966-0ca54eb00528@mailbox.org>
+ <aywDS90g-zKpmVJW@z790sl>
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -110,49 +72,47 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <aywDS90g-zKpmVJW@z790sl>
 
-From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+On Thu, Dec 24, 2026 at 02:40:58AM +0900, Koichiro Den wrote:
+> On Thu, Oct 29, 2026 at 05:19:35PM +0100, Marek Vasut wrote:
+> > On 10/29/26 2:52 PM, Andy Shevchenko wrote:
+> > > On Wed, Oct 28, 2026 at 06:27:36PM +0100, Marek Vasut wrote:
+> > > > On 10/28/26 6:21 PM, Marek Vasut wrote:
+> > > 
+> > > [...]
+> > > 
+> > > > Bartosz, alternatively, I wonder if there is any way to request the
+> > > > reset-gpios as reset controller reset here already. That might be even
+> > > > cleaner, but I don't think there is anything like
+> > > > devm_reset_control_bulk_get_optional_exclusive_and_also_request_the_gpio_reset()
+> > > > or devm_reset_control_get_optional_exclusive_gpio_reset() . Maybe something
+> > > > like that could be added to the reset subsystem instead ?
+> > > 
+> > > It's already there, if I'm not mistaken, one describes reset-gpios in DT,
+> > > and reset-gpio driver takes care of this.
+> > That part works fine, but please see the DT snippets in the patch, I have
+> > both resets/reset-names and reset-gpios DT properties in the same DT node.
+> > That is why I need this crutch.
+> 
+> Hi Marek,
+> 
+> I just wonder if it would also make sense at this point to move 'reset-gpios' to
+> the Root Port node in R-Car Gen4 DTs, following 1af156149d9a. With PERST# as the
+> only reset described in the Root Port node, I think the "crutch" would no longer
+> be necessary.
+> We would need to fall back to the host bridge GPIO for old DTs (somewhat similar
+> to 250eea5c06f5?), but we could still drop dw_pcie::pe_rst in favor of something
+> like rcar_gen4_pcie::legacy_perst_gpio.
+> Please correct me if I'm missing something.
+> 
 
-Add GPIO8_CAN0_STB and GPIO9_CAN1_STB defines to document how to enable
-standby state control of the CAN transceivers on the RZ/Five SMARC EVK. The
-control is available only when the SW7 (CAN0) or SW8 (CAN1) DIP-switch is
-set to the OFF position, which routes the transceiver standby pin to the
-SoC GPIO.
++1 for switching to Root Port binding.
 
-No functional change intended. The defines are added only for documentation
-purposes.
+- Mani
 
-Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
----
- arch/riscv/boot/dts/renesas/r9a07g043f01-smarc.dts | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/arch/riscv/boot/dts/renesas/r9a07g043f01-smarc.dts b/arch/riscv/boot/dts/renesas/r9a07g043f01-smarc.dts
-index 2aa8515451d3..123f6e3fafad 100644
---- a/arch/riscv/boot/dts/renesas/r9a07g043f01-smarc.dts
-+++ b/arch/riscv/boot/dts/renesas/r9a07g043f01-smarc.dts
-@@ -17,6 +17,20 @@
- #define SW_SW0_DEV_SEL	1
- #define SW_ET0_EN_N	1
- 
-+/*
-+ * To enable CAN transceiver standby state control for CAN channel 0:
-+ *  - Set DIP-Switch SW7 to OFF position
-+ *  - Set GPIO8_CAN0_STB to 0
-+ */
-+#define GPIO8_CAN0_STB	0
-+
-+/*
-+ * To enable CAN transceiver standby state control for CAN channel 1:
-+ *  - Set DIP-Switch SW8 to OFF position
-+ *  - Set GPIO9_CAN1_STB to 0
-+ */
-+#define GPIO9_CAN1_STB	0
-+
- #include "r9a07g043f.dtsi"
- #include "rzfive-smarc-som.dtsi"
- #include "rzfive-smarc.dtsi"
 -- 
-2.43.0
-
+மணிவண்ணன் சதாசிவம்
