@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798095210;
-	b=kxY225ougetZgpyAupenzSTlE3BD+QE1aDICeqKw8jMZfkQjFZxIxmRD1Yy+8xWh59m4
-	 kJT9xP4UMSDPdxaGCsGf1qdtknYuS+FjJhsIKUHiDBncquFdhNdwawHGjasoUplkHFRJM
-	 j+zv6+T7VqAUkuQw8kmKDA98rOjOkJ33QjvOn76L2RHpplXT90BiFhFph541ddVpjIJHX
-	 AxnAsIZJho/98WYUs/84uhSRUxeWG9BW31wzSXqSsLI/jL9A5+1aG1kKkGW35wVzFbzg1
-	 1VNX0eUe7WNuz2qcNvvO5DjvzWULI/66YGU/LOD/lMGAmeQkpjs+zot0XXlKJNfvONw==
+	t=1798095212;
+	b=Kj8lg6RsA2syNUxdVZWW3SI/IHrrwAwLfGKvHXr90mGW1a8SWQCFMKuak/I407ew1b1D
+	 wVuuiZqJ/6lUlVmrde6sOb+tic3CFq/+MSvoUmwdpDJHhn0C4G98s+xvo1F+Kk+RWkjnG
+	 NS6yolhcQASDPVAopw6bbLd2+/rHB/2BcRZa//4an3Kurhqo8Xwk8oQoWySN9F65OVedI
+	 TL4kUQd1aU5GPfZQXgQ4yPEFjdg8rTdd3QLLJyot4hNseyg2zTQOS1VchBV0hfJwjeATC
+	 Ujh4/buDXBnUsD24m/SygXEFHpyPFQ3pNa3m26h8lqcqzl4me05qD73/+Z7YxHSZ4FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798095210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798095212;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=7f4WF/hRfrFvIoszJ0B+Dr+I4XywRxPP1iilLgV1f3A=;
-	b=UiR78xNSlg2LKeN3sUfcA5EWqNCgpgTD6TaTVn9g5XgKKlhPVSoDbAIoMH7muRgTrNbI
-	 KGarlpiH5at5iWBOJSyziPzUkuy/KAi+RNpfMO12KwHZOvFVGGtypvpcPECuEwRZoI1iW
-	 Y7BIZbL0pY1r3mEgnBGxHFE8CvOKCRV2p2Q3qNsmkK+M9Z/mmiWnElHim74dlVa04Ew84
-	 h8qdrSe8wPaOgDJ8lecV1xfAQjdiKDBe40YUcrkZ326X+Pbhhqa7c12pFXnGQoUT0QVIM
-	 IHbqXiA+YYZOZMuSFgDbvogVlFYfwWB8I654NS8jkWzQLyIdhbeL6mwE1LQEtmIjx4g==
+	bh=/ty8S5MsEPEs1w436g1z4tMZiLWiuH+m5J9VN6dvXEs=;
+	b=S+vWD2nB3wYp0MEpN7egw0YET3yMr9SDh0uUCccP3V2kPAFeQ1CgyhUkzkm5qnh7wiTn
+	 F2v9ZyTBJ0pnBEDzWRpLKJY/IlFZTq7S3q/w/eC7GBu2M4bYy9eNo/L/E0pUeYfEqr2bP
+	 ToRG0u+4+tLX9zhIYWYlg21S1ErYx46zIeoGoUwMV42ptUfvsxF475rF8TunSJXS4DdBZ
+	 IowsX4pC2XpRCyRJ7rNUGY/skJ2zDuMG7lNT5ELP7cvPbdaU+7NXEaUp+6i4KSYbmZATk
+	 0Z734HFJYRe7+bka/rKeiyPJSLx8Y5UXkZFw0jdjXpE1NXkoqUNaDi6C7tAkK1b3fyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfQhnbmA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvPLIjZR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D74606A334;
-	Thu, 24 Dec 2026 06:53:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD8CB606A6AC;
+	Thu, 24 Dec 2026 06:53:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfQhnbmA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CD061F000E7;
-	Thu, 24 Dec 2026 06:53:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvPLIjZR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1731E1F000E4;
+	Thu, 24 Dec 2026 06:53:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798095209;
-	bh=7f4WF/hRfrFvIoszJ0B+Dr+I4XywRxPP1iilLgV1f3A=;
+	s=k20260515; t=1798095212;
+	bh=/ty8S5MsEPEs1w436g1z4tMZiLWiuH+m5J9VN6dvXEs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=hfQhnbmAjn0z7+SZjgIYOnAhZe9Q2C32DpyX7ktTy73p8le6y70NEonkrZumxd5O9
-	 MkXFLgh1Hakv1XE8zsFrYVH6kD4550lWhaYJtr8xzb0+9syQsPsUoh8vHd8Uwb2QL6
-	 RWLpIUqdUruEun+rulA+/hJNrl/CVoM4oy8hqHH0gIorwFbpS9mS3EItucoifYXrfF
-	 0Z2MJBgdhePDbC4GR+Yiidoy8u187OVoXqIUwFNgDL5N5OwXIXlL4n2vW+omIIpXzq
-	 9wBCMSEYl1NPXK7kgEz/ZYkPVX/1yjF4egVlJE79ANoat4uN4EzewlRP6SjIrgtdrL
-	 9CxEYGVA8ZJMA==
+	b=nvPLIjZRyqBcNX/6Qb0yufKfLyNK65Njy9v5fZswD7pxlIdFP6Qc6Gao9jfzACP34
+	 xkxuy6FUgQbDwTRWYXo5OxNukYlxWeMl25Dgnsy3YGwDoQ+yVGJdjeVySVRbQLFqjB
+	 omwK1JjjTvAvbhYdNJJaq3HAFtwfK1NnP4MKsFVCkaamr6vWZFzOuJ9b1HS5iqwyPg
+	 WxBNHlZeg28mNf0tiP+7s8Kt9lGiHRJFtGS81P3vY4rCCmd5EscKCcTjd+MlrRkYxQ
+	 1DBOkQVDEwdxAOR7kDUVDSXioXrlwZCSy5saii2Astf25S9Uzs6fR7l7nIk18XFyUE
+	 ODWfpPwlUh7ig==
 From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 24 Dec 2026 07:53:14 +0100
-Subject: [PATCH v2 1/3] clocksource/drivers/sh_cmt: Start CMT1 early on
- R-Mobile A1
+Date: Thu, 24 Dec 2026 07:53:15 +0100
+Subject: [PATCH v2 2/3] clocksource/drivers/sh_tmu: Start TMU0 early on
+ R-Car M1A
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-arm-lazy-preempt-v2-1-7bb3620396e0@kernel.org>
+Message-Id: <20261224-arm-lazy-preempt-v2-2-7bb3620396e0@kernel.org>
 References: <20261224-arm-lazy-preempt-v2-0-7bb3620396e0@kernel.org>
 In-Reply-To: <20261224-arm-lazy-preempt-v2-0-7bb3620396e0@kernel.org>
 To: Daniel Lezcano <daniel.lezcano@kernel.org>, 
@@ -68,367 +68,313 @@ Cc: Geert Uytterhoeven <geert@linux-m68k.org>,
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
 
-On R-Mobile A1 both the CMT and TMU drivers register at subsys_initcall()
-time. With PROVE_LOCKING enabled, boot hangs in the RCU Tasks self-test
-at core_initcall() time. The first grace period can sleep for HZ / 10
-ticks to recheck runnable tasks, but no timer interrupt can wake it up.
+Bock-W relies on TMU0 for the tick. The CPU frequency in the DT
+lets shmobile_init_delay() preset loops_per_jiffy, so boot can
+reach the core initcalls before the TMU driver probes.
 
-Enabling lazy preemption on ARM exposes this with the default preemption
-model. Full preemption already triggered the same hang.
+With PROVE_LOCKING enabled, the new ARM preemption default enables
+the RCU Tasks wait API self-test. A grace period waiting to recheck
+runnable tasks can then sleep indefinitely without a timer interrupt.
+The TMU platform driver only registers at subsys_initcall() time.
 
-Set up CMT1 in the always-on C5 domain from timer_probe(). Register
-the clock event at early_initcall() time so that the delays between
-register writes use the calibrated delay loop. Reuse the running timer
-when the platform driver probes and attaches to the power domain.
+Use the early CPG and MSTP clocks to start channel 0 from timer_probe()
+on R-Car M1A. Request its IRQ before publishing the clock event and
+unmask it once the event handler is ready. Only the event channel
+needs an IRQ.
+
+Let the platform driver attach the running timer to its power domain
+and register channel 1 as the clocksource. Keep the early hook specific
+to R-Car M1A as other TMUs may need their power domains enabled first.
 
 Fixes: f5b2b08e7157 ("ARM: 9529/1: enable PREEMPT_LAZY")
-Reported-by: Geert Uytterhoeven <geert@linux-m68k.org>
-Closes: https://lore.kernel.org/CAMuHMdV0dGTFA08beu16LNS28RHYY6yDjjmuC42rP4izMTwddA@mail.gmail.com/
 Signed-off-by: Linus Walleij <linusw@kernel.org>
 ---
- drivers/clocksource/sh_cmt.c | 157 ++++++++++++++++++++++++++++++++-----------
- 1 file changed, 118 insertions(+), 39 deletions(-)
+ drivers/clocksource/sh_tmu.c | 151 ++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 119 insertions(+), 32 deletions(-)
 
-diff --git a/drivers/clocksource/sh_cmt.c b/drivers/clocksource/sh_cmt.c
-index 0bca806f8405..24abbd2bca8e 100644
---- a/drivers/clocksource/sh_cmt.c
-+++ b/drivers/clocksource/sh_cmt.c
-@@ -18,6 +18,8 @@
+diff --git a/drivers/clocksource/sh_tmu.c b/drivers/clocksource/sh_tmu.c
+index 38bfbe8d899d..f0cb16338b87 100644
+--- a/drivers/clocksource/sh_tmu.c
++++ b/drivers/clocksource/sh_tmu.c
+@@ -17,6 +17,7 @@
  #include <linux/irq.h>
  #include <linux/module.h>
  #include <linux/of.h>
-+#include <linux/of_address.h>
 +#include <linux/of_irq.h>
  #include <linux/platform_device.h>
  #include <linux/pm_domain.h>
  #include <linux/pm_runtime.h>
-@@ -109,7 +111,9 @@ struct sh_cmt_channel {
- };
+@@ -24,6 +25,8 @@
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
  
- struct sh_cmt_device {
--	struct platform_device *pdev;
-+	struct platform_device *pdev;	/* NULL until platform probe */
++#include "timer-of.h"
++
+ #ifdef CONFIG_SUPERH
+ #include <asm/platform_early.h>
+ #endif
+@@ -51,6 +54,7 @@ struct sh_tmu_channel {
+ 
+ struct sh_tmu_device {
+ 	struct platform_device *pdev;
 +	struct device_node *np;
-+	const char *name;
  
- 	const struct sh_cmt_info *info;
+ 	void __iomem *mapbase;
+ 	struct clk *clk;
+@@ -164,7 +168,8 @@ static int sh_tmu_enable(struct sh_tmu_channel *ch)
+ 	if (ch->enable_count++ > 0)
+ 		return 0;
  
-@@ -353,7 +357,8 @@ static int sh_cmt_enable(struct sh_cmt_channel *ch)
- {
- 	int ret;
+-	dev_pm_syscore_device(&ch->tmu->pdev->dev, true);
++	if (ch->tmu->pdev)
++		dev_pm_syscore_device(&ch->tmu->pdev->dev, true);
  
--	dev_pm_syscore_device(&ch->cmt->pdev->dev, true);
-+	if (ch->cmt->pdev)
-+		dev_pm_syscore_device(&ch->cmt->pdev->dev, true);
+ 	return __sh_tmu_enable(ch);
+ }
+@@ -188,7 +193,8 @@ static void sh_tmu_disable(struct sh_tmu_channel *ch)
  
- 	/* make sure channel is disabled */
- 	sh_cmt_start_stop_ch(ch, 0);
-@@ -374,8 +379,7 @@ static int sh_cmt_enable(struct sh_cmt_channel *ch)
- 	ret = sh_cmt_write_cmcnt(ch, 0);
+ 	__sh_tmu_disable(ch);
  
- 	if (ret || sh_cmt_read_cmcnt(ch)) {
--		dev_err(&ch->cmt->pdev->dev, "ch%u: cannot clear CMCNT\n",
--			ch->index);
-+		pr_err("%s ch%u: cannot clear CMCNT\n", ch->cmt->name, ch->index);
- 		return -ETIMEDOUT;
- 	}
- 
-@@ -392,7 +396,8 @@ static void sh_cmt_disable(struct sh_cmt_channel *ch)
- 	/* disable interrupts in CMT block */
- 	sh_cmt_write_cmcsr(ch, 0);
- 
--	dev_pm_syscore_device(&ch->cmt->pdev->dev, false);
-+	if (ch->cmt->pdev)
-+		dev_pm_syscore_device(&ch->cmt->pdev->dev, false);
+-	dev_pm_syscore_device(&ch->tmu->pdev->dev, false);
++	if (ch->tmu->pdev)
++		dev_pm_syscore_device(&ch->tmu->pdev->dev, false);
  }
  
- /* private flags */
-@@ -482,8 +487,8 @@ static void sh_cmt_clock_event_program_verify(struct sh_cmt_channel *ch,
- 			delay = 1;
- 
- 		if (!delay)
--			dev_warn(&ch->cmt->pdev->dev, "ch%u: too long delay\n",
--				 ch->index);
-+			pr_warn("%s ch%u: too long delay\n",
-+				ch->cmt->name, ch->index);
- 
- 	} while (delay);
- }
-@@ -491,8 +496,8 @@ static void sh_cmt_clock_event_program_verify(struct sh_cmt_channel *ch,
- static void __sh_cmt_set_next(struct sh_cmt_channel *ch, unsigned long delta)
- {
- 	if (delta > ch->max_match_value)
--		dev_warn(&ch->cmt->pdev->dev, "ch%u: delta out of range\n",
--			 ch->index);
-+		pr_warn("%s ch%u: delta out of range\n",
-+			ch->cmt->name, ch->index);
- 
- 	ch->next_match_value = delta;
- 	sh_cmt_clock_event_program_verify(ch, 0);
-@@ -705,7 +710,8 @@ static void sh_cmt_clocksource_suspend(struct clocksource *cs)
- 		return;
- 
- 	sh_cmt_stop_clocksource(ch);
--	dev_pm_genpd_suspend(&ch->cmt->pdev->dev);
-+	if (ch->cmt->pdev)
-+		dev_pm_genpd_suspend(&ch->cmt->pdev->dev);
- }
- 
- static void sh_cmt_clocksource_resume(struct clocksource *cs)
-@@ -715,7 +721,8 @@ static void sh_cmt_clocksource_resume(struct clocksource *cs)
- 	if (!ch->cs_enabled)
- 		return;
- 
--	dev_pm_genpd_resume(&ch->cmt->pdev->dev);
-+	if (ch->cmt->pdev)
-+		dev_pm_genpd_resume(&ch->cmt->pdev->dev);
- 	sh_cmt_start_clocksource(ch);
- }
- 
-@@ -734,8 +741,7 @@ static int sh_cmt_register_clocksource(struct sh_cmt_channel *ch,
- 	cs->mask = CLOCKSOURCE_MASK(ch->cmt->info->width);
- 	cs->flags = CLOCK_SOURCE_IS_CONTINUOUS;
- 
--	dev_info(&ch->cmt->pdev->dev, "ch%u: used as clock source\n",
--		 ch->index);
-+	pr_info("%s ch%u: used as clock source\n", name, ch->index);
- 
- 	clocksource_register_hz(cs, ch->cmt->rate);
- 	return 0;
-@@ -773,8 +779,8 @@ static int sh_cmt_clock_event_set_state(struct clock_event_device *ced,
+ static void sh_tmu_set_next(struct sh_tmu_channel *ch, unsigned long delta,
+@@ -349,8 +355,8 @@ static int sh_tmu_clock_event_set_state(struct clock_event_device *ced,
  	if (clockevent_state_oneshot(ced) || clockevent_state_periodic(ced))
- 		sh_cmt_stop_clockevent(ch);
+ 		sh_tmu_disable(ch);
  
--	dev_info(&ch->cmt->pdev->dev, "ch%u: used for %s clock events\n",
+-	dev_info(&ch->tmu->pdev->dev, "ch%u: used for %s clock events\n",
 -		 ch->index, periodic ? "periodic" : "oneshot");
-+	pr_info("%s ch%u: used for %s clock events\n", ced->name, ch->index,
-+		periodic ? "periodic" : "oneshot");
- 	sh_cmt_clock_event_start(ch, periodic);
++	pr_info("%s: ch%u: used for %s clock events\n", ced->name,
++		ch->index, periodic ? "periodic" : "oneshot");
+ 	sh_tmu_clock_event_start(ch, periodic);
  	return 0;
  }
-@@ -813,7 +819,8 @@ static void sh_cmt_clock_event_suspend(struct clock_event_device *ced)
+@@ -379,16 +385,22 @@ static int sh_tmu_clock_event_next(unsigned long delta,
+ 
+ static void sh_tmu_clock_event_suspend(struct clock_event_device *ced)
  {
- 	struct sh_cmt_channel *ch = ced_to_sh_cmt(ced);
- 
--	dev_pm_genpd_suspend(&ch->cmt->pdev->dev);
-+	if (ch->cmt->pdev)
-+		dev_pm_genpd_suspend(&ch->cmt->pdev->dev);
- 	clk_unprepare(ch->cmt->clk);
- }
- 
-@@ -822,7 +829,8 @@ static void sh_cmt_clock_event_resume(struct clock_event_device *ced)
- 	struct sh_cmt_channel *ch = ced_to_sh_cmt(ced);
- 
- 	clk_prepare(ch->cmt->clk);
--	dev_pm_genpd_resume(&ch->cmt->pdev->dev);
-+	if (ch->cmt->pdev)
-+		dev_pm_genpd_resume(&ch->cmt->pdev->dev);
- }
- 
- static int sh_cmt_register_clockevent(struct sh_cmt_channel *ch,
-@@ -832,16 +840,18 @@ static int sh_cmt_register_clockevent(struct sh_cmt_channel *ch,
- 	int irq;
- 	int ret;
- 
--	irq = platform_get_irq(ch->cmt->pdev, ch->index);
--	if (irq < 0)
--		return irq;
-+	if (ch->cmt->pdev)
-+		irq = platform_get_irq(ch->cmt->pdev, ch->index);
-+	else
-+		irq = of_irq_get(ch->cmt->np, ch->index);
-+	if (irq <= 0)
-+		return irq ?: -ENXIO;
- 
- 	ret = request_irq(irq, sh_cmt_interrupt,
- 			  IRQF_TIMER | IRQF_IRQPOLL | IRQF_NOBALANCING,
--			  dev_name(&ch->cmt->pdev->dev), ch);
-+			  name, ch);
- 	if (ret) {
--		dev_err(&ch->cmt->pdev->dev, "ch%u: failed to request irq %d\n",
--			ch->index, irq);
-+		pr_err("%s ch%u: failed to request irq %d\n", name, ch->index, irq);
- 		return ret;
- 	}
- 
-@@ -865,9 +875,10 @@ static int sh_cmt_register_clockevent(struct sh_cmt_channel *ch,
- 	ced->min_delta_ns = clockevent_delta2ns(0x1f, ced);
- 	ced->min_delta_ticks = 0x1f;
- 
--	dev_info(&ch->cmt->pdev->dev, "ch%u: used for clock events\n",
--		 ch->index);
--	clockevents_register_device(ced);
-+	pr_info("%s ch%u: used for clock events\n", name, ch->index);
-+	/* Early CMT1 registration is completed by sh_cmt_early_clockevent(). */
-+	if (ch->cmt->pdev)
-+		clockevents_register_device(ced);
- 
- 	return 0;
- }
-@@ -942,11 +953,9 @@ static int sh_cmt_setup_channel(struct sh_cmt_channel *ch, unsigned int index,
- 	ch->match_value = ch->max_match_value;
- 	raw_spin_lock_init(&ch->lock);
- 
--	ret = sh_cmt_register(ch, dev_name(&cmt->pdev->dev),
--			      clockevent, clocksource);
-+	ret = sh_cmt_register(ch, cmt->name, clockevent, clocksource);
- 	if (ret) {
--		dev_err(&cmt->pdev->dev, "ch%u: registration failed\n",
--			ch->index);
-+		pr_err("%s ch%u: registration failed\n", cmt->name, ch->index);
- 		return ret;
- 	}
- 	ch->cs_enabled = false;
-@@ -958,6 +967,11 @@ static int sh_cmt_map_memory(struct sh_cmt_device *cmt)
- {
- 	struct resource *mem;
- 
-+	if (!cmt->pdev) {
-+		cmt->mapbase = of_iomap(cmt->np, 0);
-+		return cmt->mapbase ? 0 : -ENXIO;
-+	}
+-	dev_pm_genpd_suspend(&ced_to_sh_tmu(ced)->tmu->pdev->dev);
++	struct platform_device *pdev = ced_to_sh_tmu(ced)->tmu->pdev;
 +
- 	mem = platform_get_resource(cmt->pdev, IORESOURCE_MEM, 0);
- 	if (!mem) {
- 		dev_err(&cmt->pdev->dev, "failed to get I/O memory\n");
-@@ -1027,17 +1041,21 @@ static const struct of_device_id sh_cmt_of_table[] __maybe_unused = {
- };
- MODULE_DEVICE_TABLE(of, sh_cmt_of_table);
- 
--static int sh_cmt_setup(struct sh_cmt_device *cmt, struct platform_device *pdev)
-+static int sh_cmt_setup(struct sh_cmt_device *cmt)
- {
-+	struct platform_device *pdev = cmt->pdev;
- 	unsigned int mask, i;
- 	unsigned long rate;
- 	int ret;
- 
--	cmt->pdev = pdev;
- 	raw_spin_lock_init(&cmt->lock);
- 
--	if (IS_ENABLED(CONFIG_OF) && pdev->dev.of_node) {
--		cmt->info = of_device_get_match_data(&pdev->dev);
-+	if (cmt->np) {
-+		const struct of_device_id *match = of_match_node(sh_cmt_of_table, cmt->np);
-+
-+		if (!match)
-+			return -ENODEV;
-+		cmt->info = match->data;
- 		cmt->hw_channels = cmt->info->channels_mask;
- 	} else if (pdev->dev.platform_data) {
- 		struct sh_timer_config *cfg = pdev->dev.platform_data;
-@@ -1051,9 +1069,12 @@ static int sh_cmt_setup(struct sh_cmt_device *cmt, struct platform_device *pdev)
- 	}
- 
- 	/* Get hold of clock. */
--	cmt->clk = clk_get(&cmt->pdev->dev, "fck");
 +	if (pdev)
-+		cmt->clk = clk_get(&pdev->dev, "fck");
-+	else
-+		cmt->clk = of_clk_get_by_name(cmt->np, "fck");
- 	if (IS_ERR(cmt->clk)) {
--		dev_err(&cmt->pdev->dev, "cannot get clock\n");
-+		pr_err("%s: cannot get clock\n", cmt->name);
- 		return PTR_ERR(cmt->clk);
- 	}
++		dev_pm_genpd_suspend(&pdev->dev);
+ }
  
-@@ -1107,8 +1128,6 @@ static int sh_cmt_setup(struct sh_cmt_device *cmt, struct platform_device *pdev)
- 		mask &= ~(1 << hwidx);
- 	}
+ static void sh_tmu_clock_event_resume(struct clock_event_device *ced)
+ {
+-	dev_pm_genpd_resume(&ced_to_sh_tmu(ced)->tmu->pdev->dev);
++	struct platform_device *pdev = ced_to_sh_tmu(ced)->tmu->pdev;
++
++	if (pdev)
++		dev_pm_genpd_resume(&pdev->dev);
+ }
  
--	platform_set_drvdata(pdev, cmt);
+-static void sh_tmu_register_clockevent(struct sh_tmu_channel *ch,
+-				       const char *name)
++static int sh_tmu_register_clockevent(struct sh_tmu_channel *ch,
++				      const char *name)
+ {
+ 	struct clock_event_device *ced = &ch->ced;
+ 	int ret;
+@@ -405,19 +417,15 @@ static void sh_tmu_register_clockevent(struct sh_tmu_channel *ch,
+ 	ced->suspend = sh_tmu_clock_event_suspend;
+ 	ced->resume = sh_tmu_clock_event_resume;
+ 
+-	dev_info(&ch->tmu->pdev->dev, "ch%u: used for clock events\n",
+-		 ch->index);
++	ret = request_irq(ch->irq, sh_tmu_interrupt,
++			  IRQF_TIMER | IRQF_IRQPOLL | IRQF_NOBALANCING |
++			  IRQF_NO_AUTOEN, name, ch);
++	if (ret)
++		return ret;
+ 
+ 	clockevents_config_and_register(ced, ch->tmu->rate, 0x300, 0xffffffff);
 -
- 	return 0;
+-	ret = request_irq(ch->irq, sh_tmu_interrupt,
+-			  IRQF_TIMER | IRQF_IRQPOLL | IRQF_NOBALANCING,
+-			  dev_name(&ch->tmu->pdev->dev), ch);
+-	if (ret) {
+-		dev_err(&ch->tmu->pdev->dev, "ch%u: failed to request irq %d\n",
+-			ch->index, ch->irq);
+-		return;
+-	}
++	enable_irq(ch->irq);
++	return 0;
+ }
  
+ static int sh_tmu_register(struct sh_tmu_channel *ch, const char *name,
+@@ -425,7 +433,7 @@ static int sh_tmu_register(struct sh_tmu_channel *ch, const char *name,
+ {
+ 	if (clockevent) {
+ 		ch->tmu->has_clockevent = true;
+-		sh_tmu_register_clockevent(ch, name);
++		return sh_tmu_register_clockevent(ch, name);
+ 	} else if (clocksource) {
+ 		ch->tmu->has_clocksource = true;
+ 		sh_tmu_register_clocksource(ch, name);
+@@ -450,15 +458,17 @@ static int sh_tmu_channel_setup(struct sh_tmu_channel *ch, unsigned int index,
+ 	else
+ 		ch->base = tmu->mapbase + 8 + ch->index * 12;
+ 
+-	ch->irq = platform_get_irq(tmu->pdev, index);
+-	if (ch->irq < 0)
+-		return ch->irq;
+-
+-	ch->cs_enabled = false;
+-	ch->enable_count = 0;
++	if (clockevent) {
++		if (tmu->pdev)
++			ch->irq = platform_get_irq(tmu->pdev, index);
++		else
++			ch->irq = of_irq_get(tmu->np, index);
++		if (ch->irq <= 0)
++			return ch->irq ?: -ENXIO;
++	}
+ 
+-	return sh_tmu_register(ch, dev_name(&tmu->pdev->dev),
+-			       clockevent, clocksource);
++	return sh_tmu_register(ch, tmu->pdev ? dev_name(&tmu->pdev->dev) :
++			       of_node_full_name(tmu->np), clockevent, clocksource);
+ }
+ 
+ static int sh_tmu_map_memory(struct sh_tmu_device *tmu)
+@@ -480,7 +490,7 @@ static int sh_tmu_map_memory(struct sh_tmu_device *tmu)
+ 
+ static int sh_tmu_parse_dt(struct sh_tmu_device *tmu)
+ {
+-	struct device_node *np = tmu->pdev->dev.of_node;
++	struct device_node *np = tmu->np;
+ 
+ 	tmu->model = SH_TMU;
+ 	tmu->num_channels = 3;
+@@ -488,8 +498,7 @@ static int sh_tmu_parse_dt(struct sh_tmu_device *tmu)
+ 	of_property_read_u32(np, "#renesas,channels", &tmu->num_channels);
+ 
+ 	if (tmu->num_channels != 2 && tmu->num_channels != 3) {
+-		dev_err(&tmu->pdev->dev, "invalid number of channels %u\n",
+-			tmu->num_channels);
++		pr_err("%pOF: invalid number of channels %u\n", np, tmu->num_channels);
+ 		return -EINVAL;
+ 	}
+ 
+@@ -506,6 +515,7 @@ static int sh_tmu_setup(struct sh_tmu_device *tmu, struct platform_device *pdev)
+ 	raw_spin_lock_init(&tmu->lock);
+ 
+ 	if (IS_ENABLED(CONFIG_OF) && pdev->dev.of_node) {
++		tmu->np = pdev->dev.of_node;
+ 		ret = sh_tmu_parse_dt(tmu);
+ 		if (ret < 0)
+ 			return ret;
+@@ -542,7 +552,7 @@ static int sh_tmu_setup(struct sh_tmu_device *tmu, struct platform_device *pdev)
+ 	ret = sh_tmu_map_memory(tmu);
+ 	if (ret < 0) {
+ 		dev_err(&tmu->pdev->dev, "failed to remap I/O memory\n");
+-		goto err_clk_unprepare;
++		goto err_clk_disable;
+ 	}
+ 
+ 	/* Allocate and setup the channels. */
+@@ -570,6 +580,8 @@ static int sh_tmu_setup(struct sh_tmu_device *tmu, struct platform_device *pdev)
  err_unmap:
-@@ -1123,6 +1142,51 @@ static int sh_cmt_setup(struct sh_cmt_device *cmt, struct platform_device *pdev)
+ 	kfree(tmu->channels);
+ 	iounmap(tmu->mapbase);
++err_clk_disable:
++	clk_disable(tmu->clk);
+ err_clk_unprepare:
+ 	clk_unprepare(tmu->clk);
+ err_clk_put:
+@@ -577,6 +589,70 @@ static int sh_tmu_setup(struct sh_tmu_device *tmu, struct platform_device *pdev)
  	return ret;
  }
  
-+static struct sh_cmt_device *early_cmt __ro_after_init;
++static struct sh_tmu_device *early_tmu __ro_after_init;
 +
-+#ifdef CONFIG_ARCH_R8A7740
-+/* CMT1 is in the always-on C5 domain on R-Mobile A1. */
-+static int __init sh_cmt_early_init(struct device_node *np)
++#ifdef CONFIG_ARCH_R8A7778
++/* On R-Car M1A the TMU provides the only clock event. */
++static int __init sh_tmu_early_init(struct device_node *np)
 +{
-+	struct sh_cmt_device *cmt;
++	struct timer_of to = {
++		.flags = TIMER_OF_BASE | TIMER_OF_CLOCK,
++		.of_clk.name = "fck",
++	};
++	struct sh_tmu_device *tmu;
 +	int ret;
 +
-+	if (early_cmt)
++	if (early_tmu)
 +		return -EBUSY;
 +
-+	cmt = kzalloc_obj(*cmt);
-+	if (!cmt)
++	tmu = kzalloc_obj(*tmu);
++	if (!tmu)
 +		return -ENOMEM;
 +
-+	cmt->np = of_node_get(np);
-+	cmt->name = of_node_full_name(np);
-+	ret = sh_cmt_setup(cmt);
-+	if (ret) {
-+		of_node_put(cmt->np);
-+		kfree(cmt);
-+		return ret;
++	tmu->np = np;
++	ret = sh_tmu_parse_dt(tmu);
++	if (ret)
++		goto err_free;
++
++	tmu->channels = kzalloc_objs(*tmu->channels, tmu->num_channels);
++	if (!tmu->channels) {
++		ret = -ENOMEM;
++		goto err_free;
 +	}
 +
-+	early_cmt = cmt;
++	ret = timer_of_init(np, &to);
++	if (ret)
++		goto err_free;
++
++	raw_spin_lock_init(&tmu->lock);
++	tmu->mapbase = timer_of_base(&to);
++	tmu->clk = to.of_clk.clk;
++	tmu->rate = timer_of_rate(&to) / 4;
++
++	if (!tmu->rate) {
++		ret = -EINVAL;
++		goto err_cleanup;
++	}
++
++	ret = sh_tmu_channel_setup(&tmu->channels[0], 0, true, false, tmu);
++	if (ret)
++		goto err_cleanup;
++
++	of_node_get(np);
++	early_tmu = tmu;
 +	return 0;
++
++err_cleanup:
++	timer_of_cleanup(&to);
++err_free:
++	kfree(tmu->channels);
++	kfree(tmu);
++	return ret;
 +}
 +
-+TIMER_OF_DECLARE(sh_cmt, "renesas,r8a7740-cmt1", sh_cmt_early_init);
-+
-+/*
-+ * Starting the clock event requires calibrated delays between CMT writes.
-+ * Wait until after calibrate_delay(), but before the RCU Tasks self-tests.
-+ */
-+static int __init sh_cmt_early_clockevent(void)
-+{
-+	if (early_cmt)
-+		clockevents_register_device(&early_cmt->channels[0].ced);
-+
-+	return 0;
-+}
-+early_initcall(sh_cmt_early_clockevent);
++TIMER_OF_DECLARE(sh_tmu, "renesas,tmu-r8a7778", sh_tmu_early_init);
 +#endif
 +
- static int sh_cmt_probe(struct platform_device *pdev)
+ static int sh_tmu_probe(struct platform_device *pdev)
  {
- 	struct sh_cmt_device *cmt = platform_get_drvdata(pdev);
-@@ -1133,6 +1197,17 @@ static int sh_cmt_probe(struct platform_device *pdev)
+ 	struct sh_tmu_device *tmu = platform_get_drvdata(pdev);
+@@ -587,6 +663,17 @@ static int sh_tmu_probe(struct platform_device *pdev)
  		pm_runtime_enable(&pdev->dev);
  	}
  
-+	/* Let the platform device take over PM for the running timer. */
-+	if (early_cmt && early_cmt->np == pdev->dev.of_node) {
-+		struct sh_cmt_channel *ch = &early_cmt->channels[0];
-+
-+		cmt = early_cmt;
-+		platform_set_drvdata(pdev, cmt);
-+		guard(raw_spinlock_irqsave)(&ch->lock);
-+		cmt->pdev = pdev;
-+		dev_pm_syscore_device(&pdev->dev, ch->flags & FLAG_CLOCKEVENT);
++	/* Keep channel 0 running while attaching the TMU to its PM domain. */
++	if (early_tmu && early_tmu->np == pdev->dev.of_node) {
++		tmu = early_tmu;
++		platform_set_drvdata(pdev, tmu);
++		scoped_guard(irqsave) {
++			tmu->pdev = pdev;
++			dev_pm_syscore_device(&pdev->dev, tmu->channels[0].enable_count);
++		}
++		sh_tmu_channel_setup(&tmu->channels[1], 1, false, true, tmu);
 +	}
 +
- 	if (cmt) {
+ 	if (tmu) {
  		dev_info(&pdev->dev, "kept as earlytimer\n");
  		goto out;
-@@ -1142,12 +1217,16 @@ static int sh_cmt_probe(struct platform_device *pdev)
- 	if (cmt == NULL)
- 		return -ENOMEM;
- 
--	ret = sh_cmt_setup(cmt, pdev);
-+	cmt->pdev = pdev;
-+	cmt->np = pdev->dev.of_node;
-+	cmt->name = dev_name(&pdev->dev);
-+	ret = sh_cmt_setup(cmt);
- 	if (ret) {
- 		kfree(cmt);
- 		pm_runtime_idle(&pdev->dev);
- 		return ret;
- 	}
-+	platform_set_drvdata(pdev, cmt);
- 	if (is_sh_early_platform_device(pdev))
- 		return 0;
- 
 
 -- 
 2.56.1
