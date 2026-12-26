@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798233225;
-	b=Tb3944vvizcAo5FbKJDvIj30VnJy3nK3Q01O+PwPAZ6fJQsN+OYDDYsHoMLelKFuLHJS
-	 SfNBFiODNXdoMeSvOodouHvLziHQMJCrPxFL4WaYK4RCaieGR6CoSo2byb7FB/N28RuTN
-	 8aFzNvaqoor7YJ18Ht1o4zX3juoyShM8lcffYeGbQ96qB8lWB5buv4TM8DN+hRtVIDaZu
-	 dkH92xrw8BZQI8SkceGN84eeGpnNvEFhLkXjo1NagJFG4Bc5/gvkVY6FR35vuubCTftua
-	 kbpFyqeGxE49k3biEWxORM/ow17NpaUnBCn5cneDibOXVmOF29BBHBciycVDqLXVngA==
+	t=1798291730;
+	b=J9dkvGxrNyYUHDWOp85DY6AFZjddHv1/u3cQGfR6RdOtSHf3k+piNeeEMYRqSyoif099
+	 SiRZnPzGyihG1iYtmnT7Z3ERAPOFOS4OSq5FttQs85SiAe4blWumQmVQKdLOdwoAPx1qO
+	 jzhfxix6lKyaDQmfp5okc+6yemKGcIWteuGzVYkB8Yd8GJacxBb3CBXGIjD4AEzkrzKyC
+	 oPctFAmeF7YUO2a5QiLLTOQJInwbRN5yAomoCIhQ0H0mc9d5YWMsB+waJngzkg8LQzHwE
+	 fmA4zeA6tXXP+Srnv/xLlfEVOlrt1LciIUUZS6MdkuIamukYpUuhwK5hZy6Vv0R8i5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798233225;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=MNSq4TzRUtm2kqvkLfkrYyEo5qKeOHUAsakNd0d8b+I=;
-	b=QsaCysp6Ln+9kGYvj8CWCwF80XixUKjpVPmer4KyWQrFXMX944FH6pN8ukRz2d0eKtQb
-	 3S+WwXYvDkj7CfFj0fZkAsAA5BPQLJ/39eRgAER10pIfir0vBSqm3vqMDRcLzZB8f7r0l
-	 wDRs5oPhCQLXlAw1BU2JjMdOxQuQ2DZ66cVlNUfqmyFoi7xAMyVKZEKUKfhnMluKInUK1
-	 gtRCwMyp6DUMC8hjOm+1hnJVZLukUU8xNGED02+C8aNkNBGSwLfDbo1W2dJYaovzu/CLx
-	 CC+qfZ68541DmUgIoOGZEsZBchiN7eWuOkH1cSMJ6cXXm/V4R5lh0z7z3TaDTyRsEdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798291730;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=9l5Vq/+42GZX0yFDQFFS655EkgZZaErmJmwhgNnb9No=;
+	b=5Lx7svxhR2POtthrDhIKgPECdoFAdQuMp/TANfamZPOY6M87GwiQAkKlj/uIYzlGrqzb
+	 aZQQTmlnJeM/yj2bh2rQFI1qSvndHp2Fd4lTCQp5B21V7MBb69J2sCEZQFBUzgrlQ2vsz
+	 Lroy7+U7xa9dfmjP3ifQTnRzgFmtwzKCAQFUpblBWP/QPWR9yI7MkB9gbSqZQ1jsqIpTu
+	 lE/SVmDBzZwfQtfCLEKZdZ/2TtVMCm85qjNqi9VNc6lD05dAfFVJZslRoAYStD47/fZoB
+	 xL3U2tXwsJd4ARXSGUTSZ5vgR7YvJQHv1bBGi43Yqb8wNsfZ+SpBi7Ur5/F9YyGMLow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=MGnJ8Fgz;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oj2Rkf2W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DB5606A31A;
-	Fri, 25 Dec 2026 21:13:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95DB5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79F1D606A320
+	for <linux-renesas-soc@vger.kernel.org>; Sat, 26 Dec 2026 13:28:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=MGnJ8Fgz
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jwz444WmKzKnSx;
-	Fri, 25 Dec 2026 22:13:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1798233220;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MNSq4TzRUtm2kqvkLfkrYyEo5qKeOHUAsakNd0d8b+I=;
-	b=MGnJ8FgzZKLURd1H9QfBUd2VsAOLuAG4Tr3j8FoAUISqZ/Rn3k7KdZ4EATVUIL/raiHEvu
-	DkEfVUPb075gyFdgxUPSwypyArmQh4v8qrO4J/UjsJwDTfLK1AFceh37N7Km/DIVps/gHY
-	dryqI7HJSVVbZ7vE7hEDCR0swbG6woJcTBqmpZLjgdFLQABG8PWGSCra5PlSrrayh4NYYK
-	FEQSgdWp6sTSjMOl8mP4913FXAWV2h1Dw4BMzFF00SFQmOcGjD3gHaLzthfGXwMIswOMz4
-	gctKh72zWprirNx7T7CupM8PmVSto9zKKHzFmNVuPiXVhvkiLF6He/eWcUJJ+w==
-Message-ID: <ce7aee95-474a-4c9c-ac25-b2dd2ee7c561@mailbox.org>
-Date: Fri, 25 Dec 2026 22:13:34 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oj2Rkf2W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 504701F008B3
+	for <linux-renesas-soc@vger.kernel.org>; Sat, 26 Dec 2026 13:28:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798291730;
+	bh=9l5Vq/+42GZX0yFDQFFS655EkgZZaErmJmwhgNnb9No=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Oj2Rkf2WGflhnT1G0w3AVhKMVid/Danak07p83kMfL9MZvWz/pwKmZrxjcHt7GUo8
+	 KjQ/6HnCxMeATMmRNpJKr8JXcWh0o6MXs2yYpA1pQnBPW6HTsIrmVJwjbCEerLMLcq
+	 Iq3dfm0mWK5Mxr09U+gwGLuEyvmbsOatv+YbMzUmGLcvo9qz0mO/BaUljAbX7yJpZl
+	 qU/fEm7sv//PrbHSWqVE8nnM4DVnEs/dGE8pzs7nzVsM5/EMG2A/vwgScOnlDauzqS
+	 KrA/gME15zBSQDTOeT6H2rwAB5Ze1uKv90Q89+gKJ65V3pjy66aCNQ0MqxEFLuD907
+	 0Fg3clM9ZTY8Q==
+Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3c2e8ed67acso27550881fa.2
+        for <linux-renesas-soc@vger.kernel.org>; Sat, 26 Dec 2026 05:28:50 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFeSqYUgRgLtbKKPZa3DSoOn7W9aSRWmHyqjustPf+zjbXqYwacHMpvuRR9zPLJv3fyXNGP+yWB2hpjgnl0ar3bVA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGsxz+aNZtAWBRPb5+7F7VI4xjrW78P9CcxeA+Gq3UGsLeqTgjw
+	vRDXbmUFXTm/1+Puh+RPl0Cjb4Sg7AiRApDO3cNIaqhVbN8wom+nSTF36SVtvMLlggcGjLsnw2W
+	BGx0agdpWWOECvUGnyoeiMXb1sYO/RkM=
+X-Received: by 2002:a05:6512:3c9d:b0:5c4:fead:5f44 with SMTP id
+ 2adb3069b0e04-5c5a4013623mr3362815e87.57.1798291728995; Sat, 26 Dec 2026
+ 05:28:48 -0800 (PST)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -62,75 +59,49 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] PCI: dwc: rcar-gen4: Replace pe_rst GPIO PERST with
- GPIO reset aux driver
-To: Manivannan Sadhasivam <mani@kernel.org>, Koichiro Den <den@valinux.co.jp>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- linux-pci@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- Alex Elder <elder@riscstar.com>, Arnd Bergmann <arnd@arndb.de>,
- Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@nxp.com>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Jingoo Han <jingoohan1@gmail.com>, Lorenzo Pieralisi
- <lpieralisi@kernel.org>, Magnus Damm <magnus.damm@gmail.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Randolph Lin <randolph@andestech.com>, Rob Herring <robh@kernel.org>,
- Sherry Sun <sherry.sun@nxp.com>, Siddharth Vadapalli <s-vadapalli@ti.com>,
- Vidya Sagar <vidyas@nvidia.com>, Vincent Guittot
- <vincent.guittot@linaro.org>, Wilfred Mallawa <wilfred.mallawa@wdc.com>,
- Xincheng Zhang <zhangxincheng@ultrarisc.com>,
- Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
- linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org
-References: <20261028172133.20903-1-marek.vasut+renesas@mailbox.org>
- <18b4e960-caa1-48b0-a5aa-f3585274787d@mailbox.org>
- <auNPg8kAs2_O2_9R@ashevche-desk.local>
- <d71a988a-988e-4769-8966-0ca54eb00528@mailbox.org> <aywDS90g-zKpmVJW@z790sl>
- <ay0djXYytu6WOlRw@debian>
-Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <ay0djXYytu6WOlRw@debian>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-MBO-RS-META: 9hnoboh58jk1quhmihadk3m6dhk5yxm1
-X-MBO-RS-ID: 8cd05e0d2ea61bdb1d6
+References: <20261224-arm-lazy-preempt-v1-1-979aa0a0a7e3@kernel.org>
+In-Reply-To: <20261224-arm-lazy-preempt-v1-1-979aa0a0a7e3@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Sat, 26 Dec 2026 14:28:36 +0100
+X-Gmail-Original-Message-ID: <CAD++jLm0nWCBT898LJe45mZj212ereC8Aq42CxcoKAgsnbthhw@mail.gmail.com>
+X-Gm-Features: Aa3M54qerit4A-9cMcrBzOlQrdeV4jSGdi_IXA7XTN4Io7j7Go4qJw8hgXQBKg4
+Message-ID: <CAD++jLm0nWCBT898LJe45mZj212ereC8Aq42CxcoKAgsnbthhw@mail.gmail.com>
+Subject: Re: [PATCH] clocksource/drivers/sh_cmt: Start CMT1 early on R-Mobile A1
+To: Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
+	Linus Walleij <linusw@kernel.org>, Russell King <rmk+kernel@armlinux.org.uk>, soc@lists.linux.dev
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-renesas-soc@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/24/26 2:27 PM, Manivannan Sadhasivam wrote:
-> On Thu, Dec 24, 2026 at 02:40:58AM +0900, Koichiro Den wrote:
->> On Thu, Oct 29, 2026 at 05:19:35PM +0100, Marek Vasut wrote:
->>> On 10/29/26 2:52 PM, Andy Shevchenko wrote:
->>>> On Wed, Oct 28, 2026 at 06:27:36PM +0100, Marek Vasut wrote:
->>>>> On 10/28/26 6:21 PM, Marek Vasut wrote:
->>>>
->>>> [...]
->>>>
->>>>> Bartosz, alternatively, I wonder if there is any way to request the
->>>>> reset-gpios as reset controller reset here already. That might be even
->>>>> cleaner, but I don't think there is anything like
->>>>> devm_reset_control_bulk_get_optional_exclusive_and_also_request_the_gpio_reset()
->>>>> or devm_reset_control_get_optional_exclusive_gpio_reset() . Maybe something
->>>>> like that could be added to the reset subsystem instead ?
->>>>
->>>> It's already there, if I'm not mistaken, one describes reset-gpios in DT,
->>>> and reset-gpio driver takes care of this.
->>> That part works fine, but please see the DT snippets in the patch, I have
->>> both resets/reset-names and reset-gpios DT properties in the same DT node.
->>> That is why I need this crutch.
->>
->> Hi Marek,
->>
->> I just wonder if it would also make sense at this point to move 'reset-gpios' to
->> the Root Port node in R-Car Gen4 DTs, following 1af156149d9a. With PERST# as the
->> only reset described in the Root Port node, I think the "crutch" would no longer
->> be necessary.
->> We would need to fall back to the host bridge GPIO for old DTs (somewhat similar
->> to 250eea5c06f5?), but we could still drop dw_pcie::pe_rst in favor of something
->> like rcar_gen4_pcie::legacy_perst_gpio.
->> Please correct me if I'm missing something.
->>
-> 
-> +1 for switching to Root Port binding.
-Don't we have to support older DTs ? I think we cannot get rid of that 
-crutch.
+On Thu, Dec 24, 2026 at 6:20=E2=80=AFAM Linus Walleij <linusw@kernel.org> w=
+rote:
 
-(sorry for my slow reply, I am still flooded by emails)
+> On R-Mobile A1 both the CMT and TMU drivers register at subsys_initcall()
+> time. With PROVE_LOCKING enabled, boot hangs in the RCU Tasks self-test
+> at core_initcall() time. The first grace period can sleep for HZ / 10
+> ticks to recheck runnable tasks, but no timer interrupt can wake it up.
+>
+> Enabling lazy preemption on ARM exposes this with the default preemption
+> model. Full preemption already triggered the same hang.
+>
+> Set up CMT1 in the always-on C5 domain from timer_probe(). Register
+> the clock event at early_initcall() time so that the delays between
+> register writes use the calibrated delay loop. Reuse the running timer
+> when the platform driver probes and attaches to the power domain.
+>
+> Fixes: f5b2b08e7157 ("ARM: 9529/1: enable PREEMPT_LAZY")
+> Reported-by: Geert Uytterhoeven <geert@linux-m68k.org>
+> Closes: https://lore.kernel.org/CAMuHMdV0dGTFA08beu16LNS28RHYY6yDjjmuC42r=
+P4izMTwddA@mail.gmail.com/
+
+Forget about this one, I sent a v2 in a series with other Renesas
+fixes.
+
+The idea to initialize timers at subsystem init time seems to be
+confined to three Renesas timers and frankly I consider this
+a bug.
+
+Yours,
+Linus Walleij
