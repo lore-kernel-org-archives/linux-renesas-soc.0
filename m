@@ -1,146 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.90
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798386701;
-	b=Y9GBGAYbRHI6eBGRK9y+u4xA2kdLtlY6bz7W618EjVA35MMun62gwUV0L6/4mnlqOo4l
-	 8FeIuzr/cB6wkoQ6AC334auh19tOo+N//yi3Bsd/lyYBQYLiPJ6DO+H6Lq14VKryuFKGF
-	 S3o5FGQv6UVRjwIO5/5NlZNkyAGqtdF33S0NGfI0gU/Zh4shEXmkouo8kgDd4RaIAD6/n
-	 8DsbN0RyCa+MpF6GPqJ1VPLvOxaQBhW51y0/CEMPq5oqjVDcOHvWT/XasnuToYRZrMlTK
-	 Q+covI5yqCjpgXtI3s9uAcr/yL/7hqBaiG5vWU+EfRURMoDtSIzbOptthtwehLogc9Q==
+	t=1798392071;
+	b=UOsj3iO58fcNfzvQ7gisZrICYHFdO0Fg0jEHjPQfwDf4p1KjV5lync2m/2MNZcYTz9Bl
+	 y0t2v4jNTyqgWV4afKQamDYzt9+AWsrQqKvwnqcK7N8lr+84Cc503tPlVKs3N46od3EWC
+	 PCKwp5PU7Vkduekp8/Rerasjwm6xU/DbNC1j/LqYeGj7mhvdh+FmPaMPU/dwMGm5Ce9Yi
+	 Oqwval6O8obLw7QleQt9M8cwVQDxDaU2xOKdG+3wd5PFLNmyL2kjTaBGBqCtMZx/kegq4
+	 sYIvdvv6pIW+TwifuL1/jjE9gcQL5Ut2fjXCvb8vHk+IkH3zghx59Edl/j0H4M1GZpw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798386701;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798392071;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=wvdkACHIRLOJ87WOqLrzHkz4F2TpV5+GI+et4GzuLqY=;
-	b=w49WSaOn75E4GA4HuxB/Cir1Ewfz69lf1zrqecZxZA6fmhZZKQAT/2nb+4pBavRJPVKq
-	 mnzYenRxg0+s6gUFwsBieMRY+Mv6q7M+pwNA1dW9jAjJ36vQEBY5sadR5si7+HEwODoNl
-	 w1l3v22QxKm8xGkqpLB75qwhDFwCV9cFDfZWzDn8Qm3ACXoeLJyQd0x9INo3DYxp2y5DZ
-	 iLFukhri1abiOBFaKn1Q8qLAz5cTkdGinnzmr8Fc1KNIwBRNBc95XC8K2ACSLIwBqmjv1
-	 cvWjKXwOrR7oJbg9oAmUys3ksNY6xBhJ2lN7YMhWgeJ2RF3CU09r4wizjsH69RHbZIg==
+	bh=GaFPyVWGdZXEyuGrxayq3TyNVpKMwgNbnyM2z77kBz4=;
+	b=QLxxmypesY6t4GH2suc6I+oiiS5D7BlhX8uFMbHNYC83l+7PjtkcUkCgpjB4yQLvb/n0
+	 AjkUkPrHtWmyhlDM6seaSXyxQhM1JtGbuXI1CMhf7rLlrRe+VCD1RkMwC4QMAEFu9NYSF
+	 dqKgEOg9wKj5x+GSmlQQnI7EUBANgWhBAAVBu44V0Gr+mX9ETc29r48iOlvQ6fI1HUMtL
+	 pqyfBKoMUwjE1yxFCY/pw3KCzB9/MYCV1J0PchIaCOOE6qVg2N8s0zlFvHYf2R7Aal+gy
+	 NzPj4dbnaZRXo+ux3sJ358nftNjCJ1mo/IB6EU4Twfp1kkRG6eQahRBXliWMGHIAkRA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b="JushFa/O";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.48
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011048.outbound.protection.outlook.com [40.107.74.48])
+	dmarc=pass header.from=valinux.co.jp;
+	spf=pass smtp.mailfrom=valinux.co.jp;
+	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=pgM1f6SF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.90
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11020090.outbound.protection.outlook.com [52.101.229.90])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1052606A31A;
-	Sun, 27 Dec 2026 15:51:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1052606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54BCB606A31A;
+	Sun, 27 Dec 2026 17:21:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54BCB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valinux.co.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valinux.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=JushFa/O
+	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=pgM1f6SF
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gOYK6dEoVYRwPRa5keHB0gIA35aln0CFJNWDDANOzQCVphlMPXATlZrZK53UftUK/nyHvUK3vvPjM+A93ytjOKrbaN2JI6eiUYEfJOTHbMmHemkf7LuLF0dt/QgJ6Qsv2KYTMiQxOvURIorjR6Jkh+sTBf+cBlvbgS8YYA8eE001XOpGgwZI/k0dUlsyRapC5nGl6TNWwpAd45BmJG+6/8H9iIz+9qQkWB0CjascSTLdanRS4GTCRDmScska2nBj0WXPjzJ2Xq6TedsSvCizpPg3leJo9NpKlXEpAFQtDLxitPlRF7UKoXOUkTxyQFmMyhMYnxVzkozf2KJj8FQFCw==
+ b=gQhoV93nb8Hxwj3T0np8RtFCHkn3UC+A6lrB9dGadiXUqt5VrM6r1vr3ATC4qDm0v58M/sbfjfpoBq+bkdXGrFAhNTAKGh/Zmz0sM9bW0LIK9eWLvVbPF7lkoXxyPEQKyIK5IdChopwa9ixJv5P+iWezWvAmLbLk5HttsCIupSu1fxF8AcjVJ3vlbnbbny3TnpAHBCQsBLvzMH7EVCsZFYQErvCRiDrRrDcBeU62v7PSxn/FwoAaapk9vWZlJ+m7w8d320fRE6h5godtK6zoFfzbx6wiAnAl5eeICyFFdrRLXW1GAzHZM+FUCGcurKCoQNWGvMd6O/vxxuueVSLbBg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wvdkACHIRLOJ87WOqLrzHkz4F2TpV5+GI+et4GzuLqY=;
- b=qy7qBc8evHLzowh1hHzSDFQ8am/nSSyyn85J40LHU/5n4RShI++jALQ9qfTD7Nsswz2wFcrTuycW7e9DZlf58+bC3kIQsNklbwTQ4oWYmjW0ymsK7jCsOkblLLXfSjmpo9P59r4x6VyfixODDI6cbksSXPXHUS2Sysc67jRtNjAONzGU8vO0uIqOzryGN29w7em9UEjvAX50MfYXtyS57ZOM6xc+ZtQLaUZi9vccjb9eUDQbnaekBLn9fXN+XnSuQY/3Df4lI06q102I+dAiO6s19XMMtuMrcpi6ZgQ3ZuaNZM/WQhHheciuv6RTbNaJXhx6zkQuIF1rUZXqJxfBfA==
+ bh=GaFPyVWGdZXEyuGrxayq3TyNVpKMwgNbnyM2z77kBz4=;
+ b=T4NtFeN1/gX6/E4bGaZuNqn0UBo2hemAklLlqo2JIlN7yqurQd+AJChF074s6fdsYgi7KgJsNhqpVz7OJh9if7K8e1FEZQLW9FvLi6B2zzi+sLdLRFZcdR4sOZ1obhb6ZWy9+hzjR1GTw0P7hNjjClXFPBog3X6vx9ocEPWdpPzAKOmzL3PoAyyydlCt0p/HeHGEn/bcedL1V51sv4TUfTfiOMIvH0Vc6K7+llIpJ+t5AlkL9IE5Y+7H550vFKjvKR+OGVWOHEKSWlwevyV8/CM+Rdy+D10JcgabibOccCosr9YmjAZgcyAY5VAOUEoXL7Ql8OBx5JNc8nz4QXXOQQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
+ header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wvdkACHIRLOJ87WOqLrzHkz4F2TpV5+GI+et4GzuLqY=;
- b=JushFa/OQ5A2eGTUFsVTZ7eEPS7+rhYgDDgpRkiODMZbg/Z/fWDuMq4QSmKpizZbnG37oFCrdKgVZ+15rEYw+Jwx6oocf5QV4mI1KFhBBRRW03Fr3jjXnbL0c1il1yXnCM9HQT+wFkAw0jeq7sRQgGnwCKf3TJiiDWEgvNjdIvA=
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
- by OS9PR01MB160566.jpnprd01.prod.outlook.com (2603:1096:604:54c::23) with
+ bh=GaFPyVWGdZXEyuGrxayq3TyNVpKMwgNbnyM2z77kBz4=;
+ b=pgM1f6SFxr+l4c2TPae2+iGGYOlIyv3zNymM/7Utgan9JpF5312Os7H0EKmFTNDCPlvhPmSZiLNIaVRFlZltd2AjRnZulq1hXqoDtIEN0bmReG7A9oUUTYCNSUv/K6GOCbsehW8G+DAxt7f7e0Pn1Rpfp3uOkk1w27RuvxTEfyo=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=valinux.co.jp;
+Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:325::11)
+ by TYTP286MB3501.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:39f::7) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Sun, 27 Dec
- 2026 15:51:35 +0000
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f%4]) with mapi id 15.21.0755.013; Sun, 27 Dec 2026
- 15:51:27 +0000
-From: Biju Das <biju.das.jz@bp.renesas.com>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, "tglx@kernel.org"
-	<tglx@kernel.org>
-CC: "radu@rendec.net" <radu@rendec.net>, Prabhakar Mahadev Lad
-	<prabhakar.mahadev-lad.rj@bp.renesas.com>,
-	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"dinghao.liu@sdu.edu.cn" <dinghao.liu@sdu.edu.cn>, "guoshanqing@sdu.edu.cn"
-	<guoshanqing@sdu.edu.cn>
-Subject: RE: [PATCH v2] irqchip/renesas-rzv2h: Clean up IRQ domain and syscore
- state on probe failure
-Thread-Topic: [PATCH v2] irqchip/renesas-rzv2h: Clean up IRQ domain and
- syscore state on probe failure
-Thread-Index: AQHdlfct42/l4PSlekSJhI508Fl8IrdxBzng
-Date: Sun, 27 Dec 2026 15:51:27 +0000
-Message-ID:
- <TYYPR01MB6603DD3592ACF29987844D158623A@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-References: <20261227114102.1498455-1-liguangshuo@mail.sdu.edu.cn>
-In-Reply-To: <20261227114102.1498455-1-liguangshuo@mail.sdu.edu.cn>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|OS9PR01MB160566:EE_
-x-ms-office365-filtering-correlation-id: 2bc4499d-e379-4663-5187-08df643144ad
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|376014|366016|23010399003|261223233116899003|22082099003|18002099003|38070700021|10067099003|261021121427099003|261021123027099003|261022075727099003|261022105027099003|261009223027099003|261026140227099003|261028144727099003|261026121527099003|261102123227099003|11063799006|56012099006;
-x-microsoft-antispam-message-info:
- 0iZDrUFQGuVSIQljdR0uBMAG2Ipi1uW9dUk7Lyw9lQ/p0XaSUy9AIR1SLhpSyWc1J3aHdizgnvafukcvYGmltar4MV83He5ujsSwShQjMTDuOJxB0LRfkxnSau0IuxwOB7E5l+UZ9incbvUUSqwGwGCUxwFYGkz6DoBBYSXdIYKgDFqbFWvvVRGq7nC+OrWDWRkfPn/vR5r8EtKl/hOd8PfWUEdjBeOu8IODWn4wactD7hzOd94m0PIHiIWoxasaN6/KlIFKtrHSu7blh9mh1oP1JPE3YVKPvPA9a+uK+fgjhOdvSriGI20oooLoFlJousTxb0zMx9XpLdQJjhlvH6EqGb9rL6E3YGLkPLd01FwWygBj6SS+eKduzIVgjRALqVitHu0N3RYRYEgDAKhFx3SowW0EcswFicXVgFUahsrLisOxvf33eM5XMeOmtNU3Mg749KJg/ZYlIzbnmT0owhubd7i5plX6V1eA4Lx2HA4B4XgZTlhS/MzLWY6F86B9fQo1LdepyAOmeujsmtzzWwKDoBSUX0tshvqodhXyToju9fWhL+ANX6a7j4FsKGpKegVwi1KaTfC7nWjLMloswMpGJb+lG5BzvSN8RZMIz5VrMgcVx9DaQx3LnsstARdp5PfUgTlCJIVe5Z3qC5xKYhKNEXhhqlS1qga+uxD0e3u0dGf5I+bp9rq6HpiA/HQ9+XAD8Xx5HZLOK7SJMTpbwLkMsLCGYxtWM7XU/dCU1oQ=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(23010399003)(261223233116899003)(22082099003)(18002099003)(38070700021)(10067099003)(261021121427099003)(261021123027099003)(261022075727099003)(261022105027099003)(261009223027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261102123227099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?ycAfp4pfm9YBXYmMXxRmQqK6ZC8FOfCM24YCMP/2yWrrok3fBYkKzswvQWse?=
- =?us-ascii?Q?yEq+78ujDcPkLPhaMlyi9no+9OiIvxhLln1sFZlQu68XMfKhxdc5NSeBH97E?=
- =?us-ascii?Q?6a56OD1AfiTbuNYNa0MAE9F1386jQ2E2dHBeNm98A+9s+imNUuKzWhATzLEe?=
- =?us-ascii?Q?A596YOaz4V7TPiVqZypMpEYekv7Uozscg1IvpYEytQkI4eGxYLhPg/jyPKkm?=
- =?us-ascii?Q?vuWb5tcY9d5sdV5seE+D/B2mSQkDEnVEPnMF27E9fj+hcNe8NjHW6lP8ae7J?=
- =?us-ascii?Q?csqc6Hsv8k1MI/bdEJbnv11382ciCKMG3NbsN3LUv17/y27HL5No3g/3RB4h?=
- =?us-ascii?Q?7ijTLZ3gO1NVScAJyy3OO7a5+5p0W/BwVfFrqMipm/tZqefzsF+CAx+tYiMW?=
- =?us-ascii?Q?nvcHZ6TvRlvGvtfvxqxsomEoZTTU1kcLcra1coEV+GBakaPkS89PlBOAGRLr?=
- =?us-ascii?Q?lKfWQJ5w0atzFp4kHbmmIJIIjbgcjcG5Hcsah4REPBaA0Sq7W/lRYyQRyLYd?=
- =?us-ascii?Q?rK6q/EzGjTH2zmAsiHSFm8sDhaQNetTSbeTlG2gxH1no9SaxAuwsVFVrkcxy?=
- =?us-ascii?Q?b5i6s5ypC5qfcATTWr+vtvqevaPAXJztSXW/iE4xbn5zkE/2zw537iIjFAJL?=
- =?us-ascii?Q?8aqTegbtPDClzw9cnP7gWjNAv3MEsu0Gob9kVAyUl8aJUPDUKKlupecNLWSr?=
- =?us-ascii?Q?SMiTBbHbXQFXWbWT6TnlptU4cixeoZo1rlAUZ8E8E9qfkkDAMit0UiDq95wS?=
- =?us-ascii?Q?oPYqQc4U39cwKnH+HdrSBgC+CLWlX1JVCri4l6tGhXnVYBjBkevzszuPm0aw?=
- =?us-ascii?Q?G3owVG1shfMqQRDkpE8EBHnS7kO3lnNCIKjtVigHU/UTZVNiAtCOjEWZ2mK/?=
- =?us-ascii?Q?QA4xpdnCOQQwoT+BL17HnmgiouSx+UusIpzCE5IWTeZ5Sr+/uVRXZshY4/ql?=
- =?us-ascii?Q?9KsEwWeiLgUvvX1t3258TNfIlwnPvNxN/jpxCpsnC+gFlt301OjvnO9yng9t?=
- =?us-ascii?Q?G4xYkL7IylOfAilF7gBwX9DEf2FJ+/vTZxUN40b2FSOlc9WRfctjI5IzNtXI?=
- =?us-ascii?Q?rrOtKBMesW+y89V4gm4BLRIUL4YdUEFuA1dJYHx6Azg24f96ulRfdOh3sP/e?=
- =?us-ascii?Q?ctRgnM3hbh+LrhxGQ7L41+oNkt1vUNgdXHW43yf/0S1hLLy61ycP6n9N4FNJ?=
- =?us-ascii?Q?n9D3Grr8Cploft5jPNa3H4AX+Y9gduT0xe0j7WkD/j8kFelPg+W/CBGK362n?=
- =?us-ascii?Q?JvESik0txdS9EO+mgnXiEzcfxfzgzCuTfPm+wjjQ2TN640h9aushwGjiXh5i?=
- =?us-ascii?Q?BPD5GlwaZqdjyG8qhoXjj37w3pzFXxnSEB4wY5HEruv6+n2ooEjJ9c2aT1V2?=
- =?us-ascii?Q?2YHgSF7E4i1BTu9PeESsrygXdF9FavtAJqsayoBHHM+0vEDRDorQZyaZVeKR?=
- =?us-ascii?Q?p8+ZZ/UYbhr9LkMc3x4/pQr6qc7alVv27DUBgubIkIvjLSfddpvQAoCxTRSo?=
- =?us-ascii?Q?31RSTevdU0ujjdT7csOIll249LP7vlEDTZ29IqS27fK93wSq9/uHw/xK1dsX?=
- =?us-ascii?Q?6FO9C1pCgFsEk39yQmH5CdHvXRgv2xLzVbeOxjeko2SfyeHyxTsJLwzfvEEF?=
- =?us-ascii?Q?Aq8QTogTrLqJcTCNMbanjpn7SWl1n+P27ITPY00GbDpB0ODvY+hFmLkX39ZT?=
- =?us-ascii?Q?0NHbfaliAd/hez3pkxaC7/MZzbm21BQmgooc7mUlkTGw/BEAiiBtDoDtZnJ0?=
- =?us-ascii?Q?k9zSLz0aqw=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+ 2026 17:21:06 +0000
+Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ ([fe80::cce5:2aa8:53f9:dba9]) by TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ ([fe80::cce5:2aa8:53f9:dba9%3]) with mapi id 15.21.0755.013; Sun, 27 Dec 2026
+ 17:21:06 +0000
+Date: Mon, 28 Dec 2026 02:21:05 +0900
+From: Koichiro Den <den@valinux.co.jp>
+To: Marek Vasut <marek.vasut@mailbox.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, linux-pci@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>, 
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Alex Elder <elder@riscstar.com>, Arnd Bergmann <arnd@arndb.de>, 
+	Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@nxp.com>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Jingoo Han <jingoohan1@gmail.com>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Magnus Damm <magnus.damm@gmail.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Randolph Lin <randolph@andestech.com>, 
+	Rob Herring <robh@kernel.org>, Sherry Sun <sherry.sun@nxp.com>, 
+	Siddharth Vadapalli <s-vadapalli@ti.com>, Vidya Sagar <vidyas@nvidia.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Wilfred Mallawa <wilfred.mallawa@wdc.com>, 
+	Xincheng Zhang <zhangxincheng@ultrarisc.com>, Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
+	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH 1/2] PCI: dwc: rcar-gen4: Replace pe_rst GPIO PERST with
+ GPIO reset aux driver
+Message-ID: <azE6phVB3htIgDnV@z790sl>
+References: <20261028172133.20903-1-marek.vasut+renesas@mailbox.org>
+ <18b4e960-caa1-48b0-a5aa-f3585274787d@mailbox.org>
+ <auNPg8kAs2_O2_9R@ashevche-desk.local>
+ <d71a988a-988e-4769-8966-0ca54eb00528@mailbox.org>
+ <aywDS90g-zKpmVJW@z790sl>
+ <ay0djXYytu6WOlRw@debian>
+ <ce7aee95-474a-4c9c-ac25-b2dd2ee7c561@mailbox.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ce7aee95-474a-4c9c-ac25-b2dd2ee7c561@mailbox.org>
+X-ClientProxiedBy: TYCP286CA0066.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:31a::10) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:325::11)
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -150,260 +112,116 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: bp.renesas.com
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TY7P286MB6866:EE_|TYTP286MB3501:EE_
+X-MS-Office365-Filtering-Correlation-Id: b7b6e7a8-d1f4-4ac8-ef45-08df643dcaaa
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|376014|7416014|261223233116899003|366016|23010399003|1800799024|4143699003|56012099006|261009223027099003|18002099003|22082099003|261026121527099003|261026140227099003|261102123227099003|261028144727099003|261022105027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	iygRz5c1CwNjb5lHi3atDj/E8iHMLnw5enr+POAMQQC6lE2NMO5EwMtYTAB4+G/vuLd8GUm6t8jkEwpEp+n1aaQm59nWWWDVDkqQAqxNagpWpzhRQW3DLEnM3l9L9JhWenoYLVgCXuMV5grjmxLXbIcoFSh/pdmYXlvBo8AUd0sGH302owN66BHvd5ZIWRukLe8pXjL+JCqznigOKORC/aU48Gqo5mwQdPg5KCFELmFJeTfA/yTZlWYVViYcWGQJj9Qs6sVVphAM0nvLC4tBxtUSIOq7kcU36Lr9av6+Eu1AK0TqVJx+S72LIn2JhbEJPp77k1AbPjEVS/6oobvUbjaw76lY9iXxpq+JXPccrZRiii85lT7QGYaLl5t5whYQg0K/StCUDZr7PdJPWJINBh2kfiOvtMWKklXb5Hb+ytlXtBEXlg18feuqVEsacb7JDaJHkjhRHZsGmZA4fZmlUwbWjrD2qw/MzVVStaeGNTVsLXQvqymo6P4FwT58qqYUXjYaJwL0Um8EB00QMIlyAsbie845+x0c/NaK/rL0XTZQauZgRcN7eiyh5/t39xWgdFEaQEp1Z8Ixd5pxGrbt5lkWix0iJiyW8DgW5/+xsTeSRj+/WAl6f33oJ+DRWhX9WWeCF5suNt8JsegTxKGkIp3S51uGNneaKN2f23ce1dw=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(7416014)(261223233116899003)(366016)(23010399003)(1800799024)(4143699003)(56012099006)(261009223027099003)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?+pMDXBdYCaX5+01ZtyX9KQ0pO71OZ5LgM0QCQqq+xN8RKX9hPwjZb1p4Wa1e?=
+ =?us-ascii?Q?6zn+R1A2r27GzVBPwUCY6qgAdEKKlLr6vbd89pnLQgyAXlrjvzc3DEnRxyLF?=
+ =?us-ascii?Q?LYKXJRbwgDoHb/tqwDRyeybhsHGtEEmWLVb4J21RxXfS10LlKCTy0xzWC0Yi?=
+ =?us-ascii?Q?LsKbG+JcfIE2W2q/NhYo/FuklxEJGX/3nFxg779ut/+8XpO2wF1jJFd2BKUH?=
+ =?us-ascii?Q?+SIEkm9dxRfvtUvx4kZacWSAHdiqnzZ2qeIxpHD17mMsMgTRz31RbyuOiAV8?=
+ =?us-ascii?Q?jh/e+CzevIGOiMHeHAWhchnDoCyJ3/zuxLNAjD8Ur+R8p3kA1TvpHMF6HvjE?=
+ =?us-ascii?Q?etz/vOhJjwABxevIroH1dYV7pCK7WWVSjeKmyNkuL6nrfJ5n7H51PsmhRsxd?=
+ =?us-ascii?Q?jTt0caQILDabxd/plSBdMlbkWgLKUi1kgfR9dA/9XJI/viqfptt1x62VwE8z?=
+ =?us-ascii?Q?6U0i7AR5vH1Or+IrxJg/ugDxxNnMWurryFj7QyyFcOTWECgpY7oF0bkjCsAj?=
+ =?us-ascii?Q?JgACmb2+R3ts2CqtiIQ2v9CS/0wSyDJwB+CsxvXJc7dFInEHlL9m7nxhHiPN?=
+ =?us-ascii?Q?ZBxNWkfMqsGAzLlvBPJZXbw+AceM2B4YPZZPpTEQPjW0NJgBLpvHqzrJgv24?=
+ =?us-ascii?Q?Iyf8GeKOC79m9kzSGqUmki903nDZPT3KewbVoGpUwA3BmkqxJqKjOe+7qB1a?=
+ =?us-ascii?Q?s4yWMUTJV1F0wCbWvdBson30+QY+9wCaY/C/pyt43cnSzCty5KQWxtTUcL2T?=
+ =?us-ascii?Q?hnTAicRx9VIrcU88zU5LWgHkn45oCjXYJR2T3saaY/IPy8TE1x0snfY7Jsa5?=
+ =?us-ascii?Q?oFWmkc4/A8S06qGoJihsWdjsfTggL/uUJ7kYzrUDTItn4JCeaVGdmDbBCDh2?=
+ =?us-ascii?Q?fJW92gKOjISL88vYu9ZMBDuo/GH4Ld+2ezkRV6hckoYlnvneGHOl79+QokWv?=
+ =?us-ascii?Q?MdvPlrZz1vWU4osJ7UhXz6xfAUJWX/oJsAjHONwwvFqqJ/hZvlDrH0KIUKcW?=
+ =?us-ascii?Q?rkaEtvpCoDebKJpo88tIj0vMca32qFKK18PuqYB3Q3GF/PLDCBAZbJZiUWRr?=
+ =?us-ascii?Q?PEUvtK5uoCAOUpq+Jp4BZ6raTAebU5ZP7rNKBR4v+LUyBMlTqyGi82ZmOJ/Z?=
+ =?us-ascii?Q?KXuQ7L00qpIh24b7jwv6ia5D3Ts5x0CJmzVAXwsZGaLqGZcK9ZQXCS+Teeg8?=
+ =?us-ascii?Q?FLP3aFyhFXBfcUex6L+Adfy+Dytjk6Hbt5Fy9gCNnAZc0RiNX87FM3X/1iwl?=
+ =?us-ascii?Q?hm+LGXjdrkx6Oa0+XVDfOo9U9I8QJ9q8XcoqHZR827CkSp0uV8Za+h4vSrQl?=
+ =?us-ascii?Q?vIYXOjN33+nRSMDqh1s98Ale71AacyGk2A7aNeg7Rl2bs5XBSdtJPguAbIUr?=
+ =?us-ascii?Q?N9t6QQgHLOU7TkCqqs8pROGgFjZOuaeKuMLLGMz0WfWXV2dmlRRjP1P8k5KB?=
+ =?us-ascii?Q?4fxuscdCPbosDgUsZSq4vsDpmpQdCMzaJIOfcY76JWug0knSpTR/knfm93xy?=
+ =?us-ascii?Q?h0N8sbSLFiHkcYIT4PRU7Zzx5op5nBsI1t7K4wC7I5v4LLBxik4ryqmAkUjx?=
+ =?us-ascii?Q?GV0yi3tYQmXH9vPlrqnRbuozyKfuSknGcur6Pq1EYArzDbWaMzGUcpOFYCyL?=
+ =?us-ascii?Q?iqFYFSBbCB5xgfBpyy+3xA8Ni4NkzG+exJmkf01JpmwvlgubGQa0Z40SWFoP?=
+ =?us-ascii?Q?6tXhEjrx0odP8ey7gUt/tdF4Ta1nuSgv2cxDIveDNenMBf9DOjPHMYA93uoX?=
+ =?us-ascii?Q?YHSZ4m6A5Zk9ULSBlPw9qXY5elgYTTpyw06L6LApzLuOc6wSzrEQ?=
+X-OriginatorOrg: valinux.co.jp
+X-MS-Exchange-CrossTenant-Network-Message-Id: b7b6e7a8-d1f4-4ac8-ef45-08df643dcaaa
+X-MS-Exchange-CrossTenant-AuthSource: TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2bc4499d-e379-4663-5187-08df643144ad
-X-MS-Exchange-CrossTenant-originalarrivaltime: 27 Dec 2026 15:51:27.7752
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 27 Dec 2026 17:21:06.7734
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: ydqcMCsupJlb2sUkdr2LX1tz8pFpwhGAnLKH2fBDwcqIh5j4naPs2maHxUfIfPM1D7kCQd5vSfuHK/VV+mLJPRKMQRXVazfRhD1L8J7FvlM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9PR01MB160566
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +3PIZTPqztPM0J7u+a/pktUCBpdTf/cBH7mNgREFqDaEaM+w/AtHvtkJkXx1CGi/VoQ/SLpwbP+U86xUQnYlNA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYTP286MB3501
 
+On Fri, Dec 25, 2026 at 10:13:34PM +0100, Marek Vasut wrote:
+> On 12/24/26 2:27 PM, Manivannan Sadhasivam wrote:
+> > On Thu, Dec 24, 2026 at 02:40:58AM +0900, Koichiro Den wrote:
+> > > On Thu, Oct 29, 2026 at 05:19:35PM +0100, Marek Vasut wrote:
+> > > > On 10/29/26 2:52 PM, Andy Shevchenko wrote:
+> > > > > On Wed, Oct 28, 2026 at 06:27:36PM +0100, Marek Vasut wrote:
+> > > > > > On 10/28/26 6:21 PM, Marek Vasut wrote:
+> > > > > 
+> > > > > [...]
+> > > > > 
+> > > > > > Bartosz, alternatively, I wonder if there is any way to request the
+> > > > > > reset-gpios as reset controller reset here already. That might be even
+> > > > > > cleaner, but I don't think there is anything like
+> > > > > > devm_reset_control_bulk_get_optional_exclusive_and_also_request_the_gpio_reset()
+> > > > > > or devm_reset_control_get_optional_exclusive_gpio_reset() . Maybe something
+> > > > > > like that could be added to the reset subsystem instead ?
+> > > > > 
+> > > > > It's already there, if I'm not mistaken, one describes reset-gpios in DT,
+> > > > > and reset-gpio driver takes care of this.
+> > > > That part works fine, but please see the DT snippets in the patch, I have
+> > > > both resets/reset-names and reset-gpios DT properties in the same DT node.
+> > > > That is why I need this crutch.
+> > > 
+> > > Hi Marek,
+> > > 
+> > > I just wonder if it would also make sense at this point to move 'reset-gpios' to
+> > > the Root Port node in R-Car Gen4 DTs, following 1af156149d9a. With PERST# as the
+> > > only reset described in the Root Port node, I think the "crutch" would no longer
+> > > be necessary.
+> > > We would need to fall back to the host bridge GPIO for old DTs (somewhat similar
+> > > to 250eea5c06f5?), but we could still drop dw_pcie::pe_rst in favor of something
+> > > like rcar_gen4_pcie::legacy_perst_gpio.
+> > > Please correct me if I'm missing something.
+> > > 
+> > 
+> > +1 for switching to Root Port binding.
+> Don't we have to support older DTs ? I think we cannot get rid of that
+> crutch.
 
+That's where rcar->legacy_perst_gpio (or whatever we name it) would come in.
+I would just move the existing GPIO lookup (ie. devm_gpiod_get_optional(dev,
+"reset", GPIOD_OUT_HIGH)) from the DWC core to pcie-rcar-gen4.c as a fallback
+for old DTs. In short,
 
-Hi Guangshuo Li,
+  Root Port (Gen4/Gen5)      -> rcar->perst             -> reset API
+  Host Bridge (old Gen4 DTs) -> rcar->legacy_perst_gpio -> GPIO API
 
-> -----Original Message-----
-> From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> Sent: 27 December 2026 11:41
-> Subject: [PATCH v2] irqchip/renesas-rzv2h: Clean up IRQ domain and syscor=
-e state on probe failure
->=20
-> If rzv2h_icu_setup_irqs() fails, rzv2h_icu_probe_common() releases its de=
-vice-managed private
-> state and MMIO mapping while leaving the hierarchical IRQ domain, any alr=
-eady created CA55
-> software interrupt mappings, the global rzv2h_icu_data pointer, and rzv2h=
-_irqc_syscore
-> registered.
->=20
-> Because IRQCHIP_PLATFORM_DRIVER_END() already marks the built-in driver w=
-ith .suppress_bind_attrs
-> =3D true, teardown is only needed on the probe failure path. Unwind any r=
-equested software
-> interrupts and dispose of their mappings on error in rzv2h_icu_setup_irqs=
-(), remove the IRQ
-> domain when IRQ setup fails, and publish rzv2h_icu_data and rzv2h_irqc_sy=
-score only after setup
-> succeeds.
+We'd still be able to drop dw_pcie::pe_rst and avoid the crutch of using the
+first unused reset index. (Sorry if I misinterpret what you meant by "crutch".)
+Moving 'reset-gpios' to the Root Port in the old DTs also seems to be in line
+with recent discussions on linux-pci. The downside might be that we'd need to
+keep a wrapper like the one you drop in your patch #2.
 
-Just a question,
+Best regards,
+Koichiro Den
 
-When this driver fails on probe(), what is the expected behavior? Is it a r=
-eboot required or
-Linux tries to restart the driver. If linux tries to restart the driver the=
-n resource
-Cleanup using devm make sense. If it is a reboot, then why do we need to do=
- resource cleanup
-Using devm at the cost of memory?
-
-Cheers,
-Biju
-
->=20
-> Fixes: 61adc4813d67 ("irqchip/renesas-rzv2h: Add CA55 software interrupt =
-support")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> ---
-> Changes in v2:
-> - Replace the devm_add_action_or_reset() callbacks with explicit error
->   unwinding on the probe failure path, since IRQCHIP_PLATFORM_DRIVER_END(=
-)
->   already sets .suppress_bind_attrs =3D true on this built-in driver (Rad=
-u
->   Rendec).
-> - Re-mask CA55 error interrupts and avoid publishing rzv2h_icu_data until
->   rzv2h_icu_setup_irqs() succeeds.
->=20
->  drivers/irqchip/irq-renesas-rzv2h.c | 81 +++++++++++++++++++----------
->  1 file changed, 54 insertions(+), 27 deletions(-)
->=20
-> diff --git a/drivers/irqchip/irq-renesas-rzv2h.c b/drivers/irqchip/irq-re=
-nesas-rzv2h.c
-> index 806be528b6d4..0be816ddac16 100644
-> --- a/drivers/irqchip/irq-renesas-rzv2h.c
-> +++ b/drivers/irqchip/irq-renesas-rzv2h.c
-> @@ -793,14 +793,17 @@ static irqreturn_t rzv2h_icu_swint_irq(int irq, voi=
-d *data)
->  	return IRQ_HANDLED;
->  }
->=20
-> -static int rzv2h_icu_setup_irqs(struct platform_device *pdev, struct irq=
-_domain *irq_domain)
-> +static int rzv2h_icu_setup_irqs(struct platform_device *pdev,
-> +				struct rzv2h_icu_priv *priv,
-> +				struct irq_domain *irq_domain)
->  {
-> -	const struct rzv2h_hw_info *hw_info =3D rzv2h_icu_data->info;
->  	bool irq_inject =3D IS_ENABLED(CONFIG_GENERIC_IRQ_INJECTION);
-> -	void __iomem *base =3D rzv2h_icu_data->base;
-> +	const struct rzv2h_hw_info *hw_info =3D priv->info;
-> +	void __iomem *base =3D priv->base;
->  	struct device *dev =3D &pdev->dev;
-> +	unsigned int i, swint_cnt =3D 0;
->  	struct irq_fwspec fwspec;
-> -	unsigned int i, virq;
-> +	unsigned int virq;
->  	int ret;
->=20
->  	for (i =3D 0; i < ICU_CA55_INT_COUNT && irq_inject; i++) { @@ -811,14 +=
-814,19 @@ static int
-> rzv2h_icu_setup_irqs(struct platform_device *pdev, struct irq_domain
->=20
->  		virq =3D irq_create_fwspec_mapping(&fwspec);
->  		if (!virq) {
-> -			return dev_err_probe(dev, -EINVAL,
-> -					     "failed to create int-ca55-%u IRQ mapping\n", i);
-> +			ret =3D dev_err_probe(dev, -EINVAL,
-> +					    "failed to create int-ca55-%u IRQ mapping\n", i);
-> +			goto err_free_swint;
->  		}
->=20
->  		ret =3D devm_request_irq(dev, virq, rzv2h_icu_swint_irq, 0, dev_name(d=
-ev),
->  				       (void *)(uintptr_t)i);
-> -		if (ret)
-> -			return ret;
-> +		if (ret) {
-> +			irq_dispose_mapping(virq);
-> +			goto err_free_swint;
-> +		}
-> +
-> +		swint_cnt++;
->  	}
->=20
->  	/* Unmask and clear all IP/CA55 error interrupts */ @@ -841,14 +849,29 =
-@@ static int
-> rzv2h_icu_setup_irqs(struct platform_device *pdev, struct irq_domain
->  	fwspec.param[1] =3D IRQ_TYPE_LEVEL_HIGH;
->=20
->  	virq =3D irq_create_fwspec_mapping(&fwspec);
-> -	if (!virq)
-> -		return dev_err_probe(dev, -EINVAL, "failed to create icu-error-ca55 IR=
-Q mapping\n");
-> +	if (!virq) {
-> +		ret =3D dev_err_probe(dev, -EINVAL, "failed to create icu-error-ca55 I=
-RQ mapping\n");
-> +		goto err_mask_err;
-> +	}
->=20
-> -	ret =3D devm_request_irq(dev, virq, rzv2h_icu_error_irq, 0, dev_name(de=
-v), rzv2h_icu_data);
-> -	if (ret)
-> -		return ret;
-> +	ret =3D devm_request_irq(dev, virq, rzv2h_icu_error_irq, 0, dev_name(de=
-v), priv);
-> +	if (ret) {
-> +		irq_dispose_mapping(virq);
-> +		goto err_mask_err;
-> +	}
->=20
->  	return 0;
-> +
-> +err_mask_err:
-> +	for (i =3D 0; i < ICU_NUM_A55ERR; i++)
-> +		writel_relaxed(0xffffffff, base + ICU_ERINTA55MSK(i));
-> +err_free_swint:
-> +	while (swint_cnt--) {
-> +		virq =3D irq_find_mapping(irq_domain, ICU_CA55_INT_START + swint_cnt);
-> +		devm_free_irq(dev, virq, (void *)(uintptr_t)swint_cnt);
-> +		irq_dispose_mapping(virq);
-> +	}
-> +	return ret;
->  }
->=20
->  static int rzv2h_icu_probe_common(struct platform_device *pdev, struct d=
-evice_node *parent, @@ -
-> 856,6 +879,7 @@ static int rzv2h_icu_probe_common(struct platform_device =
-*pdev, struct device_no
-> {
->  	struct irq_domain *irq_domain, *parent_domain;
->  	struct device_node *node =3D pdev->dev.of_node;
-> +	struct rzv2h_icu_priv *priv;
->  	struct device *dev =3D &pdev->dev;
->  	struct reset_control *resetn;
->  	int ret;
-> @@ -864,17 +888,17 @@ static int rzv2h_icu_probe_common(struct platform_d=
-evice *pdev, struct
-> device_no
->  	if (!parent_domain)
->  		return dev_err_probe(dev, -ENODEV, "cannot find parent domain\n");
->=20
-> -	rzv2h_icu_data =3D devm_kzalloc_obj(dev, *rzv2h_icu_data);
-> -	if (!rzv2h_icu_data)
-> +	priv =3D devm_kzalloc_obj(dev, *priv);
-> +	if (!priv)
->  		return -ENOMEM;
->=20
-> -	platform_set_drvdata(pdev, rzv2h_icu_data);
-> +	platform_set_drvdata(pdev, priv);
->=20
-> -	rzv2h_icu_data->base =3D devm_of_iomap(dev, node, 0, NULL);
-> -	if (IS_ERR(rzv2h_icu_data->base))
-> -		return PTR_ERR(rzv2h_icu_data->base);
-> +	priv->base =3D devm_of_iomap(dev, node, 0, NULL);
-> +	if (IS_ERR(priv->base))
-> +		return PTR_ERR(priv->base);
->=20
-> -	ret =3D rzv2h_icu_parse_interrupts(rzv2h_icu_data, node);
-> +	ret =3D rzv2h_icu_parse_interrupts(priv, node);
->  	if (ret)
->  		return dev_err_probe(dev, ret, "cannot parse interrupts\n");
->=20
-> @@ -890,24 +914,25 @@ static int rzv2h_icu_probe_common(struct platform_d=
-evice *pdev, struct
-> device_no
->  	if (ret < 0)
->  		return dev_err_probe(dev, ret, "pm_runtime_resume_and_get failed\n");
->=20
-> -	raw_spin_lock_init(&rzv2h_icu_data->lock);
-> +	raw_spin_lock_init(&priv->lock);
->=20
->  	irq_domain =3D irq_domain_create_hierarchy(parent_domain, 0, ICU_NUM_IR=
-Q,
->  						 dev_fwnode(dev), &rzv2h_icu_domain_ops,
-> -						 rzv2h_icu_data);
-> +						 priv);
->  	if (!irq_domain) {
->  		dev_err(dev, "failed to add irq domain\n");
->  		ret =3D -ENOMEM;
->  		goto pm_put;
->  	}
->=20
-> -	rzv2h_icu_data->info =3D hw_info;
-> +	priv->info =3D hw_info;
->=20
-> -	register_syscore(&rzv2h_irqc_syscore);
-> -
-> -	ret =3D rzv2h_icu_setup_irqs(pdev, irq_domain);
-> +	ret =3D rzv2h_icu_setup_irqs(pdev, priv, irq_domain);
->  	if (ret)
-> -		goto pm_put;
-> +		goto err_remove_domain;
-> +
-> +	rzv2h_icu_data =3D priv;
-> +	register_syscore(&rzv2h_irqc_syscore);
->=20
->  	/*
->  	 * coccicheck complains about a missing put_device call before returnin=
-g, but it's a false
-> @@ -915,6 +940,8 @@ static int rzv2h_icu_probe_common(struct platform_dev=
-ice *pdev, struct
-> device_no
->  	 */
->  	return 0;
->=20
-> +err_remove_domain:
-> +	irq_domain_remove(irq_domain);
->  pm_put:
->  	pm_runtime_put_sync(dev);
->  	return ret;
->=20
-> base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
-> --
-> 2.43.0
->=20
-
+> 
+> (sorry for my slow reply, I am still flooded by emails)
