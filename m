@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798411628;
-	b=bftjRIaaI3FUb9rr1+VN3ImAxe10D5Z/3/wYTrWSZ8rd/WFg49cWJvZ7kx0Sg2JVkTwu
-	 udDOzMSS6tRV0XrnN0zkbKpVdIAqsBSLOBIXCe5BE/7Pl/v710U5rbrNoDCrF6owpGbjT
-	 MNlPGRBt9fyaDW/a6froUDE+5DPzcAmnRl26Wv7xgp8tuWmSciDJcpb2YhXcCRdBZ+BSw
-	 cbmsNYWBpNnppEFSZg4ulTLztv1oLPaOa+4pA15nF/Jf4HfEpX9Nn5mihocWGuEs5deM3
-	 5GQyfYltTPUB8d0KIVqeF6aAmYz5L/bdLxi+sVqpkqdIHiJ2YgcBc6Q3vbNhiTFOXEQ==
+	t=1798411629;
+	b=aUg2FhoniQD/Cy3+1CUfMZ8ybmZq8zTkHcpuQiUNlQmk0yQ6ZKsVNMzCxjihaXhcGpRu
+	 OLKuOgRy8AEgFnFb6p/O0UJoq/JMN03tlodmRusLfCpN3EHntI3eNYBX1DGBpY/rF/2zV
+	 DdkL7/IJW1dfb4sRK4fTKv+f+PcT55gz5lWgwXvgkq/CErvV58YOwp7uHXCxrV16ivFik
+	 miuF7t4xfKSg30Z4ch8+7Kc6BsWMl1YtWmqJRirvQKNDH69CP3RNwqNEJDJQJOBcUyJfb
+	 nlAD+S+QSfYLowNfEQJNbYtM4ajtf5PYWsENvY4aI/kv4H8vXAP2MWWnxKY/HBLvAuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798411628;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798411629;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
 	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mzv+f+ItpcaQr+mNUwiipoKtkP95YsLBNeJ+hToikYY=;
-	b=ddR5MMHHNVT9wh2pL+b3wJMC4cu3TSK4vS+832ViUXduAu0MDAtgjp3lWhrDG0u4fcSU
-	 afN5f9dSDP0im5LW2skvxuY7jKp8AU4ZMGeGCfcZhPis40Dkvq6OcXlSaImNVaKmiI/lX
-	 fWhjt9GIHubv/v1o8mK3B69rckdrc3xmhDsTdejZfbzex9FBehwOTdGx0/pNZTHRj3fkm
-	 iacsod1bm/OokS2uBCT+uo1lAIk2hXf20FKZB6wcQziO35mBqXrKU/sXmY83SJiDytsGX
-	 XNsrBklbgf6xb4KQvzgF0GDesgJXA/9A54/4zR5cemv1Os69BW6DvyneATYYNQeFOiQ==
+	bh=WX8RsKbLmRA56ZiQqsIR2j7wZrKTkfWxxXu5RRja6XA=;
+	b=IbZYXzYfbzEvH/wIAhWk651Y4lQYanQYPkLHb/SDTcWnorIWtYm3+y5lNGnnYyGh5HQU
+	 mZf+aFZDM5Fy3AEcWFpSbFBy5UTKykJQoL//XgW+3P+MJSo/butVI5bJ7gYzFSHGWL4Ho
+	 l4ArNLe2fV0BXS0rO6OnjHTg1pePnj49DD3PX6lBRFjLGlp+RjgmIIGI6QgMtlpnOPD1u
+	 F5moYsfF0laxOTODgAPt6/5kXTiPWRtXiH4ykZtRhqSJu9DjdIy08XBvBj4Sr9IOFGxa6
+	 mdpR5ojoZ93XiB4lckLARPZ5Kvno9BKLKoK5HDp/amNrFTM5jxIxIX0Jpo38yEkoY0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jXxxah8n;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lx8mhDRQ;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3953606A32E
-	for <linux-renesas-soc@vger.kernel.org>; Sun, 27 Dec 2026 22:47:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3953606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 394E6606A336
+	for <linux-renesas-soc@vger.kernel.org>; Sun, 27 Dec 2026 22:47:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 394E6606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jXxxah8n
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso44976625e9.0
-        for <linux-renesas-soc@vger.kernel.org>; Sun, 27 Dec 2026 14:47:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lx8mhDRQ
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so44015945e9.2
+        for <linux-renesas-soc@vger.kernel.org>; Sun, 27 Dec 2026 14:47:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798411625; x=1799016425; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798411627; x=1799016427; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mzv+f+ItpcaQr+mNUwiipoKtkP95YsLBNeJ+hToikYY=;
-        b=jXxxah8ntywSNObMVWxyygbIM8eI3DDV6Sv9eGjGOnpHoBtpwZlZ+S5KEYylgwKTBb
-         fSFRMG4efiyf5k8WSSl0jPqqkZZzPPt0wru7QO19MD5PVh/XqU6pOBt+U5aVdihjb20J
-         bIxncM2Ahorf3OLmOalprOhISvdZ73jUvtw+BCFNcD/hiLSl6pp+WD60dqn3iM25HqDQ
-         UKJaF6WwtG8mXYRD7evA9nNBGf51WcdpPuTpQIGeWtAJO7PX4n414KhjH/Nn89xMq8oA
-         +LGip80juAfXJtnAI3VrvSAOUAUEmD5xaUEfVJrZW5JHzp4D/WittW8Zb/Sj8VdhiwC8
-         tWMg==
+        bh=WX8RsKbLmRA56ZiQqsIR2j7wZrKTkfWxxXu5RRja6XA=;
+        b=lx8mhDRQ6IhmhlXSMivWmfi8etCTpIc3HHdzD7Y7dqVaIsa7KB0kM82bZ0Hz4PbIR8
+         Pvia7BOgp0R69uXxKPFbRo4ULV17Q8z89/L0mAePzqE+FEDVXIQNNIK8FWl5CQRQrjfG
+         2KTPWnZo/lS5DbCk+kHgSjwsdeIF4e1kUno/UEe+jLWkPXyynT19PsxFuPHZj0LMY3vE
+         dOLnt+WX0HPB9DJGmRDhsKAvPzS9s7iglZiZt6w6sjpbRFdQIBFUBZlK/cbxdnbVrILT
+         tbb5f8i9opZ9p2FVG/5D/5QHjoyRqOAixwGWu7qn4TXhOLQHqV60tR1dXmE6nzHJ3oAN
+         jLrw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798411625; x=1799016425;
+        d=1e100.net; s=20260707; t=1798411627; x=1799016427;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mzv+f+ItpcaQr+mNUwiipoKtkP95YsLBNeJ+hToikYY=;
-        b=J4OSEfPio5oZu8lXVh8+YhxeAJi52ErM3XGYIaG/fnFRLH8HvMxKc+Jx94kBEhs68R
-         96QwPvq2Q2+OcszLsVaaey0V3FFpN/5IMTc9jg8nrLD3UxJ1/rn6Runi6minflrrWUSH
-         3EMgti8qI87Utx1f2YfxkSdJbpjwou1ltZkIcM53V4VXVoUOpeggOFOB/OyEH0TRCDlg
-         0e7eHO7yNw7hNu76HLl2nPRwdN69VbyJpsT6kNGUj1fZ3yk8mvDiWVG4j4E1j0RJSu2S
-         xJYcXAfqUKPWzfPIlvjg0z2X7mHXGx3SSUa8KiRKuo2Gt6C327jgeeBt38QY77UUrQgg
-         VKZw==
-X-Gm-Message-State: AB4q+uG5RGTGSfeg0rYHuDCmdEYZvHSiZTYoMQCaoxeqnYHSplWpv2Fs
-	2FSatolS0T298rwAE6di7rNPILq3ISK/C4iIYhTwTkqP02oKzFKS5ij6
-X-Gm-Gg: AZFdTZeX6mHUOJSNPe8XNnkZTGW2Cw4KS943AOlsg0s138tlU7DxHe8mtJolpLcxPt/
-	rHPpFUHgCZN/W37NHwRDqYKerg4JTYsJPOGNtXORC3329q4qt2/ny1O+Wahz2pzoWCre6CVyWZO
-	aqk2GMH3IjGjvuKUnB60AvRKv/wjvPxRyFLkkAMBnlfn+J0BVVFBEwTw0BXZFiISqSR9KclMDKV
-	ID0Cxo+7NwIujEHAuq6aN7boEtAyeDkEqov89DiZfy/0n93KQkeCUcBaBL6ebJ6PWhdi+xLSFO6
-	nJm2eeUb83gFsCe/Pah2D0UlugwQhyW4gF26M5FcpSIzz3YZX1eO4zGx4Gzk3tw8ENwSUScIQFa
-	jhVN5mVdLdFkgqEik92hepEmXkR0V3gyb26jbKQQX0585IL+UXaStRyp0rjZGgOHLWBW2AB0P6J
-	zraaPvOwhJYrhUtgiEvZR48x/2mTIBDzvBhqnBwU/CUu6GgT+5A2MRVld4lJrlSRlGGbdu/LqG5
-	0CS1j/2wqF2OYRTspfVNFf5wrN6lXaALxI85GbyXMGuHHO+ux/gPa5QYOGQDedRIRAbfI+jeV6l
-	z3X5IjvPwftlniNU4YwVMNBGUAY0KDEM4q/mW9w2F011bvYksNu7Jqnbyn/OcpRB6OaSh85IfsC
-	PxXxhGI/zyEfkeqXAymJ/3hBLvgZO51i4W3nNJ3frTxLSgeHFa/5MO3AbZWLYLSMnX/GC9k0b5F
-	Dw2mvHVgPglyL58z6SV3M0JnG/vfetTw==
-X-Received: by 2002:a05:600c:8b71:b0:4bd:c099:7cba with SMTP id 5b1f17b1804b1-4bdcf8dca05mr280117005e9.31.1798411625407;
-        Sun, 27 Dec 2026 14:47:05 -0800 (PST)
+        bh=WX8RsKbLmRA56ZiQqsIR2j7wZrKTkfWxxXu5RRja6XA=;
+        b=U8+2BxkV51eTtO0s9bv6uuK0Un6bwUFLG0dwWy4v/nBi6NKHPPO2u/KaLAezlQMzwM
+         IFPM4NuS8DOoXV7xzyJ9x0y4+b/63WjyhegYUdWEo6IiiC9Ra1omGm3i2YoAkB5iUTIs
+         DvWqYWMQtdt567Ct0GEIKLxijrMNhdDx2Vte4X4v9bQ7K+LbFSk/vAnL4jLsk3qUqndp
+         /oxfQ+By9COPgMyIx4hYQNeMwa4JbgRNfWu1r8cy9IaCl3M/UUPiAz9kmfzT+yBaPmIx
+         ey00jYcGYRxvEkkTVMhXFSbW63/GUQopHqSlknEqc4qsIMjpPx7gHKML5y/Um6z/cRBa
+         LuBg==
+X-Gm-Message-State: AB4q+uHG+JP5hrHU5C9WW/f6kqUC3MoPTmVMxxHE5KmN6549ggwexsst
+	VWq2p+6laufuYvIfEWwYG1+Duyabd8tlc2WVjzjBsnmQRS//a8rkGcty
+X-Gm-Gg: AZFdTZe6imLmQnzpRYCFOtn9Hs7pfwecBDyLK3DzQbTyZ1pKq7aqPf9kCWFxFz8B0/Y
+	rfyvW0ADeYsamPS9WPLXNn7LKcI9KJoYjXf1GM4JlEPLSnSVFN1hmYZPO9S1EXyF8pKwoXUNe16
+	T9VGLW1ebv8bwr8NwxnZo5JwwnN1n3jfzYAeaSzGDyFN0B7RNLyfQTWR5RBOgifr7Or1dyBGiZ+
+	Bz0bKH34NT/uB3r5yFe1pFguZZ9lJTFDW2VbkTYX2SEIA05/biYa3V7uKpaW/dFb5JqweNyF29L
+	l64UhTYsUatbsrd1pJHEE1qRSWrQxDJbhZAWQtd6FK+uP5c0j9DNqpE30a9+aTctlQzLfU9EgDA
+	MmdkkzgHYKkl+nMFy9d+umyxW9rtJi45rCmvZtqbxDe3TYX0BKWZzkZX4x5gwVgZVqkqdvA+jqk
+	LjJOcQQaBHUqxIrbkzRneERY+OEi2S1uDWVdIZZqxQu5YU3PPbY1qZpkra6HJ5n2iGVlFR2Td9z
+	6ttFr8AnAbB4PnvAe3aVmaluG8Z39mXNswqgB+ct/S2bj5SGzDH6Hhsr/5xXFVr/9CXKfnAXElk
+	UqH/oaoNoJfnnYO2ATTQ1JsC2PBopkXx+DOVhpcwTr3hK+56Kdv8ysu3LDVmiFTLeTxzKOMIwbb
+	jbhct+1itY/dyFH1NXYhFs6y9AbDkAz+NbA75WgmhXNku1+DZGcPHKLdmLrWchqCKElvWitbEPL
+	TL5N6lgzfe6/d0KyG6rwqCCcYIdibuz7LXDWIxqwXfebsWqGtoGm4=
+X-Received: by 2002:a05:600c:4ecd:b0:4bb:5c92:ce22 with SMTP id 5b1f17b1804b1-4bdcf8b9332mr312441265e9.8.1798411626563;
+        Sun, 27 Dec 2026 14:47:06 -0800 (PST)
 Received: from iku.example.org ([2a00:23c8:254f:fd01:ed2f:af9e:d82c:597d])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm384515835e9.0.2026.12.27.14.47.04
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm384515835e9.0.2026.12.27.14.47.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 14:47:05 -0800 (PST)
+        Sun, 27 Dec 2026 14:47:06 -0800 (PST)
 From: Prabhakar <prabhakar.csengg@gmail.com>
 X-Google-Original-From: Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 To: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
@@ -95,9 +95,9 @@ Cc: linux-renesas-soc@vger.kernel.org,
 	Fabrizio Castro <fabrizio.castro.jz@renesas.com>,
 	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/7] PCI: rzg3s-host: Enable autonomous equalization
-Date: Sun, 27 Dec 2026 22:46:52 +0000
-Message-ID: <20261227224658.152862-2-prabhakar.mahadev-lad.rj@bp.renesas.com>
+Subject: [PATCH 2/7] PCI: rzg3s-host: Add LEQCTL configuration support for RZ/V2H(P) SoC
+Date: Sun, 27 Dec 2026 22:46:53 +0000
+Message-ID: <20261227224658.152862-3-prabhakar.mahadev-lad.rj@bp.renesas.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261227224658.152862-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
 References: <20261227224658.152862-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
@@ -114,79 +114,107 @@ Content-Transfer-Encoding: 8bit
 
 From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-The hardware manual specifies autonomous equalization support for the
-RZ/G3E and RZ/V2H(P) PCIe controllers. Enable it by setting the
-EQ_AUTONOMOUS bit in PCCTRL1 during host initialization.
+Program the Upstream and Downstream Port 8.0 GT/s Transmitter Presets in
+the Lane Equalization Control registers before link training, as required
+by the RZ/V2H(P) initialization procedure.
 
 Fixes: 007c7304d80f ("PCI: rzg3s-host: Add support for RZ/V2H(P) SoC")
-Fixes: 8197ec49a206 ("PCI: rzg3s-host: Add support for RZ/G3E PCIe controller")
 Cc: stable@vger.kernel.org
 Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Reviewed-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 ---
- drivers/pci/controller/pcie-rzg3s-host.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ drivers/pci/controller/pcie-rzg3s-host.c | 29 ++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
 diff --git a/drivers/pci/controller/pcie-rzg3s-host.c b/drivers/pci/controller/pcie-rzg3s-host.c
-index 97bd9f0128df..0be786a98700 100644
+index 0be786a98700..313ffea6a57b 100644
 --- a/drivers/pci/controller/pcie-rzg3s-host.c
 +++ b/drivers/pci/controller/pcie-rzg3s-host.c
-@@ -97,6 +97,9 @@
- #define RZG3S_PCI_AMEIS				0x214
- #define RZG3S_PCI_ASEIS1			0x224
+@@ -9,6 +9,7 @@
+  *  Copyright (C) 2009 - 2011  Paul Mundt
+  */
  
-+#define RZG3S_PCI_PCCTRL1			0x404
-+#define RZG3S_PCI_PCCTRL1_EQ_AUTONOMOUS		BIT(10)
++#include <linux/array_size.h>
+ #include <linux/bitfield.h>
+ #include <linux/bitmap.h>
+ #include <linux/bitops.h>
+@@ -238,6 +239,16 @@ struct rzg3s_sysc {
+ 	const struct rzg3s_sysc_info *info;
+ };
+ 
++/**
++ * struct rzg3s_pcie_leqctl - RZ/G3S PCIe LEQCTL configuration
++ * @offset: Register offset for the LEQCTL configuration
++ * @value: Value to be written to the LEQCTL register
++ */
++struct rzg3s_pcie_leqctl {
++	u32 offset;
++	u32 value;
++};
 +
- #define RZG3S_PCI_PCSTAT1			0x408
- #define RZG3S_PCI_PCSTAT1_LTSSM_STATE		GENMASK(14, 10)
- #define RZG3S_PCI_PCSTAT1_DL_DOWN_STS		BIT(0)
-@@ -284,6 +287,7 @@ struct rzg3s_pcie_host;
+ /**
+  * struct rzg3s_pcie_msi - RZ/G3S PCIe MSI data structure
+  * @domain: IRQ domain
+@@ -283,10 +294,12 @@ struct rzg3s_pcie_host;
+  *                power-on
+  * @cfg_resets: array with the resets that need to be de-asserted after
+  *              configuration
++ * @leqctl_config: array with the LEQCTL configurations
+  * @sysc_info: System Controller info for each controller
   * @num_power_resets: number of power resets
   * @num_cfg_resets: number of configuration resets
   * @num_pcie_controllers: number of PCIe controllers
-+ * @autonomous_eq: Flag indicating if autonomous equalization should be enabled
++ * @num_leqctl_entries: number of LEQCTL entries
+  * @autonomous_eq: Flag indicating if autonomous equalization should be enabled
   */
  struct rzg3s_pcie_soc_data {
- 	int (*init_phy)(struct rzg3s_pcie_host *host);
-@@ -297,6 +301,7 @@ struct rzg3s_pcie_soc_data {
+@@ -297,10 +310,12 @@ struct rzg3s_pcie_soc_data {
+ 	int (*setup_lanes)(struct rzg3s_pcie_host *host);
+ 	const char * const *power_resets;
+ 	const char * const *cfg_resets;
++	const struct rzg3s_pcie_leqctl *leqctl_config;
+ 	struct rzg3s_sysc_info sysc_info[RZG3S_PCIE_CONTROLLER_ID_MAX];
  	u8 num_power_resets;
  	u8 num_cfg_resets;
  	u8 num_pcie_controllers;
-+	bool autonomous_eq;
++	u8 num_leqctl_entries;
+ 	bool autonomous_eq;
  };
  
- /**
-@@ -1445,6 +1450,13 @@ rzg3s_pcie_host_init(struct rzg3s_pcie_host *host,
- 	if (ret)
- 		goto config_deinit;
+@@ -1219,6 +1234,13 @@ static int rzg3s_pcie_config_init(struct rzg3s_pcie_host *host)
+ 						  host->num_lanes));
+ 	}
  
-+	/* Enable autonomous equalization if required */
-+	if (host->data->autonomous_eq) {
-+		rzg3s_pcie_update_bits(host->axi, RZG3S_PCI_PCCTRL1,
-+				       RZG3S_PCI_PCCTRL1_EQ_AUTONOMOUS,
-+				       RZG3S_PCI_PCCTRL1_EQ_AUTONOMOUS);
++	/* Apply LEQCTL configurations */
++	for (unsigned int i = 0; i < host->data->num_leqctl_entries; i++) {
++		const struct rzg3s_pcie_leqctl *cfg = &host->data->leqctl_config[i];
++
++		writel_relaxed(cfg->value, host->pcie + cfg->offset);
 +	}
 +
- 	/* Enable ASPM L1 transition for SoCs that use it */
- 	ret = rzg3s_sysc_config_func(host->sysc,
- 				     RZG3S_SYSC_FUNC_ID_L1_ALLOW, 1);
-@@ -2091,6 +2103,7 @@ static const struct rzg3s_pcie_soc_data rzg3e_soc_data = {
- 	.config_pre_init = rzg3e_pcie_config_pre_init,
- 	.config_post_init = rzg3e_pcie_config_post_init,
- 	.config_deinit = rzg3e_pcie_config_deinit,
-+	.autonomous_eq = true,
- 	.sysc_info = {
- 		[RZG3S_PCIE_CONTROLLER_ID_0] = {
- 			.functions = {
-@@ -2134,6 +2147,7 @@ static const struct rzg3s_pcie_soc_data rzv2h_soc_data = {
+ 	/* Disable access control to the CFGU */
+ 	writel_relaxed(0, host->axi + RZG3S_PCI_PERM);
+ 
+@@ -2139,6 +2161,11 @@ static const struct rzg3s_pcie_soc_data rzg3l_soc_data = {
+ 	},
+ };
+ 
++static const struct rzg3s_pcie_leqctl rzv2h_leqctl_config[] = {
++	{ .offset = 0x1bc, .value = 0x08080808 },
++	{ .offset = 0x1c0, .value = 0x08080808 },
++};
++
+ static const struct rzg3s_pcie_soc_data rzv2h_soc_data = {
+ 	.power_resets = rzg3e_soc_power_resets,
+ 	.num_power_resets = ARRAY_SIZE(rzg3e_soc_power_resets),
+@@ -2147,6 +2174,8 @@ static const struct rzg3s_pcie_soc_data rzv2h_soc_data = {
  	.config_post_init = rzg3e_pcie_config_post_init,
  	.config_deinit = rzg3e_pcie_config_deinit,
  	.setup_lanes = rzv2h_pcie_setup_lanes,
-+	.autonomous_eq = true,
++	.leqctl_config = rzv2h_leqctl_config,
++	.num_leqctl_entries = ARRAY_SIZE(rzv2h_leqctl_config),
+ 	.autonomous_eq = true,
  	.sysc_info = {
  		[RZG3S_PCIE_CONTROLLER_ID_0] = {
- 			.functions = {
 -- 
 2.56.1
 
