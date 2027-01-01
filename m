@@ -1,58 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798728820;
-	b=PAdSmnlA4AoIigiUM4IOAtlIRyKlk6ICKFlyGnItwBMbvVTJw+Tq1hy8EQfC8HDXehwY
-	 iGrfNRxc3luhayNVbp2JHwAcJfitnnDMSykROdbRk9iGTsYGFdSSbFb9ba2yL/lDcniuy
-	 ByUff3W+qw4rU6kQ8JmaRugTj/Y9J5GGFajA6y7Iy5BW3ssGNzWhqYBjHh/FslA5pDg3G
-	 O+ziBHE3ybSLjofVyES8PqQxY/Y6qZ7nCq4UCLoWu2UbFpnu2GSkt4psR2Dadfv1G94ed
-	 a6Gf8waxjgb6JTsfreBlQPr21P81soDeBtlIPUo2RjeGxd8PbvNBtVBuzE+v2bGupPw==
+	t=1798762619;
+	b=4PsEgflzml6TBrQWjTsg/QAbya2I9J1GfO/8Cfvwqibrw5F6sH9FtSGeThcR5mNGwg6u
+	 ycwjZdCfOyqAqxY8C05GAN5pWTtOSqNWkACrf2827iChBYJOALd3Rk+aSGWrmccnR+PA8
+	 +cX0gWcRh7TysrlXPR67fOmJgzpJ/ZZgXn6YEofPgFhVyWVeIbTIPZYPR5DeYP2HvEfLO
+	 V9KViu+jaTNonamve4mUNF0x1VoUx8Of/3OF+uH8HOETl3vugbPd6omn19Sdv9Jwl5I25
+	 PEZlBHZ5iZwR0UjiOQ99FqLCiJBsV0RltW6ySFbqOmxXwnh+9TnpHDCkoDGNcmdYCOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728820;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=UpMuFDeEbE4qqAGdjchMGkD/JWnryCdwOrhLvZVo13A=;
-	b=rs32VHEtUrQ9oBr094JS14ChUd4e2BK20PKp5BZ2oc+R6ew8wo+dWcuLhMBcHyH9igIJ
-	 HLw0xpHOkmvjrsvmqjUOLrvH0aGfIRG93dvhjzQ0268JY2xwW0IVIoMfwFQY0YH/18YBr
-	 0T1O+QsOqRYsLDFF0qmgk/971UM7MlTXnEZXup5ODeQywuw2iyJmn/nlcPWeR+JUSADUw
-	 eFqWdAkae7QjzON4V1crt0U9eUIMySRjJIP0I/ChAPm3xVWlgDAxc4KqzhEJ2dvsMxfJ7
-	 gsyM8WEnab0vQ7CoJVmXyfDc43OGpiV1uQm8AISTciNBGjiq9iV1X2lTHP5Bm8cnFLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762619;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=BSQuhu71t+qHTZzv14jujSDYHCiA9TiSdWVlUs8elKQ=;
+	b=dCbLcODyStEXounHdkwvCGNJQ24znEb+rgnIOOywceRH5Sup8WxZQxUJ0CEnz8vKrZ5U
+	 3rHkUM1cEO8KyNUPrbwd+EhdapLR28VZsLPAchiVnV2HWAl43B4UkbEXnBqCMcbtcinms
+	 9dh+BOQj/llrIuA1pO9cw+bJHsAQsEezLUU44dwrOzQPPkBUdz4Qd+LuzF56UhpBTNF/5
+	 F/4OVVmmtJhHcRHkWi7oCL7p95NGrUkuNDT3MLA0p35IMLsNvPUrbDhj1bWAK9Extshw7
+	 2UGEtdAUDt42D44Tp7CsgFeyYan/l08rU4ij+wL4xSAEStnnHMMtQuWOPwc9puGzLZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="Zwr6hom/";
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zBOTerq5;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C68B1606A31F;
-	Thu, 31 Dec 2026 14:53:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C68B1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 373CF606A684
+	for <linux-renesas-soc@vger.kernel.org>; Fri,  1 Jan 2027 00:16:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 373CF606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Zwr6hom/
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4k0VLf0GGCz8vKT;
-	Thu, 31 Dec 2026 15:53:30 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1798728810;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=UpMuFDeEbE4qqAGdjchMGkD/JWnryCdwOrhLvZVo13A=;
-	b=Zwr6hom//6BO4WJ7eGZBzq90B5YMlqpY9C4V7qYveBznD9GLGopogr9tnG1slyRLM4TLfl
-	orLjGNRD6BjwU0/pt8lDLrvGpedvKRkUFAqxOX2XKh3CGRXj397wODCJrkd5b+mE10QjYX
-	8D4RFLpqxE8rL4LaeQ1Jjgpka0ZKoNlisBQGqH9Q1+ptHViotZeKEc6KFOKUG9z9tyuyHo
-	Ns/VICm6Fyd8soADguK5f0sQ/dr4IY8EqcvR7NgoVcTJkUzAfWMi2C3n3bZkXvoLswbttq
-	kyiN8TCFXo1C7aGj8EC4J5JaCth+rA3w5RN3wq/IiiAhALeKQiIrSFukDD56bg==
-Message-ID: <6d5966c7-80a3-4116-9732-d935a373a8d5@mailbox.org>
-Date: Thu, 31 Dec 2026 12:51:25 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zBOTerq5
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bf4602d727so12541235e9.0
+        for <linux-renesas-soc@vger.kernel.org>; Thu, 31 Dec 2026 16:16:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798762617; x=1799367417; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=BSQuhu71t+qHTZzv14jujSDYHCiA9TiSdWVlUs8elKQ=;
+        b=zBOTerq5jhFxHFjFc7KUsCbenvjiaA/P9V0Pr3MjWrXAiNPCqp/7QUEY4L80CE1cam
+         vgNWU6LEyMD4F+wIJjWdAOP977cdJ30GnBeEru0Dupq6dsY/lfowYuPJt9J04k2YAju1
+         vG/EdGcL1Tff8HnasX109V9UuPrteac73HXwNUzPuilnuot6cRf146sDwGQPpdzGNtBW
+         NUHLJnnz9EIvXCE4dz/6+QmC74scpd0V767VmBVSRZWfhaB3DlKiQNi85/q92j9fOghN
+         Q/Gf3ZOQWopSp9LOIH9x5dXKGogOTP7yvDmR1iajajExh3mKFe/BoaHZhGAHhlEjQEM9
+         2A7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798762617; x=1799367417;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=BSQuhu71t+qHTZzv14jujSDYHCiA9TiSdWVlUs8elKQ=;
+        b=Ifh3ClVeo/5tZR2czJ6R2uqg+mYRNwM/jVSxV2QTewAvwRyhWaN+kXbZZ5ffQAjCeu
+         bbCIwauB60jTH9D8wi0GkRsDqxpf2MRY2DNmHMCAxNie1Qymu7rEDa4zDUu3f8lX9Gr9
+         1JwG/v/OtPziveOYIRQbRsnFqk02Uc79Kdu1Y8aHDCmMhBe4sgz09Ss4BoMHS1oKBpux
+         zf7s6/9YW9Dg/F/ayoMN2aZqxAZMwDzHkAKaby/fq7LnpHSIVCeWNuJI6CEwDk/pDljJ
+         L4aguuEgTWiO6/ga+fCiytXu+AoHQOZL8/Awk69eMnQ8ys+VD/Dc0hlpI17IpixQpTcA
+         +MNw==
+X-Forwarded-Encrypted: i=1; AL+hErFilUExudOi85kwUcLDpSY9A93itMM3GC5GYWloQl+82fv6aJz59qVEg4JSK8Kr8lk2e7GmJ0Qn9YzP4692xpVyrg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGY5SIK9cW05M9ftE+XFBNkUetvftaL0QG1bPMbtaKQNez+6I+6
+	GfQ4MmATWrQfsEMIiuJAJAElf2xlluchq0CocxJg4t/ZSRFgIQtAj/XanP/uDnXr
+X-Gm-Gg: AZFdTZfLtbx7cqN1esUZaxBtwTjWPSHF3qlWEtjlsfnD9ozixTpdDN3s5fKkDe/6rDQ
+	rTn6ycoRU2cnAXGhLjYeT6yCEyPXGCAN9dZKlVJmF5LO8QHt9n2Yx0bW9jiJ2WmTdGhuJqIOqov
+	RWZt2pdkBJLB3CZ48DoIgLC5w73M7ae/XqwOSO671tuZgCboJ+S7ThzBfctFCwjrsPFeAyvVHS1
+	lIxzrtSHsrizlKExxQuJp9mWe6s6CHGQU9bGNl8z63kwCmApLKHiTPOON9dIJplSMBJx4T5w3r4
+	oxl2fIL9UqJUXKtKiFzdRuxKOFpqdnYmr/KifRfeweTosVb17gxfMi4XZuI8PJb7q1nS7g8Ol6s
+	wVvXRZ4A308ulCI4K3OQdk4bTIi21kIz9laJ4oj+MP/Nfct84euzn0DnlFtjRpWgx8YPSE1anWi
+	L7BQptRnOrJHt2e9BskB417RvIhQ1ZrhB9alSff9QXmdhA+uCxrfB3pUokzJxKbMpGLCeqRbMvx
+	M+uIwLiKrPGA6Vkeutg9ttIfi/mPC0FOVAXTv7wP3oUtnSFD1fIBChj9mw6z+NtK+cF4vvJvAG/
+	hrheiw2qUjwie9lXZE2Nj/CnkYyWJpA/Z4Aw1YUx4lsss+h8SNy/Tkpz7g==
+X-Received: by 2002:a05:600c:8594:b0:4bd:c2a8:797b with SMTP id 5b1f17b1804b1-4bdcf8d098cmr431042875e9.21.1798762616549;
+        Thu, 31 Dec 2026 16:16:56 -0800 (PST)
+Received: from [192.168.0.13] ([24.133.120.15])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc8598d1fsm503210175e9.4.2026.12.31.16.16.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 16:16:56 -0800 (PST)
+From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+Date: Fri, 01 Jan 2027 03:16:50 +0300
+Subject: [PATCH] usb: renesas_usbhs: check the endpoint number from wIndex
 X-Mailing-List: linux-renesas-soc@vger.kernel.org
 List-Id: <linux-renesas-soc.vger.kernel.org>
 List-Post: <mailto:linux-renesas-soc@vger.kernel.org>
@@ -62,46 +91,74 @@ List-Unsubscribe: <mailto:linux-renesas-soc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-renesas-soc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: R-Car V4H remoteproc and RPMsg support
-To: Duc Viet Le <levietduc0712@gmail.com>
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
- Mathieu Poirier <mathieu.poirier@linaro.org>,
- "linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
- "geert+renesas@glider.be" <geert+renesas@glider.be>,
- "linux-remoteproc@vger.kernel.org" <linux-remoteproc@vger.kernel.org>
-References: <CANLsYky79gbFQ0Ogf6fN_7zZjN6grgvTWXprBW_y4N8LLgofSQ@mail.gmail.com>
- <axGVGtUN8744vafx@ninjato> <08d4990b-6d58-4755-87c3-0ca68f133657@mailbox.org>
- <CAFQZb6L4=RTWsrjniYhbtEp84-XdQenTD5JaTNf-1TwZ6osYpw@mail.gmail.com>
- <1d1fcbde-37a8-4ce2-8284-2e3d2e845282@mailbox.org>
- <CAFQZb6LixZ3MLMB=opjQnsKs14q2bh3UdKXTeUw0LrByjqqoHg@mail.gmail.com>
- <ec1ab266-672d-4400-91ed-d1b0e879f7be@mailbox.org>
- <CAFQZb6KisxmLH=TdO3UDGj6R819tTOKzpEucRoC7vomUEjhDaQ@mail.gmail.com>
- <08dba4ed-2e7c-445e-b703-1c07c9e13d80@mailbox.org>
- <CAFQZb6Je8QqJqWJzMLg+tVCZ9xof9MXV5FsAv16y_82XCBQMqg@mail.gmail.com>
- <ayJq1bgU1gglT0aR@shikoro> <8d488613-e3cb-408a-9356-625d390927bd@mailbox.org>
- <CAFQZb6JDokqu3xh7BJQm0p7T+1v2kjqdxAV4Au1zpvhvNYwbVA@mail.gmail.com>
- <04b1f2c5-0088-49d2-a443-6536d50fcc1d@mailbox.org>
- <KL1PR0401MB43392D95981F33E75E6CB79DF12FA@KL1PR0401MB4339.apcprd04.prod.outlook.com>
-Content-Language: en-US
-From: Marek Vasut <marek.vasut@mailbox.org>
-In-Reply-To: <KL1PR0401MB43392D95981F33E75E6CB79DF12FA@KL1PR0401MB4339.apcprd04.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-MBO-RS-META: fezb7jg7uyjmk6e4d57o5foz56yk8san
-X-MBO-RS-ID: bd008477c2de276ff25
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20270101-usbhs-recip-windex-v1-1-e217977a1fbe@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMMQ6DMAxA0asgz7VEghQQV6kYEmOKGVIUlxYJ5
+ e4EOr7h/wOUk7BCXx2Q+Csq71hgHhXQ7OOLUcZisLV1xjY1bhpmxcQkK/4kjrzj1LW+CUTkjIc
+ Srokn2e/pc/hbt7Awfa4T5HwCHWwMd3YAAAA=
+X-Change-ID: 20261230-usbhs-recip-windex-f87a3bccc61a
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
+ Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
+ linux-usb@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762615; l=1865;
+ i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
+ bh=IPkckfIT8q2QpP+Mlt448BJIEuI5dM/9gctTOAZp1NQ=;
+ b=axnwbOgMPqaSPgMc+tzJR4x/XQ7g2tZRcENpTBJX60IKP1V2m4TWC3W8r34o+iAHXJmCzeHzW
+ vLp4MYQ5zvYBj4H7gNQc5jc248PxCjjDuDcKKd0nUvSUMhH5iLHGy0U
+X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
+ pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-On 12/31/26 9:54 AM, Duc Viet Le wrote:
-> Hi all,
+usbhsg_recip_run_handle() takes the endpoint number of a standard
+GET_STATUS, SET_FEATURE or CLEAR_FEATURE request from wIndex, which can
+be 0 to 15, and uses it to index gpriv->uep[]. That array has one entry
+per pipe, and the default pipe configuration used by RZ/G2L and older
+SH-Mobile parts has only 10 pipes. A USB host can therefore make the
+gadget read past the array and use the pipe pointer it finds there.
 
-Hello Duc Le,
+Reject endpoint numbers beyond uep_size, as is already done for
+requests without a pipe.
 
-> I've posted the RFC for MFIS write protection as a separate series:
-> https://lore.kernel.org/all/20261231084155.39401-1-levietduc0712@gmail.com/
-> Thanks for the feedback, and happy New Year!
+Fixes: 2f98382dcdfe ("usb: renesas_usbhs: Add Renesas USBHS Gadget")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
+---
+Same class as the dwc2 ep_from_windex fix. Only configurations with
+fewer than 16 pipes are affected (the default pipe table, used by
+RZ/G2L). Based on current mainline (f69035c81d). No reproducer was run
+and I have no such hardware. Build-tested with LLVM=1 W=1 and
+USB_RENESAS_USBHS_UDC=m (COMPILE_TEST).
+---
+ drivers/usb/renesas_usbhs/mod_gadget.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Thank you and Happy New Year to you too, I hope it is a successful one !
+diff --git a/drivers/usb/renesas_usbhs/mod_gadget.c b/drivers/usb/renesas_usbhs/mod_gadget.c
+index 92f4f35f8b..efea0d1389 100644
+--- a/drivers/usb/renesas_usbhs/mod_gadget.c
++++ b/drivers/usb/renesas_usbhs/mod_gadget.c
+@@ -413,6 +413,11 @@ static int usbhsg_recip_run_handle(struct usbhs_priv *priv,
+ 		    struct usb_ctrlrequest *ctrl);
+ 	char *msg;
+ 
++	if (nth >= gpriv->uep_size) {
++		dev_err(dev, "wrong recip request\n");
++		return -EINVAL;
++	}
++
+ 	uep = usbhsg_gpriv_to_nth_uep(gpriv, nth);
+ 	pipe = usbhsg_uep_to_pipe(uep);
+ 	if (!pipe) {
 
--- 
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20261230-usbhs-recip-windex-f87a3bccc61a
+
 Best regards,
-Marek Vasut
+--  
+Orkun Emin Sarı <sariorkunemin@gmail.com>
+
